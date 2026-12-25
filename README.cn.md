@@ -2,13 +2,16 @@
 
 # macos-hidden-settings
 
-macOS 26 和 Apple Music 的隐藏设置：一份纯文本清单，外加一个写给 AI 看的完整说明。
+macOS 26、系统自带 App 和 Apple Music 的隐藏设置：一份纯文本清单，外加一个写给 AI 看的完整说明。
 
 - [list.txt](https://raw.githubusercontent.com/myvoow/macos-hidden-settings/main/list.txt)：清单，每行一项设置（英文）
+- [keys.txt](https://raw.githubusercontent.com/myvoow/macos-hidden-settings/main/keys.txt)：在代码中找到的另外 13044 项设置，没有说明
 - [AGENTS.md](AGENTS.md)：给 AI 的使用说明，也记录了这些设置已经解锁的功能
 - [data.json](data.json)：同样的设置，macOS 部分附有中文说明
 
-共有 117 项“音乐”设置和 3323 个 macOS 开关，分布在 500 个文件中。
+清单里有 326 项 macOS 和自带 App 的设置（访达、程序坞、台前调度、Safari、邮件等）、117 项“音乐”设置，以及分布在 500 个文件中的 3323 个 macOS 开关。
+
+比如，有六项设置可以恢复 Tahoe 之前的开关、弹出菜单和滑块样式，还有一项可以去掉菜单里的图标。命令都在 [AGENTS.md](AGENTS.md#bring-back-the-controls-from-before-tahoe) 里。
 
 ## 配合 AI 使用
 
@@ -33,7 +36,7 @@ defaults delete com.apple.Music allow-half-stars            # 撤销
 
 ## 注意
 
-macOS 的开关几乎都已经是打开状态。“音乐”的设置目前只实测过一项；其余各项，清单里都注明了效果是从代码中读到的，还是根据名称猜的。
+macOS 的设置里有 21 项用小测试程序实测过，“音乐”的设置只实测过一项。其余各项，清单里都注明了是早已为人所知的设置、效果是从代码中读到的，还是根据名称猜的。macOS 的开关几乎都已经是打开状态。
 
 所有内容都来自一台 2017 款 13 英寸 MacBook Pro（Intel，macOS 26.7.5）。用 `tools` 文件夹里的脚本，可以在其他 Mac 上重新生成清单。
 

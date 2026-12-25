@@ -4,13 +4,24 @@ import json, os
 
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 data = json.load(open(os.path.join(root, "data.json"), encoding="utf-8"))
-s, macos, music = data["source"], data["macos"], data["music"]
+s, macos, music, apps = data["source"], data["macos"], data["music"], data["apps"]
 flags = sum(len(d["flags"]) for d in macos)
 out = [
     "# macOS and Apple Music hidden settings",
     f"# macOS {s['macos']} ({s['build']}), Music {s['music']}, {s['mac']}, {s['date']}",
-    f"# {len(music)} Music settings, {len(macos)} macOS feature flag domains, {flags} flags",
+    f"# {len(apps)} settings of macOS and its apps, {len(music)} Music settings, {len(macos)} macOS feature flag domains, {flags} flags",
     "# How to use them, what each word means, how to undo: AGENTS.md",
+    "",
+    "== APPS AND SYSTEM ==",
+    "# domain | key | type | default | evidence | effect",
+]
+section = None
+for a in apps:
+    if (a["domain"], a["app"]["en"]) != section:
+        section = (a["domain"], a["app"]["en"])
+        out.append(f"\n# {a['app']['en']}")
+    out.append(f"{a['domain']} | {a['key']} | {a['type']} | {a['default']} | {a['evidence']} | {a['en']}")
+out += [
     "",
     "== MUSIC ==",
     "# key | type | default | evidence | effect",
@@ -23,4 +34,4 @@ for d in macos:
     out.append(f"\n[{d['domain']}] {d['name']['en']} | {d['certainty']} | {d['description']['en']}")
     out += [f"{d['domain']}/{f} {state}" for f, state in d["flags"].items()] or ["(empty)"]
 open(os.path.join(root, "list.txt"), "w", encoding="utf-8").write("\n".join(out) + "\n")
-print(len(music), "Music settings,", len(macos), "domains,", flags, "flags")
+print(len(apps), "app and system settings,", len(music), "Music settings,", len(macos), "domains,", flags, "flags")

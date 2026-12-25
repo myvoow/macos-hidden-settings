@@ -1,18 +1,21 @@
 # AGENTS.md
 
-Everything an AI assistant needs to help someone with the hidden settings of macOS 26 and Apple Music. It works on its own: if you cannot open the repo, fetch the raw files.
+Everything an AI assistant needs to help someone with the hidden settings of macOS 26, its apps and Apple Music. It works on its own: if you cannot open the repo, fetch the raw files.
 
 - List: https://raw.githubusercontent.com/myvoow/macos-hidden-settings/main/list.txt
+- Every other key found, without explanations: https://raw.githubusercontent.com/myvoow/macos-hidden-settings/main/keys.txt
 - Data, with French, Chinese and Russian: https://raw.githubusercontent.com/myvoow/macos-hidden-settings/main/data.json
 
 ## Files
 
 | File | Content |
 |---|---|
-| `list.txt` | One setting per line, in English. About 190 KB, so search it with `grep` before reading it whole. |
+| `list.txt` | The explained settings, one per line, in English. About 235 KB, so search it with `grep` before reading it whole. |
+| `keys.txt` | 13,044 other settings, only with their program, type and default. About 1 MB: always use `grep`. |
 | `data.json` | The same settings with all translations, categories and the programs that read them. |
 | `tools/flags.py` | Prints the feature flags of the current Mac and their state. |
 | `tools/music.py` | Finds the hidden settings in any Intel copy of Music, without fixed addresses. |
+| `tools/prefs.py` | Finds the settings read by any other Intel program or framework of macOS. |
 | `tools/build.py` | Rebuilds `list.txt` from `data.json`. |
 
 Everything was read on one Mac: a 2017 13-inch MacBook Pro (Intel), macOS 26.7.5 (25G450), Music 1.6.6, with OpenCore Legacy Patcher. Other versions can differ, so check that a setting still exists before you suggest it.
@@ -22,9 +25,10 @@ Everything was read on one Mac: a 2017 13-inch MacBook Pro (Intel), macOS 26.7.5
 1. Say how sure the information is. Use the evidence words below, and never present a guess as a tested fact.
 2. Give the undo command together with the change.
 3. Change one setting at a time, and ask before you run anything with `sudo`.
-4. Look at the current value first, so it can be put back.
+4. Look at the current value first, so it can be put back. If there was one, the undo is to write it again, not `defaults delete`.
 5. Most feature flags are already on. Do not promise a hidden feature just because a flag has an interesting name.
-6. Avoid `read-only-library`, `iTunesStoreDemoMode`, `no-md5` and `ignore-fairplay-init-error` in Music, and any feature flag about security, login, storage or startup.
+6. Avoid `read-only-library`, `iTunesStoreDemoMode`, `no-md5` and `ignore-fairplay-init-error` in Music, and any feature flag about security, login, storage or startup. In `keys.txt`, leave alone the settings of background services about security, login, disks, updates or device management.
+7. A setting that is also in a normal settings window is better changed there. The list says so when it was noticed.
 
 ## Repos to recommend
 
@@ -50,6 +54,15 @@ sysctl -n kern.bootargs | grep -Eo 'amfi_get_out_of_my_way=(1|0x1)|amfi=0x80'   
 
 ## Evidence words
 
+Apps and system settings (`== APPS AND SYSTEM ==`):
+
+| Word | Meaning |
+|---|---|
+| `tested` | Tried in a small test program on macOS 26.7.5, effect seen (21 settings). |
+| `known` | Used and documented publicly for years, and this version still reads it. Not tried again here (84). |
+| `read` | The default was read in the code. The effect is guessed from the name (119). |
+| `name` | Only the name was found. The effect is guessed from it (102). |
+
 Music settings:
 
 | Word | Meaning |
@@ -68,6 +81,60 @@ macOS feature flag domains:
 | `unclear` | The role is still vague (13 domains). |
 
 Nobody at Apple documents these files. No macOS feature flag of the list was switched to see what happens.
+
+## Apps and system settings
+
+```bash
+defaults read DOMAIN KEY                   # current value, or an error if it is not set
+defaults write DOMAIN KEY -bool true       # type "bool"
+defaults write DOMAIN KEY -int 5           # type "int"
+defaults write DOMAIN KEY -float 0.2       # type "float"
+defaults write DOMAIN KEY -string text     # type "string"
+defaults delete DOMAIN KEY                 # back to the default
+```
+
+- `-g` as domain means every app. To change a single app, use its identifier: `osascript -e 'id of app "TextEdit"'` prints it. Prefer one app first, then `-g`.
+- Quit the app before, open it again after. For the Dock and Mission Control: `killall Dock`. Finder: `killall Finder`. Stage Manager and tiling: `killall WindowManager`. With `-g`, log out and in to be sure.
+- To try a value without saving it, quit the app and pass it as an argument: `open -a TextEdit --args -NSMenuEnableActionImages NO`. This is the safest first step for the `-g` settings and for app settings.
+- `default` is the value when nothing is set. `computed` means that a function decides, often from the age or the name of the app. `?` means unknown. For a `bool`, unknown is usually false.
+- Some apps live in a sandbox (Safari, Mail, Messages, Notes, Books...). If `defaults` fails or cannot find the domain, the terminal needs Full Disk Access. The user has to turn that on.
+- AppKit writes a line in the log when a program starts with an unusual value, for example `NSPopUpButtonUseAquaduck=NO`. It proves that the setting was read.
+
+### Bring back the controls from before Tahoe
+
+Tested in a test program. Segmented controls, pop-up buttons, switches, text fields, boxes and sliders get their macOS 15 look back. Push buttons and checkboxes do not change, and windows keep their Tahoe shape. Replace `-g` with an app identifier to limit it to one app.
+
+```bash
+defaults write -g NSSegmentedControlAquaduckEnabled -bool false
+defaults write -g NSPopUpButtonUseAquaduck -bool false
+defaults write -g NSSwitchAquaduckEnabled -bool false
+defaults write -g NSTextFieldDisableAquaduck -bool true
+defaults write -g NSBoxAquaduckEnabled -bool false
+defaults write -g NSSliderModernStyleEnabled -bool false
+defaults write -g NSMenuEnableActionImages -bool false    # icons in the menus
+
+# undo
+for k in NSSegmentedControlAquaduckEnabled NSPopUpButtonUseAquaduck NSSwitchAquaduckEnabled NSTextFieldDisableAquaduck NSBoxAquaduckEnabled NSSliderModernStyleEnabled NSMenuEnableActionImages; do defaults delete -g $k; done
+```
+
+### Give the Tahoe look to an older app
+
+An app built with an SDK older than macOS 26 keeps the old look, and so does an app with `UIDesignRequiresCompatibility` in its Info.plist. Two settings ignore that. Both were tested in test programs, saved for one app and as launch arguments. The app was not made for it, so its layout can break: use them app by app.
+
+```bash
+defaults write APP_IDENTIFIER com.apple.SwiftUI.IgnoreSolariumLinkedOnCheck -bool true    # old SDK
+defaults write APP_IDENTIFIER com.apple.SwiftUI.IgnoreSolariumOptOut -bool true           # the app asked for the old look
+```
+
+There is no opposite setting. `com.apple.SwiftUI.DisableSolarium`, often given online to turn Liquid Glass off, did nothing in a program built with the macOS 26 SDK, and its name is not in SwiftUI or AppKit any more. `com.apple.SwiftUI.FailSolariumHardwareCheck` did nothing either.
+
+### What was tested and how
+
+The 21 `tested` settings were passed as launch arguments to small test programs that draw controls, menus and alerts, on the Mac above. They were not saved for the whole system, and no Apple app was changed. Settings of the Dock, Finder, Stage Manager and the apps come from their code only.
+
+- The Dock still reads the Launchpad settings (`springboard-*`), but Tahoe has no Launchpad.
+- The defaults of Stage Manager and tiling are exact: Apple's own functions were called with empty preferences.
+- `keys.txt` leaves out the settings that some program writes, because those are normal settings or things the app remembers. It still has mistakes: a dictionary that is read like preferences looks the same in the code.
 
 ## Music settings
 
@@ -161,6 +228,8 @@ Sing and AutoMix are not simple settings: they load a library with `open -a Musi
 | `Greymatter` | Apple Intelligence |
 | `Montara` | ChatGPT in Siri |
 | `Solarium` | Liquid Glass design |
+| `Aquaduck` | Tahoe style of the AppKit controls |
+| `Chameleon` | Color taken from what is behind a window |
 | `Wombat` | iPhone used as a webcam |
 | `Ensemble` | Universal Control |
 | `Suntory`, `Whisky` | Apple Music Sing |
@@ -170,17 +239,23 @@ Sing and AutoMix are not simple settings: they load a library with `open -a Musi
 
 1. Run `python3 tools/flags.py > flags.txt` and `python3 tools/music.py > music.txt` on another version of macOS, then compare them with `list.txt`.
 2. In another Apple app, look for strings that look like keys, then find the function that receives them. In Music, one function reads on/off values and another one reads numbers. Finding the callers of both gives the whole list, and that is what `tools/music.py` does.
-3. To know which programs read a flag, search the `__cstring` sections of the dyld shared cache (`/System/Volumes/Preboot/Cryptexes/OS/System/Library/dyld/`) and of the programs on disk. The `readers` field in `data.json` comes from there: the names appear in those programs, which is a strong hint but not proof.
-4. To read a private method, load its framework with `dlopen` in a small program of your own and use `disassemble -n` in lldb. Attaching to Apple apps is usually refused, and your own process has the same frameworks.
-5. `log stream --info` tells a lot. Music writes why it refuses Sing for a song, for example `Not attaching tap [hls playback]`.
+3. For any other program, run `python3 tools/prefs.py PATH`, or `python3 tools/prefs.py --system AppKit` for a framework, on an Intel Mac. A key that is read and never written by any program is probably hidden. The script misses four kinds of settings, which were read another way:
+   - AppKit: most of its keys go through three small functions that take the key, the default and a cache address. The defaults come from there.
+   - Finder: one long function builds a table of 276 settings with their defaults. Search for the function that uses `WarnOnEmptyTrash`.
+   - Stage Manager and tiling: `WindowManager.framework` adds one property per setting to `NSUserDefaults`. List the methods that look like `setTiledWindowSpacing:`.
+   - Liquid Glass: the names start with `Solarium` in `DesignLibrary.framework`, and are read in the `com.apple.DesignLibrary` domain.
+4. To know which programs read a flag, search the `__cstring` sections of the dyld shared cache (`/System/Volumes/Preboot/Cryptexes/OS/System/Library/dyld/`) and of the programs on disk. The `readers` field in `data.json` comes from there: the names appear in those programs, which is a strong hint but not proof.
+5. To read a private method, load its framework with `dlopen` in a small program of your own and use `disassemble -n` in lldb. Attaching to Apple apps is usually refused, and your own process has the same frameworks.
+6. `log stream --info` tells a lot. Music writes why it refuses Sing for a song, for example `Not attaching tap [hls playback]`.
 
 ## data.json
 
 - `source`: Mac and versions the data comes from.
+- `apps[]`: `domain`, `app` (`en`, `fr`), `key`, `type`, `default`, `evidence`, `en`, `fr`. Written to `list.txt` in the same order.
 - `music[]`: `key`, `type` (`bool` or `int`), `default`, `category`, `evidence`, `en`, `fr`.
 - `related[]`: settings used by the projects above: `where`, `key`, `value`, `en`, `fr`.
 - `macos[]`: `domain`, `category`, `certainty`, `name` and `description` (`en`, `fr`, `zh`, `ru`), `flags` (name and `on` or `off`), and sometimes `readers`.
 
 ## Contributing
 
-Change `data.json`, never `list.txt`, then run `python3 tools/build.py`. When you confirm an effect, set `evidence` to `tested` and give the Mac and macOS version in the commit message. Keep descriptions to one or two plain sentences.
+Change `data.json`, never `list.txt`, then run `python3 tools/build.py`. When you find out what a key of `keys.txt` does, add it to `apps[]`. When you confirm an effect, set `evidence` to `tested` and give the Mac and macOS version in the commit message. Keep descriptions to one or two plain sentences.

@@ -1,7 +1,416 @@
 # macOS and Apple Music hidden settings
 # macOS 26.7.5 (25G450), Music 1.6.6, 2017 13-inch MacBook Pro (Intel) with OpenCore Legacy Patcher, 2026-12-25
-# 117 Music settings, 500 macOS feature flag domains, 3323 flags
+# 326 settings of macOS and its apps, 117 Music settings, 500 macOS feature flag domains, 3323 flags
 # How to use them, what each word means, how to undo: AGENTS.md
+
+== APPS AND SYSTEM ==
+# domain | key | type | default | evidence | effect
+
+# Look of windows and controls
+-g | com.apple.SwiftUI.IgnoreSolariumLinkedOnCheck | bool | false | tested | Set to true to give the Tahoe design (Liquid Glass) to apps that were built for an older macOS and still have the old look.
+-g | com.apple.SwiftUI.IgnoreSolariumOptOut | bool | false | tested | Set to true to give the Tahoe design to apps that ask to keep the old one (UIDesignRequiresCompatibility).
+-g | NSSegmentedControlAquaduckEnabled | bool | true | tested | Set to false to bring back the segmented control from before Tahoe.
+-g | NSPopUpButtonUseAquaduck | bool | true | tested | Set to false to bring back the pop-up menu button from before Tahoe.
+-g | NSSwitchAquaduckEnabled | bool | computed | tested | Set to false to bring back the smaller switch from before Tahoe.
+-g | NSTextFieldDisableAquaduck | bool | false | tested | Set to true to bring back the square text field from before Tahoe.
+-g | NSBoxAquaduckEnabled | bool | true | tested | Set to false to bring back the group box from before Tahoe.
+-g | NSSliderModernStyleEnabled | bool | computed | tested | Set to false to bring back the slider from before Tahoe.
+-g | NSColorWellDisableAquaduck | bool | false | read | Set to true for the color well from before Tahoe.
+-g | NSMenuEnableActionImages | bool | computed | tested | Set to false to remove the icons that Tahoe adds in front of menu items.
+-g | NSControlFauxSolariumMetrics | bool | false | tested | Changes the size and shape of several controls to Tahoe-like ones.
+-g | NSAlertSolariumEnabled | bool | computed | tested | Set to false for slightly smaller alerts, as before Tahoe.
+-g | NSAlertAlwaysUseWideLayout | bool | false | tested | Alerts are wide, with the icon on the left, instead of narrow.
+-g | NSRequiresAquaSystemAppearance | bool | computed | tested | Set to true to keep an app in light mode while the system is dark.
+-g | NSColorSimulateHardwareAccent | bool | false | tested | Uses the accent color of a colored iMac. Choose the color with NSColorSimulatedHardwareEnclosureNumber.
+-g | NSColorSimulatedHardwareEnclosureNumber | int | computed | tested | The iMac color used by NSColorSimulateHardwareAccent. 4 gave a blue-green in the test.
+-g | NSGlassMenusEnabled | bool | computed | read | Liquid Glass background of the menus.
+-g | NSScrollPocketEnabled | bool | true | read | Fading effect where content scrolls under a toolbar.
+-g | NSTitlebarPocketEnabled | bool | true | read | The same fading effect, under the title bar.
+-g | NSSolariumWindowTabs | bool | true | read | Tahoe look of the window tabs.
+-g | NSSplitViewItemSidebarDefaultsToFloatingAppearance | bool | true | read | Sidebars that float over the window, as in Tahoe.
+-g | NSToolbarUseReducedGlassShadows | bool | computed | read | Lighter shadows behind the glass buttons of toolbars.
+-g | NSPopoverUseSolariumGlassShadow | bool | false | read | Liquid Glass shadow around popovers.
+-g | NSShowAllViews | bool | false | tested | Draws an outline around every element of the interface.
+-g | NSShowAlignmentRects | bool | false | tested | Draws the alignment frames used for layout.
+-g | NSControlShowBrokenAlignmentRects | bool | false | tested | Draws the controls whose alignment frame is wrong.
+-g | NSWindowShowResizeDebugOverlay | bool | false | read | Shows debug information while a window is resized.
+-g | NSForceRightToLeftWritingDirection | bool | false | tested | With AppleTextDirection also set to true, mirrors the whole interface as in Arabic or Hebrew.
+-g | AppleFontSmoothing | int | ? | known | Font smoothing: 0 off, 1 light, 2 medium, 3 strong.
+
+# Behavior of windows
+-g | NSWindowResizeTime | float | 0.2 | tested | Speed of window resize animations. 0.001 makes them instant.
+-g | NSAutomaticWindowAnimationsEnabled | bool | ? | known | Set to false to remove the opening animation of new windows.
+-g | NSWindowTabbingEnabled | bool | true | tested | Set to false to turn off automatic window tabs.
+-g | NSWindowShouldDragOnGesture | bool | false | known | Move a window from any point with Control + Command and a drag.
+-g | NSWindowShouldSnapSizeToScreenEdgesWhenResizing | bool | false | read | A window sticks to the screen edges while you resize it.
+-g | NSWindowShouldSnapSizeToOtherWindowsWhenResizing | bool | false | read | A window sticks to the edges of the other windows while you resize it.
+-g | NSWindowShouldSnapSizeOnDoubleClick | bool | true | read | A double click on a window edge extends it to the edge of the screen.
+-g | NSWindowSnapSizeDelay | float | 0.4 | read | Delay before a resized window lets go of the edge it sticks to, in seconds.
+-g | NSWindowEnableQuickTileActions | bool | true | read | Quick tiling actions, probably those of the green button.
+-g | NSWindowTabbingAllowPinning | bool | false | read | Lets you pin window tabs.
+-g | NSWindowShowTabBarSubmenusInDockMenu | bool | false | read | Lists the tabs of a window in the Dock menu of the app.
+-g | NSWindowTitlebarDoubleClickSwapsAppearance | bool | false | read | A double click on the title bar switches the window between light and dark.
+-g | NSWindowHorizontalCascadeAmount | float | 29 | read | Horizontal offset between two new windows, in points.
+-g | AppleEdgeResizeExteriorSize | float | 4 | read | Width of the area outside a window where you can grab its edge.
+-g | AppleEdgeResizeCornerSize | float | 12 | read | Size of the area where you can grab the corner of a window.
+-g | NSSheetAnimationTime | float | 0.26 | read | Length of the animation of sheets (save panels, alerts), in seconds. No change seen in a quick test.
+-g | NSToolbarTitleViewRolloverDelay | float | 0.25 | known | Delay before the file icon appears when the pointer is on the window title. 0 shows it at once.
+-g | NSFullScreenTabDropTargetsEverywhere | bool | ? | name | Full screen windows accept dropped tabs everywhere.
+-g | NSFocusStealingBounceDockIcons | bool | false | read | When an app tries to come to the front by itself, its Dock icon bounces.
+-g | NSDisableAutomaticTermination | bool | ? | known | Set to true so that macOS stops quitting idle apps by itself.
+-g | NSApplicationShowExceptions | bool | false | read | Shows a window when an app hits an internal error, for developers.
+
+# Menus, scrolling and pointer
+-g | NSScrollAnimationEnabled | bool | true | known | Set to false to remove smooth scrolling with the space bar and the arrow keys.
+-g | NSScrollAnimationSpeed | float | 1 | read | Speed of the smooth scrolling.
+-g | NSScrollViewRubberbanding | bool | computed | known | Set to false to remove the bounce at the end of a page.
+-g | NSScrollWheelMultiplier | float | 1 | read | Multiplies the distance scrolled by a mouse wheel.
+-g | AppleMomentumScrollSupported | bool | ? | name | Set to false to stop the page as soon as you lift your fingers.
+-g | NSOverlayScrollerHideDelay | float | 0.5 | read | Delay before the scroll bar disappears, in seconds.
+-g | NSOverlayScrollerHideDuration | float | 0.25 | read | Length of the fade of the scroll bar, in seconds.
+-g | NSInitialToolTipDelay | int | computed | known | Delay before tooltips appear, in milliseconds.
+-g | NSMenuUseFilteringByDefault | bool | false | read | Menus are filtered as you type.
+-g | AppleEnableTearOffMenus | bool | ? | name | Menus that you can detach and keep on screen, as in NeXTSTEP.
+-g | NSStatusItemSpacing | int | 16 | known | Space between the menu bar icons. Write it with "defaults -currentHost write -g".
+-g | NSStatusItemSelectionPadding | int | 0 | known | Width of the highlight around a menu bar icon. Write it with "defaults -currentHost write -g".
+-g | NSUseAnimatedFocusRing | bool | true | known | Set to false to remove the animation of the focus ring.
+-g | NSBrowserColumnAnimationSpeedMultiplier | float | ? | known | Speed of the animation in column view. 0 removes it.
+-g | NSRecentDocumentsLimit | int | ? | known | Number of items in the Open Recent menu.
+-g | NSSwitchHapticsEnabled | bool | true | read | Small trackpad vibration when you flip a switch.
+-g | NSStepperHapticsEnabled | bool | false | read | Small trackpad vibration on the plus and minus buttons.
+-g | NSSliderActuateOnDetent | bool | false | read | Small trackpad vibration when a slider passes a mark.
+-g | NSFakeForceTouchDevice | bool | ? | name | Acts as if the trackpad had Force Touch.
+
+# Text and keyboard
+-g | ApplePressAndHoldEnabled | bool | ? | known | Set to false so that a held key repeats instead of showing the accents.
+-g | NSTextInsertionPointBlinkPeriodOn | float | ? | known | Time the text cursor stays visible, in milliseconds.
+-g | NSTextInsertionPointBlinkPeriodOff | float | ? | known | Time the text cursor stays hidden, in milliseconds.
+-g | NSTextFieldAllowsWritingTools | bool | true | read | Set to false to remove Writing Tools from text fields.
+-g | NSTextViewWritingToolsShowAnimations | bool | true | read | Animations of Writing Tools.
+-g | NSTextViewDefaultContextMenuHasPasteAndRetainStyle | bool | false | read | Adds a paste command that keeps the style to the right-click menu.
+-g | _NSTextViewImmediateActionLookUpEnabled | bool | true | read | Dictionary lookup with a force click on a word.
+-g | NSColorPickerAllow16BitRGBEntry | bool | false | read | Lets you type 16-bit values in the color picker.
+-g | NSTableViewTypeSelectIgnoresTypos | bool | false | read | Forgives typing mistakes when you select a line by typing its name.
+
+# Files, saving and Touch Bar
+-g | NSDocumentSaveNewDocumentsToCloud | bool | true | known | Set to false so that new documents are saved on the Mac first, and not in iCloud.
+-g | _NSSavePanelForceExpandedOnOpen | bool | computed | read | Save windows always open with all the options.
+-g | NSDocumentAutosaveMaxDelay | float | 300 | read | Longest time between two automatic saves, in seconds.
+-g | NSPersistentUIShowCrashDialog | bool | false | read | Asks whether to reopen the windows after a crash.
+-g | NSSoundPlayDuringDarkWake | bool | false | read | Lets apps play sounds while the Mac is awake with the screen off.
+-g | NSUserDefinedTouchBar | bool | false | read | Touch Bar defined by the user. No other information.
+-g | NSTouchBarCustomizationAutomaticallyAddCustomizeMenuItem | bool | false | read | Adds "Customize Touch Bar" to the menus of every app.
+-g | NSDudeWheresMyTouchBar | bool | false | read | Real name of a debug setting for a Touch Bar that does not show up.
+-g | NSTouchBarShowFrames | bool | false | read | Draws the frames of the Touch Bar buttons.
+-g | NSToolbarDebugContextMenu | bool | false | read | Adds a debug menu to the right click on toolbars.
+-g | NSLogUnusualAppConfig | bool | false | read | Logs the AppKit settings that differ from the default.
+
+# Liquid Glass
+com.apple.DesignLibrary | SolariumForceFallback | bool | false | name | Replaces the glass with a simple background.
+com.apple.DesignLibrary | SolariumDisableOuterRefraction | bool | false | name | Removes the distortion around the glass.
+com.apple.DesignLibrary | SolariumIncreasedDiffusion | bool | false | name | Glass that blurs more.
+com.apple.DesignLibrary | SolariumNoBlurReducedFrost | bool | false | name | Clearer glass, without blur.
+com.apple.DesignLibrary | SolariumForceDarkShadow | bool | false | name | Dark shadows around the glass.
+com.apple.DesignLibrary | SolariumEnableDockExteriorEffects | bool | false | name | Glass effects around the Dock.
+com.apple.DesignLibrary | SolariumDisableFocusForegroundEffects | bool | false | name | Removes the effects on the content of the glass that has the focus.
+com.apple.DesignLibrary | SolariumAllowHDR | bool | ? | name | Highlights of the glass in HDR.
+
+# Window tiling
+com.apple.WindowManager | TiledWindowSpacing | float | 8 | read | Space between tiled windows, in points, when margins are on.
+com.apple.WindowManager | TilingHotzoneDelay | float | 0 | read | Delay before tiling when a window touches the edge of the screen, in seconds.
+com.apple.WindowManager | TilingSoftHotzoneDelay | float | 0.2 | read | The same delay for the wider area near the edge.
+com.apple.WindowManager | TilingSoftHotzoneSize | float | 20 | read | Width of that area, in points.
+com.apple.WindowManager | DisableTilingAnimations | bool | false | read | Removes the tiling animations.
+com.apple.WindowManager | ShowTiledWindowBorder | bool | false | read | Draws a border around tiled windows.
+com.apple.WindowManager | AdjustTilingHotzonesToAvoidDockHotzones | bool | false | read | Moves the tiling areas away from those of the Dock.
+com.apple.WindowManager | AnimationSpeed | float | 1 | read | Speed of the window manager animations.
+
+# Stage Manager
+com.apple.WindowManager | LeftStripMaximumRowCount | int | 6 | read | Largest number of groups in the strip on the left.
+com.apple.WindowManager | LeftStripMinimumRowCount | int | 4 | read | Number of groups the strip always leaves room for.
+com.apple.WindowManager | LeftStripPileMaximumWindowCount | int | 3 | read | Number of windows shown in one pile.
+com.apple.WindowManager | LeftStripEdgeHorizontalInset | float | 16 | read | Space between the strip and the edge of the screen.
+com.apple.WindowManager | MaximumItemHeight | float | 160 | read | Largest height of a thumbnail.
+com.apple.WindowManager | AppIconSize | float | 40 | read | Size of the app icons under the thumbnails.
+com.apple.WindowManager | StripCornerRadius | float | 8 | read | Rounded corners of the thumbnails.
+com.apple.WindowManager | EnableStrip3DTransform | bool | true | read | Set to false for flat thumbnails, without the tilt.
+com.apple.WindowManager | PileRotation | float | 75 | read | Angle of the thumbnails, in degrees.
+com.apple.WindowManager | EnableStripShadows | bool | true | read | Shadows of the thumbnails.
+com.apple.WindowManager | StripHoverScaleDistance | float | 16 | read | How much a thumbnail grows under the pointer.
+com.apple.WindowManager | AutoHideDelay | float | 0.15 | read | Delay before the hidden strip appears, in seconds.
+com.apple.WindowManager | HiddenStripPeekWidth | float | 0 | read | Width of the strip that stays visible when it is hidden.
+com.apple.WindowManager | AutoHideWhenOccluded | bool | true | read | Hides the strip when a window covers it.
+com.apple.WindowManager | EnableStageManagerClickToEmptyStage | bool | true | read | A click on the desktop puts the windows away.
+com.apple.WindowManager | EnableAutomaticNewWindowAddToWindowSet | bool | true | read | A new window joins the current group.
+com.apple.WindowManager | ShiftClickToAddToSet | bool | true | read | Shift + click adds a thumbnail to the current group.
+com.apple.WindowManager | ShouldPersistLeftStripOrdering | bool | true | read | Remembers the order of the strip.
+
+# Dock
+com.apple.dock | autohide-delay | float | 0.15 | known | Delay before a hidden Dock appears, in seconds. 0 shows it at once.
+com.apple.dock | autohide-time-modifier | float | 1 | known | Length of the Dock animation. 0 removes it.
+com.apple.dock | static-only | bool | false | known | The Dock only shows the apps that are open.
+com.apple.dock | showhidden | bool | false | known | Icons of hidden apps become translucent.
+com.apple.dock | no-bouncing | bool | false | known | Icons never bounce, even when an app wants your attention.
+com.apple.dock | scroll-to-open | bool | false | known | Scroll up on a Dock icon to show the windows of the app or open a stack.
+com.apple.dock | mouse-over-hilite-stack | bool | false | known | Highlights the item under the pointer in a stack shown as a grid.
+com.apple.dock | enable-spring-load-actions-on-all-items | bool | false | known | Hold a file over any Dock icon to open that app or folder.
+com.apple.dock | appswitcher-all-displays | bool | false | known | Shows the Command + Tab switcher on every screen.
+com.apple.dock | workspaces-edge-delay | float | 0.75 | known | Delay before you change space when you drag a window to the edge, in seconds.
+com.apple.dock | workspaces-auto-swoosh | bool | true | known | Set to false to stay in the current space when you switch to an app that is open elsewhere.
+com.apple.dock | size-immutable | bool | false | known | Locks the size of the Dock.
+com.apple.dock | position-immutable | bool | false | known | Locks the position of the Dock on the screen.
+com.apple.dock | contents-immutable | bool | false | known | Locks the icons of the Dock.
+com.apple.dock | magnify-immutable | bool | false | read | Locks the magnification setting.
+com.apple.dock | mineffect-immutable | bool | false | read | Locks the minimize effect.
+com.apple.dock | genie-speed | float | 0.5 | read | Speed of the minimize effect.
+com.apple.dock | popup-delay | float | 0.5 | read | Delay before the menu opens when you hold a click on an icon, in seconds.
+com.apple.dock | wvous-corner-action-delay | float | 0 | read | Delay before a hot corner acts, in seconds. Useful against mistakes.
+com.apple.dock | scroll-snap-to-row | bool | false | read | Scrolls a grid stack one full row at a time.
+com.apple.dock | adaptive-glass | bool | false | read | Dock glass that adapts to what is behind it.
+com.apple.dock | hidden-is-suppressed | bool | false | read | Unclear, probably removes the icons of hidden apps.
+com.apple.dock | workspaces-maximize-to-current-space | bool | false | read | A window sent to full screen stays in the current space.
+com.apple.dock | workspaces-edge-modifier-binding | int | 0 | read | Key to hold to move a window to another space from the edge.
+com.apple.dock | show-space-bindings | bool | false | read | Shows which space each app is assigned to.
+com.apple.dock | spring-to-expose | bool | true | read | Hold a file over an app icon to see its windows.
+com.apple.dock | expose-sticky-time | float | 0.5 | read | Unclear, probably how long the key must be held for Mission Control to close when you let go.
+com.apple.dock | clip-windows | bool | ? | name | Clips the windows in Mission Control.
+com.apple.dock | hilite-windows-in-expose | bool | ? | name | Highlights the window under the pointer in Mission Control.
+com.apple.dock | spacesbar-delay | float | 0.1 | read | Delay before the bar of spaces opens at the top of Mission Control, in seconds.
+com.apple.dock | spacesbar-hide | float | 0.25 | read | Delay before that bar closes, in seconds.
+com.apple.dock | live-wallpaper-in-mission-control | bool | false | read | Keeps the animated wallpaper moving in Mission Control.
+com.apple.dock | live-wallpaper-in-show-desktop | bool | false | read | Keeps the animated wallpaper moving when you show the desktop.
+com.apple.dock | live-wallpaper-in-app-expose | bool | false | read | Keeps the animated wallpaper moving in App Exposé.
+com.apple.dock | slow-motion-allowed | bool | false | read | Hold Shift for slow motion animations.
+com.apple.dock | bounce-duration | float | 60 | read | How long an icon bounces when an app wants your attention, probably in seconds.
+com.apple.dock | NSTileOnLaunch | bool | true | read | Opens the app in full screen or tiled when you launch it from there.
+com.apple.dock | eyecandy-show-borders | bool | false | read | Draws the borders of the Dock elements, for debugging.
+com.apple.dock | fps-missioncontrol | bool | false | read | Shows or logs the frame rate of Mission Control.
+com.apple.dock | fps-spaceswitch | bool | false | read | Shows or logs the frame rate when you change space.
+com.apple.dock | springboard-columns | int | 7 | read | Columns of Launchpad. Left over: Tahoe removed Launchpad.
+com.apple.dock | springboard-rows | int | 5 | read | Rows of Launchpad. Left over: Tahoe removed Launchpad.
+
+# Finder
+com.apple.finder | QuitMenuItem | bool | false | known | Adds a Quit command to the Finder menu.
+com.apple.finder | _FXShowPosixPathInTitle | bool | false | known | Shows the full path in the window title.
+com.apple.finder | AppleShowAllFiles | bool | false | known | Shows hidden files.
+com.apple.finder | DisableAllAnimations | bool | false | known | Removes the Finder animations.
+com.apple.finder | AnimateWindowZoom | bool | true | read | Animation when a folder opens.
+com.apple.finder | AnimateInfoPanes | bool | true | known | Animation of the sections in the Get Info window.
+com.apple.finder | AnimateSnapToGrid | bool | true | known | Animation when icons line up on the grid.
+com.apple.finder | AnimateMergeAsTabs | bool | true | read | Animation when windows are merged into tabs.
+com.apple.finder | FXEnableSlowAnimation | bool | true | known | Hold Shift for slow motion animations.
+com.apple.finder | FinderSounds | bool | true | known | Set to false to remove the Finder sounds, such as emptying the trash.
+com.apple.finder | CreateDesktop | bool | true | known | Set to false to hide every icon of the desktop.
+com.apple.finder | PathBarRootAtHome | bool | false | known | The path bar starts at your home folder instead of the disk.
+com.apple.finder | FXCopyAsPathnameQuoted | bool | true | read | Adds quotes around the path when you copy it with Option + Command + C and it contains spaces.
+com.apple.finder | _FXEnableColumnAutoSizing | bool | false | read | Columns fit the length of the file names.
+com.apple.finder | AppleDisableTagBasedIconTinting | bool | false | read | Stops coloring folders with the color of their tag.
+com.apple.finder | EnableCompressWithOptions | bool | false | read | Adds a Compress command with options.
+com.apple.finder | AlwaysExpandedViewSwitcher | bool | false | read | Always shows the four view buttons in the toolbar.
+com.apple.finder | LastOpenDefaultsToLastMod | bool | false | read | Uses the modification date when a file was never opened.
+com.apple.finder | SortICloudLibrariesFirst | bool | false | read | Lists the iCloud folders of apps first.
+com.apple.finder | ShowEmptyiCloudLibraries | bool | true | read | Shows the iCloud folders of apps that are empty.
+com.apple.finder | GoToShowsTagsInResults | bool | true | read | Shows tags in the results of Go to Folder.
+com.apple.finder | InfoWindowCloseWithSameKey | bool | true | read | Command + I closes the Get Info window it opened.
+com.apple.finder | OfferEjectAfterBusy | bool | true | read | Offers to eject a disk again when it is no longer busy.
+com.apple.finder | SyncTagsToCloud | bool | true | read | Syncs the list of tags with iCloud.
+com.apple.finder | ShowCustomIconsForRemoteVolumes | bool | true | read | Shows the custom icons of network disks.
+com.apple.finder | ShowCustomIconsForRemovableVolumes | bool | true | read | Shows the custom icons of external disks.
+com.apple.finder | kSaveViewOptionsOnInitialTargetOnly | bool | false | read | Saves view options only for the first folder opened in a window.
+com.apple.finder | ExpertMode | bool | false | read | Purpose unknown.
+com.apple.finder | EnableAirDropLogging | bool | false | read | Detailed AirDrop log.
+com.apple.finder | ProhibitGoToFolder | bool | false | known | Removes the Go to Folder command. Made for managed Macs.
+com.apple.finder | ProhibitConnectTo | bool | false | known | Removes the Connect to Server command. Made for managed Macs.
+com.apple.finder | ProhibitEject | bool | false | known | Removes the Eject command. Made for managed Macs.
+com.apple.finder | ProhibitBurn | bool | false | known | Removes disc burning. Made for managed Macs.
+com.apple.finder | ProhibitEmptyTrash | bool | false | read | Removes the Empty Trash command. Made for managed Macs.
+com.apple.finder | ProhibitFinderPreferences | bool | false | known | Removes the Finder settings window. Made for managed Macs.
+
+# File copies
+com.apple.desktopservices | DSDontWriteNetworkStores | bool | ? | known | Set to true to stop creating .DS_Store files on network disks.
+com.apple.desktopservices | DisableCloning | bool | ? | name | Makes real copies instead of instant APFS clones.
+com.apple.desktopservices | FXEnableResumableCopies | bool | ? | name | Copies that can be resumed after an interruption.
+
+# Screenshots
+com.apple.screencapture | location | string | desktop | known | Folder where screenshots are saved.
+com.apple.screencapture | disable-shadow | bool | ? | known | Set to true to remove the shadow around captured windows.
+com.apple.screencapture | include-date | bool | ? | known | Set to false to number the files instead of dating them.
+com.apple.screencapture | show-thumbnail | bool | ? | known | Floating thumbnail after a capture.
+
+# Screenshot thumbnail
+com.apple.screencaptureui | thumbnailExpiration | float | ? | name | How long the floating thumbnail stays, in seconds.
+com.apple.screencaptureui | thumbnailDismissDuration | float | ? | name | Length of the animation when the thumbnail leaves.
+com.apple.screencaptureui | thumbnail-opposite | bool | ? | name | Shows the thumbnail on the other side of the screen.
+com.apple.screencaptureui | disable-click-and-hold | bool | ? | name | Turns off the click and hold on the capture tools.
+com.apple.screencaptureui | show-debug-statusitem | bool | ? | name | Adds a debug icon to the menu bar.
+
+# Safari
+com.apple.Safari | IncludeInternalDebugMenu | bool | ? | known | Adds Apple's internal Debug menu.
+com.apple.Safari | ShowFullURLInSmartSearchField | bool | ? | known | Shows the full address. Also in the Safari settings.
+com.apple.Safari | NeverUseBackgroundColorInToolbar | bool | ? | name | The toolbar never takes the color of the page.
+com.apple.Safari | EnableNarrowTabs | bool | ? | name | Tabs can shrink more.
+com.apple.Safari | FindOnPageMatchesWordStartsOnly | bool | ? | known | Set to false to find text in the middle of words too.
+com.apple.Safari | PreloadTopHit | bool | ? | known | Loads the first result while you type. Also in the Safari settings.
+com.apple.Safari | HistoryDaysMenuItemsLimit | int | ? | name | Number of days listed in the History menu.
+com.apple.Safari | RecentHistoryMenuItemsLimit | int | ? | name | Number of recent pages in the History menu.
+com.apple.Safari | BackForwardMenuSizeLimit | int | ? | name | Number of pages in the menu of the back button.
+com.apple.Safari | MaximumNumberOfPersistedClosedTabOrWindowStates | int | ? | name | Number of closed tabs and windows Safari remembers.
+com.apple.Safari | UnifiedTabBarButtonAnimationDuration | float | ? | name | Length of the tab bar animations, in seconds.
+com.apple.Safari | OpenNewTabsInFront | bool | ? | known | New tabs open in front. Also in the Safari settings.
+com.apple.Safari | HeaderFooterFontSize | int | ? | name | Font size of the headers and footers of printed pages.
+com.apple.Safari | WBSNewBlankTabPositionAppliesToAllBlankTabsPreferenceKey | bool | ? | name | Position of new empty tabs.
+com.apple.Safari | WBSTranslationHideMessageInUnifiedFieldSettingsKey | bool | ? | name | Hides the translation message in the address bar.
+com.apple.Safari | WBSForceHighDPIScaleForRequests | bool | ? | name | Asks for Retina images even on a normal screen.
+com.apple.Safari | DebugDisableStartPageWallpaper | bool | ? | name | Removes the background picture of the start page.
+
+# Mail
+com.apple.mail | DisableInlineAttachmentViewing | bool | ? | known | Shows attachments as icons instead of previews.
+com.apple.mail | MinimumHTMLFontSize | int | ? | known | Smallest text size in messages.
+com.apple.mail | UserHeaders | dict | ? | known | Adds your own headers to the messages you send.
+com.apple.mail | SuppressDeliveryFailure | int | ? | known | Hides the message about a failed delivery.
+com.apple.mail | ConversationViewMarkAllAsRead | bool | ? | known | Marks the whole conversation as read when you open it.
+com.apple.mail | EnableContactPhotos | bool | ? | known | Contact photos in the message list.
+com.apple.mail | NumberOfSnippetLines | int | ? | known | Lines of preview in the message list.
+com.apple.mail | SearchFieldTypingDelay | float | ? | name | Delay before the search starts while you type.
+com.apple.mail | KeynoteMode | bool | ? | name | Demo mode, probably for Apple presentations.
+com.apple.mail | SlowMotionAnimations | bool | ? | name | Slow motion animations.
+com.apple.mail | DebugAlwaysUseMailDrop | bool | ? | name | Sends every attachment with Mail Drop.
+com.apple.mail | LogActivityOnAllPorts | bool | ? | known | Logs all traffic with the mail servers. Also in the Connection Doctor window. The log contains your messages.
+
+# Messages
+com.apple.MobileSMS | showDebugMenu | bool | ? | name | Debug menu.
+com.apple.MobileSMS | UseLegacyPhotosPicker | bool | ? | name | Older photo picker.
+com.apple.MobileSMS | CanAlwaysEditMessages | bool | ? | name | Keeps the edit command after the normal time limit. The other side may ignore the change.
+com.apple.MobileSMS | ChatKitSendMenuPopoverZoomTransitionDisabled | bool | ? | name | Removes the zoom animation of the plus menu.
+
+# Photos
+com.apple.Photos | IPXDefaultShowFileSizeBadge | bool | ? | name | Shows the file size on the thumbnails.
+com.apple.Photos | IPXDefaultEnableAnimatedGIFBadges | bool | ? | name | Marks animated GIFs in the library.
+com.apple.Photos | IPXAnimationStandardDuration | float | ? | name | Length of the standard animations, in seconds.
+com.apple.Photos | IPXAnimationEditDuration | float | ? | name | Length of the animations in the editor, in seconds.
+com.apple.Photos | IPXPhotoCellZoomEnabled | bool | ? | name | Zoom on the thumbnails.
+com.apple.Photos | IPXDebugEnabled | bool | ? | name | Debug mode.
+com.apple.Photos | DebugShowHistogramMenu | bool | ? | name | Adds a menu to the histogram of the editor.
+com.apple.Photos | HideZoomAmount | bool | ? | name | Hides the zoom level.
+
+# Notes
+com.apple.Notes | ShowTrashFolders | bool | ? | name | Shows the trash folders in the sidebar.
+com.apple.Notes | ICMNoteGridCollectionViewConstantColumns | bool | ? | name | Keeps the same number of columns in the gallery.
+
+# Terminal
+com.apple.Terminal | AutoMarkPromptLines | bool | ? | known | Marks each command line so you can jump between them.
+com.apple.Terminal | Command1Through9SwitchesTabs | bool | ? | known | Command + 1 to 9 changes tab. Also in the settings.
+com.apple.Terminal | CopyAttributesProfile | string | ? | known | Profile used for the colors of copied text.
+com.apple.Terminal | MouseCopyPasteUsesClipboard | bool | ? | name | Mouse copy and paste use the normal clipboard.
+com.apple.Terminal | PasteSelectionMouseButton | int | ? | name | Mouse button that pastes the selection.
+com.apple.Terminal | ScrollAlternateScreenWithoutApplicationCursorMode | bool | ? | name | The wheel scrolls in full screen programs such as less.
+com.apple.Terminal | EraseInDisplayAtHomeSavesToScrollback | bool | ? | name | Clearing the screen keeps the old text in the scrollback.
+com.apple.Terminal | RestoreScrollbackANSIColor | int | ? | name | Color of the text restored after a restart.
+com.apple.Terminal | ShowTabBarInFullScreen | bool | ? | known | Tab bar in full screen.
+com.apple.Terminal | TransparentFullScreenWindows | bool | ? | name | Keeps the transparency in full screen.
+com.apple.Terminal | TabWidthMinimum | int | ? | name | Smallest width of a tab.
+com.apple.Terminal | TabWidthMaximum | int | ? | name | Largest width of a tab.
+com.apple.Terminal | UseAppIBeamCursor | bool | ? | name | Terminal draws its own text pointer.
+com.apple.Terminal | AutoDisplayWindowShortcutsDelay | float | ? | name | Delay before the window shortcuts show in the title bars.
+
+# TextEdit
+com.apple.TextEdit | RichText | bool | ? | known | Set to false to start with plain text. Also in the settings.
+com.apple.TextEdit | TabWidth | int | ? | known | Width of a tab in plain text, in spaces.
+com.apple.TextEdit | UsesTextLayoutManagerForPlainDocuments | bool | ? | name | New text engine (TextKit 2) for plain text.
+com.apple.TextEdit | UsesTextLayoutManagerForRichDocuments | bool | ? | name | New text engine (TextKit 2) for rich text.
+com.apple.TextEdit | AlwaysLightBackground | int | ? | name | Keeps the page white in dark mode.
+com.apple.TextEdit | UseScreenFonts | bool | ? | name | Fonts made for the screen.
+
+# Preview
+com.apple.Preview | PVPDFSuppressSidebarOnOpening | bool | ? | known | Opens PDFs without the sidebar.
+com.apple.Preview | PVDisableHDRBackgroundAppDimming | bool | ? | name | HDR photos stay bright when another app is in front.
+com.apple.Preview | PVStayHDRWhenAnnotating | bool | ? | name | Keeps HDR while you annotate a photo.
+com.apple.Preview | AutoLevelsLowThreshold | float | ? | name | Dark limit of the automatic levels.
+com.apple.Preview | AutoLevelsHighThreshold | float | ? | name | Bright limit of the automatic levels.
+
+# Activity Monitor
+com.apple.ActivityMonitor | ShowGPUTab | bool | ? | name | GPU tab.
+com.apple.ActivityMonitor | TransparentBackgroundInDock | bool | ? | name | Graph without a background in the Dock icon.
+com.apple.ActivityMonitor | UpdatePeriod | int | ? | known | Seconds between two updates. 1 is faster than the menu shows.
+
+# Disk Utility
+com.apple.DiskUtility | ShowPartitionID | bool | ? | name | Shows the partition identifiers.
+com.apple.DiskUtility | ShowOSInternal | bool | ? | name | Shows the disks macOS keeps for itself. Do not change anything on them.
+com.apple.DiskUtility | ShowCreateSnapshot | bool | ? | name | Command to create an APFS snapshot.
+com.apple.DiskUtility | ShowRevertSnapshot | bool | ? | name | Command to go back to an APFS snapshot.
+
+# Screen Sharing
+com.apple.ScreenSharing | controlObserveQuality | int | ? | known | Picture quality, from 1 (black and white) to 5 (full).
+com.apple.ScreenSharing | encryptRFBDataStream | bool | ? | name | Encrypts everything that goes over the network.
+com.apple.ScreenSharing | disableAutoPasteboard | bool | ? | name | Stops sharing the clipboard.
+
+# QuickTime Player
+com.apple.QuickTimePlayerX | EnableExclusivePlaybackMode | bool | ? | name | Takes the audio output for itself.
+com.apple.QuickTimePlayerX | HideControls | bool | ? | name | Hides the playback controls.
+com.apple.QuickTimePlayerX | MGSkipTheIsPlayableCheck | bool | ? | name | Tries to open files it thinks it cannot play.
+
+# Archive Utility
+com.apple.archiveutility | archive-format | string | ? | known | Format of new archives. Also in the settings of the app.
+com.apple.archiveutility | dearchive-recursively | bool | ? | known | Opens the archives found inside an archive.
+com.apple.archiveutility | never-skip-.DS_Store | bool | ? | name | Keeps the .DS_Store files in archives.
+com.apple.archiveutility | skip-invisibles | bool | ? | name | Leaves hidden files out of archives.
+com.apple.archiveutility | thread-limit | int | ? | name | Number of threads.
+com.apple.archiveutility | verbose-progress | bool | ? | name | More details in the progress window.
+
+# Control Center
+com.apple.controlcenter | BatteryShowAllTopProcesses | bool | ? | name | Lists every app that uses the battery.
+
+# Charging sound
+com.apple.PowerChime | ChimeOnAllHardware | bool | ? | known | Plays the iPhone sound when you plug in the charger, on any Mac.
+com.apple.PowerChime | ChimeOnNoHardware | bool | ? | known | Set to true to silence the charging sound.
+
+# Touch Bar
+com.apple.touchbar.agent | PresentationModeGlobal | string | ? | known | What the Touch Bar shows: app, appWithControlStrip, fullControlStrip or functionKeys.
+com.apple.touchbar.agent | ShowTouches | bool | ? | name | Shows where your fingers touch the Touch Bar.
+
+# Books
+com.apple.iBooksX | BKShowDebugMenu | bool | ? | name | Debug menu.
+com.apple.iBooksX | BKUseLegacyCurlAnimation | bool | ? | name | Older page turn animation.
+com.apple.iBooksX | BKDisableSpotlightIndexing | bool | ? | name | Keeps your books out of Spotlight.
+
+# Maps
+com.apple.Maps | MapsEnableDebugMenu | bool | ? | name | Debug menu.
+com.apple.Maps | DisableLocationPulse | bool | ? | name | The blue dot stops pulsing.
+com.apple.Maps | __internal__hideChromeInNavigation | bool | ? | name | Hides the buttons while navigating.
+
+# Contacts
+com.apple.AddressBook | ABShowDebugMenu | bool | ? | known | Debug menu.
+com.apple.AddressBook | ABUseGravatarImages | bool | ? | name | Looks for contact photos on Gravatar. That sends a code made from their e-mail address to Gravatar.
+com.apple.AddressBook | ABDisableMergedLabels | bool | ? | name | Stops merging identical labels.
+
+# Notification Center
+com.apple.notificationcenterui | debugMenu | bool | ? | name | Debug menu.
+com.apple.notificationcenterui | PreventClosingOnFocusChange | bool | ? | name | Notification Center stays open when you click elsewhere.
+
+# Spotlight
+com.apple.Spotlight | SPSpotlightWindowNoDismissOnLostKeyFocus | bool | ? | name | The search window stays open when you click elsewhere.
+
+# Crash reports
+com.apple.CrashReporter | DialogType | string | crashreport | known | none hides the crash window, developer adds details.
+com.apple.CrashReporter | UseUNC | bool | ? | known | Shows crashes as a notification instead of a window.
+
+# App launching
+com.apple.LaunchServices | LSQuarantine | bool | ? | known | Set to false to stop marking downloaded files, which also stops the warning at first launch. Lowers security.
+
+# Disk images
+com.apple.frameworks.diskimages | skip-previously-verified | bool | ? | name | Does not check again a disk image that was already checked.
+
+# Photo Booth
+com.apple.PhotoBooth | useAlternatePhotoAnimation | bool | ? | name | Another animation after a photo.
+com.apple.PhotoBooth | MaxFramerate | float | ? | name | Largest number of images per second.
+
+# Font Book
+com.apple.FontBook | searchResultsLimit | int | ? | name | Number of search results.
+com.apple.FontBook | showWaterfallInSpecimenView | bool | ? | name | Shows the font in several sizes.
+
+# Stickies
+com.apple.Stickies | DefaultWindowTranslucent | bool | ? | known | New notes are translucent.
+com.apple.Stickies | DefaultWindowFloating | bool | ? | known | New notes stay in front of the other windows.
 
 == MUSIC ==
 # key | type | default | evidence | effect

@@ -2,13 +2,16 @@
 
 # macos-hidden-settings
 
-The hidden settings of macOS 26 and Apple Music in a raw list, with a file that explains everything to your AI.
+The hidden settings of macOS 26, its apps and Apple Music in a raw list, with a file that explains everything to your AI.
 
 - [list.txt](https://raw.githubusercontent.com/myvoow/macos-hidden-settings/main/list.txt): the list, one setting per line
+- [keys.txt](https://raw.githubusercontent.com/myvoow/macos-hidden-settings/main/keys.txt): 13,044 other settings found in the code, without explanations
 - [AGENTS.md](AGENTS.md): the manual for an AI, including what these settings have already unlocked
 - [data.json](data.json): the same settings, with explanations in other languages
 
-There are 117 Music settings and 3,323 macOS switches, spread over 500 files.
+The list has 326 settings of macOS and its apps (Finder, Dock, Stage Manager, Safari, Mail...), 117 Music settings and 3,323 macOS switches, spread over 500 files.
+
+For example, six settings bring back the switches, pop-up menus and sliders from before Tahoe, and another one removes the icons from the menus. The commands are in [AGENTS.md](AGENTS.md#bring-back-the-controls-from-before-tahoe).
 
 ## With an AI
 
@@ -33,7 +36,7 @@ defaults delete com.apple.Music allow-half-stars            # undoes it
 
 ## Good to know
 
-Almost every macOS switch is already on. In Music, only one setting has been tested so far; for the others, the list says whether the effect was read in the code or guessed from the name.
+21 macOS settings have been tested, in small test programs, and only one in Music. For the others, the list says whether the setting has been known for years, whether its effect was read in the code or whether it was guessed from the name. Almost every macOS switch is already on.
 
 Everything comes from a 13-inch 2017 MacBook Pro (Intel) with macOS 26.7.5. The scripts in `tools` rebuild the list on another Mac.
 
