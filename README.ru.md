@@ -2,8 +2,6 @@
 
 # macos-hidden-settings
 
-> Раз ты здесь, тебе, скорее всего, будет интересен и [sing-intel](https://github.com/myvoow/sing-intel): с помощью одной из этих настроек он включает Apple Music Sing на Mac с Intel.
-
 Скрытые настройки macOS 26 и Apple Music простым текстовым списком и файл, который всё объяснит твоему ИИ.
 
 - [list.txt](https://raw.githubusercontent.com/myvoow/macos-hidden-settings/main/list.txt): список на английском, по одной настройке в строке

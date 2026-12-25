@@ -2,8 +2,6 @@
 
 # macos-hidden-settings
 
-> If you're here, you'll probably be interested in [sing-intel](https://github.com/myvoow/sing-intel), which uses one of these settings to enable Apple Music Sing on Intel Macs.
-
 The hidden settings of macOS 26 and Apple Music in a raw list, with a file that explains everything to your AI.
 
 - [list.txt](https://raw.githubusercontent.com/myvoow/macos-hidden-settings/main/list.txt): the list, one setting per line
