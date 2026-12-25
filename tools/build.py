@@ -5,22 +5,39 @@ import json, os
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 data = json.load(open(os.path.join(root, "data.json"), encoding="utf-8"))
 s, macos, music, apps = data["source"], data["macos"], data["music"], data["apps"]
+env, kernel, jsc = data["env"], data["kernel"], data["jsc"]
 flags = sum(len(d["flags"]) for d in macos)
+total = len(apps) + len(env) + len(kernel) + len(jsc) + len(music)
 out = [
     "# macOS and Apple Music hidden settings",
     f"# macOS {s['macos']} ({s['build']}), Music {s['music']}, {s['mac']}, {s['date']}",
-    f"# {len(apps)} settings of macOS and its apps, {len(music)} Music settings, {len(macos)} macOS feature flag domains, {flags} flags",
+    f"# {total} explained settings: {len(apps)} of macOS and its apps, {len(env)} environment variables, "
+    f"{len(kernel)} kernel values, {len(jsc)} JavaScript options, {len(music)} Music settings",
+    f"# {len(macos)} macOS feature flag domains, {flags} flags",
     "# How to use them, what each word means, how to undo: AGENTS.md",
-    "",
-    "== APPS AND SYSTEM ==",
-    "# domain | key | type | default | evidence | effect",
 ]
-section = None
-for a in apps:
-    if (a["domain"], a["app"]["en"]) != section:
-        section = (a["domain"], a["app"]["en"])
-        out.append(f"\n# {a['app']['en']}")
-    out.append(f"{a['domain']} | {a['key']} | {a['type']} | {a['default']} | {a['evidence']} | {a['en']}")
+
+
+def table(title, columns, rows, line, group):
+    """Adds one section, with a '# name' line each time the group changes."""
+    out.extend(["", f"== {title} ==", f"# {columns}"])
+    last = None
+    for r in rows:
+        if group(r) != last:
+            last = group(r)
+            out.append(f"\n# {r['app']['en']}")
+        out.append(line(r))
+
+
+table("APPS AND SYSTEM", "domain | key | type | default | evidence | effect", apps,
+      lambda a: f"{a['domain']} | {a['key']} | {a['type']} | {a['default']} | {a['evidence']} | {a['en']}",
+      lambda a: (a["domain"], a["app"]["en"]))
+table("ENVIRONMENT VARIABLES", "name | program | evidence | effect", env,
+      lambda e: f"{e['name']} | {e['program']} | {e['evidence']} | {e['en']}", lambda e: e["app"]["en"])
+table("KERNEL", "name | value on the test Mac | evidence | effect", kernel,
+      lambda k: f"{k['name']} | {k['value']} | {k['evidence']} | {k['en']}", lambda k: k["app"]["en"])
+table("JAVASCRIPT", "name | default | evidence | effect", jsc,
+      lambda j: f"{j['name']} | {j['default']} | {j['evidence']} | {j['en']}", lambda j: j["app"]["en"])
 out += [
     "",
     "== MUSIC ==",
@@ -34,4 +51,4 @@ for d in macos:
     out.append(f"\n[{d['domain']}] {d['name']['en']} | {d['certainty']} | {d['description']['en']}")
     out += [f"{d['domain']}/{f} {state}" for f, state in d["flags"].items()] or ["(empty)"]
 open(os.path.join(root, "list.txt"), "w", encoding="utf-8").write("\n".join(out) + "\n")
-print(len(apps), "app and system settings,", len(music), "Music settings,", len(macos), "domains,", flags, "flags")
+print(total, "explained settings,", len(apps), "of apps and system,", len(macos), "domains,", flags, "flags")

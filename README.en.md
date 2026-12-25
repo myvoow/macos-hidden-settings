@@ -5,11 +5,11 @@
 The hidden settings of macOS 26, its apps and Apple Music in a raw list, with a file that explains everything to your AI.
 
 - [list.txt](https://raw.githubusercontent.com/myvoow/macos-hidden-settings/main/list.txt): the list, one setting per line
-- [keys.txt](https://raw.githubusercontent.com/myvoow/macos-hidden-settings/main/keys.txt): 13,044 other settings found in the code, without explanations
+- [keys.txt](https://raw.githubusercontent.com/myvoow/macos-hidden-settings/main/keys.txt) and [names.txt](https://raw.githubusercontent.com/myvoow/macos-hidden-settings/main/names.txt): 14,054 other names found in the code, without explanations
 - [AGENTS.md](AGENTS.md): the manual for an AI, including what these settings have already unlocked
 - [data.json](data.json): the same settings, with explanations in other languages
 
-The list has 326 settings of macOS and its apps (Finder, Dock, Stage Manager, Safari, Mail...), 117 Music settings and 3,323 macOS switches, spread over 500 files.
+It explains 3,219 settings: 2,484 for macOS and its apps (Finder, Dock, Stage Manager, Safari, Photos, FaceTime, Mail...), 117 for Music, 232 variables for the Terminal, 119 kernel values and 267 JavaScript options. It also gives the state of 3,323 macOS switches, spread over 500 files.
 
 For example, six settings bring back the switches, pop-up menus and sliders from before Tahoe, and another one removes the icons from the menus. The commands are in [AGENTS.md](AGENTS.md#bring-back-the-controls-from-before-tahoe).
 
@@ -36,7 +36,7 @@ defaults delete com.apple.Music allow-half-stars            # undoes it
 
 ## Good to know
 
-21 macOS settings have been tested, in small test programs, and only one in Music. For the others, the list says whether the setting has been known for years, whether its effect was read in the code or whether it was guessed from the name. Almost every macOS switch is already on.
+52 settings have been tested, in small test programs, and only one in Music. For the others, the list says whether Apple describes the setting inside macOS, whether it has been known for years or whether its effect was guessed from the name and the code. 2,105 are guesses, so try them one at a time and keep the undo command at hand. Almost every macOS switch is already on.
 
 Everything comes from a 13-inch 2017 MacBook Pro (Intel) with macOS 26.7.5. The scripts in `tools` rebuild the list on another Mac.
 

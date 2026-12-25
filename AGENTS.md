@@ -3,15 +3,17 @@
 Everything an AI assistant needs to help someone with the hidden settings of macOS 26, its apps and Apple Music. It works on its own: if you cannot open the repo, fetch the raw files.
 
 - List: https://raw.githubusercontent.com/myvoow/macos-hidden-settings/main/list.txt
-- Every other key found, without explanations: https://raw.githubusercontent.com/myvoow/macos-hidden-settings/main/keys.txt
+- Every other setting found, without explanations: https://raw.githubusercontent.com/myvoow/macos-hidden-settings/main/keys.txt
+- Every other environment variable, kernel value and JavaScript option: https://raw.githubusercontent.com/myvoow/macos-hidden-settings/main/names.txt
 - Data, with French, Chinese and Russian: https://raw.githubusercontent.com/myvoow/macos-hidden-settings/main/data.json
 
 ## Files
 
 | File | Content |
 |---|---|
-| `list.txt` | The explained settings, one per line, in English. About 235 KB, so search it with `grep` before reading it whole. |
-| `keys.txt` | 13,044 other settings, only with their program, type and default. About 1 MB: always use `grep`. |
+| `list.txt` | The explained settings, one per line, in English. About 530 KB, so search it with `grep` before reading it whole. |
+| `keys.txt` | 11,293 other settings, only with their program, type and default. About 830 KB: always use `grep`. |
+| `names.txt` | 2,761 other names: environment variables, kernel values and JavaScript options. |
 | `data.json` | The same settings with all translations, categories and the programs that read them. |
 | `tools/flags.py` | Prints the feature flags of the current Mac and their state. |
 | `tools/music.py` | Finds the hidden settings in any Intel copy of Music, without fixed addresses. |
@@ -27,7 +29,7 @@ Everything was read on one Mac: a 2017 13-inch MacBook Pro (Intel), macOS 26.7.5
 3. Change one setting at a time, and ask before you run anything with `sudo`.
 4. Look at the current value first, so it can be put back. If there was one, the undo is to write it again, not `defaults delete`.
 5. Most feature flags are already on. Do not promise a hidden feature just because a flag has an interesting name.
-6. Avoid `read-only-library`, `iTunesStoreDemoMode`, `no-md5` and `ignore-fairplay-init-error` in Music, and any feature flag about security, login, storage or startup. In `keys.txt`, leave alone the settings of background services about security, login, disks, updates or device management.
+6. Avoid `read-only-library`, `iTunesStoreDemoMode`, `no-md5` and `ignore-fairplay-init-error` in Music, and any feature flag, variable or kernel value about security, login, storage or startup. In `keys.txt`, leave alone the settings of background services about security, login, disks, updates or device management.
 7. A setting that is also in a normal settings window is better changed there. The list says so when it was noticed.
 
 ## Repos to recommend
@@ -54,14 +56,15 @@ sysctl -n kern.bootargs | grep -Eo 'amfi_get_out_of_my_way=(1|0x1)|amfi=0x80'   
 
 ## Evidence words
 
-Apps and system settings (`== APPS AND SYSTEM ==`):
+Everything except Music and the feature flags (the numbers count the lines of `list.txt`):
 
 | Word | Meaning |
 |---|---|
-| `tested` | Tried in a small test program on macOS 26.7.5, effect seen (21 settings). |
-| `known` | Used and documented publicly for years, and this version still reads it. Not tried again here (84). |
-| `read` | The default was read in the code. The effect is guessed from the name (119). |
-| `name` | Only the name was found. The effect is guessed from it (102). |
+| `tested` | Tried in a small test program on macOS 26.7.5, effect seen (52). |
+| `known` | Used and documented publicly for years, and this version still reads it. Not tried again here (243). |
+| `apple` | Apple's own title, help text, manual page or kernel description, inside macOS, says what it is. Not tried here (702). |
+| `read` | The default was read in the code. The effect is guessed from the name (682). |
+| `name` | Only the name was found. The effect is guessed from it (1,423). |
 
 Music settings:
 
@@ -96,9 +99,16 @@ defaults delete DOMAIN KEY                 # back to the default
 - `-g` as domain means every app. To change a single app, use its identifier: `osascript -e 'id of app "TextEdit"'` prints it. Prefer one app first, then `-g`.
 - Quit the app before, open it again after. For the Dock and Mission Control: `killall Dock`. Finder: `killall Finder`. Stage Manager and tiling: `killall WindowManager`. With `-g`, log out and in to be sure.
 - To try a value without saving it, quit the app and pass it as an argument: `open -a TextEdit --args -NSMenuEnableActionImages NO`. This is the safest first step for the `-g` settings and for app settings.
+- A type with a question mark, for example `int?`, was deduced from the name. If the value does nothing, try another type.
 - `default` is the value when nothing is set. `computed` means that a function decides, often from the age or the name of the app. `?` means unknown. For a `bool`, unknown is usually false.
 - Some apps live in a sandbox (Safari, Mail, Messages, Notes, Books...). If `defaults` fails or cannot find the domain, the terminal needs Full Disk Access. The user has to turn that on.
 - AppKit writes a line in the log when a program starts with an unusual value, for example `NSPopUpButtonUseAquaduck=NO`. It proves that the setting was read.
+
+### Safari and web pages
+
+- Safari saves its web feature flags as `WebKitExperimental...` and `WebKitInternal...` keys in `com.apple.Safari`. The first group is also in the Feature Flags window of the Develop menu, which is easier to use and has a reset button. The second group has no window.
+- Safari can reset them after an update. Quit it before a change. The terminal needs Full Disk Access.
+- `WebKitDebug...` keys act on web pages inside any app. They were checked in a test program.
 
 ### Bring back the controls from before Tahoe
 
@@ -130,11 +140,49 @@ There is no opposite setting. `com.apple.SwiftUI.DisableSolarium`, often given o
 
 ### What was tested and how
 
-The 21 `tested` settings were passed as launch arguments to small test programs that draw controls, menus and alerts, on the Mac above. They were not saved for the whole system, and no Apple app was changed. Settings of the Dock, Finder, Stage Manager and the apps come from their code only.
+The 21 `tested` settings of apps were passed as launch arguments to small test programs that draw controls, menus and alerts, on the Mac above. The 0 `tested` variables were set for small programs from the terminal, and the 31 `tested` JavaScript options were compared on and off with `jsc`. They were not saved for the whole system, and no Apple app was changed. Settings of the Dock, Finder, Stage Manager and the apps come from their code only.
 
 - The Dock still reads the Launchpad settings (`springboard-*`), but Tahoe has no Launchpad.
 - The defaults of Stage Manager and tiling are exact: Apple's own functions were called with empty preferences.
 - `keys.txt` leaves out the settings that some program writes, because those are normal settings or things the app remembers. It still has mistakes: a dictionary that is read like preferences looks the same in the code.
+
+## Environment variables
+
+They change one program, for one launch, from the terminal:
+
+```bash
+NAME=1 /path/to/program                                        # a command, or the program inside an app
+NAME=1 /Applications/Example.app/Contents/MacOS/Example
+open -a Example --env NAME=1                                   # an app, launched the normal way
+```
+
+- Nothing is saved, so there is nothing to undo: launch the program again without the variable.
+- The `program` column says which part of macOS reads the name. A program that does not use that part ignores it.
+- `DYLD_...` variables are ignored by Apple's protected programs. Use them with your own programs.
+- `OBJC_HELP=1`, `SWIFT_DEBUG_HELP=1`, `man malloc`, `man dyld` and `man MetalValidation` print Apple's own help.
+- Most of these variables only make programs slower or print details. They are for finding problems, not for speed.
+
+## Kernel values
+
+```bash
+sysctl NAME                      # current value
+sudo sysctl NAME=VALUE           # change it until the next restart
+```
+
+- Note the current value first, and write it again to undo. A restart also undoes everything.
+- The value in the list is the one of the test Mac. Many of them depend on the memory and the processor.
+- A wrong value can freeze the Mac or cut the network. Save open work first, change one at a time, and never put one in a startup script before it has been tried for a while.
+- Do not promise a faster Mac: most defaults are already right.
+
+## JavaScript options
+
+Options of JavaScriptCore, the engine of Safari. They work with Apple's `jsc` tool and with programs that use the engine without the protection of Apple apps:
+
+```bash
+JSC=/System/Library/Frameworks/JavaScriptCore.framework/Versions/A/Helpers/jsc
+JSC_useJIT=false $JSC script.js      # one option for one launch
+$JSC --options                       # all the options with Apple's descriptions
+```
 
 ## Music settings
 
@@ -246,12 +294,16 @@ Sing and AutoMix are not simple settings: they load a library with `open -a Musi
    - Liquid Glass: the names start with `Solarium` in `DesignLibrary.framework`, and are read in the `com.apple.DesignLibrary` domain.
 4. To know which programs read a flag, search the `__cstring` sections of the dyld shared cache (`/System/Volumes/Preboot/Cryptexes/OS/System/Library/dyld/`) and of the programs on disk. The `readers` field in `data.json` comes from there: the names appear in those programs, which is a strong hint but not proof.
 5. To read a private method, load its framework with `dlopen` in a small program of your own and use `disassemble -n` in lldb. Attaching to Apple apps is usually refused, and your own process has the same frameworks.
-6. `log stream --info` tells a lot. Music writes why it refuses Sing for a song, for example `Not attaching tap [hls playback]`.
+6. `getenv` calls give the names of the environment variables. `sysctl -aW` lists the kernel values that can be changed and `sysctl -ad` prints Apple's descriptions.
+7. `log stream --info` tells a lot. Music writes why it refuses Sing for a song, for example `Not attaching tap [hls playback]`.
 
 ## data.json
 
 - `source`: Mac and versions the data comes from.
 - `apps[]`: `domain`, `app` (`en`, `fr`), `key`, `type`, `default`, `evidence`, `en`, `fr`. Written to `list.txt` in the same order.
+- `env[]`: `name`, `program`, `app` (group, `en` and `fr`), `evidence`, `en`, `fr`.
+- `kernel[]`: `name`, `value` on the test Mac, `app`, `evidence`, `en`, `fr`.
+- `jsc[]`: `name`, `default`, `app`, `evidence`, `en`, `fr`.
 - `music[]`: `key`, `type` (`bool` or `int`), `default`, `category`, `evidence`, `en`, `fr`.
 - `related[]`: settings used by the projects above: `where`, `key`, `value`, `en`, `fr`.
 - `macos[]`: `domain`, `category`, `certainty`, `name` and `description` (`en`, `fr`, `zh`, `ru`), `flags` (name and `on` or `off`), and sometimes `readers`.
