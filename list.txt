@@ -1,0 +1,4551 @@
+# macOS and Apple Music hidden settings
+# macOS 26.7.5 (25G450), Music 1.6.6, 2017 13-inch MacBook Pro (Intel) with OpenCore Legacy Patcher, 2026-12-25
+# 117 Music settings, 500 macOS feature flag domains, 3323 flags
+# How to use them, what each word means, how to undo: AGENTS.md
+
+== MUSIC ==
+# key | type | default | evidence | effect
+noHLS | bool | 0 | tested | Loads the plain AAC file instead of the HLS stream, so no Lossless and no Dolby Atmos. This is what lets Sing work in sing-intel.
+volume-slider-min-db | int | -30 | code | Lowest volume of the slider, in dB. Only negative numbers are accepted; otherwise -30 is used.
+DisableResume | bool | 0 | code | Does not resume where you left off.
+force-cmplayer | bool | 0 | code | Makes Music pick its playback engine from SNPlayer.
+SNPlayer | bool | 0 | code | Playback engine to use, read together with force-cmplayer.
+airplay-music | bool | computed | code | Allows or blocks AirPlay in the playback engine.
+preserve-currentitem | bool | 0 | name | Keeps the current song loaded in some cases.
+preview-player | bool | 1 | name | Separate player for previews.
+play-event-interval | int | 0 | name | Delay between two playback events.
+qos-context | bool | 1 | name | Priority macOS gives to the player.
+raop-buffer-size | int | 0 | name | Size of the AirPlay buffer.
+airtunes-switch-to-only-computer-when-offline | int | 0 | name | Goes back to the Mac when the AirPlay speaker disappears.
+no-airtunes-music-videos | bool | 0 | name | No music videos over AirPlay.
+imported-eq-presets | bool | 0 | name | Remembers that equalizer presets were imported.
+disable-elastic-scroll | bool | 0 | code | Removes the bounce at the end of lists.
+allow-half-stars | bool | 0 | code | Allows half stars in ratings.
+playlist-icon-size | int | 0 | code | Size of playlist icons: 1, 2 or 3. With 0, Music decides.
+show-library-playlist | bool | 0 | code | Shows the internal playlist that holds the whole library.
+show-entire-play-queue | bool | 0 | code | Shows the whole play queue.
+hide_all_huds | int | 0 | code | Hides every control on top of videos.
+show-visual-data | int | 0 | code | Shows data on top of the visualizer.
+content_view_timeout | int | 60 | code | Seconds before Music forgets a page you no longer use.
+debug-force-show-lcd-time-fields | int | 0 | code | Always keeps the times visible in the player.
+use-metal-for-visualizers | int | 1 | name | Draws the visualizer with Metal.
+tsl_animateSidebars | bool | 0 | name | Animates sidebars.
+separate-grid-columns | int | 0 | name | Separate columns for each grid.
+have-content-under-header | bool | 1 | name | Lets content scroll under the header.
+base10-storage-sizes | bool | 1 | name | Counts 1 GB as 1000 MB.
+popover-override-indicator-overlap | int | 0 | name | Position of the arrow on popovers.
+tsl-appearance-adaptation | int | 0 | name | Adapts lists to light or dark appearance.
+oasis-track-level-badging | int | 0 | name | Badges on each song.
+max-transcode-threads | int | 3 | code | Number of conversions at the same time, at least 1.
+compilation-album-sorting | bool | 0 | name | Changes how compilations are sorted.
+file-using-sort-fields | int | 0 | name | Names files after the sorting fields.
+limit-path-length | bool | 0 | name | Shortens file names.
+copy-files-when-adding | bool | 1 | name | Copies added files into the library.
+max-analysis-tasks | int | computed | name | Song analyses at the same time.
+pes-max-undo-count | int | 0 | name | Number of undo steps kept in the playlist editor.
+automaticallyDeleteVideoAssetsAfterWatching | bool | 0 | name | Deletes videos after they are watched.
+sync-dolby-vision-videos | bool | 0 | name | Syncs Dolby Vision videos to devices.
+purge-gracenote-cache | bool | 0 | name | Clears the CD information cache.
+can-edit-store-fields | int | 0 | name | Lets you edit information that comes from the Store.
+ignore-devices | bool | 0 | name | Ignores connected iPhones and iPods.
+read-only-library | bool | 0 | name | Read-only library. Avoid.
+download-high-res-books | bool | 0 | code | Picks a better version of books to download. Left over from iTunes.
+allow-web-inspector | bool | 0 | code | Web inspector on Store pages. A second condition blocks it, probably an Apple internal Mac.
+enableCloudMusicLibrary | int | 1 | name | iCloud Music Library.
+enableCloudUpload | int | 1 | name | Uploads your songs to iCloud.
+enableMergeLibrary | int | 1 | name | Merges the local library with iCloud.
+enableEpisodeCloudArtwork | bool | 1 | name | Episode artwork from iCloud.
+enableGenius | int | 1 | name | Genius.
+enableStorePurchases | int | 1 | name | Store purchases.
+show-store-purchases | bool | 1 | name | Shows purchases.
+max-cloud-uploads | int | 2 | name | Uploads to iCloud at the same time.
+max-cloud-extracts | int | computed | code | Extractions at the same time before uploading. 3 at most by default.
+cloud-update-polling-secs | int | computed | name | Seconds between two iCloud checks.
+cloud-forced-reload-secs | int | computed | name | Seconds before a forced reload.
+missed-push-check-secs | int | computed | name | Seconds before looking for missed notifications.
+cloud-library-track-reprocessing-enabled | int | computed | name | Processes iCloud songs again.
+store-mix-publishing | bool | 0 | name | Publishes mixes on the Store.
+http-no-large-download | bool | 0 | name | Blocks large downloads.
+force-purchased-tracks-oasis | bool | 0 | name | Forces a version of purchased songs.
+itms-urls | bool | 0 | name | Store addresses.
+iTunesStoreDemoMode | bool | 0 | name | Demo mode for retail stores. Avoid.
+iTunesStoreDemoModePreventBuys | bool | 0 | name | Blocks purchases in demo mode.
+booklet-authoring-mode | bool | 0 | name | Album booklet creation.
+disable-home-sharing | bool | 0 | name | Turns Home Sharing off.
+home-sharing-client-only | bool | 0 | name | Receives Home Sharing without sharing anything.
+show-home-sharing-turned-on-in-iTunes-warning | int | 0 | name | Old warning about Home Sharing.
+user-events-frequency | int | 0 | name | How often usage statistics are sent.
+no-md5 | bool | 0 | name | Skips a file check. Avoid.
+ignore-fairplay-init-error | bool | 0 | name | Carries on when song protection fails to start. Avoid.
+cache-buster | bool | 0 | name | Bypasses the cache.
+daap-server-debug-features | bool | 0 | name | Debugging of library sharing.
+debug-protocol-version | bool | 0 | name | Protocol version to simulate.
+parsedDAAPItemsPerTask | int | 50 | name | Items read at once during sharing.
+InitialKeyRepeat | int | 0 | name | Keyboard repeat delay. A macOS setting that Music also reads.
+log-PlayQueue-LastSelectedTab | int | 0 | name | Last tab opened in the play queue.
+abut | int | 0 | unknown | Unknown.
+ascips | int | 0 | unknown | Unknown.
+dada | bool | 0 | unknown | Unknown.
+avaudiosessio_log_verbose | bool | 0 | name | Extra detail in the macOS log.
+log-accountdelegation | bool | 1 | name | Extra detail in the macOS log.
+log-amplchangesdata | bool | 0 | name | Extra detail in the macOS log.
+log-artist | bool | 1 | name | Extra detail in the macOS log.
+log-audio-asset-metadata | bool | 0 | name | Extra detail in the macOS log.
+log-audioengine | int | 0 | name | Extra detail in the macOS log.
+log-bonjourmanager | bool | 1 | name | Extra detail in the macOS log.
+log-cks | bool | 1 | name | Extra detail in the macOS log.
+log-cmplayer | bool | 1 | name | Extra detail in the macOS log.
+log-daaploading | bool | 0 | name | Extra detail in the macOS log.
+log-daapparsing | bool | 0 | name | Extra detail in the macOS log.
+log-db-transactions | int | 3 | name | Extra detail in the macOS log.
+log-dmapdump | bool | 0 | name | Extra detail in the macOS log.
+log-effects | bool | 1 | name | Extra detail in the macOS log.
+log-fetch | bool | 1 | name | Extra detail in the macOS log.
+log-idle | bool | 0 | name | Extra detail in the macOS log.
+log-js-play-dict | bool | 0 | name | Extra detail in the macOS log.
+log-media_remote | bool | 1 | name | Extra detail in the macOS log.
+log-mp3 | bool | 1 | name | Extra detail in the macOS log.
+log-mr_wha | bool | 1 | name | Extra detail in the macOS log.
+log-msp | bool | 1 | name | Extra detail in the macOS log.
+log-paf-events | bool | 0 | name | Extra detail in the macOS log.
+log-paf-request-to-har | bool | 0 | name | Extra detail in the macOS log.
+log-parental-prefs | bool | 0 | name | Extra detail in the macOS log.
+log-playback | bool | 1 | name | Extra detail in the macOS log.
+log-push | bool | 1 | name | Extra detail in the macOS log.
+log-remoteaudio | bool | 1 | name | Extra detail in the macOS log.
+log-remotespeakergroup | bool | 1 | name | Extra detail in the macOS log.
+log-sharingclient | int | 0 | name | Extra detail in the macOS log.
+log-sp | bool | 1 | name | Extra detail in the macOS log.
+log-spl | bool | 0 | name | Extra detail in the macOS log.
+log-timestamps | bool | 1 | name | Extra detail in the macOS log.
+log-trackprocessor | int | 0 | name | Extra detail in the macOS log.
+log_sharingserver_server | bool | 1 | name | Extra detail in the macOS log.
+logUnhandledDAAPConstants | bool | 0 | name | Extra detail in the macOS log.
+timedmetadata_verbose_logging | bool | 0 | name | Extra detail in the macOS log.
+
+== RELATED ==
+# where | key | value | effect
+com.apple.Music | TransitionsEnabled | bool | Transitions between songs. Used by automix-intel.
+com.apple.Music | TransitionStyle | 1 = AutoMix | Kind of transition. Used by automix-intel.
+com.apple.Music | losslessEnabled | bool | Lossless audio. Visible in the settings.
+com.apple.Music | preferredStreamPlaybackAudioQuality | 10 = AAC, 15 seen with Lossless | Streaming quality, read only when losslessEnabled is on.
+com.apple.Music | preferredDownloadAudioQuality | 10 = AAC, 15 seen with Lossless | Download quality, read only when losslessEnabled is on.
+com.apple.Music | preferredDolbyAtmosPlaySetting | 30 = off | Dolby Atmos. Visible in the settings.
+feature flag | MediaPlayer/Suntory | on | Codename of Apple Music Sing. Already on; another check blocks Sing on Intel Macs, see AGENTS.md.
+feature flag | BluetoothFeatures/ForceSpatialAudioMacOSSupport | absent | Spatialize Stereo with AirPods on Intel Macs. Not in the system files, only in bluetoothd. Used by spatial-stereo-intel.
+
+== MACOS ==
+# [domain] name | certainty | description, then one domain/flag and its state per line
+
+[AGX] Apple graphics chips | clear | Driver for Apple's own GPUs. Its single switch deals with how Metal 3 shaders are compiled. Does nothing on an Intel Mac.
+AGX/enable_airnt_interfaces_for_metal3 on
+
+[AMPLibrary] Music and TV library | clear | The local catalogue of your songs, albums and videos, shared by Music, TV and device syncing.
+(empty)
+
+[AOSUI] iCloud screens | deduced | iCloud windows in System Settings. The switch covers using your own domain name for iCloud+ mail.
+AOSUI/CustomEmailDomain on
+
+[APS] Push notifications | clear | The service that keeps a connection open to Apple so messages and alerts can arrive. Its switches try faster reconnection and lower battery use.
+APS/AOPOffloading on
+APS/BAASupport on
+APS/EmperorPenguin on
+APS/RemoveDataAssertion on
+APS/ShorterConnectDelayV1 on
+APS/SingleInterfaceFilterOptimization on
+APS/SingleInterfaceFilterOptimizationProxy on
+APS/SyncXPC on
+APS/UseNWConnectionTCPStream on
+APS/UseSharedUAPSLibrary on
+APS/WatchKADelayOOS on
+
+[ATS] Fonts or secure connections | unclear | Apple uses this acronym twice: for its old font engine (Apple Type Services) and for the rule that forces apps to use HTTPS. Nothing in the file settles which one.
+(empty)
+
+[AVConference] FaceTime engine | clear | Everything that carries voice and video during a call: bitrate, repairing lost audio, eye contact correction. One of the biggest files, with 77 switches.
+AVConference/AFB on
+AVConference/AlwaysHDCapture on
+AVConference/AudioREDDecayFactorABTesting on
+AVConference/CompressedMoCap on
+AVConference/CompressedVideoBuffers on
+AVConference/DaemonCrashRecovery_iOS on
+AVConference/EnableDataCollection on
+AVConference/EnableEnhancedJBAdaptationsForFTA on
+AVConference/EnableEyeContactOniPad on
+AVConference/EnableFrameBasedFEC on
+AVConference/EnableGFTDowngradeToOneToOne on
+AVConference/EnableHDR10DefaultNegotiation on
+AVConference/EnableLateKeyFrameDetection on
+AVConference/EnableMLRateController on
+AVConference/EnableMTERetagging on
+AVConference/EnableMaxCameraBitrateVideoQualityV4 on
+AVConference/EnableMotionBasedDuplication on
+AVConference/EnableNetworkConditionMonitoring on
+AVConference/EnableServerPacketRetransmissionForVideo on
+AVConference/EnableSpeechDetector on
+AVConference/EnableThermalLightMitigations on
+AVConference/EnableTransportMute_iOS on
+AVConference/EnableTransportMute_tvOS on
+AVConference/EnableTransportMute_visionOS on
+AVConference/EnableTransportMute_watchOS on
+AVConference/EnableUplinkRetransmissionForVideo on
+AVConference/ImprovedPacketLossConcealmentAACELD on
+AVConference/JBLatencySensitiveModeEnabled on
+AVConference/LimitMultiwayBandwidthWhenConstrained on
+AVConference/LocalRecording_iOS on
+AVConference/RaiseU1BandwidthLimitWhenContrained on
+AVConference/RecordingResiliency_iOS on
+AVConference/RepresentationsAsMediaTypes on
+AVConference/SendAACELDSBRHeaderWithEveryFrame on
+AVConference/SkipNonInfraWiFiAssertion on
+AVConference/U1AuthTag on
+AVConference/UPlusNDowngrade on
+AVConference/UseAnalyzerSpeechAPI_iOS on
+AVConference/UseAnalyzerSpeechAPI_macOS on
+AVConference/UseAnalyzerSpeechAPI_tvOS on
+AVConference/UseAnalyzerSpeechAPI_visionOS on
+AVConference/UseAudioCodecACC24ForGFT on
+AVConference/UseAudioCodecACC24ForU1 on
+AVConference/UseAudioHostTimeForAVSync on
+AVConference/UseAudioIssueDetectors on
+AVConference/UseAvconferenced on
+AVConference/UseBTNotification on
+AVConference/UseBytesInFlightAdaptation on
+AVConference/UseCoreMotionDetection on
+AVConference/UseFRCForLowTierGFT on
+AVConference/UseHigherAudioREDCutoverForU1 on
+AVConference/UseIDSLinkSuggestion on
+AVConference/UseIDSOutOfDataPath on
+AVConference/UseLowBandwidthSinglePacketDuplication on
+AVConference/UseNWConnectionMonitorForVCCM on
+AVConference/UseNWConnectionNotificationForAudioRedundancyController on
+AVConference/UseNWConnectionNotificationForMediaStream on
+AVConference/UseNWConnectionNotificationForRateController on
+AVConference/UseNWConnectionNotificationForVideoRedundancyController on
+AVConference/UseNwActivitySubmitMetrics on
+AVConference/UseOutOfProcessAudioDecoding_iOS on
+AVConference/UseOutOfProcessAudioDecoding_tvOS on
+AVConference/UseOutOfProcessAudioDecoding_visionOS on
+AVConference/UseOutOfProcessAudioDecoding_watchOS on
+AVConference/UseOutOfProcessVideoDecoding_iOS on
+AVConference/UseOutOfProcessVideoDecoding_macOS on
+AVConference/UseOutOfProcessVideoDecoding_tvOS on
+AVConference/UseOutOfProcessVideoDecoding_visionOS on
+AVConference/UseOutOfProcessVideoDecoding_watchOS on
+AVConference/UseTransportStreamsForIDS on
+AVConference/UseTransportStreamsForNW on
+AVConference/UseTransportStreamsForProxy on
+AVConference/UseTransportStreamsForSockets on
+AVConference/VideoCodecFeatureBitfield on
+AVConference/ViewpointCorrection on
+AVConference/facetime_camera_sifr on
+AVConference/pqcU1Enabled on
+
+[AVKit] Video player | clear | The playback controls you see in Safari or QuickTime. One example: showing subtitles as soon as you mute or skip back.
+AVKit/constrainedHDR on
+AVKit/customMediaSelectionScheme on
+AVKit/subtitleStylesMenu on
+AVKit/subtitleStylesMenuiOS on
+AVKit/subtitlesOnMuteiOS on
+AVKit/subtitlesOnSkipBackiOS on
+AVKit/thirdGenerationControlsEnabled on
+AVKit/unconstrainedHDRForFullscreen on
+
+[Accessibility] Accessibility | clear | VoiceOver, Magnifier, Live Captions, Personal Voice, eye tracking, dots against motion sickness. It holds 116 switches for every Apple device.
+Accessibility/ASTVirtualTrackpad on
+Accessibility/AXUIServerLaunchAngel on
+Accessibility/AccessibilityReader on
+Accessibility/AdaptiveVoiceShortcuts on
+Accessibility/AudiogramIngestion on
+Accessibility/AudiogramIngestionV2 on
+Accessibility/AutoplayAnimatedImages on
+Accessibility/BackTapRNN on
+Accessibility/BootChimeIOS on
+Accessibility/BrailleUI on
+Accessibility/BrailleUIonVision on
+Accessibility/ClarityUI on
+Accessibility/ComfortSounds on
+Accessibility/CustomBraille on
+Accessibility/CustomFonts on
+Accessibility/DoseAnalysis on
+Accessibility/DwellKeyboardKeyTimer on
+Accessibility/DwellKeyboardSwipe on
+Accessibility/FocusEverywhere on
+Accessibility/GizmoColorFilters on
+Accessibility/GuestPass on
+Accessibility/HapticMusic on
+Accessibility/HeadphoneLiveLevel_WatchSupport on
+Accessibility/HearingAidMultiDeviceV3 on
+Accessibility/HearingCCSwiftUI on
+Accessibility/HearingModuleV2 on
+Accessibility/HighSpeedSiriTTS on
+Accessibility/HoverText on
+Accessibility/HoverTextTouch on
+Accessibility/HoverTextTyping on
+Accessibility/IncreaseBrightnessFloor on
+Accessibility/LargeTextMac on
+Accessibility/LiveCaptionsLanguageExpansion on
+Accessibility/LiveCaptionsLanguageExpansionV1_1 on
+Accessibility/LiveListenControls on
+Accessibility/LiveRecognitionForVisionOS on
+Accessibility/LiveSpeech on
+Accessibility/LiveSpeechCategories on
+Accessibility/LiveSpeechLanguageAwareness on
+Accessibility/LiveSpeechLiveCaptionsIntegration on
+Accessibility/LiveSpeechOnVisionOS on
+Accessibility/MFi_HearingAids on
+Accessibility/MRServerDeprecationEnabled on
+Accessibility/MacHearingModule on
+Accessibility/Magnifier_AdaptiveFilters on
+Accessibility/Magnifier_CameraSelection on
+Accessibility/Magnifier_GroupTextDetections on
+Accessibility/Magnifier_LaneChange on
+Accessibility/Magnifier_PeopleDetection on
+Accessibility/Magnifier_PointAndSpeak on
+Accessibility/Magnifier_SelfieMode on
+Accessibility/Magnifier_Service on
+Accessibility/MapsDescriptions on
+Accessibility/MauiSSE on
+Accessibility/MauiSSEOnly on
+Accessibility/MotionCues on
+Accessibility/MotionCuesCustomization on
+Accessibility/MusicHapticCustomization on
+Accessibility/NameRecognition on
+Accessibility/NearbyDeviceControl on
+Accessibility/OnDeviceEyeTracking on
+Accessibility/OneBudUsageVisionPro on
+Accessibility/PMEEverywhere on
+Accessibility/PSEPlus on
+Accessibility/PassthroughZoom on
+Accessibility/PerVoiceSettings on
+Accessibility/PersonalVoiceForAssistiveTechnologies on
+Accessibility/PersonalVoiceShortPhraseTraining on
+Accessibility/PersonalVoiceVersion2 on
+Accessibility/PhotosensitiveMitigation on
+Accessibility/PulseWidthMaximization on
+Accessibility/RTT_CallHoldSupport on
+Accessibility/RemoteDesktop on
+Accessibility/SingleHandBSI on
+Accessibility/SiriAtypicalSpeech on
+Accessibility/SiriSSEOnly on
+Accessibility/SoundDetection_KShot on
+Accessibility/SoundDetection_Medina on
+Accessibility/SoundDetection_Medina_KShotEnrollment on
+Accessibility/SpatializedSpeech on
+Accessibility/SpeakUp on
+Accessibility/SwitchControlPinchGesture on
+Accessibility/SwitchControl_EyeTracking on
+Accessibility/SwitchControl_HeadGestures on
+Accessibility/SwitchControl_RevampedSettings on
+Accessibility/SystemTranscription on
+Accessibility/SystemTranscription_InCallTranscriptions on
+Accessibility/SystemTranscription_RTT on
+Accessibility/Tadmor on
+Accessibility/TeachableMoments on
+Accessibility/Twice_RemoteScreen on
+Accessibility/UnifiedSpeech on
+Accessibility/VoiceBanking on
+Accessibility/VoiceBanking_LanguageExpansion on
+Accessibility/VoiceDatabase on
+Accessibility/VoiceOverBooksExperienceV2 on
+Accessibility/VoiceOverCoreSynthesizer_macOS on
+Accessibility/VoiceOverGuide on
+Accessibility/VoiceOverMediaDucking on
+Accessibility/VoiceOver_Flashlight_Notifications on
+Accessibility/VoiceOver_GreySupport on
+Accessibility/VoiceOver_ImageExplorer on
+Accessibility/VoiceOver_Interaction on
+Accessibility/VoiceOver_MediaAnalysisSupport on
+Accessibility/VoiceOver_NeuralSpeech on
+Accessibility/VoiceOver_SettingsHUD on
+Accessibility/VoiceTrigger on
+Accessibility/VoicesRotor on
+Accessibility/WatchAssistiveTouch on
+Accessibility/WatchBrailleSupport on
+Accessibility/WatchControl_AXFocusSystem on
+Accessibility/WatchQuickActions on
+Accessibility/WatchTextSettingsPreview on
+Accessibility/WatchTypeToSiri on
+Accessibility/WatchVoiceOverRotor on
+Accessibility/Zoom_GreySupport on
+
+[AccessorySensorManager] Accessory sensors | unclear | Going by the name, it manages sensors in accessories such as AirPods.
+(empty)
+
+[AccountsFramework] Saved accounts | clear | Stores your iCloud, Google or Exchange accounts and renews their access without asking for the password again.
+AccountsFramework/ACClientSideCredentialCache on
+AccountsFramework/asyncCredentialRenewalV2 on
+
+[AccountsUI] Adding accounts | clear | The Internet Accounts window in System Settings, with a redesigned way to add an account.
+AccountsUI/ModernAddFlow on
+AccountsUI/Sync on
+
+[AirPlay] AirPlay | clear | Sends sound and picture to a TV, a speaker or CarPlay. The switches include HDR from macOS and video in the car.
+AirPlay/AVConferenceBasedScreenMirroring on
+AirPlay/AirPlayPerf_BufferedDeliveryTracking on
+AirPlay/AirPlayPerf_BufferedTransportBatching on
+AirPlay/AirPlayPerf_DisableOdeonStereoClockLink on
+AirPlay/AirPlayPerf_EarlyKeyExchangeSessionStart on
+AirPlay/AirPlayPerf_LocalStereoPairClusterPersistentConnection on
+AirPlay/AirPlayPerf_PrioritizeSlowReceivers on
+AirPlay/AirPlayPerf_ReceiverReadIndexManagement on
+AirPlay/BrokeredDiscovery on
+AirPlay/BrokeredDiscoveryRouteSuggestionSupport on
+AirPlay/BufferedAPAC on
+AirPlay/BufferedBadgingAndCapabilities on
+AirPlay/BufferedCriticalTransportQoS on
+AirPlay/BufferedMixedSampleRates on
+AirPlay/BufferedNW on
+AirPlay/BufferedPassthrough on
+AirPlay/BufferedPassthroughDDP on
+AirPlay/BufferedPassthroughEncrypted on
+AirPlay/CarPlayVideoPlayback_ClimateControls on
+AirPlay/CarPlayVideoPlayback_DestinationBanner on
+AirPlay/CarPlayVideoPlayback_Notifications on
+AirPlay/CarPlayVideoPlayback_OnBoardingFlows on
+AirPlay/CarPlayVideoPlayback_TempatedTVApp on
+AirPlay/HDRMacOS on
+AirPlay/HDRMacOSForTCP on
+AirPlay/MC2UCDetection on
+AirPlay/MediaPresentationMode on
+AirPlay/NANSharedSecret on
+AirPlay/PWDReceiver on
+AirPlay/PWDSender on
+AirPlay/PairingGroup on
+AirPlay/RemoteHALPluginLoad on
+AirPlay/SetMRInfo on
+AirPlay/SetupAssistant on
+AirPlay/SetupAssistantCaptivePortalMitigation on
+AirPlay/SetupAssistantMultipleWiFiSupport on
+AirPlay/SetupAssistantWiFiQRCode on
+AirPlay/SystemReceiverApp on
+AirPlay/TCPPacing on
+AirPlay/WHAInstantDiscovery_ThrottleReduction on
+AirPlay/WHAParallelSetupProcessing on
+AirPlay/WHAPrimingOptimization on
+AirPlay/ugl on
+
+[AnnotationKit] Markup annotations | deduced | Tools to draw on, circle and sign an image or PDF. `SignHere` is about signatures; `Zodiac` is a codename I could not decode.
+AnnotationKit/SignHere on
+AnnotationKit/Zodiac on
+
+[AppIntentsServices] App actions, service side | deduced | Relays between apps and the system when Siri or Shortcuts triggers an action inside an app.
+(empty)
+
+[AppKit] Mac windows and buttons | clear | The library that draws almost every Mac app. `Glade` also appears in the system-wide list, with no further explanation.
+AppKit/CallStackImpersonatorLogging on
+AppKit/FallbackFontDetection on
+AppKit/Gelato on
+AppKit/Glade on
+AppKit/GlobeShortcuts on
+AppKit/PreventAutomaticTerminationBackgrounding on
+AppKit/QuickTile on
+AppKit/RestorationStorage on
+AppKit/TextFormatting on
+AppKit/UpdateCycle on
+AppKit/WritingToolsCorrectionPanelInvocation on
+
+[AppSSO] Single sign-on at work | clear | Sign in once and every app and website of your company or school opens.
+(empty)
+
+[AppStore] App Store | clear | The store's pages: glass buy button, accessibility labels, ratings, the Arcade section. Names often end with the target year, such as `2025E`.
+AppStore/action_dispatcher_2025E on
+AppStore/annotations_update_2025A on
+AppStore/glass_offer_button_2025A on
+AppStore/icon_artwork_2025A on
+AppStore/jetpackassetd on
+AppStore/product_accessibility_support_2025A on
+AppStore/product_capability_update_2024E on
+AppStore/ratings_api_migration on
+AppStore/shelves_2_0_arcade on
+AppStore/shelves_2_0_generic on
+AppStore/shelves_2_0_info_pages_2025E on
+AppStore/shelves_2_0_product_2025E on
+AppStore/shelves_2_0_search_results_2025E on
+AppStore/voyager_bundles_2025A on
+
+[AppStoreComponents] App Store cards inside apps | clear | The small purchase card shown outside the App Store. One switch covers ratings from alternative app stores, which Europe allows.
+AppStoreComponents/as_restore_deeplink on
+AppStoreComponents/marketplace_storefront_ratings on
+AppStoreComponents/pause_resume_offer_button_label_2024E on
+
+[AppStoreDaemon] App downloads | clear | The background service that downloads and updates apps. `EnableDownloadBoosting` aims for faster downloads.
+AppStoreDaemon/ASDEnableBiomeForAppLaunches on
+AppStoreDaemon/ArcadeInSpotlight on
+AppStoreDaemon/AskPermissionMacSwitch on
+AppStoreDaemon/EnableDownloadBoosting on
+AppStoreDaemon/EnableLocalSessions on
+AppStoreDaemon/MediaAPIUpdates on
+
+[AppleAVD] Apple video decoder | deduced | The part of Apple chips that plays H.264, HEVC and other video without loading the CPU. Does nothing on an Intel Mac.
+AppleAVD/EnablePWD on
+
+[AppleAccount] Apple Account | clear | Signing in, recovery contacts, family sharing. `KTNewDeviceNotification` alerts you when a new device joins your account.
+AppleAccount/AABranding on
+AppleAccount/DaemonOnWatchOS on
+AppleAccount/KTNewDeviceNotification on
+AppleAccount/LCInviteAcceptance on
+AppleAccount/LoadRemoteUI on
+AppleAccount/MomentsDataclass on
+AppleAccount/RCUpsellMiniBuddy on
+AppleAccount/UpdatedRCFlow on
+
+[AppleAccountUI] Apple Account screens | clear | Your account pages in settings: signing in, signing out, the list of iCloud data. `Toblerone` is a codename I could not decode.
+AppleAccountUI/AccountDataclassListRedesign on
+AppleAccountUI/AppleIDSignInProgress on
+AppleAccountUI/ConvertToMAID on
+AppleAccountUI/ShowDataclassDetailFromApps on
+AppleAccountUI/SignOutRedesign on
+AppleAccountUI/Toblerone on
+AppleAccountUI/U13InferPrompt on
+AppleAccountUI/iCloudCalendarSettingsMain on
+
+[AppleEvents] Messages between apps | clear | The long-standing system that lets AppleScript control apps. The switch keeps the target app awake while a command is sent.
+AppleEvents/running_board_assertion_on_send on
+
+[AppleHIDRM] Unknown wired accessories | deduced | Asks for your approval before a plugged-in keyboard or other accessory can control the device.
+(empty)
+
+[AppleIDSetup] Family account setup | clear | Setting up a child's or teen's account: declared age, a parent's approval, holding devices close together. `Sandstone` is a codename.
+AppleIDSetup/AgeAttestationSettings on
+AppleIDSetup/AgeBasedAccountRestrictions on
+AppleIDSetup/ChildSetupSignIn on
+AppleIDSetup/ConnectToFamilyServerUI on
+AppleIDSetup/ExistingTeenParentGuardianVerificationInline on
+AppleIDSetup/ExistingTeenParentGuardianVerificationProx on
+AppleIDSetup/MacANFRSafetySettings on
+AppleIDSetup/PersonalizedChildSetupBuddy on
+AppleIDSetup/PersonalizedChildSetupSpyglass on
+AppleIDSetup/ProxAdvertisementOverride on
+AppleIDSetup/Sandstone on
+AppleIDSetup/SandstoneRepair on
+AppleIDSetup/ScreenTimeParentGuardianVerification on
+AppleIDSetup/TeenMagicFamilyJoin on
+
+[AppleIntelligenceReporting] Apple Intelligence report | deduced | Keeps the log of requests handled by Apple Intelligence, on the device or on Apple's servers.
+AppleIntelligenceReporting/self_ingestor on
+AppleIntelligenceReporting/xpc_service on
+
+[AppleKeyStore] Encryption key vault | clear | Holds the keys that unlock your data and works with the security chip.
+AppleKeyStore/analytics on
+AppleKeyStore/applekeystored on
+
+[AppleMediaServices] Apple store engine | clear | The shared base of the App Store, Music and TV for purchases, subscriptions and promotions. `Solarium` is the 2025 glass design.
+AppleMediaServices/AppStoreCohortViaCampaignAttribution on
+AppleMediaServices/CompactOnboardingView on
+AppleMediaServices/DismissQRDialogNotification on
+AppleMediaServices/EngagementNFCHandling on
+AppleMediaServices/FraudScoreReportResponseValidation on
+AppleMediaServices/FraudScoreReportV2AuthToken on
+AppleMediaServices/HardwareOfferFollowUpGrouping on
+AppleMediaServices/HideAppleTVVersionForMobileGestaltUserAgent on
+AppleMediaServices/HomeDirectoryUsingAppSupportUtils on
+AppleMediaServices/IgnoreCommercePingMetricEvents on
+AppleMediaServices/MediaAPIAppDistributionUsingCatalog on
+AppleMediaServices/Solarium on
+AppleMediaServices/StorageDatabase on
+AppleMediaServices/StreamlinedLogin on
+AppleMediaServices/SubAccountDelegateAuth on
+AppleMediaServices/TSDataSyncMetricsErrorEnhancements on
+AppleMediaServices/UseMobileGestaltProductType on
+AppleMediaServices/useEventUserIdForTreatmentSeed on
+
+[AppleMediaServicesUI] Apple store windows | clear | The purchase, subscription and sign-in screens shown by the App Store, Music and TV.
+(empty)
+
+[AppleTopCase] Built-in keyboard and trackpad | clear | Driver for the MacBook keyboard and trackpad. "Top case" is Apple's name for the part of the body that holds them.
+(empty)
+
+[AppletTranslationLibrary] Transit card reader | deduced | Translates what is stored on cards in the payment chip, such as a balance or a trip. `Lavender` and `Maple` are codenames for cards.
+AppletTranslationLibrary/LavenderDecoder on
+AppletTranslationLibrary/MapleDecoder on
+
+[AskPermission] Ask to Buy | clear | When a child wants to download an app, the request reaches the parent, who approves or declines.
+AskPermission/AppException on
+AskPermission/BiomeDonation on
+
+[AskTo] Requests to a parent | deduced | A broader version of Ask to Buy: a child can request other permissions, for example through Messages.
+(empty)
+
+[AssessmentMode] Exam mode | clear | Locks the Mac down during an exam: no other apps, no copy and paste, no screenshots.
+(empty)
+
+[AssociatedDomains] Links between sites and apps | clear | This is why a YouTube link opens the YouTube app. `CDN`: the check goes through Apple's servers.
+AssociatedDomains/CDN on
+
+[AudioAccessoryFeatures] AirPods features | clear | Automatic switching between devices, adaptive audio, taking a photo by pressing the stem, charging reminders.
+AudioAccessoryFeatures/AADeviceRecordCloudSync on
+AudioAccessoryFeatures/AdvancedHandsfreeGamingOnly on
+AudioAccessoryFeatures/AirPodsCameraControl on
+AudioAccessoryFeatures/AirPodsInEducation on
+AudioAccessoryFeatures/AirPodsStudioVoiceMic on
+AudioAccessoryFeatures/AllowListeningModeOff on
+AudioAccessoryFeatures/AoSGaming on
+AudioAccessoryFeatures/ChargingReminders on
+AudioAccessoryFeatures/CombinedLeftRightBatteryStatus on
+AudioAccessoryFeatures/ContextAwareAdaptive on
+AudioAccessoryFeatures/DataRelay on
+AudioAccessoryFeatures/HRTFDownloadOTA on
+AudioAccessoryFeatures/ImprovedSeedingUI on
+AudioAccessoryFeatures/ModernHeadphoneSettingsUI on
+AudioAccessoryFeatures/MultiUserHRTFSupport on
+AudioAccessoryFeatures/MultiUserSupport on
+AudioAccessoryFeatures/MuteControlVision on
+AudioAccessoryFeatures/PMEEverywhere on
+AudioAccessoryFeatures/PauseMediaOnSleep on
+AudioAccessoryFeatures/PersonalHQTranslatorTransport on
+AudioAccessoryFeatures/PreemptiveConnectedBanner on
+AudioAccessoryFeatures/ProxCardMultiDeviceDetection on
+AudioAccessoryFeatures/SDDataCollection on
+AudioAccessoryFeatures/SeamlessAudioTransition on
+AudioAccessoryFeatures/SendAccessoryUsageSummary on
+AudioAccessoryFeatures/SmartRoutingInEarQuery on
+AudioAccessoryFeatures/SmartRoutingOnWatch on
+AudioAccessoryFeatures/SmartRoutingv2 on
+AudioAccessoryFeatures/SpatialGaming on
+AudioAccessoryFeatures/StemGestureImprovement on
+AudioAccessoryFeatures/ThirdPartyAudioSwitching on
+AudioAccessoryFeatures/USBCUnifiedDevice on
+AudioAccessoryFeatures/xrOSConnectedAudioNotifications on
+
+[AudioAnalytics] Audio statistics | clear | Counts dropouts and audio glitches so Apple can fix them.
+AudioAnalytics/Daemon on
+AudioAnalytics/SwiftClient on
+
+[AudioDSP] Sound processing | clear | Voice isolation, automatic microphone mode, spatial audio, lowering the volume when someone speaks.
+AudioDSP/AIVPortalSoundStage on
+AudioDSP/AUSoundIsolation20 on
+AudioDSP/AUVP_CurrentDevicePair_Property on
+AudioDSP/AutomaticMicMode on
+AudioDSP/CarPlayVolumeExperienceNTP on
+AudioDSP/CarPlayVolumeExperienceNTP_Telephony on
+AudioDSP/CellularBWX on
+AudioDSP/DuckingAPI on
+AudioDSP/EnhancedAirPodsVoice on
+AudioDSP/EnhancedAirPodsVoiceTVOS on
+AudioDSP/Expanse on
+AudioDSP/Expanse_BT_HFP on
+AudioDSP/Expanse_ExternalMediaPlayback_Mac on
+AudioDSP/Expanse_ThirdParty_BT on
+AudioDSP/NewStandardMode on
+AudioDSP/RTAID_HAL_generic_RMS_detection on
+AudioDSP/SharePlayInCalls on
+AudioDSP/TelephonyDSP_optimizations on
+AudioDSP/Telephony_VI on
+AudioDSP/VPvX_macOS on
+AudioDSP/apac on
+AudioDSP/ausm_binauraloff_headtracking on
+AudioDSP/ausm_magls on
+AudioDSP/ausm_obhd on
+AudioDSP/ausm_obhd_all on
+AudioDSP/gm_coex_mitigation on
+AudioDSP/gm_coex_mitigation_osx on
+AudioDSP/muted_talker_detection on
+AudioDSP/nnvad_v2 on
+AudioDSP/voice_isolation on
+
+[AudioDSPGraph] Audio effect chains | deduced | A newer engine that links sound effects together. Each switch plugs it into a different part of the system.
+AudioDSPGraph/AudioDSPGraphFramework_AudioDSP on
+AudioDSPGraph/AudioDSPGraphFramework_AudioDSPManager on
+AudioDSPGraph/AudioDSPGraphFramework_AudioDSP_DNNVADInterface on
+AudioDSPGraph/AudioDSPGraphFramework_AudioDSP_UplinkSpeechMixerSPI on
+AudioDSPGraph/AudioDSPGraphFramework_AudioHAL on
+AudioDSPGraph/AudioDSPGraphFramework_CoreAudioTools on
+AudioDSPGraph/AudioDSPGraphFramework_VirtualAudio_NewHardwareOnly on
+AudioDSPGraph/AudioDSPGraphFramework_VoiceProcessor on
+
+[AudioDSPManager] Sound profile selection | deduced | Picks the right sound processing for the device: speakers, headphones or external speaker.
+(empty)
+
+[AudioDiagnostics] Audio diagnostics | deduced | Tools to find out why sound crackles or cuts out.
+(empty)
+
+[AudioHAL] Link to audio hardware | clear | The layer between apps and sound devices. `Host_ASP_OoP` runs audio drivers in their own process, so a crash stays contained.
+AudioHAL/AMCP_Allow_Client_IO_Timeout_macOS on
+AudioHAL/Host_ASP_OoP on
+
+[AudioMIDISetup] Audio MIDI Setup | clear | The utility for configuring sound cards, microphones and instruments. Its switches add finer USB controls.
+AudioMIDISetup/audioChannelCoordinateSupport on
+AudioMIDISetup/usbAdvancedAudioControls on
+AudioMIDISetup/vavbDeviceCreationInAMS on
+
+[AudioSession] Sharing sound between apps | clear | Decides which app plays, lowers its volume or goes silent when several want the speaker.
+AudioSession/ClientSideCachingEnabled on
+AudioSession/EnableSecureSessionOnMacOS on
+AudioSession/MultiRouteExpansion on
+AudioSession/OffloadActivationOffACQ on
+AudioSession/SampleRateCachingEnabled on
+
+[AudioTuningServices] Speaker tuning | unclear | Probably the sound profiles specific to each device model. Its only switch hints at an exchange between devices.
+AudioTuningServices/tt_rpb_cross_device_xpc on
+
+[AudioVideoBridging] Pro audio over Ethernet | clear | The AVB standard connects professional audio gear over a network cable, kept in sync.
+AudioVideoBridging/analytics on
+AudioVideoBridging/erase_input_buffer on
+
+[AuthKit] Apple Account sign-in | clear | Handles the six-digit code, Sign in with Apple, age checks and credential sharing.
+AuthKit/ADPExpansionViaCFU on
+AuthKit/AgeAssurance on
+AuthKit/AgeAttestationPhase1 on
+AuthKit/AgeBasedAccountSupport on
+AuthKit/AgeMigration on
+AuthKit/AppleIDSessionTelemetry on
+AuthKit/AuthenticatedRequestSerialization on
+AuthKit/AuthenticationTelemetry on
+AuthKit/ChildPasscode on
+AuthKit/DTO on
+AuthKit/DeviceBAA on
+AuthKit/DeviceListCacheEnableDryMode on
+AuthKit/EasyDependentSignIn on
+AuthKit/EnforceMDMPolicy on
+AuthKit/ForgotPasswordNativeTakeover on
+AuthKit/Hawksbill on
+AuthKit/Lisbon on
+AuthKit/PRKHealing on
+AuthKit/PRKTokenGeneration on
+AuthKit/PrivacyVersionSaving on
+AuthKit/ProximityAuthentication on
+AuthKit/ProximityBAA on
+AuthKit/RUITelemetry on
+AuthKit/SIWALandscapeMode on
+AuthKit/ServerBackoff on
+AuthKit/SignInSecurityRedesign on
+AuthKit/SimpleProfiles on
+AuthKit/SiwaCredentialSharing on
+AuthKit/SiwaInPasswords on
+AuthKit/VMBAA on
+AuthKit/WatchProxAuth on
+AuthKit/Yorktown on
+
+[AuthenticationExperience] Passwords and sign-in | clear | Brings Sign in with Apple accounts into the Passwords app, where they can be shared.
+AuthenticationExperience/SignInWithAppleCredentialSharing on
+AuthenticationExperience/SignInWithAppleInPasswordManager on
+AuthenticationExperience/UplevelPasswordManagement on
+
+[AutoFillUI] AutoFill | clear | Offers passwords and bank cards in form fields, including outside Safari: `afui_cc_in_apps`.
+AutoFillUI/afui_cc_in_apps on
+AutoFillUI/afui_detection_ios on
+AutoFillUI/afui_detection_ipados on
+AutoFillUI/afui_detection_macos on
+AutoFillUI/afui_handles_multiple_rti_sessions on
+AutoFillUI/afui_panel_ui_ios on
+AutoFillUI/afui_panel_ui_ipados on
+AutoFillUI/afui_panel_ui_macos on
+AutoFillUI/afui_use_rti_for_ipad on
+AutoFillUI/afui_use_rti_interface_for_iphone on
+
+[BackgroundAssets] Content downloaded ahead | clear | Lets a game or app fetch its large files before you first open it.
+BackgroundAssets/EssentialAssets on
+BackgroundAssets/GreenTeaPlaceholder on
+
+[BackgroundTaskManagement] Login items | clear | Watches what starts by itself at login and tells you about it. This is the Login Items list in settings.
+BackgroundTaskManagement/ControlAutomaticAppLaunch on
+BackgroundTaskManagement/ControlBackgroundAppRefresh on
+BackgroundTaskManagement/ControlBackgroundTasksAllowed on
+BackgroundTaskManagement/CronSwitch on
+BackgroundTaskManagement/ExtensionsNotifications on
+
+[Bilby] Camera effects in video calls | deduced | Codename for the macOS Sonoma video tools: gesture reactions, FaceTime screen sharing, an alert when an app captures the screen.
+Bilby/AdjustableVideoEffects on
+Bilby/AlwaysHDCapture on
+Bilby/FaceTimeScreenSharing on
+Bilby/Newsroom on
+Bilby/Reactions on
+Bilby/ScreenCaptureAlert on
+Bilby/coreGraphicsCaptureAPINotificiationEnabled on
+
+[BinaryAssetTag] Binary file tags | unclear | A small internal service that generates tags for files. What they are used for is unclear.
+BinaryAssetTag/enable_generation on
+
+[Biome] Local activity log | clear | Records what you do on the device (apps opened, sounds, places) to feed Siri suggestions. `KnowledgeStoreDisable` turns off the older system it replaces.
+Biome/BiomeStorageV2 on
+Biome/DuetKnowledgeQueryShim on
+Biome/DuetKnowledgeWrite on
+Biome/KnowledgeStoreDisable on
+
+[BiomeLibrary] Activity log catalogue | clear | The list of event types Biome can record, and who is allowed to read them.
+(empty)
+
+[BluetoothFeatures] Bluetooth | clear | AirPods, controllers, keyboards and AirTags all go through here. Among its 64 switches: lowering sound when you talk, adaptive volume, less delay in games.
+BluetoothFeatures/AACELDStereo48K on
+BluetoothFeatures/AACELDStereotvOS on
+BluetoothFeatures/AACPServerConnection on
+BluetoothFeatures/AACPTransportForUARP on
+BluetoothFeatures/ADPD on
+BluetoothFeatures/AdaptiveVolumeControl on
+BluetoothFeatures/AirPlayTargetIPv6 on
+BluetoothFeatures/AnnounceTelephony on
+BluetoothFeatures/AppBackgroundExecutionEnhancements on
+BluetoothFeatures/AudioQualityMonitor on
+BluetoothFeatures/AudioQualityOptimizer on
+BluetoothFeatures/AutoANC on
+BluetoothFeatures/BAS on
+BluetoothFeatures/BTCellularCoex on
+BluetoothFeatures/BTPtbOTAUpdate on
+BluetoothFeatures/BTVCLinkController on
+BluetoothFeatures/BandSwitchManager on
+BluetoothFeatures/BeepOnMoveWake on
+BluetoothFeatures/BluetoothClassicBiomeDonation on
+BluetoothFeatures/CallManagementMuteControl on
+BluetoothFeatures/CallManagementMuteControlMac on
+BluetoothFeatures/ConversationDetect on
+BluetoothFeatures/CustomHRTFSupport on
+BluetoothFeatures/DeviceInformationProfileVersionUpgrade on
+BluetoothFeatures/EnableLEConnectionTxPowerBoost on
+BluetoothFeatures/FastLEConnection on
+BluetoothFeatures/FastLEConnectionNoLTK on
+BluetoothFeatures/FilterAcceptListUnifiedACI on
+BluetoothFeatures/FindMyBTDeviceManagement on
+BluetoothFeatures/GAPA on
+BluetoothFeatures/HFPOnAppleTV on
+BluetoothFeatures/HandsfreeAoS on
+BluetoothFeatures/HeadphoneProxCardFY23 on
+BluetoothFeatures/KeepAudioInHeadphones on
+BluetoothFeatures/LC3Stereo on
+BluetoothFeatures/LEMIDIAutoConnect on
+BluetoothFeatures/LeEventMaskingByHandle on
+BluetoothFeatures/LowLatencyEsco on
+BluetoothFeatures/LowPowerModeForMagnet on
+BluetoothFeatures/Maestro on
+BluetoothFeatures/NativeHealth on
+BluetoothFeatures/OutgoingLeConnectionDenyList on
+BluetoothFeatures/PerAppHeadTrackedSetting on
+BluetoothFeatures/PersonalizedVolumeV2 on
+BluetoothFeatures/ProximityPairingAOPBuffer on
+BluetoothFeatures/RuleBasedHIDClassification on
+BluetoothFeatures/SSL on
+BluetoothFeatures/SafetyAlerts on
+BluetoothFeatures/ScanCorePolicyV2 on
+BluetoothFeatures/Sentinel on
+BluetoothFeatures/SentinelConnScanProtection on
+BluetoothFeatures/SentinelConnScanRx on
+BluetoothFeatures/SentinelNewLocationFeatures on
+BluetoothFeatures/SmartRoutingMacOS on
+BluetoothFeatures/StandardUTFEAA on
+BluetoothFeatures/StereoHFP on
+BluetoothFeatures/SuperWideBandAudio on
+BluetoothFeatures/ThirdPartyHIDsOffHIDShimKernelDriver on
+BluetoothFeatures/TimestampedACLDataFromController on
+BluetoothFeatures/Use350AdvInterval on
+BluetoothFeatures/UseLowLatencyGameControllers on
+BluetoothFeatures/UseRegulatoryDomainForCountryCode on
+BluetoothFeatures/UseSyncApiForHSAdv on
+BluetoothFeatures/UserSpaceMacOSHIDDrivers on
+
+[Books] Books | clear | The Books app: reading goal, top charts, one product page for books and audiobooks, a "Have you read this?" flow.
+Books/bds_xpc_notifications on
+Books/fuzzyFinishedDate on
+Books/iveReadThisFullFlow on
+Books/paymentSheet on
+Books/readingGoalHeader on
+Books/reading_loupe on
+Books/reasonForRecommendation on
+Books/swiftUIGenreList on
+Books/swiftUIGroupingPage on
+Books/swiftUITopCharts on
+Books/unifiedProductPage on
+
+[BusinessServices] Company logos | deduced | Fetches a company's verified name and logo to show them in Mail, Phone or Messages.
+(empty)
+
+[C2] iCloud transport | clear | The network layer CloudKit uses to talk to the iCloud servers.
+C2/CloudTelemetryXPCService on
+
+[CFNetwork] Web connections | clear | The library that downloads pages and files for almost every app.
+(empty)
+
+[CacheDelete] Automatic disk cleanup | clear | Removes caches and other purgeable files when space runs low. The switch sets a little space aside in advance.
+CacheDelete/enablePreallocatedSpace on
+
+[CalculatorApp] Calculator | clear | One switch, `Arabic`, most likely for Arabic digits or layout.
+CalculatorApp/Arabic on
+
+[Calendar] Calendar | clear | Calendars in Spotlight, split view, a new look for reminders and actions for Shortcuts.
+Calendar/BypassLegacyTraitCollectionUpdateBehavior on
+Calendar/CalendarsInSpotlight on
+Calendar/SplitView on
+Calendar/UIKitNavBar on
+Calendar/app_entity_observation on
+Calendar/app_intents on
+Calendar/app_review_prompt on
+Calendar/device_expert on
+Calendar/integrations on
+Calendar/intros on
+Calendar/new_reminders_ui_ios on
+Calendar/new_reminders_ui_macos on
+
+[CalendarDaemon] Calendar syncing | clear | The background service that keeps events up to date with iCloud, Google or Exchange.
+(empty)
+
+[CallKit] Calls from other apps | clear | Makes WhatsApp or Zoom ring like a normal phone call, with the same screen.
+(empty)
+
+[CameraCapture] Camera | clear | `DisplayRingLight` turns the edges of the screen into a light for your face. The others cover smart cropping and 4K at 120 frames per second.
+CameraCapture/DisplayRingLight on
+CameraCapture/SmartCrop on
+CameraCapture/Video4K120 on
+CameraCapture/cameracaptured on
+
+[CaptiveNetwork] Wi-Fi login pages | clear | The small sign-in window that pops up on hotel or station Wi-Fi.
+CaptiveNetwork/query_api on
+CaptiveNetwork/tvos on
+CaptiveNetwork/watchos on
+
+[CarbonCore] Old macOS foundations | clear | Functions inherited from the Mac OS 9 era that are still in use. Its switches harden them and trim their memory.
+CarbonCore/immovabletaskport on
+CarbonCore/nameddataxpc on
+CarbonCore/sharedCacheClientSideAllocations on
+
+[CarbonEmissionsAwareness] Clean energy charging | clear | Moves charging or heavy tasks to hours when electricity is cleaner.
+CarbonEmissionsAwareness/BackgroundTaskLoadShifting on
+CarbonEmissionsAwareness/CarbonEnergyAccounting on
+CarbonEmissionsAwareness/CleanEnergyCharging on
+
+[Cascade] Sharing content with Siri | clear | Apps hand over names (contacts, songs, home accessories) so Siri and Spotlight can recognize them.
+Cascade/directHomeDonation on
+Cascade/enableSetDeletion on
+Cascade/enableVanillaContainers on
+Cascade/spotlightInlineDonation on
+Cascade/spotlightInlineDonationFullReplica on
+Cascade/spotlightVerification on
+
+[Charts] Charts | deduced | The Swift Charts library, which draws lines and bars in apps such as Health or Stocks.
+(empty)
+
+[Cinematic] Cinematic videos | deduced | The blurred background in videos. `BackgroundReplacement` goes as far as swapping the background.
+Cinematic/BackgroundReplacement on
+
+[Classroom] Classroom | clear | The app a teacher uses to follow students' iPads and Macs.
+Classroom/ASMUserCaching on
+Classroom/UseAppGroups on
+
+[Clock] Clock | clear | Choosing how long snooze lasts, and showing timers and alarms as Live Activities.
+Clock/SnoozeDuration on
+Clock/live_activity_banners on
+
+[CloudExperiences] iCloud tips | deduced | Recommendations on the iCloud page, such as turning on backup or freeing up space.
+CloudExperiences/Recommendations on
+
+[CloudKit] iCloud database | clear | Syncs app data between your devices. The switch streams large files so they can be used before the download ends.
+CloudKit/CloudAssetsAssetStreaming on
+
+[CloudServices] Keychain recovery | clear | The encrypted backup of your iCloud passwords, unlocked with the passcode of one of your devices.
+CloudServices/DBR on
+CloudServices/DBR_TWO on
+CloudServices/DataMatchTTR on
+CloudServices/DoubleEnrollment on
+CloudServices/Guitarfish on
+CloudServices/LogEscrowOperations on
+CloudServices/ReportESAHealth on
+CloudServices/ReqV1FallbackToV0 on
+CloudServices/ReqV2FallbackToV0 on
+CloudServices/UseReqV1 on
+CloudServices/UseReqV2 on
+
+[CloudSharingUI] iCloud sharing window | clear | The screen where you invite people to a note, a folder or a document.
+(empty)
+
+[CloudSubscriptionFeatures] iCloud+ benefits | deduced | Checks which features your subscription unlocks. The switch concerns the limit on AI image creation.
+CloudSubscriptionFeatures/imageGenerationBypass on
+
+[CloudTelemetry] iCloud statistics | deduced | Sends Apple measurements about iCloud's speed and errors.
+(empty)
+
+[ColorSync] Color management | clear | Keeps colors consistent between screens and on paper. The switch retires older HDR methods.
+ColorSync/DisableLegacyHDREcosystem on
+
+[CommunicationSafetySettingsUI] Child safety settings | clear | The Screen Time page that turns on blurring of nude images.
+CommunicationSafetySettingsUI/Enabled on
+
+[CompanionServices] Setup with a nearby iPhone | deduced | Setting up an Apple TV or HomePod by bringing the iPhone close: account, audio passcode, Siri.
+CompanionServices/AppleMusic on
+CompanionServices/AudioPasscode on
+CompanionServices/BAASetup on
+CompanionServices/OSUpdate on
+CompanionServices/OSUpdateCheckRequired on
+CompanionServices/PhotoSetup on
+CompanionServices/SetupRenamed on
+CompanionServices/SiriSetup on
+CompanionServices/VisualConfirm on
+CompanionServices/proximityService on
+
+[CompositorServices] Vision Pro 3D rendering | clear | Sends frames from immersive games and apps straight to the headset.
+(empty)
+
+[Conclaves] Isolated zones | clear | Sealed compartments where the camera, microphone or "Siri" listening run, out of reach of the rest of the system. Recent Apple chips only.
+Conclaves/com_apple_audiomxd_conclave on
+Conclaves/com_apple_backboardd_conclave on
+Conclaves/com_apple_cameracaptured_conclave on
+Conclaves/com_apple_corespeechd_conclave on
+Conclaves/com_apple_exclavetestrunnerd_conclave on
+Conclaves/com_apple_securdled_conclave on
+Conclaves/com_apple_soundanalysisd_conclave on
+
+[ConnectedAudio] AirPods hearing health | clear | Hearing test, hearing aid feature and protection from loud noise.
+ConnectedAudio/HearingAid on
+ConnectedAudio/HearingAidV2 on
+ConnectedAudio/HearingProtection on
+ConnectedAudio/HearingProtectionPPE on
+ConnectedAudio/HearingTest on
+
+[Contacts] Contacts | clear | Sharing only some contacts with an app, spotting duplicates, redrawn cards and avatars.
+Contacts/AccountCache on
+Contacts/AccountCacheService on
+Contacts/FullAccessSettingsPrompt on
+Contacts/LimitedAccess on
+Contacts/analyze_database on
+Contacts/api_query_metrics on
+Contacts/api_service_workloop_scheduling on
+Contacts/avatar_editor_swiftui on
+Contacts/avatar_swiftui on
+Contacts/contact_card_swiftui on
+Contacts/contact_provider on
+Contacts/dsds_unknown_number_SIM_line_picker on
+Contacts/duplicate_detection on
+Contacts/easy_snap on
+Contacts/favorites_syncing on
+Contacts/image_metadata_caching on
+Contacts/introductions on
+Contacts/poster_sync on
+Contacts/second_stage_autoreprompt on
+Contacts/sharing_paired_contacts on
+Contacts/snap_allow_multiple_phone_numbers on
+Contacts/suggestions_reload_for_selected_recipients on
+Contacts/unsaved_drafts on
+
+[ControlCenter] Control Center | clear | The Wi-Fi, sound and brightness panel in the menu bar.
+(empty)
+
+[ConversationKit] Call screen | clear | The FaceTime and phone interface. `TouchBar` shows that Apple still keeps call buttons for the Touch Bar.
+ConversationKit/ButtonShelf on
+ConversationKit/CallExperience_ICUIRedesign on
+ConversationKit/CallExperience_ICUIRedesign_TV on
+ConversationKit/CallExperience_MoreMenu on
+ConversationKit/CallExperience_iPad_InCallUI_Poster on
+ConversationKit/CallUI_DialPad on
+ConversationKit/EnhancedEmergency on
+ConversationKit/FaceTime2025_LaunchPage on
+ConversationKit/FaceTime2025_LaunchPage_Mac on
+ConversationKit/FaceTime2025_LaunchPage_TV on
+ConversationKit/FaceTime2025_LaunchPage_iPad on
+ConversationKit/FullScreenOutgoingFTA on
+ConversationKit/LVM_Stop on
+ConversationKit/PoorConnectionLabels on
+ConversationKit/SADMessages on
+ConversationKit/ShowTranscriptWithoutConfidenceFiltering on
+ConversationKit/TouchBar on
+
+[Coordination] Agreement between devices | clear | Stops all your devices from answering or ringing at once, and shares HomePod timers.
+Coordination/COCluster on
+Coordination/coordinated_global_messaging on
+Coordination/coordinated_mobiletimer on
+Coordination/fast_fold on
+Coordination/global_timers on
+Coordination/ip_discovery_diffing on
+Coordination/no_daemon_message_channel on
+Coordination/shared_companion_link on
+Coordination/slim_ballots on
+
+[CoreAUC] HDCP protection | deduced | Checks that the connected display is allowed to show a protected movie. If not, the picture stays black.
+(empty)
+
+[CoreAccessibility] Accessibility foundations | clear | Functions shared by VoiceOver and full keyboard access.
+CoreAccessibility/FKAFocus on
+CoreAccessibility/Focus on
+CoreAccessibility/Search on
+
+[CoreAudioServices] System audio tools | clear | Clearer dialogue in movies, even loudness between items, Dolby Atmos, haptics.
+CoreAudioServices/AQMetadataAudioConverter on
+CoreAudioServices/Atmos_9_1_6_Decoder on
+CoreAudioServices/AudioCallTranslationLocalFeedback on
+CoreAudioServices/AudioCallTranslationRemoteFeedback on
+CoreAudioServices/AudioMetadata on
+CoreAudioServices/EnhanceDialogue_Accessibility on
+CoreAudioServices/EnhanceDialogue_ios on
+CoreAudioServices/EnhanceDialogue_tvos_HDMI_Bluetooth on
+CoreAudioServices/LoudnessManager on
+CoreAudioServices/LoudnessManagerV2 on
+CoreAudioServices/MAT28Channels on
+CoreAudioServices/MATLock on
+CoreAudioServices/MixToUplinkAPI_AUVP on
+CoreAudioServices/MixToUplinkAPI_AUVP_BypassMicMute on
+CoreAudioServices/ScheduledSlicePlayerV2 on
+CoreAudioServices/SpatialOnAggregateDevices on
+CoreAudioServices/SpatialPhaseIO on
+CoreAudioServices/SubmixTap on
+CoreAudioServices/UseSessionVolume on
+CoreAudioServices/ahap_for_sss on
+CoreAudioServices/audio_converter_high_capacity_service on
+CoreAudioServices/haptic_engine_cpms on
+CoreAudioServices/haptic_rt_notification on
+CoreAudioServices/haptics_power_optimized on
+CoreAudioServices/matrix_mixmap_nsc on
+CoreAudioServices/pool_audio_decoder_renderers on
+CoreAudioServices/pooled_renderers_codepath on
+CoreAudioServices/tvOSAudioOnlySpatialization on
+CoreAudioServices/wav_chna_based_channel_layouts on
+
+[CoreBrightness] Brightness and True Tone | clear | Adjusts the screen to the light around you and runs Night Shift.
+CoreBrightness/contrast_indicator on
+CoreBrightness/enforce_mib on
+CoreBrightness/use_synchronous_remote on
+
+[CoreCDP] iCloud data protection | clear | The step where a new device asks for the passcode of an older one to read your encrypted data.
+CoreCDP/CDPRepairWithProximityBasedPiggybacking on
+CoreCDP/CentralizedRPDFlow on
+CoreCDP/DeferSOSFromSignIn on
+CoreCDP/MAIDInCDP on
+CoreCDP/MultiUserManatee on
+CoreCDP/SilentBurnInMiniBuddy on
+CoreCDP/SilentEscrowRecordViabilityRepair on
+CoreCDP/UseCDPContextSecretInsteadOfSBDSecret on
+CoreCDP/UseNewMacOSRPDFlow on
+CoreCDP/ValidatePasscodeGenerations on
+CoreCDP/iCSCHarmonizationIOS on
+
+[CoreDeviceSelection] Which device answers Siri | clear | Scores each nearby device and lets the best placed one answer.
+(empty)
+
+[CoreDuet] Usage habits | clear | Learns when you use what, to get apps ready and suggest contacts at the right time.
+(empty)
+
+[CoreEmoji] Emoji | clear | Adds new emoji, such as those in version 17.0, and improves emoji search.
+CoreEmoji/enableEmoji17_0 on
+CoreEmoji/enableEnhancedSearchGIELanguages on
+CoreEmoji/enableNewEmojis on
+
+[CoreFoundation] Basic building blocks | clear | Text, lists and dates: almost the whole system relies on it. One switch reports copy and paste to security software.
+CoreFoundation/CFStringROM on
+CoreFoundation/Colorado on
+CoreFoundation/EndpointSecurityPasteEvent on
+
+[CoreGraphics] 2D drawing | clear | Draws shapes, images and PDFs on screen.
+CoreGraphics/LayoutWithCTLD on
+CoreGraphics/ModernSelection on
+
+[CoreHandwriting] Handwriting | clear | Reads handwriting and can also imitate it: `synthesis` generates text in your own style.
+CoreHandwriting/latin_expansion on
+CoreHandwriting/principal_line_model on
+CoreHandwriting/synthesis on
+CoreHandwriting/synthesis_expansion on
+
+[CoreIDV] Digital ID | clear | A driver's license or ID card in Wallet, following the ISO 18013-5 international standard.
+CoreIDV/ISO18013_5SecondEditionSupport on
+CoreIDV/MobileDocumentReaderAdditionalElements on
+CoreIDV/MobileDocumentReaderMACAuthentication on
+CoreIDV/rac on
+
+[CoreKnowledge] Knowledge store | clear | Keeps the links between people, places and things. The switch adds your Find My devices to it.
+CoreKnowledge/find_my_device_donation on
+
+[CoreLocation] Location and motion | clear | GPS, step counting, geographic zones. `VO2MaxRetrocompute` recalculates your cardio fitness from past data.
+CoreLocation/CBLSPowerSaver on
+CoreLocation/CLAutoCohort on
+CoreLocation/CLAutoPrompt on
+CoreLocation/CLLoiLocationProvider on
+CoreLocation/CLUnfederatedUsageSync on
+CoreLocation/CMHealthKitPushModel on
+CoreLocation/CMMobilityCalibration on
+CoreLocation/CMStepPace on
+CoreLocation/CMWorkoutTTRPrompt on
+CoreLocation/GeoTZPolygons on
+CoreLocation/GeofenceFastEntry on
+CoreLocation/PaleBlue on
+CoreLocation/PaleBlueForBlueAvengers on
+CoreLocation/PedestrianFence on
+CoreLocation/StandardUT on
+CoreLocation/StandardUTBTFind on
+CoreLocation/StandardUTNonApple on
+CoreLocation/TilesService on
+CoreLocation/VO2MaxRetrocompute on
+CoreLocation/Zelda on
+CoreLocation/cl_fence_handoff on
+CoreLocation/cl_fence_home_loi_exit_metrics on
+CoreLocation/cl_pula on
+
+[CoreMIDI] MIDI instruments | clear | Connects keyboards and synths. `NetworkMIDI2` brings MIDI 2.0 over the network.
+CoreMIDI/CoreMIDIXPC on
+CoreMIDI/MIDIDriverKit on
+CoreMIDI/NetworkMIDI2 on
+
+[CoreML] AI engine for apps | clear | Runs machine learning models on the device. Its three switches turn on a newer version of the engine.
+CoreML/MLE5BNNSGraphBackendUsage on
+CoreML/MLE5BNNSGraphBackendUsageMultiSegment on
+CoreML/MLE5Engine on
+
+[CoreMedia] Audio and video playback | clear | The engine under AVKit: streaming, Dolby Vision, SharePlay. Much of the file moves the opening of videos into an isolated, safer process.
+CoreMedia/ABRRecording on
+CoreMedia/AVMetricsForHLSDownloads on
+CoreMedia/AdvisoryKey on
+CoreMedia/AllowOnePassMetalScaling on
+CoreMedia/AudioSubmixTapping on
+CoreMedia/BufferedAirPlayAudioPipelineReuseForFormatChange on
+CoreMedia/BufferedAirPlayAudioPipelineSenderSideMixing on
+CoreMedia/BufferedAirPlaySpeedRamps on
+CoreMedia/CFAllocatorCreateWithZone on
+CoreMedia/DATERANGE_Schedules on
+CoreMedia/DolbyVision10p0 on
+CoreMedia/DolbyVision10p4 on
+CoreMedia/EnableAsyncControlQueueForStreamPlayerNotifications on
+CoreMedia/EnableContentKeyBoss on
+CoreMedia/EnableContentKeyBossForAirPlay on
+CoreMedia/EnableMediaRequestForAsset on
+CoreMedia/EnablePWD on
+CoreMedia/EnableProjectedMediaPlayback on
+CoreMedia/EnableStreamPlayerLeaseRenewalOnWakeup on
+CoreMedia/ExportUseMakeDataReadyProcessor on
+CoreMedia/HDR_iOSAppOnMac on
+CoreMedia/MediaExtensions on
+CoreMedia/ParseExternalSphericalTags on
+CoreMedia/PlayerResourceArbiterY2 on
+CoreMedia/PreAnnounceKey on
+CoreMedia/ReduceFigPlayerThreading on
+CoreMedia/ShareMovieIDPerAsset on
+CoreMedia/SharePlay_LateJoiner_Optimization on
+CoreMedia/SharePlay_LateJoiner_Optimization_Banyan on
+CoreMedia/TimedMetadataCollection on
+CoreMedia/UseDispatchWorkloopForAsyncPlayer on
+CoreMedia/UseMLBandwidthPrediction on
+CoreMedia/UseMediaparserd_Banyan on
+CoreMedia/UseMediaparserd_CaptionGroupConverter on
+CoreMedia/UseMediaparserd_FileParsing_OptIn on
+CoreMedia/UseMediaparserd_HLS_Manifold_iOS on
+CoreMedia/UseMediaparserd_HLS_Manifold_tvOS on
+CoreMedia/UseMediaparserd_HLS_Manifold_visionOS on
+CoreMedia/UseMediaparserd_HLS_Playlist on
+CoreMedia/UseMediaparserd_SessionSteeringPSSH on
+CoreMedia/UseMediaparserd_Shoutcast on
+CoreMedia/UseMediaparserd_XML on
+CoreMedia/VideoReceiverForCA on
+CoreMedia/WTEHLSRTCReport on
+CoreMedia/WarehouseRenderPipeline on
+
+[CoreNLPFramework] Language analysis | clear | Guesses which language a text is written in. The switch picks a newer model for the Latin alphabet.
+CoreNLPFramework/UseLatinLIDv2Model on
+
+[CorePhotogrammetry] 3D objects from photos | clear | Builds a 3D model from dozens of photos taken around an object.
+CorePhotogrammetry/Photogrammetry on
+
+[CoreRCPlugin] TV control over HDMI | clear | CEC turns on the TV and sets its volume through the HDMI cable.
+CoreRCPlugin/CEC on
+
+[CoreRoutine] Significant locations | clear | Learns where you live and work, to predict trips and sort photos. `BlueJay`, `BlueSky` and `Trailblazer` remain a mystery.
+CoreRoutine/AuthorizedLocation on
+CoreRoutine/BlueJay on
+CoreRoutine/BlueSky on
+CoreRoutine/InstantPOI on
+CoreRoutine/LocationPlusOnboarding on
+CoreRoutine/LocationPlusSettings on
+CoreRoutine/OnDemandContext on
+CoreRoutine/PlaceTypeClassificationModel on
+CoreRoutine/PlaceTypeClassificationRuleEngine on
+CoreRoutine/PredictedContext on
+CoreRoutine/ProWorkouts on
+CoreRoutine/Trailblazer on
+
+[CoreSpeech] Listening for "Siri" | clear | Recognizes the word that wakes the assistant. Three switches target specific chips, listed by internal number.
+CoreSpeech/block_vt_when_otherapp_recording on
+CoreSpeech/support_js on
+CoreSpeech/support_secure_platform_t6050 on
+CoreSpeech/support_secure_platform_t8140 on
+CoreSpeech/support_secure_platform_t8142 on
+
+[CoreSuggestionsInternals] Events found in your messages | clear | Spots an appointment, a flight or a contact in an email or text and offers to add it. Two switches cover text messages in India.
+CoreSuggestionsInternals/ForwardedEmailEventExtraction on
+CoreSuggestionsInternals/FoundInEventReverseTemplateMLEnsemble on
+CoreSuggestionsInternals/IndiaSMSEventExtraction on
+CoreSuggestionsInternals/IndiaSMSEventExtractionMobileAssets on
+CoreSuggestionsInternals/MessagesMLEventExtraction on
+CoreSuggestionsInternals/SpotlightKnowledgeProvider on
+CoreSuggestionsInternals/SpotlightknowledgedTUV2 on
+
+[CoreText] Text layout | clear | Places each letter on screen. The switches deal with Tamil, Urdu and the Chinese font PingFang.
+CoreText/AltTamilUIFont on
+CoreText/KnownUrduSequencesAltUIFont on
+CoreText/PingFangOpticalSize on
+
+[CoreUtils] Networking toolbox | deduced | Functions shared by AirPlay, AirDrop and device discovery.
+(empty)
+
+[CoreVideo] Video frames in memory | clear | Hands each video frame from the CPU to the graphics card without copying it.
+CoreVideo/UseColorSpaceInIOSurfaceBulkStruct on
+CoreVideo/UseIOSurfaceAttachmentsDirectly on
+
+[CoreWiFi] Wi-Fi | clear | Network choice, 6 GHz, private MAC address, sharing a password with someone nearby and updates over Wi-Fi.
+CoreWiFi/AWDL6E on
+CoreWiFi/BlockedBands on
+CoreWiFi/BrokenBackhaulPHFallback on
+CoreWiFi/EncryptedCloudKVS on
+CoreWiFi/Exclude6GHzByLocation on
+CoreWiFi/HomeNetworkPrioritization on
+CoreWiFi/LinkDownSuppression on
+CoreWiFi/NearbyAutoJoinAssist on
+CoreWiFi/NearbyCaptiveAssist on
+CoreWiFi/NearbyCaptiveAssistRecommendationUI on
+CoreWiFi/P2P24GHzDwell on
+CoreWiFi/P2PForULLRTInfra on
+CoreWiFi/SSIDTransition on
+CoreWiFi/UnifiedAPI on
+CoreWiFi/UnifiedAutoJoin on
+CoreWiFi/UnifiedKVS on
+CoreWiFi/UnifiedPrivateMAC on
+CoreWiFi/WiFi6E on
+CoreWiFi/WiFi6EAlwaysFollowup on
+CoreWiFi/WiFi6EDisablement on
+CoreWiFi/WiFi6EMaxCompatibility on
+CoreWiFi/WiFi6EStandalone6GHz on
+CoreWiFi/WiFiCredentialSharing on
+CoreWiFi/WiFiOTAUpdatePT on
+CoreWiFi/WiFiOTAUpdatePTDownloadOnly on
+CoreWiFi/WiFiOTAUpdatePTUseAutoAssetSet on
+
+[CryptoTokenKit] Smart cards and USB keys | clear | Signing in with a work card or a security key.
+CryptoTokenKit/RegisterTokens on
+CryptoTokenKit/UseTokens on
+
+[DAS] Task scheduler | clear | Picks the right time for background work: photo analysis, backups, warming up apps you are about to open. `Enabled` is listed as off in the file.
+DAS/Enabled off
+DAS/EnhancedDYLDClosureBuild on
+DAS/activity_prevent_sleep on
+DAS/context_sync on
+DAS/dynamic_runtime_allocator on
+DAS/intensive_group_concurrency on
+DAS/multi_group_support on
+DAS/network_synchronization_policy on
+DAS/photos_intent_sync on
+DAS/prewarm_apps on
+DAS/recommendation_engine on
+
+[DarwinDirectory] User directory | clear | Answers the question "who is user 501?". A recent, lighter version of the account lookup service.
+(empty)
+
+[DataDetectorsCore] Clickable dates and numbers | clear | Recognizes a date, address or phone number in text and makes it clickable. The switch adds machine learning.
+DataDetectorsCore/DDMLEnhancement on
+
+[DataDetectorsNaturalLanguage] Dates in everyday language | deduced | Understands phrases like "next Thursday at noon" to create an event.
+DataDetectorsNaturalLanguage/DDTGM on
+DataDetectorsNaturalLanguage/DDTGM_Mac on
+
+[DesktopServices] Finder file copying | clear | Moves, copies and deletes your files when you work in the Finder.
+(empty)
+
+[DeviceAccess] Accessory pairing | clear | One window to pair a third-party accessory over Bluetooth and Wi-Fi, without giving access to everything else.
+DeviceAccess/AccessorySetupKit on
+DeviceAccess/EndpointSigning on
+
+[DeviceCheck] Proof of a genuine device | clear | An app can ask Apple whether it runs on a real device and has not been altered. Useful against cheating and fraud.
+DeviceCheck/extensionAttestation on
+DeviceCheck/modernization on
+
+[DeviceDiscoveryUI] Nearby device picker | clear | The window that links an Apple TV app to the app on your iPhone.
+(empty)
+
+[DeviceManagementClient] Company device management | clear | Applies settings sent by a company or school, and can move a device from one manager to another.
+DeviceManagementClient/MDMMigration on
+DeviceManagementClient/MigrationEligibilityReport on
+DeviceManagementClient/RRTSMDMTimeout on
+DeviceManagementClient/SetDefaultCallingAndMessagingApps on
+DeviceManagementClient/VisionMDM on
+DeviceManagementClient/WellKnownDiscovery on
+
+[DeviceOSExpert] Siri knows your devices | clear | Answers questions like "how do I take a screenshot?" and can change the setting for you (`DoItForMe`).
+DeviceOSExpert/DoItForMe on
+DeviceOSExpert/SettingsHeroPlacards on
+DeviceOSExpert/TellMeInsights on
+
+[Devices] Devices | unclear | The name is too broad to say more. The component that uses it cannot be identified.
+(empty)
+
+[DialogEngine] Siri's phrases | clear | Builds Siri's replies from sentence templates in each language.
+DialogEngine/VisualCAT on
+
+[Dictation] Dictation | clear | Its switch, `modeless`, lets you type on the keyboard while you dictate.
+Dictation/modeless on
+
+[DiskArbitration] Plugging in disks | clear | Detects and mounts USB drives and partitions. Both switches accept the newer FSKit file systems.
+DiskArbitration/FSKitModulesProbe on
+DiskArbitration/enableFSKitModules on
+
+[DistributedSensing] Shared sensors | deduced | One device sends its motion data to another nearby device.
+DistributedSensing/dsmotionfeature on
+
+[DistributedTimers] Shared timers | clear | Seeing on one device the timers started on a HomePod.
+DistributedTimers/AllowHH1 on
+DistributedTimers/CloudKit on
+DistributedTimers/ReplaceCoordination on
+
+[DockKit] Motorized stands | clear | A stand that turns by itself so the iPhone keeps your face in frame.
+DockKit/ButtonRemoteControl on
+DockKit/RemoteControl on
+DockKit/cinematicModeDockKit on
+DockKit/dockAccessoryDaemon on
+DockKit/dockAccessoryTools on
+DockKit/iTracking on
+
+[DocumentCamera] Document scanner | clear | Scans a sheet of paper with the camera. The switch moves its interface to Liquid Glass.
+DocumentCamera/CaptureLiquidGlass on
+
+[DocumentUnderstanding] Document understanding | clear | Reads an email or file with a language model to pull out dates, bookings and orders.
+DocumentUnderstanding/FoundInModels on
+DocumentUnderstanding/FoundInUseLLM on
+DocumentUnderstanding/FoundInUseLLMExtendedLanguages on
+DocumentUnderstanding/PreExtractionDDSNTVLanguages on
+
+[DuetKnowledgeCollector] Habit collection | deduced | Feeds the usage habits database, in this case with direct Wi-Fi connections between devices.
+DuetKnowledgeCollector/WiFiDirectDonation on
+
+[DumpPanic] Full crash reports | clear | Collects the traces when the Mac restarts abruptly (a kernel panic) and compares them with known cases.
+DumpPanic/EnablePanicMedicTelemetryInRecoveryEnv on
+DumpPanic/EnablePanicPatternMatching on
+
+[EmojiPicker] Emoji palette | clear | The window that opens with the Globe key.
+(empty)
+
+[EnergyTelemetry] Energy measurements | clear | Tracks the Mac's power use for battery statistics.
+EnergyTelemetry/EnergyTelemetry on
+
+[Ensemble] Universal Control | clear | One keyboard and one mouse for your Mac and iPad. "Ensemble" is its codename.
+Ensemble/Enabled on
+Ensemble/SystemUIScene on
+
+[EventKit] Event store | clear | Holds the appointments every app reads. `time_to_leave_multi_modal` works out when to leave based on how you travel.
+EventKit/Shoji on
+EventKit/data_separation on
+EventKit/time_to_leave_multi_modal on
+
+[ExchangeSyncMac] Exchange syncing | clear | Updates mail, calendar and now notes from a Microsoft work account.
+ExchangeSyncMac/notesExchangeSync on
+
+[ExtensionKit] App extensions | clear | Manages the add-ons an app brings to the system: sharing, widgets, Safari extensions.
+ExtensionKit/allow_unscoped_third_party_extension_points on
+ExtensionKit/allows_unentitled_app_extension_point_declaration on
+ExtensionKit/app_centric_extensions on
+ExtensionKit/assert_on_disallowed_prototype_api_ussage on
+ExtensionKit/enable_unsandboxed_sytem_extension_point_allow_list on
+ExtensionKit/exquery_allows_duplicates on
+ExtensionKit/extensible_enablement on
+ExtensionKit/host_requires_entitlements on
+ExtensionKit/prefer_inprocess_discovery on
+ExtensionKit/provides_ns_extension_implememntation on
+ExtensionKit/swiftui_subsystem_calls_main on
+ExtensionKit/use_bs_connection on
+ExtensionKit/use_item_provider_xpc_connection on
+
+[FFTestDomain1] Test file no. 1 | clear | Left behind by Apple engineers, it exists to test the switch system itself.
+FFTestDomain1/D1Feature1 on
+
+[FFTestDomain2] Test file no. 2 | clear | The twin of the first one, with a single switch, `D2Feature2`.
+FFTestDomain2/D2Feature2 on
+
+[FSEvents] File change tracking | clear | Tells Time Machine and Spotlight that a folder has changed. The switch prunes history that is too old.
+FSEvents/historyPruning on
+
+[FSKit] File systems as modules | clear | Replaces old kernel drivers with safer modules. The switch moves FAT-formatted USB drives to it.
+FSKit/msdosUseFSKitModule on
+
+[Family] Family Sharing | clear | Inviting a relative, parental controls, the family checklist and invitations through third-party apps.
+Family/AgeAppropriateDesignCompliance on
+Family/AskToCommunicate on
+Family/BetterPendingInvites on
+Family/FamilyChecklistImprovements on
+Family/FamilyMegadomeAdoption on
+Family/FamilyPrivacyDisclosure on
+Family/FetchParentalControlsFromServer on
+Family/InviteFollowUps on
+Family/LoadRemoteUICheer on
+Family/ParentalControlMacOnly on
+Family/ProximitySignIn on
+Family/SystemBackgroundTasks on
+Family/ThirdPartyFamilyInvites on
+
+[FamilyControls] Parental controls for apps | clear | Lets parental apps limit screen time or block websites.
+FamilyControls/Authorization on
+FamilyControls/DeviceActivity on
+FamilyControls/DeviceActivityBiome on
+FamilyControls/DeviceActivityUI on
+FamilyControls/ManagedSettings on
+
+[FeatureFlagsExample] Example for engineers | clear | A template to copy when creating a new switch. It controls nothing.
+FeatureFlagsExample/Test on
+
+[FeedbackFrameworks] AI feedback | clear | The thumbs up and thumbs down buttons under a summary or a generated image.
+FeedbackFrameworks/BatchEvaluation on
+FeedbackFrameworks/CentralizedFeedback on
+
+[FileProvider] Cloud files | clear | Shows iCloud Drive, Dropbox or Google Drive in the Finder. `PartialMaterialization` downloads only the part of a file you need.
+FileProvider/DLV2 on
+FileProvider/Ebihil on
+FileProvider/PartialMaterialization on
+FileProvider/Resolver on
+FileProvider/fseventsPurgeDetection on
+FileProvider/gutenberg on
+FileProvider/indexAllRemoteItems on
+FileProvider/itemsPermissionsRepair on
+FileProvider/namespacePolicy on
+
+[FileVault] Disk encryption | clear | Handles the FileVault recovery key: it is created automatically and the old iCloud copy is deleted.
+FileVault/autoCreatePersonalRecoveryKey on
+FileVault/autoDeleteiCloudRecoveryKey on
+
+[Finance] Finances in Wallet | clear | Connects bank accounts to Wallet and tracks orders found in your email. Available in some countries.
+Finance/AppleCardFinancialLearningLab on
+Finance/BackgroundRefreshReminders on
+Finance/CredentialSync on
+Finance/ExtractedOrders on
+Finance/FoundInApp on
+Finance/FoundInBiomeDonation on
+Finance/FoundInInsights on
+Finance/ImportUnconnectedTransactionsFromWallet on
+Finance/InlineBankConnectAuthorizationErrors on
+Finance/WPCClassificationService on
+
+[FindMy] Find My | clear | Lost devices, AirTags, sharing an item with an airline, tracking alerts. About ten codenames are animals or fruit, such as `MagneticCow`.
+FindMy/ALA_Setup_iOS on
+FindMy/AirlineTravelV2 on
+FindMy/AlphaWasp on
+FindMy/AncientBucket on
+FindMy/ArcticPlum on
+FindMy/BA_AirPods on
+FindMy/BA_AirPods_Multipart_UI on
+FindMy/BA_Buddy on
+FindMy/BA_LPEM on
+FindMy/BA_Power_Off on
+FindMy/BT_RSSI_Finding on
+FindMy/Beep_On_Move on
+FindMy/CowardlyCarrot on
+FindMy/E2E_Encryption_For_All on
+FindMy/EmotionalKiwi on
+FindMy/FM_Beacons_Optimizations on
+FindMy/FM_NiftyCurve on
+FindMy/FM_OwnerProactive on
+FindMy/Fences_Migration on
+FindMy/FlyingUnicorn on
+FindMy/GorgeousCherry on
+FindMy/Item_Sharing on
+FindMy/LineUp on
+FindMy/MagneticCow on
+FindMy/ManagedCBPeripheral on
+FindMy/ModernRose on
+FindMy/Network_Scaling_Improvements on
+FindMy/Notify_While_Traveling on
+FindMy/People_Embedded_Revamp on
+FindMy/RadiantRabbit on
+FindMy/SPPlaySound on
+FindMy/Secure_Locations_Migration on
+FindMy/Separation_Alerts on
+FindMy/Show_Place_Inference_Debug on
+FindMy/SmilingWheel on
+FindMy/Springfield_Integration on
+FindMy/SquaredPear on
+FindMy/TravelingPenguin on
+FindMy/Tribeca on
+FindMy/UT_Precision_Finding on
+FindMy/UT_RSSI_Finding on
+FindMy/Woof on
+
+[Finder] Finder | clear | Picking a photo from your library in any Open window, a new AirDrop look, restricted file access for scripts.
+Finder/Gelato on
+Finder/OpenPanelPhotoPicker on
+Finder/RestrictScriptedFileAccess on
+Finder/UseModernAirDropUI on
+
+[Focus] Focus modes | clear | `GreyMatterCU` relates to Apple Intelligence, most likely the mode that lets only important notifications through.
+Focus/GreyMatterCU on
+
+[FontParser] Font reading | clear | Opens font files. The switch hands the job to Swift code, which better resists booby-trapped fonts.
+FontParser/SwiftTrueTypeInterpreter on
+
+[Foundation] Basic app tools | clear | Web addresses, dates, saving files. Parts of it are being rewritten in Swift.
+Foundation/NSKeyedUnarchiverCyclesInSecureModeBinRaiseError on
+Foundation/NSKeyedUnarchiverCyclesInSecureModeXMLRaiseError on
+Foundation/NSPLUtil2 on
+Foundation/NSSwiftURL on
+Foundation/NSURLUseNewParsing on
+
+[FoundationModels] Apple's model for apps | clear | Developers can query the Apple Intelligence model offline. The switch removes a safety filter, presumably for testing.
+FoundationModels/disableSafetyEnvelope on
+
+[Freeform] Freeform | clear | Tables, scenes, image upscaling, a calligraphy pen, snapping to the grid.
+Freeform/AdoptTipsNext on
+Freeform/AllowMinRequiredVersionForGoodEnoughFidelityToSaveToCloudKit on
+Freeform/AppAnalytics on
+Freeform/AppIntents on
+Freeform/AppIntentsSettings on
+Freeform/AppsImageGeneration on
+Freeform/BatteriesIncluded on
+Freeform/ChangeShape on
+Freeform/CloudQuotaMessaging on
+Freeform/ContentLanguageCopyPaste on
+Freeform/EasierConnectionLines on
+Freeform/Follow on
+Freeform/MacMediaReplacer on
+Freeform/MagicLists on
+Freeform/MediaLibrary on
+Freeform/PlaceholderImages on
+Freeform/ReedCalligraphyPen on
+Freeform/SaveBoardCapsuleToCloud on
+Freeform/Scenes on
+Freeform/SendACopy on
+Freeform/SmartCrop on
+Freeform/SnapToGrid on
+Freeform/SuperResolution on
+Freeform/Tables on
+Freeform/VerticalTextBoxAlignment on
+Freeform/Voyager on
+
+[FuseBoard] iPad app windows on the Mac | deduced | Connects apps built for iPhone or iPad to the Mac's window system.
+FuseBoard/allow_task_suspension on
+FuseBoard/crash_if_poisoned on
+FuseBoard/enable_skybridge on
+FuseBoard/poison_scene_ids on
+
+[GameCenter] Game Center | clear | Achievements, invitations, friends who play the same game as you.
+GameCenter/achievement_improvements on
+GameCenter/fast_sync_transport on
+GameCenter/fetch_friend_code_in_extension on
+GameCenter/friend_invite_card_rewrite on
+GameCenter/friend_reranking on
+GameCenter/friending_via_push on
+GameCenter/friends_who_have_this on
+GameCenter/game_policy_games on
+GameCenter/gamed_spotlight_index_library on
+GameCenter/gcksession_interface_filter on
+GameCenter/identify_achievement_release_state on
+GameCenter/jetmetrics_clickstream on
+GameCenter/new_friend_invite_message_card on
+
+[GameController] Game controllers | clear | Accepts wired Nintendo Switch controllers and can simulate a controller.
+GameController/synthetic_game_controllers on
+GameController/synthetic_game_controllers_compatibility_check on
+GameController/wired_nintendo_switch on
+
+[GamePolicy] Game Mode | clear | Gives priority to a full-screen game and cuts the delay of controllers and AirPods.
+GamePolicy/gameModeNotifications on
+GamePolicy/modelManagerGameAssertion on
+GamePolicy/universalGamePolicySupport on
+
+[GameSave] Game saves | clear | Picking up your game on another device through iCloud.
+GameSave/cloudSyncedBundle on
+
+[GenerationalStorage] Document versions | clear | Keeps the older versions you can restore with "Revert To".
+GenerationalStorage/ApfsDocID on
+
+[GenerativeAssistantTools] ChatGPT inside Siri | clear | Hands over to ChatGPT when Siri has no answer. Its codename is `Montara`.
+GenerativeAssistantTools/Boomerang on
+GenerativeAssistantTools/LowConfidenceKnowledgeRouting on
+GenerativeAssistantTools/ManageSubscription on
+GenerativeAssistantTools/MontaraTools on
+
+[GenerativeModels] Apple Intelligence availability | clear | Checks whether Apple's AI can run here, including inside a virtual machine.
+GenerativeModels/AdmEnrollmentFlow on
+GenerativeModels/FoundationModelsExtensions on
+GenerativeModels/GenerativeModelsAvailability on
+GenerativeModels/LanguageRecognizerHindiLatin on
+GenerativeModels/VMHostAvailability on
+
+[GenerativePlayground] Image Playground | clear | AI image creation. `Montara` adds the ChatGPT styles.
+GenerativePlayground/ADMv8 on
+GenerativePlayground/MagicPaperRewrite on
+GenerativePlayground/MessagesUnifiedSheet on
+GenerativePlayground/Montara on
+GenerativePlayground/StereoVFXRE on
+
+[GraphSync] Graph syncing | unclear | The name suggests exchanging links between data across devices. Nothing on this Mac confirms it.
+(empty)
+
+[HWReliability] Hardware reliability | deduced | Tracks wear and faults in components.
+(empty)
+
+[HeadphoneFeatures] Headphone settings | clear | Reorganizes the AirPods and Beats page in settings.
+HeadphoneFeatures/BetterDeviceManagement on
+HeadphoneFeatures/HeadphoneInfrastructureReDesign on
+
+[Health] Health | clear | Sleep score, vitals, medications. Several projects hide behind words like `chamomile`, `seahorse` or `yodel`.
+Health/averageBedtimeHighlight on
+Health/chamomile on
+Health/chutney on
+Health/deprecateIRN1 on
+Health/extended_local_watch_data on
+Health/hermit on
+Health/medications_scribe on
+Health/nebula on
+Health/orchestrationMedications on
+Health/pulse on
+Health/seahorse on
+Health/sleepAlarmCoordination on
+Health/sleepDetails on
+Health/sleepResultsNotificationsOnWatch on
+Health/sleepScoreVersion2 on
+Health/summaryGradient on
+Health/urgentNotificationDismiss on
+Health/vitalsCompanionBloodOxygenAnalysis on
+Health/vrx on
+Health/yodel on
+
+[HealthDaemon] Health database | clear | Stores and syncs years of measurements. Almost all its switches are about speed and saving space.
+HealthDaemon/BloodPressureValidationsEnabled on
+HealthDaemon/CachedStatisticsCollectionQueries on
+HealthDaemon/CloudSyncSharding on
+HealthDaemon/CoalesceCumulativeTypesInWorkoutSeries on
+HealthDaemon/CoalesceHeartRatesInWorkoutSeries on
+HealthDaemon/CondenseFirstPartyiOSWorkouts on
+HealthDaemon/CondenseWorkoutSamplesFromNonWatchSources on
+HealthDaemon/DatabasePrioritySemaphore on
+HealthDaemon/DatabasePruningTaskShouldUseRestrictionPredicates on
+HealthDaemon/DatabaseStatementCacheTransactionScoping on
+HealthDaemon/DatabaseValueCacheTransactionScoping on
+HealthDaemon/EvaluateSyncEntityVersionForTakeover on
+HealthDaemon/HeartRateCoordinator on
+HealthDaemon/SingleTransactionApplySyncChange on
+HealthDaemon/UnifiedCloudSync on
+HealthDaemon/WorkoutCondensationOnLocking on
+HealthDaemon/WorkoutMirroringBackgroundAssertion on
+HealthDaemon/WorkoutSavingQueryPerf on
+HealthDaemon/WorkoutSeriesAggregation on
+HealthDaemon/WorkoutTempTableChanges on
+HealthDaemon/XPCGatedSecondaryJournalMergeForVisionPro on
+
+[Help] macOS help | clear | The guides that open from the Help menu.
+(empty)
+
+[Home] Home engine | clear | Matter and Thread accessories, the new HomeKit architecture, UWB locks. A few switches have deliberately scrambled names, such as `JMjIql4w2ryl8XrRuebT`.
+Home/AccessoryReadRacing on
+Home/ActivityHistoryEventMacros on
+Home/BlockHomeInvitationInHH1 on
+Home/BoltPrimaryUser on
+Home/CommunicationTrustInvitations on
+Home/CoordinationFreeDoorbell on
+Home/CoreHAPIPGuardStaleClient on
+Home/DefaultNewUsersToHH2 on
+Home/DemoModeV2 on
+Home/FtswpMzGQrpRXPQGOUFUUG on
+Home/HH1EOL on
+Home/HH2AutoMigration on
+Home/HH2ManualMigration on
+Home/HomeAccessoriesQFAUIEnhancements on
+Home/HomeActivityState on
+Home/JMjIql4w2ryl8XrRuebT on
+Home/LuVUzqvHPFHFaKgHKAeChE on
+Home/MatterAccessoryDiagnostics on
+Home/MatterAccessorySoftwareUpdate on
+Home/MatterConcatenatedQRCodes on
+Home/MatteriPhoneOnlyPairing on
+Home/MatteriPhoneOnlyPairingForIP on
+Home/MatteriPhoneOnlyPairingForMac on
+Home/MatteriPhoneOnlyPairingForiPad on
+Home/MediaPrivilege on
+Home/ModernTransportRetrySend on
+Home/MoveSharedUsersToHH2 on
+Home/NetworkDiagnostics on
+Home/RapportoverBLE on
+Home/SharedUserProfileMetadata on
+Home/SideKickMediaSettings on
+Home/SideKickSiriDecoupling on
+Home/SiriEndpoints on
+Home/StatusChannelOnDedicatedTopic on
+Home/StereoOdeonTTSUBypassingPrimary on
+Home/ThreadService on
+Home/ThreadTesterExperiment on
+Home/UWB on
+Home/WakeonLANV2 on
+Home/WiFiPickerAPI on
+Home/WiFiRepairV2 on
+Home/cce7c4ecef404121ae8971 on
+Home/lXliCuQfDnVkysVgyzTHyz on
+
+[HomeApp] Home app | clear | Cameras, face search in clips, network diagnostics, a UWB home key in Wallet.
+HomeApp/adaptive_navigation on
+HomeApp/cameras on
+HomeApp/clip_intents_navigation on
+HomeApp/clips_list on
+HomeApp/controlsapi on
+HomeApp/diffable_data_source on
+HomeApp/homeFaceSearch on
+HomeApp/network_diagnostics on
+HomeApp/network_diagnostics_for_all_residents on
+HomeApp/red on
+HomeApp/wallet_key_uwb on
+
+[HomeEnergy] Home energy | clear | Tracks electricity use and picks the cheapest or cleanest hours.
+HomeEnergy/energykitConfiguration2025 on
+HomeEnergy/refactor2025 on
+
+[HomePlatformSettingsUI] HomePod betas | deduced | The setting that enrolls a HomePod in a test program.
+HomePlatformSettingsUI/HomePodMultiSeedingEnrollment on
+
+[ICU] Formats for each country | clear | The public ICU library: how dates are written, alphabetical sorting, currencies.
+(empty)
+
+[IDS] Apple messaging identity | clear | Finds the devices of the person you are writing to and delivers the encryption keys for iMessage and FaceTime.
+IDS/AppleIDAccountSynchronizer on
+IDS/CarrierPigeon on
+IDS/CheckResponseStorageFlags on
+IDS/DLParticipantIDRemoval on
+IDS/EmojiImages on
+IDS/EncryptedReceipt on
+IDS/FaceTimeUninstall on
+IDS/Gecko on
+IDS/IDSBlastDoorDisabledForSatellite on
+IDS/IDSClientEventReporting on
+IDS/IDSDiagnosticInfoHandler on
+IDS/IDSDirectMessage on
+IDS/IDSFamily_ServerDeviceSupport on
+IDS/IDSGroupAgentSessionControlFlow on
+IDS/IDSH2Fallback on
+IDS/IDSInvitationIsSenderMergeIdCheckEnabled on
+IDS/IDSKTDelayRegistration on
+IDS/IDSPhoneUserForUnselectedSIM on
+IDS/IML on
+IDS/ITWAVConference on
+IDS/ITWAccountsRepresentative on
+IDS/ITWApplePaySharing on
+IDS/ITWArcadeFastSync on
+IDS/ITWCarmelSync on
+IDS/ITWFaceTimeMulti on
+IDS/ITWFaceTimeNearby on
+IDS/ITWFindMyFMD on
+IDS/ITWFindMyFMF on
+IDS/ITWFindMyItemSharing on
+IDS/ITWFitnessFriendsiCloud on
+IDS/ITWFitnessFriendsiMessage on
+IDS/ITWGroupRemoteControl on
+IDS/ITWKeyTransparency on
+IDS/ITWNameAndPhoto on
+IDS/ITWNotes on
+IDS/ITWRapport on
+IDS/ITWSafariGroupActivities on
+IDS/ITWSafeView on
+IDS/ITWSafetyMonitorMultiplex on
+IDS/ITWTinCanAudio on
+IDS/ITWWillowStream on
+IDS/IncomingPacketAssertionShortTimer on
+IDS/KTAsyncEnrollment on
+IDS/KTConcurrentQueryMetricsOnly on
+IDS/KTOptInRefreshCache on
+IDS/LinkEngine on
+IDS/LinkSelection on
+IDS/MessengerRelaySupport on
+IDS/NewIDSBAAProtocol on
+IDS/OnlineMonitoringForCloudMessaging on
+IDS/Parakeet on
+IDS/PathMTUDiscovery on
+IDS/PinnedIdentityEnforcement on
+IDS/PrioritizedActiveParticipants on
+IDS/QUICForQR on
+IDS/ReduceMemoryFootprint_RegistrationEventTracing on
+IDS/RegisterDuringBuddy on
+IDS/RejectDataSeparatedClients on
+IDS/RelayOnVisionOS on
+IDS/SMSRelayUC on
+IDS/ScheduledSendVersion1 on
+IDS/SenderKeySelectionLogic on
+IDS/ShortMKI on
+IDS/SlicedCellularInterface on
+IDS/StandaloneIDSOnWatch on
+IDS/SwiftDataForQueryCache on
+IDS/SyncNSXPCSupport on
+IDS/SyncReplySupport on
+IDS/TransportLevelEncryption on
+
+[IOHIDFamily] Keyboards, mice and sensors | clear | Carries every key press and gesture up to the apps.
+IOHIDFamily/connection_workloops on
+
+[IconServices] App icons | clear | Draws glass, dark or tinted icons. `SolariumCornerRadius` sets the rounded corners in Tahoe.
+IconServices/EnhancedGlass on
+IconServices/SolariumCornerRadius on
+IconServices/dark_icon_segmentation on
+IconServices/dark_icon_segmentation_color_enhancement on
+IconServices/debug_placeholder_icons on
+IconServices/dim_dark_icons on
+IconServices/dim_dedicated_dark_assets on
+
+[ImageCapture] Importing from a camera | clear | Fetches photos from a connected camera, iPhone or scanner.
+(empty)
+
+[ImageIO] Opening images | clear | Reads and writes JPEG, PNG, HEIC and others. Both switches protect the JPEG 2000 format against malicious files.
+ImageIO/JP2_decode_hardening on
+ImageIO/JP2_encode_hardening on
+
+[ImageKit] Showing images in apps | clear | Older preview and scanning tools still found in some Mac apps.
+(empty)
+
+[InputAnalytics] Typing statistics | clear | Measures use of the keyboard, Genmoji and Writing Tools so Apple can see what works.
+InputAnalytics/macosGenmojiAnalyzer on
+InputAnalytics/macosSRAnalyzer on
+InputAnalytics/macosWTAnalyzer on
+InputAnalytics/macosXPC on
+InputAnalytics/missingKeyboardAnalyzer on
+
+[InputContext] Suggestions from context | deduced | Above the keyboard, offers a contact or address that fits the sentence you are typing.
+InputContext/proactive_quicktype_1_contact on
+InputContext/proactive_quicktype_2 on
+
+[InputMethodKit] Typing Chinese and Japanese | clear | The character selection window, now redesigned.
+InputMethodKit/ClientRunLoopModern on
+InputMethodKit/redesigned_candidate_ui on
+
+[InstallCoordination] Install coordination | clear | Puts app installs in order. The switch schedules background updates.
+InstallCoordination/IX_BACKGROUND_UPDATE_SCHEDULING on
+
+[InstallProgress] Install progress | clear | The circle that fills up on the icon of an app being downloaded.
+(empty)
+
+[InstalledContentLibrary] Installed apps inventory | clear | Knows which apps are present and clears temporary leftovers after an install.
+InstalledContentLibrary/MI_Full_Fidelity_Icons on
+InstalledContentLibrary/MI_Transient_Bundle_Cleanup on
+
+[IntelligenceFlow] How a Siri request runs | clear | Chains the steps of the new Siri: understand the question, look at the screen, search, answer.
+IntelligenceFlow/ContextRetrieval on
+IntelligenceFlow/EnableASRSignals on
+IntelligenceFlow/GenerativeAssistantRerouting on
+IntelligenceFlow/IntelligenceFlow on
+IntelligenceFlow/JointResolverLocationSignal on
+IntelligenceFlow/MetadataAsset on
+IntelligenceFlow/QueryDecorationOnScreenContentRetrieval on
+IntelligenceFlow/SearchXPCSupport on
+IntelligenceFlow/TurnManagerService on
+IntelligenceFlow/UseContextTool on
+
+[IntelligencePlatform] Personal knowledge graph | clear | Builds a map of your people, places and events on the device, so Siri understands "my sister".
+IntelligencePlatform/AutonamingMessages on
+IntelligencePlatform/DefaultResolverInteractionsView on
+IntelligencePlatform/EntityRelevanceBiomeSources on
+IntelligencePlatform/GlobalKnowledgeService on
+IntelligencePlatform/IPCSMemoryTransaction on
+IntelligencePlatform/LifeEventSource on
+IntelligencePlatform/NERD on
+IntelligencePlatform/OrionSQL on
+IntelligencePlatform/PowerLog on
+IntelligencePlatform/WalletOrderSources on
+
+[IntelligencePlatformDataActions] Event search for Shortcuts | clear | Actions that find sports events, public events or your device usage.
+IntelligencePlatformDataActions/DeviceUsage on
+IntelligencePlatformDataActions/FindPublicEvents on
+IntelligencePlatformDataActions/FindSportsEvents on
+
+[IntelligentRouting] Automatic speaker choice | clear | Suggests, or starts by itself, AirPlay playback on the TV or speaker you usually use.
+IntelligentRouting/automaticControl on
+IntelligentRouting/automaticRouting on
+IntelligentRouting/pickerPrioritization on
+IntelligentRouting/service on
+IntelligentRouting/suggestedControl on
+IntelligentRouting/suggestedRouting on
+IntelligentRouting/tvRemoteControl on
+
+[InternationalSupport] Languages and regions | deduced | Adapts the display to each language, such as right-to-left writing.
+(empty)
+
+[Interstellar] Shared with You | clear | Shows in Safari, Photos or Music what people sent you in Messages. "Interstellar" is its codename.
+Interstellar/Livability on
+
+[IntlPreferences] Language and region | clear | Settings for language, calendars (Hebrew, Hijri) and pronouns.
+IntlPreferences/AlternateCalendarExpansion on
+IntlPreferences/PronounAutofill on
+
+[Journal] Journal | clear | The Journal app comes to Mac and iPad: several journals, a map of places, search.
+Journal/CanvasPush on
+Journal/EnhancedSync on
+Journal/FullScreenViewer on
+Journal/InsightsHighlights on
+Journal/Location on
+Journal/MapViewPhotos on
+Journal/MultipleJournals on
+Journal/PortraitAssetGrid on
+Journal/SuggestionsAPI on
+Journal/iPadOS on
+Journal/macOS on
+Journal/recentlyDeleted on
+Journal/richCanvas on
+Journal/search on
+Journal/statefulNavigation on
+
+[KVS] Small settings in iCloud | clear | Syncs an app's lightweight preferences, such as the last level you reached.
+(empty)
+
+[Kettle] Focus: driving and sleep | deduced | Codename for Focus modes (iOS 15). Two switches record in the activity log when you drive or sleep.
+Kettle/BiomeDriving on
+Kettle/BiomeSleeping on
+Kettle/FeatureComplete on
+Kettle/SensitiveUI on
+
+[KextsOutOfOSImage] Kernel extensions kept separate | deduced | Moves drivers out of the main system image. Worth knowing about if you use OCLP or a Hackintosh.
+KextsOutOfOSImage/kextsOutOfOS on
+
+[Keyboards] Keyboard dictionaries | clear | Downloads the word lists and models for each language.
+Keyboards/DataDeliveryServices on
+Keyboards/UAFAssetDeliveryPreSUStaging on
+
+[LaunchServices] Which app opens what | clear | Ties each file type to an app. `typeHandlerChangePrompt` asks before the default app is changed.
+LaunchServices/logIfLaunchWithCSUIWouldFail on
+LaunchServices/newDefaultApps2024 on
+LaunchServices/open_document_with_dont_set_weak_binding on
+LaunchServices/quitreally on
+LaunchServices/restrict_descendant_uttype_enumeration on
+LaunchServices/typeHandlerChangePrompt on
+
+[Lexicon] Word lists | clear | The vocabularies behind autocorrection and dictation, split into stems and endings for some languages.
+Lexicon/useMorphemeLevelLexicon on
+Lexicon/useTransliterationLexicon on
+
+[Libsystem] Core library | clear | The very first piece of code every Mac program loads.
+(empty)
+
+[Libtrace] System log | clear | Writes the messages you read in the Console app.
+(empty)
+
+[Link] App actions engine | clear | The core of App Intents: it tells Siri, Shortcuts and Spotlight what an app can do, and asks for confirmation when the action is risky.
+Link/actionTranscript on
+Link/appShortcutsOmittingAppName on
+Link/conditionallyEnabledIntents on
+Link/destructiveSideEffectConfirmation on
+Link/lowPowerDevice on
+Link/personaOpenApplicationOption on
+Link/sideEffectConfirmation on
+Link/skipLiveAppEntityHydration on
+Link/staticMetadata on
+Link/viewActions on
+
+[LinkPresentation] Link previews | clear | The card with a title and picture that replaces a link in Messages or Notes.
+LinkPresentation/customizable_links on
+LinkPresentation/visual_refresh on
+
+[Livability] Apple's internal switch app | clear | Inside Apple, the Livability app turns the switches on this page on and off. It does not ship with macOS.
+(empty)
+
+[LocalAuthentication] Touch ID, Face ID and passcode | clear | Asks for your fingerprint, face or passcode. `DimpleKey` seems to be the iPhone's Stolen Device Protection, which adds a waiting period away from home.
+LocalAuthentication/DimpleKey on
+LocalAuthentication/DimpleKeySentinelTheta on
+LocalAuthentication/DimpleKey_AutoEnablement on
+LocalAuthentication/DimpleKey_GP on
+LocalAuthentication/DimpleKey_PLT on
+LocalAuthentication/DimpleKey_PassChange on
+LocalAuthentication/DimpleKey_SR on
+LocalAuthentication/DimpleKey_ZDR on
+LocalAuthentication/PasscodeChangeService on
+LocalAuthentication/PasscodeRemovalService on
+LocalAuthentication/PasscodeServicesProtection on
+LocalAuthentication/PasscodeServices_UseKeyboardGuide on
+LocalAuthentication/PasscodeVerificationService on
+LocalAuthentication/PhoneIntegration on
+LocalAuthentication/Preboard on
+LocalAuthentication/PreboardDeveloperMode on
+LocalAuthentication/PreboardProtectedVariables on
+LocalAuthentication/PreboardUPP on
+LocalAuthentication/UserAuthDaemon on
+LocalAuthentication/showOwnersPickerForLAPolicyBoot on
+
+[MachineReadableCode] Reading QR codes | clear | Spots QR codes and barcodes in the camera and in pictures.
+MachineReadableCode/ANMD on
+MachineReadableCode/ANMDPreprocessingUsingVideoToolbox_visionOS on
+MachineReadableCode/IIE on
+MachineReadableCode/PyramidGenerationOnDemand on
+MachineReadableCode/PyramidGenerationOnDemandWithoutCropping_visionOS on
+MachineReadableCode/PyramidGenerationUsingMSR on
+
+[Mail] Mail | clear | Conversation summaries, suggested replies, sorting by category, Genmoji. `BlackPearl` is a codename I could not decode.
+Mail/AdoptMessageSecurity on
+Mail/BiomeSearchQuery on
+Mail/BlackPearl on
+Mail/CatchUp on
+Mail/CatchUpCategorization on
+Mail/CatchUpHighlights on
+Mail/CatchUpManualSummarization on
+Mail/CatchUpNotifications on
+Mail/CountQueryDeltaUpdates on
+Mail/DropToChangeCategories on
+Mail/InlineGenmoji on
+Mail/MinWebKitAdoptionRichJS on
+Mail/ShowUndoSendInConversation on
+Mail/SmartReply on
+Mail/SolariumPhotoPicker on
+Mail/WebKitEnhancedSecurity on
+
+[ManagedAppDistribution] Work apps and other stores | clear | Installs apps supplied by an employer or an alternative store.
+(empty)
+
+[MapKit] Maps inside apps | clear | The map shown by Find My, Weather or a third-party app.
+(empty)
+
+[Mecabra] Japanese and Korean conversion | clear | Turns what you type into characters. `Montreal` is the name of a neural network engine, used here for Japanese, Korean and Thai.
+Mecabra/useMontreal_JA on
+Mecabra/useMontreal_KO on
+Mecabra/useMontreal_TH on
+
+[MediaAnalysis] Photo and video analysis | clear | Recognizes faces, objects and scenes for searching in Photos, on your device.
+MediaAnalysis/BarcodeDetectionV3 on
+MediaAnalysis/ContextualVideoThumbnail on
+MediaAnalysis/FCPeople on
+MediaAnalysis/Filesystem on
+MediaAnalysis/FilesystemVideo on
+MediaAnalysis/MACDStorePersist on
+MediaAnalysis/MACDStoreRead on
+MediaAnalysis/MADBGSTAffine on
+MediaAnalysis/PEC on
+MediaAnalysis/SearchUnifiedEmbeddingMD8 on
+MediaAnalysis/TagFaceHome on
+MediaAnalysis/UnifiedFullAnalysis on
+MediaAnalysis/VUSyndicationLibrary on
+MediaAnalysis/VideoSessionXPC on
+MediaAnalysis/VisionCore on
+
+[MediaContinuityKit] Mac screen in Vision Pro | deduced | Carries the Mac's picture to the headset and switches connection without interruption.
+MediaContinuityKit/migrationController on
+
+[MediaCoreUI] Playback buttons | deduced | Shared pieces of the media interface, such as the progress bar.
+(empty)
+
+[MediaExperience] Where sound comes out | clear | Chooses between speaker, AirPods and AirPlay, and handles call interruptions and silent mode.
+MediaExperience/AVODDiscoveryEnhancement_iOS on
+MediaExperience/AllowBackgroundPlayback on
+MediaExperience/AsyncDucking on
+MediaExperience/AsyncSmartRoutingConnectionOnGizmo on
+MediaExperience/AudioFormatArbitration on
+MediaExperience/BulkCopyOfRouteDescriptor on
+MediaExperience/BundleIDPredictedRouting on
+MediaExperience/BypassCodecArbitration on
+MediaExperience/CarPlayRingtoneFadeIn on
+MediaExperience/CheckPlayingOutputForSpatialization on
+MediaExperience/ExplicitInitializationForFigEndpointManagers on
+MediaExperience/HangsBufferedSize on
+MediaExperience/HangsEarlyeSCO on
+MediaExperience/InputAudioCoexistenceSupport on
+MediaExperience/InterruptOnRouteDisconnect on
+MediaExperience/MaxSpeakerVolumeLimit on
+MediaExperience/MeadowVolumeAttenuation on
+MediaExperience/MoveMXRoutingToAudiomxdOnMac on
+MediaExperience/NowPlayingAppStack on
+MediaExperience/PersonalDevicesMediaVolumeUpdate on
+MediaExperience/PublishHostAttributionToSystemStatus on
+MediaExperience/RoutingContextCallbacks on
+MediaExperience/RoutingContextReporting on
+MediaExperience/SessionSceneSupport on
+MediaExperience/SkipInterruptionsOnImmersiveSceneActivation on
+MediaExperience/SleepWakePolicySupport on
+MediaExperience/StravinskyOrchestration on
+MediaExperience/SystemRemoteDisplay on
+MediaExperience/TopologyHealing on
+MediaExperience/UseMXSilentMode on
+
+[MediaPlayer] Playback queue | clear | Favorites, listening together, crossfade (`cross_fade`).
+MediaPlayer/AddToLibraryWhenFavoriting on
+MediaPlayer/FavoritesPlaylist on
+MediaPlayer/Favoriting on
+MediaPlayer/MusicAlbumsArtistsSpotlightDonation on
+MediaPlayer/MusicAppEntitiesDonatedToSpotlight on
+MediaPlayer/MusicToTheEdge on
+MediaPlayer/NewPotluckService on
+MediaPlayer/Oasis on
+MediaPlayer/PosterSizedTVArtwork on
+MediaPlayer/Potluck on
+MediaPlayer/PotluckRadioAutoPlay on
+MediaPlayer/QueueFA on
+MediaPlayer/Suntory on
+MediaPlayer/UseAMSBagForMusic on
+MediaPlayer/WranglerAttribution on
+MediaPlayer/WranglerRemoteArtwork on
+MediaPlayer/cross_fade on
+MediaPlayer/image_decoding on
+MediaPlayer/multiplayer on
+
+[MediaRemote] Now Playing controls | clear | Sends the title, artwork and buttons to the lock screen, the keyboard and other devices. TouchTune reads the current song here.
+MediaRemote/OneShotQHO on
+MediaRemote/angel_provided_ui on
+MediaRemote/blue_hop on
+MediaRemote/cayenne on
+MediaRemote/cayenne_conditional_indicators on
+MediaRemote/cayenne_home on
+MediaRemote/cilantro_show_less on
+MediaRemote/coriander on
+MediaRemote/critical_section_coordination on
+MediaRemote/expanse_migration on
+MediaRemote/external_migration on
+MediaRemote/handoff on
+MediaRemote/handoff_v2_behavior_proximity on
+MediaRemote/handoff_v2_behavior_pull on
+MediaRemote/idle_disconnect on
+MediaRemote/live_activity_banner on
+MediaRemote/lockscreen_background on
+MediaRemote/lockscreen_platter_headphones on
+MediaRemote/media_remote_media_widget_updates on
+MediaRemote/multiplayer on
+MediaRemote/nano_link_agent on
+MediaRemote/nano_standalone on
+MediaRemote/new_siri_behavior on
+MediaRemote/nowplayingsession_datasource on
+MediaRemote/output_context_prewarming on
+MediaRemote/platter_favoriting on
+MediaRemote/proximity_handoff on
+MediaRemote/psg_allow_single_room_expanded_rows on
+MediaRemote/ptot_refactor_part_1 on
+MediaRemote/session_based_lock_screen_platter on
+MediaRemote/session_based_ui on
+MediaRemote/show_more on
+MediaRemote/unify_siri_local_volume on
+MediaRemote/watch_intentional_routing on
+MediaRemote/wrangler on
+MediaRemote/wrangler_auto_approval on
+MediaRemote/wrangler_home on
+MediaRemote/wrangler_homepod on
+
+[Memoji] Memoji | clear | The avatar maker, including a choice of outfits.
+Memoji/outfit_enabled on
+
+[MessageProtection] iMessage encryption | clear | Protects messages against future quantum computers. `KyberInTheSEPRegisteredKeys` is off here because OCLP disables it with its T1 chip patch.
+MessageProtection/KyberInTheSEPRatchetingKeys on
+MessageProtection/KyberInTheSEPRegisteredKeys off
+MessageProtection/TetraScheduledSend on
+
+[Messages] Messages | clear | Automatic translation, polls, conversation backgrounds, RCS, unknown sender filter. Many names are cut to three letters to keep them secret, such as `wmr` or `kcs`.
+Messages/AppIntentDonation on
+Messages/AutomaticIncomingTranslation_ios on
+Messages/AutomaticIncomingTranslation_mac on
+Messages/AutomaticIncomingTranslation_watch on
+Messages/AutomaticOutgoingTranslation_ios on
+Messages/AutomaticOutgoingTranslation_mac on
+Messages/AutomaticOutgoingTranslation_watch on
+Messages/BIA on
+Messages/EnableMacSendMenuGenmoji on
+Messages/FirstPartyFilter on
+Messages/FirstPartyFilter_mac on
+Messages/Introductions_ios on
+Messages/Introductions_mac on
+Messages/Introductions_watch on
+Messages/LocalMerging on
+Messages/PriorityMessages on
+Messages/RCSEncryptionEnabled on
+Messages/RelayChatBot on
+Messages/ReportJunkEverywhere on
+Messages/TranslationReportAConcern on
+Messages/TrustKitRCSSpamReporting on
+Messages/UnreadCountRefactor on
+Messages/allowMultiplePhoneNumbersSNaPEnabled on
+Messages/belltower on
+Messages/ca on
+Messages/cci on
+Messages/cling_compat on
+Messages/cmapi on
+Messages/dlqm on
+Messages/efp on
+Messages/enhanced_read_receipts on
+Messages/entry_view_in_transcript on
+Messages/entry_view_in_transcript_ipad on
+Messages/entry_view_uses_keyboard_layout_guide on
+Messages/esa_ios on
+Messages/esa_mac on
+Messages/etap on
+Messages/exte on
+Messages/exte_mac on
+Messages/exte_send on
+Messages/exte_vision on
+Messages/gas on
+Messages/groupNameAndPhotoDisabledInCertainRegions on
+Messages/hqp on
+Messages/iasi on
+Messages/inline_tapback_menu on
+Messages/kcs on
+Messages/ksb on
+Messages/mbsi on
+Messages/mft on
+Messages/mic2 on
+Messages/mic2_onbd_ui on
+Messages/mic2_ui on
+Messages/mic2_ui_mac on
+Messages/missing_messages on
+Messages/mxpc_p25 on
+Messages/nicknamesDisabledInCertainRegions on
+Messages/npw on
+Messages/pollsIntelligentCreation on
+Messages/portal on
+Messages/qe on
+Messages/redesignedDetails_iOS on
+Messages/redesignedDetails_mac on
+Messages/rli on
+Messages/rnr on
+Messages/sad on
+Messages/satelliteContinuity on
+Messages/satelliteRelay on
+Messages/sessionAnimatedImages on
+Messages/sm on
+Messages/sm_ipad on
+Messages/snap_u18_persistence on
+Messages/snap_watch_u18_persistence on
+Messages/sos_alerting on
+Messages/spotlightClientState on
+Messages/spotlightDaemonDelegate on
+Messages/srp on
+Messages/srpm on
+Messages/st_sem on
+Messages/textSelection on
+Messages/transcript_backgrounds on
+Messages/transcript_backgrounds_mac on
+Messages/transcript_backgrounds_mic on
+Messages/transcript_backgrounds_photo_keyboard on
+Messages/tsharing on
+Messages/unknown_sender_blastdoor on
+Messages/use_us_framework on
+Messages/usesModernScreenSharingFromMessages on
+Messages/vrn on
+Messages/vtap on
+Messages/waldo on
+Messages/watchDataDetectors on
+Messages/wmr on
+Messages/wrm on
+
+[Metal] Graphics and games | clear | The interface between games and the graphics card. The switch turns on a new scheduler for compiling shaders.
+Metal/new_compiler_scheduler on
+
+[MeterMatic4] MeterMatic | unclear | An internal measuring tool, judging by its name.
+(empty)
+
+[MicroLocation] Position inside the home | clear | Works out which room you are in from Wi-Fi, Bluetooth and UWB signals.
+(empty)
+
+[MobileAsset] Content downloaded by the system | clear | Voices, fonts, AI models: everything macOS fetches after installation.
+MobileAsset/LiveStorageExclaveNonce on
+MobileAsset/com_apple_mobileassetd_conclave on
+
+[MobileIdentityService] Apps signed by a developer | clear | Checks the certificate of apps installed outside the App Store and shows a warning at launch.
+MobileIdentityService/LaunchWarnings on
+MobileIdentityService/LaunchWarningsOnInstall on
+
+[MobileInstallation] Installing iPhone and iPad apps | clear | Puts an app's files in place and creates its placeholder icon.
+MobileInstallation/create_serialized_placeholders_at_install on
+MobileInstallation/create_serialized_placeholders_at_ls_rebuild on
+
+[MobileKeyBag] Unlock passcode | clear | `Memento` keeps the old passcode for a while, in case you forget the new one.
+MobileKeyBag/Memento on
+
+[MobileTimerFlags] Alarms and timers | clear | The Clock app's database and its Live Activity alerts.
+MobileTimerFlags/LiveActivityAlerting on
+MobileTimerFlags/core_data on
+
+[ModelCatalog] AI model catalogue | clear | The list of installed Apple Intelligence models and their versions.
+ModelCatalog/enableAssetCoherence on
+ModelCatalog/enableModelCatalogVariantAssetSpecifiers on
+
+[ModelManager] Loading AI models | clear | Loads a model into memory when it is needed and removes it afterwards.
+ModelManager/idle_exit on
+ModelManager/simulator on
+ModelManager/virtualization on
+
+[Music] Music | clear | Lyrics, library pins, mini player, Dolby Atmos. `RedSun…` seems to be the new playback bar.
+Music/GeniusMetrics on
+Music/LyricsX on
+Music/RedSunBottomPlayer on
+Music/RedSunImmersionPlayer on
+Music/SNPlayer on
+Music/atmos_passthrough on
+Music/disable_inspector_overlay on
+Music/library_pins on
+Music/show_account_footer on
+Music/use_native_mini_player on
+
+[MusicKit] Apple Music in other apps | clear | What developers use to play a song, show tour dates or let you pick a track.
+MusicKit/allow_explicit_content_in_library on
+MusicKit/concert_tours on
+MusicKit/library_pins on
+MusicKit/modern_upsell on
+MusicKit/music_picker_suggested_songs on
+MusicKit/yuma on
+
+[MusicUI] Apple Music pages | clear | Personalized browsing, live radio, the yearly Replay recap.
+MusicUI/account_hub on
+MusicUI/browse_personalization on
+MusicUI/live_radio_grid on
+MusicUI/musicui_server_features on
+MusicUI/replay on
+MusicUI/replay_new_dataset on
+
+[NANDTaskScheduler] SSD upkeep | deduced | Schedules background tasks for the flash storage.
+(empty)
+
+[NLPFramework] Language processing | deduced | A text analysis library. The switch converts words between alphabets with a neural network.
+NLPFramework/seq2seq_transliteration on
+
+[NanoTimeKit] Apple Watch faces | clear | Forty-two switches with poetic codenames (`gossamer`, `plumeria`, `starbear_picker`) for watch faces and the always-on display.
+NanoTimeKit/aod_vibrancy on
+NanoTimeKit/aod_vibrancy_1hz on
+NanoTimeKit/aod_vibrancy_1hz_2025 on
+NanoTimeKit/aod_vibrancy_cache_flipbook_frames on
+NanoTimeKit/atium on
+NanoTimeKit/bellona on
+NanoTimeKit/blue_ridge on
+NanoTimeKit/catskill_poster on
+NanoTimeKit/collie_face_bundle on
+NanoTimeKit/complication_snapshot_service on
+NanoTimeKit/crosswind on
+NanoTimeKit/disable_blinking_separator_on_m9 on
+NanoTimeKit/disable_face_swiping on
+NanoTimeKit/dolomite on
+NanoTimeKit/esterbrook on
+NanoTimeKit/exactitudes on
+NanoTimeKit/extragalactic on
+NanoTimeKit/extragalactic_poster on
+NanoTimeKit/foghorn on
+NanoTimeKit/gallery_lite on
+NanoTimeKit/gladius on
+NanoTimeKit/gossamer on
+NanoTimeKit/hermes2025 on
+NanoTimeKit/indic_scripts on
+NanoTimeKit/interactive_widgets on
+NanoTimeKit/leghorn on
+NanoTimeKit/m9_optimized_tritium_animations on
+NanoTimeKit/paramecium_face_bundle on
+NanoTimeKit/parmesan on
+NanoTimeKit/picayune on
+NanoTimeKit/plumeria on
+NanoTimeKit/pride2025 on
+NanoTimeKit/rhizome on
+NanoTimeKit/squall on
+NanoTimeKit/starbear_picker on
+NanoTimeKit/starbear_picker_show_complication_views on
+NanoTimeKit/sync_template_chattiness_filter on
+NanoTimeKit/sync_wide_load on
+NanoTimeKit/unity2025 on
+NanoTimeKit/vivaldi on
+NanoTimeKit/warlock on
+NanoTimeKit/widget_editor on
+
+[NanoTimeKitExtras] Watch faces, extras | clear | Internal settings for loading Apple Watch faces.
+NanoTimeKitExtras/internal_face_bundles on
+NanoTimeKitExtras/load_unencrypted_argon_bundles on
+NanoTimeKitExtras/metal_binary_archives on
+
+[NeptuneWallpaper] Tahoe wallpaper | clear | The wallpaper that ships with macOS Tahoe, in light and dark versions. `NeptuneOne` is its internal name.
+NeptuneWallpaper/one on
+
+[Network] Modern network connections | clear | Handles TCP, UDP and QUIC. One switch covers Low Data Mode.
+Network/automatic_name_encryption on
+Network/buffer_manager_use_malloc on
+Network/low_data_mode on
+Network/shoes_udp_associate on
+Network/urlsession_early_data_webkit on
+
+[NetworkExtension] VPN and local network | clear | VPNs and filters go through here. The switch brings up the question about access to devices on your local network.
+NetworkExtension/macos_local_network on
+
+[NetworkServiceProxy] iCloud Private Relay | clear | Hides your IP address in Safari by sending traffic through two relays.
+NetworkServiceProxy/RelayNameEnforcement on
+NetworkServiceProxy/TransparencyValidation on
+
+[NewsWidget] Apple News widget | clear | The day's headlines on your desktop. Apple News is available in only a few countries.
+(empty)
+
+[Notes] Notes | clear | Math, transcribed audio recording, collapsible sections, Markdown export, links between notes. `GreyParrot` and `Graphite` are codenames.
+Notes/AppShortcuts on
+Notes/AsyncFind on
+Notes/AudioTranscription on
+Notes/BlockQuote on
+Notes/CollapsibleSections on
+Notes/Emphasis on
+Notes/FindPDFs on
+Notes/GenerationTool on
+Notes/Graphing on
+Notes/Graphite on
+Notes/GreyParrot on
+Notes/InlineFormFilling on
+Notes/LockedNotesV1Neo on
+Notes/MacNoteLinking on
+Notes/MacSelectionStateTracking on
+Notes/MarkdownExport on
+Notes/Math on
+Notes/NoteLinking on
+Notes/OfflineCallTranscription on
+Notes/PagesHandoff on
+Notes/RealtimeCollaboration on
+Notes/Scrubbing on
+Notes/SelectionStateTracking on
+Notes/SpotlightSearchSuggestions on
+Notes/TextKit2 on
+
+[NotificationCenter] Notification Center | clear | The panel on the right with notifications and widgets.
+(empty)
+
+[NotificationsUI] Notification summaries | clear | AI condenses several notifications into one sentence. `Greymatter` is the internal name of Apple Intelligence.
+NotificationsUI/GreymatterOnboardingMacOS on
+NotificationsUI/GreymatterOnboardingWithAppCategorization on
+NotificationsUI/TopicSummaries on
+
+[OSAnalytics] App crash reports | clear | Writes the report you can send to Apple when an app crashes.
+OSAnalytics/elideRecursionInCrashLogs on
+OSAnalytics/watchdogCrashshots on
+
+[OSEligibility] Features allowed by country and model | clear | Decides whether your Mac gets a feature based on its model, your region or language. A good lead for finding out what is locked.
+(empty)
+
+[OSIntelligence] Battery forecasting | deduced | Estimates when the battery will run out and when you will plug in again. `ambrosia` is a codename.
+OSIntelligence/ambrosia on
+
+[OmniSearch] Searching your data for Siri | clear | Looks through voice memos, Safari history, calls and your journal to answer a personal question.
+OmniSearch/Cerberus on
+OmniSearch/ResolveAllAnswersToPlaceDescriptors on
+OmniSearch/SkipPegasusForPlaceDescriptorResolution on
+OmniSearch/asJournalSupport on
+OmniSearch/asPhoneHistorySupport on
+OmniSearch/asSafariHistorySupport on
+OmniSearch/asTimeContext on
+OmniSearch/asVoiceMemoSupport on
+OmniSearch/asVoicemailSupport on
+OmniSearch/asWalletTransactionSupport on
+OmniSearch/attributionUI on
+OmniSearch/eventAnswers on
+OmniSearch/llmQUConstrainedDecoding on
+OmniSearch/onScreenReferences on
+OmniSearch/preExtractedIDs on
+OmniSearch/reflectionToken on
+OmniSearch/searchInAppRows on
+
+[OnBoardingKit] Welcome screens | clear | The "What's New" pages shown the first time you open an app.
+OnBoardingKit/NaturalUI on
+
+[Oneness] iPhone Mirroring | clear | Controlling your iPhone from a Mac window, with drag and drop. "Oneness" is its codename. It needs a Mac with Apple silicon or a T2 chip.
+Oneness/Accessibility on
+Oneness/App on
+Oneness/AppLaunch on
+Oneness/DragAndDrop on
+Oneness/RemoteTextInput on
+Oneness/Shell on
+Oneness/ShellPolicyEngine on
+
+[OpenDirectory] Company accounts | clear | Connects the Mac to a company directory such as Active Directory.
+(empty)
+
+[PDFKit] Reading PDFs | clear | Shows PDFs in Preview and Safari, recognizes text in scans and finds the fields to fill in.
+PDFKit/OCR on
+PDFKit/VisionKitFormDetection on
+
+[PencilAndPaper] Drawing and Apple Pencil | clear | Drawing tools in Notes, screenshots and PDFs: pens, handwritten math, HDR, turning the Pencil.
+PencilAndPaper/AutoRefine on
+PencilAndPaper/CanvasHaptics on
+PencilAndPaper/CanvasPencilShadow on
+PencilAndPaper/CircularPalette on
+PencilAndPaper/DoubleTapAnywhereForFormField on
+PencilAndPaper/DrawingOnImageGeneration on
+PencilAndPaper/FountainPenRoll on
+PencilAndPaper/GenerationTool on
+PencilAndPaper/GraphableVariables on
+PencilAndPaper/HDRMarkup on
+PencilAndPaper/HEIFMarkup on
+PencilAndPaper/Hummingbird on
+PencilAndPaper/MathPaper on
+PencilAndPaper/MiniFormatter on
+PencilAndPaper/PDFFormFilling on
+PencilAndPaper/PDFsInNotes on
+PencilAndPaper/PaperKitInScreenshotImages on
+PencilAndPaper/PaperKitInScreenshotPDFs on
+PencilAndPaper/PasteAsHandwriting on
+PencilAndPaper/PencilRoll on
+PencilAndPaper/PencilSqueeze on
+PencilAndPaper/QNOnPhone on
+PencilAndPaper/QNWidget on
+PencilAndPaper/ReflowOnResize on
+PencilAndPaper/ScreenshotsInQuickNote on
+PencilAndPaper/ScreenshotsRedesign2025 on
+PencilAndPaper/ScreenshotsVI2025 on
+PencilAndPaper/SelectionRewrite on
+PencilAndPaper/StickerFromPKDrawing on
+PencilAndPaper/SystemNoteTaking on
+
+[People] People | deduced | The widget that shows updates from people close to you.
+(empty)
+
+[PeopleSuggester] Suggested contacts when sharing | clear | The faces at the top of the Share menu, ranked by your recent exchanges.
+PeopleSuggester/pass_data_collection_only on
+PeopleSuggester/pass_v2 on
+PeopleSuggester/peoplesuggester_hyperrecent_viewed_thread on
+PeopleSuggester/peoplesuggester_rewrite on
+PeopleSuggester/zkw_v2 on
+PeopleSuggester/zkw_v2_corecipient_predictions on
+PeopleSuggester/zkw_v2_enable_blending_layer_ios on
+PeopleSuggester/zkw_v2_enable_blending_layer_macos on
+
+[PerfPowerServices] Battery and speed statistics | clear | Records how much power each app uses. This feeds the Battery page in settings.
+PerfPowerServices/AAPC on
+PerfPowerServices/PPSSignpostController on
+PerfPowerServices/battery_usage_ui on
+PerfPowerServices/debug_profile_upgrade on
+PerfPowerServices/elp_ca on
+PerfPowerServices/new_energy_saver_pref on
+PerfPowerServices/override_allowlist on
+PerfPowerServices/signpost_reader_idle_exit on
+PerfPowerServices/smc_redesign on
+PerfPowerServices/switch_to_incremental_vacuum on
+PerfPowerServices/tasking_ce_copy_tables on
+PerfPowerServices/xcode_db on
+
+[PersonalizationPortrait] Your interests | clear | Works out your favorite topics and places, on the device, to sort news and suggestions.
+(empty)
+
+[Photos] Photos | clear | The Clean Up tool, memories made from a sentence, shared albums, depth wallpaper. `Lemonade` seems to be the 2024 redesign.
+Photos/AlbumListEditing on
+Photos/AssetResourceBackgroundUpload on
+Photos/CleanupPlusRetouch on
+Photos/EPPCapable on
+Photos/FCCSubtitlesMenu on
+Photos/GraphPOIProcessingV2 on
+Photos/Gyro1Up on
+Photos/GyroPoster on
+Photos/GyroPosterOcclusion on
+Photos/GyroWidget on
+Photos/Lemonade on
+Photos/LemonadePicker on
+Photos/MemoryCreationContextualPrompt on
+Photos/MemoryCreationGenericLocation on
+Photos/MemoryCreationInWatchNext on
+Photos/MemoryCreationInternationalization on
+Photos/MemoryCreationMac on
+Photos/MemoryCreationMini on
+Photos/MemoryCreationPersonalEventsBeyondMeanings on
+Photos/MemoryCreationPromptSuggestionDB on
+Photos/MemoryCreationQU on
+Photos/MemoryCreationTimeEventDisambiguation on
+Photos/MemoryCreationVision on
+Photos/MemoryCreationWhimsicalPrompt on
+Photos/PhotosPosterBackdrop on
+Photos/PosterAdaptiveLayout on
+Photos/PosterPortraitHeadroom on
+Photos/RetouchDeclutter on
+Photos/SearchContextualThumbnails on
+Photos/SearchSubStringMatchedSuggestions on
+Photos/SharedAlbumsDBR on
+Photos/ShazamPublicEvents on
+Photos/SolariumGridMagicPocket on
+
+[PlatformSSO] Unlocking the Mac with a work account | clear | Logging in to the Mac with your company account.
+(empty)
+
+[Podcasts] Podcasts | clear | Chapters, sleep timer, widgets, top charts, show ratings.
+Podcasts/BagSnapshotOverlay on
+Podcasts/BetterMediaSuggestionsDonations on
+Podcasts/CategoriesInSearch on
+Podcasts/DebouncedAssetManager on
+Podcasts/DownloadConsistencyChecks on
+Podcasts/Entitlements on
+Podcasts/ImageProviderOnWatch on
+Podcasts/InMemoryStatePushes on
+Podcasts/JetWidget on
+Podcasts/JetWidgetPushes on
+Podcasts/LibraryWidget on
+Podcasts/PandoChapters on
+Podcasts/PandoLinks on
+Podcasts/PromoteInitialUpNextItem on
+Podcasts/RecentlySearched on
+Podcasts/RedVenus on
+Podcasts/RemoveCleanEpisodeTitle on
+Podcasts/ResponsivePlayback on
+Podcasts/ShowWidget on
+Podcasts/SpeakEasy on
+Podcasts/SwiftUIShelfHeaders on
+Podcasts/TapToRateUsingAMS on
+Podcasts/ThinClientSleepTimer on
+Podcasts/TopHits on
+Podcasts/TopHitsMac on
+Podcasts/UipFluidTransitions on
+Podcasts/UseEpisodeDescriptionForSummary on
+Podcasts/WatchUpNextWidget on
+Podcasts/jetpackassetd on
+
+[Pommes] Shared search for Siri and Spotlight | clear | The engine that answers from the web, apps or your photos. One switch per language or region, 43 in all.
+Pommes/Sphinx on
+Pommes/applaunch_search on
+Pommes/ar_SA on
+Pommes/da_DK on
+Pommes/de_AT on
+Pommes/de_CH on
+Pommes/de_DE on
+Pommes/edutainment_search on
+Pommes/edutainment_zh_CN on
+Pommes/en_AU on
+Pommes/en_CA on
+Pommes/en_GB on
+Pommes/en_IE on
+Pommes/en_IN on
+Pommes/en_NZ on
+Pommes/en_SG on
+Pommes/en_US on
+Pommes/en_ZA on
+Pommes/es_CL on
+Pommes/es_ES on
+Pommes/es_MX on
+Pommes/es_US on
+Pommes/fi_FI on
+Pommes/fr_BE on
+Pommes/fr_CA on
+Pommes/fr_CH on
+Pommes/fr_FR on
+Pommes/geo_search on
+Pommes/he_IL on
+Pommes/it_CH on
+Pommes/it_IT on
+Pommes/ja_JP on
+Pommes/ko_KR on
+Pommes/ms_MY on
+Pommes/music_zh_CN on
+Pommes/nb_NO on
+Pommes/nl_BE on
+Pommes/nl_NL on
+Pommes/phase2_domains on
+Pommes/plugin_warmup on
+Pommes/pt_BR on
+Pommes/pt_PT on
+Pommes/ru_RU on
+Pommes/sports_zh_CN on
+Pommes/sv_SE on
+Pommes/th_TH on
+Pommes/tr_TR on
+Pommes/vi_VN on
+Pommes/writings_search on
+Pommes/yue_CN on
+Pommes/zh_CN on
+Pommes/zh_HK on
+Pommes/zh_TW on
+
+[Posters] Contact posters | deduced | The full-screen page with photo and name that appears when you call someone. `MoMA` is a codename.
+Posters/MoMA on
+
+[PowerUI] Optimized charging | clear | Pauses charging at 80% and finishes just before you unplug. `audioAccessoryOBC` does the same for AirPods.
+PowerUI/admonition on
+PowerUI/audioAccessoryOBC on
+PowerUI/augury on
+PowerUI/hyperion on
+PowerUI/sunspot on
+
+[Preview] Preview | clear | The app that opens images and PDFs, which also came to iPhone and iPad in 2025.
+(empty)
+
+[PrivateCloudCompute] AI on Apple's servers | clear | When a request is too heavy, it goes encrypted to servers that do not keep it.
+PrivateCloudCompute/featureUsageAnalyzer on
+
+[PrivateMLClient] Connection to those servers | deduced | Keeps the link to Apple's private AI servers open, to answer faster.
+PrivateMLClient/pccPersistentConnection on
+
+[ProDisplayLibrary] Apple pro displays | deduced | The reference modes of the Pro Display XDR and Studio Display.
+(empty)
+
+[ProactiveHarvesting] Summaries made in advance | clear | Prepares message summaries and suggested replies in the background, so they are ready when you open the app.
+ProactiveHarvesting/CatchUp on
+ProactiveHarvesting/FetchMailThreadMessagesFromSource on
+ProactiveHarvesting/PrecomputeSmartReplies on
+ProactiveHarvesting/PrecomputeSmartRepliesMail on
+ProactiveHarvesting/QuotedRegions on
+ProactiveHarvesting/UrgentNotificationsMaxCount on
+
+[ProductKit] ProductKit | unclear | Downloads a catalogue and product images. The switch mentions moving to iCloud end-to-end encryption, called `Manatee` at Apple.
+ProductKit/ManateeMigration on
+
+[ProfileValidatedAppIdentity] Identity of apps outside the App Store | deduced | Checks apps installed with a developer or company profile.
+ProfileValidatedAppIdentity/enable_generation on
+
+[PromotedContent] Apple ads | deduced | The ads in the App Store and Apple News. The switch checks that they suit the user's age.
+PromotedContent/age_ratings_assurance on
+
+[ProofReader] Spell checker | clear | Underlines mistakes and offers to finish a word, including in web pages.
+ProofReader/AutocorrectionEnhancements on
+ProofReader/AutocorrectionEnhancementsForWebKit on
+ProofReader/OpenSpellUseProxy on
+ProofReader/PromoteLongerCorrectionsToCompletions on
+ProofReader/SingleCompletions on
+ProofReader/SingleCompletionsDeleteByCharacter on
+ProofReader/SingleCompletionsEverywhere on
+ProofReader/SingleCompletionsForWebKit on
+
+[ProtectedCloudStorage] iCloud encryption keys | clear | Manages the keys to your iCloud data. `Walrus` and `ADP` refer to Advanced Data Protection.
+ProtectedCloudStorage/ADPRoll on
+ProtectedCloudStorage/CKKSOutOfBandFetch on
+ProtectedCloudStorage/WalrusDBR on
+
+[Proximity] Distance between devices | clear | The UWB chip measures within centimeters where an AirTag or iPhone is.
+Proximity/Extended_Precision_Finding_Core_Tech on
+Proximity/Use_Finder_IO_Item_Finding on
+
+[ProximityAppleIDSetup] Signing in by bringing the iPhone close | clear | Opens your Apple Account on a new device without typing the password.
+ProximityAppleIDSetup/EnableProximityAppleIDSetup on
+ProximityAppleIDSetup/PASAccountPickerExtensions on
+ProximityAppleIDSetup/PASEnableEasySignIn on
+ProximityAppleIDSetup/PASSignInForSelf on
+
+[QueryParser] Understanding searches | clear | Turns "photos of Lyon in May" into a place and a date.
+QueryParser/EnableSFCModelPredictions on
+
+[QuickLookThumbnailing] File thumbnails | clear | The small pictures of your documents in the Finder.
+(empty)
+
+[QuickTimePlayerX] QuickTime Player | clear | Plays video and records the screen and microphone.
+(empty)
+
+[RTCReporting] Call and streaming quality | clear | Reports FaceTime and video dropouts and bitrates to Apple.
+(empty)
+
+[Rapport] Link between your devices | clear | Handoff, AirDrop and HomePod rely on it to find and talk to each other.
+Rapport/AirDropPINPairing on
+Rapport/ApplicationServiceDiscovery on
+Rapport/ApplicationServicePairing on
+Rapport/DDUIServiceDiscovery on
+Rapport/IRKRatchetingScan on
+Rapport/IdentitySyncService on
+Rapport/SEPBackedIdentity on
+Rapport/SpawnApplicationServiceListener on
+Rapport/WatchWiFiDiscovery on
+Rapport/nw_rescan_interval on
+
+[RealityKit] 3D and augmented reality | clear | Places virtual objects on a table or wall.
+RealityKit/ForcePlacementAnchoring on
+RealityKit/UseRFRoomExtent on
+
+[RegulatoryDomain] Which country are you in? | clear | Works out the country so the right rules apply, for instance on Wi-Fi frequencies.
+RegulatoryDomain/StatusKitSharing on
+
+[Reminders] Reminders | clear | Automatic grocery sorting, urgent alerts, time zones, tasks suggested by AI.
+Reminders/autoCategorize on
+Reminders/autoCategorizeCloudKit on
+Reminders/axSupport_macOS on
+Reminders/dataSeparation on
+Reminders/intelligentSuggestions on
+Reminders/multipleReminders_macOS on
+Reminders/pinnedListTileNewStyle_macOS on
+Reminders/reminderDetailNewStyle_macOS on
+Reminders/reportAConcern on
+Reminders/suggestGroceries on
+Reminders/timeZoneSupport on
+Reminders/urgentAlert on
+Reminders/viewAnnotation on
+
+[RemoteManagement] Remote company settings | clear | The newer management method, where the Mac itself applies the configuration set by the company.
+RemoteManagement/DiskManagementSubscriber on
+RemoteManagement/ManagedApps on
+
+[RemoteServiceDiscovery] Finding connected devices | clear | Finds the services of a connected iPhone, or of the T2 chip inside a Mac.
+(empty)
+
+[RemoteTextInput] Remote typing | clear | Typing with the Mac keyboard in iPhone Mirroring, or on the iPhone for Apple TV.
+RemoteTextInput/rti_oneness on
+
+[RemoteUI] Pages sent by Apple | clear | Settings screens, such as those for your Apple Account, built on Apple's servers and shown on the Mac.
+RemoteUI/MacOSDefaultUITypeStandard on
+
+[ReplayKit] Screen recording | clear | Recording an app or game, in HDR and HEVC, with the camera on top.
+ReplayKit/recordingHDR on
+ReplayKit/recordingHEVC on
+ReplayKit/recordingSDRToneMapping on
+ReplayKit/screenRecordingPassthroughCamera on
+
+[ResponseFramework] Siri answer layout | clear | The cards Siri displays: weather, results, buttons.
+ResponseFramework/Enabled on
+ResponseFramework/ModernizedStyling on
+ResponseFramework/SMART on
+
+[RunningBoard] Who is allowed to run | clear | Tracks active and background apps and pauses the ones not in use. `runningboard_appnap_all` deals with App Nap.
+RunningBoard/allow_mac_multi_instance on
+RunningBoard/conditions on
+RunningBoard/dynamic_memory on
+RunningBoard/launch_angs on
+RunningBoard/manage_all_extensions on
+RunningBoard/runningboard_appnap_all on
+
+[SQLite] SQLite database | clear | The storage format used by Messages, Photos, Safari and many other apps.
+(empty)
+
+[Safari] Safari | clear | The names are cut to two or three letters. `bc` and `tc` are the only switches Apple still marks as confidential, and both are off: probably a feature that has not been announced.
+Safari/UnifiedBar on
+Safari/bc off
+Safari/ctb on
+Safari/dps on
+Safari/mwa on
+Safari/pb2 on
+Safari/pf on
+Safari/rlw on
+Safari/sfl on
+Safari/slm on
+Safari/tc off
+Safari/wev on
+
+[Sandbox] Sandbox | clear | Confines each app so it cannot touch the files of others.
+(empty)
+
+[Scarlett] Live Text, former name | deduced | Probably the codename for Live Text when it launched: the switch is read by Photos, Notes, Quick Look and the document scanner.
+Scarlett/EnableScarlettUI on
+
+[ScreenCaptureKit] Screen capture by apps | clear | OBS, Zoom or FaceTime use it to show your screen. Some switches put your camera on top of the presentation.
+ScreenCaptureKit/CoreGraphicsProxying on
+ScreenCaptureKit/FullContentPresenterOverlay on
+ScreenCaptureKit/LargePresenterOverlayFullHDPlus on
+ScreenCaptureKit/WindowServerScreenshots on
+ScreenCaptureKit/expanseAdoption on
+ScreenCaptureKit/expanseAdoptionAudio on
+ScreenCaptureKit/mbcUsesMetal on
+ScreenCaptureKit/mbcUsesRecording on
+ScreenCaptureKit/recordingSDRToneMapping on
+ScreenCaptureKit/sessionExcludeFaceTime on
+
+[ScreenSharing] Screen Sharing | clear | The app that takes control of another Mac. `ProMode` is the high-performance mode for Macs with Apple silicon.
+ScreenSharing/ProMode on
+
+[ScreenTime] Screen Time | clear | App limits, age ratings, blocking AI and generated images for a child.
+ScreenTime/aa_uk_restrictions on
+ScreenTime/ams_app_metadata_api on
+ScreenTime/appDistribution on
+ScreenTime/data_validation on
+ScreenTime/exempt_apps on
+ScreenTime/fast_debounce on
+ScreenTime/feature_decoupling on
+ScreenTime/greymatter on
+ScreenTime/greymatter_imagegeneration on
+ScreenTime/greymatter_imagepreset on
+ScreenTime/legacy_usage_shutdown on
+ScreenTime/new_usage on
+ScreenTime/one_more_minute on
+ScreenTime/paa_age_ratings on
+ScreenTime/passcode_activity on
+
+[ScreenTimeSettings] Screen Time settings | clear | Prepares a move to a new settings format, running both side by side first.
+ScreenTimeSettings/shadow_migration on
+
+[SearchUI] Search results | clear | The look of the cards shown by Spotlight and Siri.
+SearchUI/CollectionViewForSiri on
+
+[SecureElementService] Payment chip | clear | Stores your bank cards, badges and car keys in a separate chip.
+SecureElementService/secDynamicSE on
+SecureElementService/secGDPR on
+SecureElementService/secureElementCredential on
+SecureElementService/storageManagementMac on
+SecureElementService/storageManagementPairedWatch on
+SecureElementService/storageManagementPhone on
+SecureElementService/storageManagementVision on
+
+[SecureMessagingAgent] Encrypted RCS | deduced | Encrypts RCS messages exchanged with an Android phone and renews the keys.
+SecureMessagingAgent/ClientNegativeIMDNs on
+SecureMessagingAgent/ClientPositiveIMDNs on
+SecureMessagingAgent/CommitAAD on
+SecureMessagingAgent/EnforceXPCEntitlements on
+SecureMessagingAgent/KeyUpdates on
+SecureMessagingAgent/OperationConfirmation on
+SecureMessagingAgent/Persistence on
+SecureMessagingAgent/PhoenixMode on
+SecureMessagingAgent/SelfHeal on
+
+[Security] Keychain and certificates | clear | Passwords, website certificates and keychain syncing between devices.
+Security/EarlyAnchorExpiration on
+Security/EnableSecureObjectSync on
+Security/KCSharingCKSyncEngineTransition on
+Security/KCSharingCloudCoreAdoption on
+Security/ProtectLoginKeychainWithDP on
+Security/RemoveOldSystemAnchorSource on
+Security/SEPBasedICSCHealingEnabled on
+Security/SecDeleteInternalKeychainItemsOnSignout on
+Security/TTROnCRKRemoval on
+Security/TTROnUnexpectedPairingPacketFormat on
+Security/UsePolicyGraphVerifier on
+Security/UseSSRFLiteralEnforcement on
+Security/UseSSRFPortEnforcement on
+Security/WarnTooManyPeers on
+
+[SecurityAgent] Administrator password window | deduced | The one that opens when an app wants to change the system. What `oti` means is unknown.
+SecurityAgent/oti on
+
+[SecurityPref] Privacy and Security page | unclear | One screen on that page, `DA5TView`, whose purpose is unclear.
+SecurityPref/DA5TView on
+
+[Seeding] Beta program | clear | The Beta Updates menu in Software Update.
+Seeding/EnrollmentInSettings on
+Seeding/RestrictProfiles on
+
+[SensingPredict] Predictions from sensors | unclear | The name suggests guessing a situation from sensor data. Nothing says which one.
+(empty)
+
+[SensitiveContentAnalysis] Sensitive image detection | clear | Spots nudity on the device and blurs the picture, even during a video call.
+SensitiveContentAnalysis/conferencing_detection_power on
+SensitiveContentAnalysis/report_to_apple_us on
+SensitiveContentAnalysis/spa_detection on
+
+[SensitiveContentAnalysisML] Detection models | clear | The AI models behind the filter for sensitive images and text.
+SensitiveContentAnalysisML/AfmPlusStandard on
+SensitiveContentAnalysisML/BackgroundEstimation on
+SensitiveContentAnalysisML/OtaTextSafetyConfig on
+
+[SensitiveContentAnalysisUI] Warnings for children | clear | The screen that warns a child under 13 and suggests talking to an adult.
+SensitiveContentAnalysisUI/age_verification_banner on
+SensitiveContentAnalysisUI/report_to_apple on
+SensitiveContentAnalysisUI/u13_intervention on
+SensitiveContentAnalysisUI/u13_intervention_nano on
+
+[Sensor] Sensors | unclear | The name is too vague to know which sensors are meant.
+(empty)
+
+[SettingsFramework] Settings pages | clear | Pieces shared by the panels of System Settings.
+(empty)
+
+[SetupAssistant] Setup Assistant | clear | The first-start screens. `filevault_by_default` turns on disk encryption by default.
+SetupAssistant/filevault_by_default on
+SetupAssistant/force_mdm_enroll on
+SetupAssistant/force_mdm_su on
+SetupAssistant/mdm_migration on
+SetupAssistant/sae on
+
+[SharedFileList] Finder sidebar | clear | Your favorite folders and recent items. The switch modernizes the sidebar.
+SharedFileList/SidebarFacelift on
+
+[Sharing] AirDrop and sharing | clear | A PIN for AirDrop, transfers that continue when you walk away, unlocking iPhone Mirroring.
+Sharing/AirDropFinalALPN on
+Sharing/AirDropPrivacyImprovements on
+Sharing/AirDropPrivateContactDiscovery on
+Sharing/AirDropWalkAway on
+Sharing/DDUIService on
+Sharing/Gelato on
+Sharing/PINPairingAirDrop on
+Sharing/PINPairingDDUI on
+Sharing/ShareSheetTestability on
+Sharing/oneness_approve on
+Sharing/oneness_unlock on
+Sharing/rapport_discovery_macos on
+Sharing/share_sheet_daemon_macos on
+
+[ShazamKit] Shazam | clear | Recognizes a song. The switch offers Apple Music after the preview.
+ShazamKit/TrackPreviewUpsell on
+
+[Shoji] Focus filters | deduced | Codename for the iOS 16 Focus features: filtering Calendar or Mail, changing the watch face or Home Screen with each mode.
+Shoji/FocusConfigurationAPI on
+Shoji/HomeScreenSuggestions on
+Shoji/SilenceLists on
+Shoji/WatchFaceAutomation on
+
+[Shortcuts] Shortcuts | clear | Automations finally come to the Mac, for example when a file appears in a folder. `montara_snippets` relates to ChatGPT.
+Shortcuts/dateinterval_parameter on
+Shortcuts/mac_automations on
+Shortcuts/mac_filesystem_automations on
+Shortcuts/markdown_rendering_v2 on
+Shortcuts/montara_snippets on
+Shortcuts/new_icon_picker on
+Shortcuts/new_runtime_ui on
+Shortcuts/person_name_components_parameter on
+Shortcuts/recurrencerule_parameter on
+Shortcuts/search_action on
+Shortcuts/universal_previews on
+Shortcuts/zoom_transition on
+
+[Sidecar] iPad as a second screen | clear | Extends the Mac desktop onto an iPad.
+Sidecar/CGVirtualDisplay on
+
+[Siri] Siri, general | clear | Continuous conversation, automatic punctuation in dictation, on-device speech recognition. `bobble`, `lasso` and `medoc` are codenames.
+Siri/CompositionResolution on
+Siri/NanoSiriUIRefresh on
+Siri/SKESiriCorrectionsCheckUndo on
+Siri/SKESiriCorrectionsUndoFollowup on
+Siri/SKESiriNLUTypesSDAAdoption on
+Siri/SKESiriNLUTypesUserParseAdoption on
+Siri/accessible_announce on
+Siri/asr_adopting_uaf on
+Siri/asr_jr_entity_ranking on
+Siri/asr_speech_profile_app_entities on
+Siri/asr_speech_profile_migration on
+Siri/asr_speech_profile_onscreen_entities on
+Siri/asr_speech_profile_shared_data on
+Siri/asr_via_speech_api on
+Siri/asr_via_speech_api_borealis on
+Siri/assistant_engine on
+Siri/audio_homepod_app_prediction on
+Siri/audio_session_coordination on
+Siri/awdl_fallback_for_personal_requests on
+Siri/background_session on
+Siri/bobble on
+Siri/cda_face_detection on
+Siri/ck_secondary_zone_routing on
+Siri/continuous_conversation on
+Siri/conversational_action_manager on
+Siri/cross_device_media_control_from_watch on
+Siri/dictation_auto_punctuation on
+Siri/dictation_emoji_recognition on
+Siri/dictation_emoji_v2 on
+Siri/dictation_on_srd on
+Siri/dictation_secure_touch on
+Siri/dictation_user_edit_classification on
+Siri/dictation_voice_trigger on
+Siri/dictation_with_personal_context on
+Siri/disable_fallback_domain on
+Siri/disable_fallback_nl on
+Siri/fall2022_ambiguity_handling on
+Siri/fall2022_conversation_runtime on
+Siri/force_ble_discovery_for_companion_link on
+Siri/hang_up on
+Siri/home_automation_background_request on
+Siri/hs_answer_call_notification on
+Siri/interruptible_user_session on
+Siri/is_identity_bridge_instrumentation_enabled on
+Siri/lasso on
+Siri/medoc on
+Siri/mini_block on
+Siri/mu_sessions on
+Siri/myriad_self_metrics on
+Siri/offline_dictation_language_mapping_enabled on
+Siri/personal_request_defined_error_dialogs_server on
+Siri/scda_framework on
+Siri/scda_trial_boosts on
+Siri/siriXFallbackForNoMatchingTool on
+Siri/siri_capella_enabled_for_tvos on
+Siri/siri_data_sharing_reprompt on
+Siri/siri_ifflow on
+Siri/siri_request_dispatcher on
+Siri/siri_state_feedback on
+Siri/sirix on
+Siri/stationary_device_location_manager on
+Siri/suggestions on
+Siri/trial_dictation_asset_delivery on
+Siri/ttr_audio_attachment on
+Siri/ttr_speech_profile_attachment on
+Siri/tv_polyglot on
+Siri/tv_push_to_talk on
+Siri/unified_asset_namespace on
+Siri/uod_asr_on_server_enabled on
+Siri/uod_asr_on_server_enabled_atv on
+Siri/uod_asr_on_server_enabled_macos on
+Siri/uod_asr_on_server_enabled_watchos on
+Siri/uod_enabled_for_macos on
+Siri/uod_enabled_for_tvos on
+Siri/uod_enabled_for_watchos2 on
+Siri/uod_force_disabled_for_tvos on
+Siri/use_flow_runtime on
+
+[SiriAnalytics] Siri statistics | clear | Sends Apple measurements about requests that worked or failed, if you agreed.
+(empty)
+
+[SiriAppLaunch] "Open Safari" | clear | The part of Siri that launches apps.
+SiriAppLaunch/applaunch_QuickAction on
+SiriAppLaunch/applaunch_watchos_cdtvc on
+
+[SiriAssistantSuggestions] Example phrases for Siri | clear | "You can also ask me...": the ideas shown when you open Siri.
+SiriAssistantSuggestions/SAESuggestions on
+SiriAssistantSuggestions/SAESuggestionsMac on
+SiriAssistantSuggestions/aytQueryOverXPC on
+SiriAssistantSuggestions/conversationalContinuers on
+SiriAssistantSuggestions/conversationalContinuersCarPlay on
+SiriAssistantSuggestions/conversationalContinuersiPad on
+SiriAssistantSuggestions/crossDomainHint on
+SiriAssistantSuggestions/featureAnnouncement on
+SiriAssistantSuggestions/inAppSuggestions on
+SiriAssistantSuggestions/panIndiaFeatureAnnouncement on
+SiriAssistantSuggestions/relatedQuestions on
+SiriAssistantSuggestions/siriHelpMac on
+SiriAssistantSuggestions/siriHelpThirdParty on
+SiriAssistantSuggestions/siriHelpUseResponseFramework2 on
+SiriAssistantSuggestions/siriHelpUseSnippetModernization on
+SiriAssistantSuggestions/voxHint on
+
+[SiriAudio] "Play some music" | clear | Picks the app, the song and the speaker when you ask Siri for music.
+SiriAudio/app_selection on
+SiriAudio/app_selection_HomePod on
+SiriAudio/app_training_disambiguation on
+SiriAudio/expanded_favorites on
+SiriAudio/music_Hybrid_on_macOS on
+SiriAudio/music_on_sirix on
+SiriAudio/response_framework on
+SiriAudio/siri_for_airplay on
+SiriAudio/siri_suggestions on
+SiriAudio/switchNewsSourcePreference on
+
+[SiriCacheManager] Remembered answers | clear | Reuses work the AI has already done to answer a similar request faster.
+SiriCacheManager/FullPlanner on
+SiriCacheManager/ResponseGeneration on
+
+[SiriCalendar] Siri and the calendar | clear | Adding or reading an appointment by voice, including on the car screen.
+SiriCalendar/CarPlaySnippets on
+
+[SiriCam] Choosing between two meanings | deduced | When a sentence can be read two ways, it decides or asks you.
+SiriCam/cdm_refactor on
+SiriCam/disambiguate_all_ranking_ties on
+SiriCam/disambiguate_for_ranking_evaluation on
+SiriCam/intent_disambiguation on
+SiriCam/personal_auto_send on
+SiriCam/smart_disambiguation on
+SiriCam/word_embeddings on
+
+[SiriContacts] Siri and contacts | clear | "What is Paul's number?"
+(empty)
+
+[SiriCrossDeviceArbitration] When the wrong device answers | clear | Collects your feedback when Siri answered on the HomePod while you were talking to the iPhone.
+SiriCrossDeviceArbitration/userFeedback on
+
+[SiriEmergency] Emergency calls with Siri | clear | "Call emergency services". The switch moves it to a newer version of language understanding.
+SiriEmergency/nlv4_migration on
+
+[SiriFindMy] "Where is my iPhone?" | clear | Finding a device or a friend by voice.
+SiriFindMy/CarPlaySnippets on
+SiriFindMy/FindMyDevicesNLX on
+SiriFindMy/FindMyFriendsNLX on
+SiriFindMy/FindMyFriendsRF2 on
+SiriFindMy/ResponseFramework on
+
+[SiriGeo] Siri and travel | clear | Arrival time, altitude, "where am I?", ending navigation.
+SiriGeo/Altimeter on
+SiriGeo/AnswerAltitude on
+SiriGeo/AnswerETA on
+SiriGeo/EndNavigation on
+SiriGeo/ResponseFramework on
+SiriGeo/WhereAmI on
+
+[SiriGlobal] Shared Siri settings | deduced | A configuration shared by every part of Siri.
+(empty)
+
+[SiriHealth] Siri and health on Apple Watch | deduced | Asking the watch directly about your health data.
+SiriHealth/embeddedWatchIntents on
+
+[SiriHomeAutomation] Siri and the home | clear | Lights, outlets and scenes, with faster execution and limited rights for guests.
+SiriHomeAutomation/asyncLights on
+SiriHomeAutomation/asyncOutletSwitch on
+SiriHomeAutomation/asyncScenes on
+SiriHomeAutomation/conversationalContinuers on
+SiriHomeAutomation/correction on
+SiriHomeAutomation/eagerSnippets on
+SiriHomeAutomation/flashlightReformation on
+SiriHomeAutomation/flashlightReformationi18n on
+SiriHomeAutomation/intentSelectionCache on
+SiriHomeAutomation/protectedApps on
+SiriHomeAutomation/remembers on
+SiriHomeAutomation/restrictedGuest on
+SiriHomeAutomation/rf2Snippets on
+SiriHomeAutomation/serverFlowByPass on
+SiriHomeAutomation/siriHelp on
+SiriHomeAutomation/snippetSupression on
+SiriHomeAutomation/srrv2 on
+SiriHomeAutomation/trial on
+SiriHomeAutomation/usoEntitySpan on
+
+[SiriIFFlow] New Siri flow | deduced | Links the old Siri to the flow designed for Apple Intelligence.
+(empty)
+
+[SiriIdentity] Recognizing who is speaking | clear | Switches profile based on the voice, on HomePod or Apple TV.
+SiriIdentity/cross_device_switch_profile on
+SiriIdentity/switch_profile on
+
+[SiriInCall] Siri during a call | clear | "Hey Siri, hang up."
+(empty)
+
+[SiriInference] Siri's deductions | clear | Guesses which "Thomas" you mean from your recent calls. `Enabled` is marked as off.
+SiriInference/Enabled off
+SiriInference/contact_resolver_search_ecr on
+SiriInference/contact_resolver_search_ecr_use on
+SiriInference/contact_resolver_search_srr on
+SiriInference/native_flow_contact_resolution on
+SiriInference/native_flow_location_resolution on
+SiriInference/nowplaying_signals_homepod on
+SiriInference/siri_remembers_allow_transcript_donation_forward on
+SiriInference/siri_remembers_private_device_sync on
+SiriInference/siri_remembers_private_to_shared_device_sync on
+SiriInference/siri_remembers_use_intelligence_platform on
+
+[SiriInformation] General knowledge questions | clear | Weather, sports, dates and definitions, with scores based on your teams.
+SiriInformation/carplay_suggestions on
+SiriInformation/siri_suggestions on
+SiriInformation/sports_personalization on
+
+[SiriInteractive] Interactive Siri cards | deduced | Answers with buttons you can press.
+SiriInteractive/nativeHosting on
+
+[SiriKitFlow] Steps of a Siri conversation | clear | What Siri asks, in which order, and when the device must be unlocked.
+SiriKitFlow/PervasiveEntityResolution on
+SiriKitFlow/PervasiveEntityResolutionDataCollection on
+SiriKitFlow/RepeatRecentDialogFlow on
+SiriKitFlow/flexible_unlock on
+SiriKitFlow/hide_unlock_prompt on
+SiriKitFlow/ua_cancel_default_behavior on
+
+[SiriKitRuntime] Running requests | clear | Chooses which Siri module is best suited to handle your sentence.
+SiriKitRuntime/affinity_scoring_v2 on
+SiriKitRuntime/input_paraphrasing_flows on
+
+[SiriLinkFlow] Siri and app actions | clear | Triggers an app's action by voice without creating a shortcut first.
+SiriLinkFlow/autoshortcuts on
+SiriLinkFlow/nlv4Followup on
+SiriLinkFlow/sendMailEncore on
+
+[SiriLinkSuggestions] App action suggestions | deduced | Suggests an app action you could ask Siri for.
+(empty)
+
+[SiriMail] Siri and email | clear | Dictating and sending an email by voice.
+SiriMail/Encore on
+SiriMail/SceneHosting on
+SiriMail/SiriX on
+
+[SiriMessages] Siri and messages | clear | Reading and sending messages, Tapbacks in the car, sending without confirmation.
+SiriMessages/EnablePreResolvedSiriMatches on
+SiriMessages/MessageEditing on
+SiriMessages/SMART on
+SiriMessages/announce_check_in_messages on
+SiriMessages/auto_send_auto_enable on
+SiriMessages/autosend_on_watch on
+SiriMessages/carplay_tapbacks on
+SiriMessages/carplay_tapbacks_voice_support on
+SiriMessages/confirmation_context_training on
+SiriMessages/correction_ui on
+SiriMessages/iterator_based_message_reading on
+SiriMessages/last_name_reduction_all_locales on
+SiriMessages/location_smart_reply on
+SiriMessages/montara on
+SiriMessages/multilingual_message_reading on
+SiriMessages/orca_v1 on
+SiriMessages/reaction_reading on
+SiriMessages/reading_intelligence on
+SiriMessages/text_summarization on
+
+[SiriMetrics] Anonymous Siri identifiers | clear | Almost every switch removes the permanent identifier from the statistics sent to Apple, one device type at a time. Good for your privacy.
+SiriMetrics/disablePersistentIDLogging on
+SiriMetrics/disablePersistentIDLoggingAppleTV on
+SiriMetrics/disablePersistentIDLoggingAppleTVOptOut on
+SiriMetrics/disablePersistentIDLoggingClassic on
+SiriMetrics/disablePersistentIDLoggingClassicOptOut on
+SiriMetrics/disablePersistentIDLoggingGM on
+SiriMetrics/disablePersistentIDLoggingHomePod on
+SiriMetrics/disablePersistentIDLoggingHomePodOptOut on
+SiriMetrics/disablePersistentIDLoggingIOS on
+SiriMetrics/disablePersistentIDLoggingIOSOptOut on
+SiriMetrics/disablePersistentIDLoggingMacOS on
+SiriMetrics/disablePersistentIDLoggingMacOSOptOut on
+SiriMetrics/disablePersistentIDLoggingOptIn on
+SiriMetrics/disablePersistentIDLoggingSiriXHybrid on
+SiriMetrics/disablePersistentIDLoggingSiriXHybridOptOut on
+SiriMetrics/disablePersistentIDLoggingSiriXUOD on
+SiriMetrics/disablePersistentIDLoggingSiriXUODOptOut on
+SiriMetrics/disablePersistentIDLoggingVisionOS on
+SiriMetrics/disablePersistentIDLoggingVisionOSOptOut on
+SiriMetrics/enableFBFReporter on
+SiriMetrics/enableOnDeviceSiriMetrics on
+SiriMetrics/enableRPIInternalBuildRule on
+SiriMetrics/enableRPIOptInInternalSetting on
+SiriMetrics/od_deletion on
+
+[SiriNL] Understanding sentences | clear | Turns a sentence into an intention and picks between the old Siri and generative AI. `SiriMini` seems to be the version that runs on the device.
+SiriNL/NLRouter on
+SiriNL/NLRouterAllowRoutingToGenAIGlobal on
+SiriNL/NLRouterAllowRoutingToPlannerGlobal on
+SiriNL/NLRouterOverrides on
+SiriNL/NLRouterQueryDecorationOnScreenContextSignalsInMiniPrompt on
+SiriNL/NLRouterUpdatableCorrection on
+SiriNL/SiriMiniAmbiguityRefactor on
+SiriNL/SiriMiniCATI on
+SiriNL/SiriMiniCATIMultiTurn on
+SiriNL/SiriMiniCDMClientXPC on
+SiriNL/SiriMiniCbrUnrestrictedByRD on
+SiriNL/SiriMiniCcqrAerCbr on
+SiriNL/SiriMiniContextUpdate on
+SiriNL/SiriMiniFeatureStoreEnabled on
+SiriNL/SiriMiniFeatureStoreEnabledForExternalBuilds on
+SiriNL/SiriMiniInterpretationGroupFiltering on
+SiriNL/SiriMiniLVC on
+SiriNL/SiriMiniLighthouseAPI on
+SiriNL/SiriMiniMain on
+SiriNL/SiriMiniMarrsContextualSpanMatcher on
+SiriNL/SiriMiniMarrsMentionDetector on
+SiriNL/SiriMiniMarrsMentionResolver on
+SiriNL/SiriMiniNLv4ServiceOverrides on
+SiriNL/SiriMiniOverrides on
+SiriNL/SiriMiniRepetitionDetection on
+SiriNL/SiriMiniSSU on
+SiriNL/SiriMiniServiceSharing on
+SiriNL/SiriMiniShortcutsNLv4Followup on
+SiriNL/SiriMiniTrieOverrides on
+SiriNL/SiriMiniUAFAssets on
+SiriNL/SiriMiniUsoEntitySpan on
+
+[SiriNaturalLanguageParsing] Fixing misheard words | deduced | When you correct a sentence Siri misheard, it takes that into account.
+SiriNaturalLanguageParsing/SNLPUserAcceptedModificationAllLocales on
+SiriNaturalLanguageParsing/SNLPWireAudioAccessoryMemory on
+
+[SiriNotebook] Siri, notes and reminders | clear | "Add milk to the grocery list."
+SiriNotebook/ContextualNotes on
+SiriNotebook/Corrections on
+SiriNotebook/GroceryListTypeEnabled on
+SiriNotebook/InProcessHandlers on
+SiriNotebook/Manao on
+SiriNotebook/NLv4 on
+SiriNotebook/NLv4Future on
+SiriNotebook/SuggestionHints on
+
+[SiriNotifications] Announcing notifications | clear | Siri reads your notifications in AirPods or in the car.
+(empty)
+
+[SiriPayments] Payments with Siri | deduced | Sending money to someone by voice, mainly in the United States.
+SiriPayments/NLX on
+
+[SiriPersonalDomains] Personal requests | deduced | Anything involving your own data: messages, notes, calendar. Includes clearer error messages.
+SiriPersonalDomains/activity_notifications on
+SiriPersonalDomains/auto_bug_capture on
+SiriPersonalDomains/defined_error_dialogs on
+
+[SiriPhone] Calls with Siri | clear | Calling a contact or business, creating a FaceTime invitation.
+SiriPhone/CRRFullRecommendation on
+SiriPhone/CRRHandleRecommendation on
+SiriPhone/CompositionFlow on
+SiriPhone/CompositionFlowForAllLocales on
+SiriPhone/FaceTimeInvitation on
+SiriPhone/FaceTimeNoFanOut on
+SiriPhone/HSAnswerCallNotification on
+SiriPhone/SiriPhone_RF on
+SiriPhone/SrrRefactor on
+SiriPhone/UseEntitySpansForBusinessCall on
+SiriPhone/geo_search on
+
+[SiriPlaybackControls] "Pause", "next song" | clear | Voice playback controls on the Mac and Apple Watch.
+SiriPlaybackControls/controls_enabled_on_watch on
+SiriPlaybackControls/media_controls_on_sirix on
+SiriPlaybackControls/media_controls_on_sirix_v2 on
+SiriPlaybackControls/response_framework on
+
+[SiriPrivateLearning] Learning without sending your data | clear | Improves Siri from what happens on your device, without sending recordings.
+SiriPrivateLearning/MLRuntimePluginHosting on
+SiriPrivateLearning/PIMSInAppFollowup on
+SiriPrivateLearning/TMDCRuntime on
+SiriPrivateLearning/TMDCRuntimeCall on
+SiriPrivateLearning/TMDCRuntimeMessage on
+
+[SiriReferenceResolution] "Call him", "open that" | clear | Works out what "that" or "him" refers to, from the screen and the conversation.
+SiriReferenceResolution/if_onscreen_appentity on
+SiriReferenceResolution/if_ui_context on
+SiriReferenceResolution/self_gather_salient_entities on
+SiriReferenceResolution/self_resolve on
+
+[SiriSettings] Settings with Siri | clear | "Turn on Wi-Fi", "Lower the brightness", with an undo option.
+SiriSettings/settings_Hybrid_on_macOS on
+SiriSettings/settings_RF on
+SiriSettings/settings_adoption_siri_help on
+SiriSettings/settings_get_set_hotspot on
+SiriSettings/settings_on_sirix on
+SiriSettings/settings_standby_punchout on
+SiriSettings/settings_tell_me_generated on
+SiriSettings/settings_tell_me_generated_contextual on
+SiriSettings/settings_undo on
+
+[SiriSetup] Teaching it your voice | clear | The screen where you repeat "Siri" so it can recognize you.
+SiriSetup/enrollment_type_to_siri on
+
+[SiriSocialConversation] Jokes and greetings | clear | "Tell me a joke", "Good morning Siri". `BobcatJokes` is the joke collection.
+SiriSocialConversation/BobcatJokes on
+SiriSocialConversation/BobcatJokesLocaleExpansion on
+SiriSocialConversation/GreetingRefresh on
+SiriSocialConversation/Multiturn on
+SiriSocialConversation/NewMultiturn on
+SiriSocialConversation/ResponseFramework on
+SiriSocialConversation/SiriRemembers on
+SiriSocialConversation/SocialHints on
+
+[SiriTTS] Siri's voice | clear | Generates the voice. If the device gets too hot, the switch falls back to a lighter voice.
+SiriTTS/FallbackWithThermalLevel on
+
+[SiriTTSService] Read-aloud service | clear | Pronounces dates, numbers and emoji correctly.
+SiriTTSService/data_detection on
+SiriTTSService/emoji_foundation on
+
+[SiriTime] Time, alarms and timers with Siri | clear | Several timers at once, week number, a sleep timer on Apple TV.
+SiriTime/alarm_smart on
+SiriTime/clock_smart on
+SiriTime/cross_device on
+SiriTime/multiTimeriOS on
+SiriTime/sleep_timers_tvOS on
+SiriTime/suggestion_hints on
+SiriTime/timer_bobcat_locale_expansion on
+SiriTime/week_of_year on
+
+[SiriUI] Siri's look | clear | `sae` seems to be the new Apple Intelligence version of Siri, with its glowing edge.
+SiriUI/persistent_siri on
+SiriUI/sae on
+SiriUI/visual_intelligence_direct_routing on
+
+[SiriUserSegments] Siri user groups | deduced | Sorts people by how they use Siri, to adapt suggestions.
+SiriUserSegments/SegmentationTask on
+
+[SiriVOX] Siri without looking at a screen | deduced | The voice-only mode in AirPods, HomePod and the car.
+SiriVOX/tap_to_radar on
+
+[SiriVideo] "Put on the game" | clear | Starts a movie, a show or a live channel, including in third-party apps.
+SiriVideo/live_tune_in_cdtvc on
+SiriVideo/sports_tune_in_cdtvc on
+SiriVideo/third_party_app_intents on
+SiriVideo/video_watchos_cdtvc on
+SiriVideo/watchlist_on_client on
+
+[SiriWellness] Logging health by voice | clear | "I took my medication", "I weigh 70 kilos".
+SiriWellness/wellness_medications on
+SiriWellness/wellness_scribe on
+SiriWellness/wellness_smart on
+
+[Siri_international] Languages of the new Siri | clear | One switch per language or region, 13 in all, including French for France (`fr_FR`).
+Siri_international/de_DE on
+Siri_international/en_AU on
+Siri_international/en_CA on
+Siri_international/en_GB on
+Siri_international/en_IN on
+Siri_international/en_US on
+Siri_international/es_ES on
+Siri_international/es_MX on
+Siri_international/es_US on
+Siri_international/fr_FR on
+Siri_international/ja_JP on
+Siri_international/zh_CN on
+Siri_international/zh_HK on
+
+[SoftwareUpdate] macOS updates | clear | `BackgroundSecurityImprovements` installs small security fixes between two updates.
+SoftwareUpdate/BackgroundSecurityImprovements on
+
+[Sonic] Music playback engine | deduced | Gets songs and transitions ready. `AssetCache` keeps songs already downloaded; `Alchemy` is a playback mode I could not identify.
+Sonic/Alchemy on
+Sonic/AssetCache on
+Sonic/AudioSessionQueue on
+Sonic/LibraryXL on
+Sonic/XSQ on
+
+[SoundAnalysis] Sound recognition | clear | Identifies an alarm, a bark or a crying baby. The switch estimates the size of the room.
+SoundAnalysis/useRoomEstimationNN on
+
+[SpatialConnect] Giant Mac screen in Vision Pro | clear | Sends only the area you look at in high definition, to lighten the connection.
+SpatialConnect/MVDFoveation on
+
+[SpeechFramework] Voice transcription | clear | What apps use to turn a recording into text.
+(empty)
+
+[SpeechSynthesis] Classic Mac voices | clear | The Spoken Content voices, such as Alex, and how they are downloaded.
+SpeechSynthesis/ttsasset on
+
+[Spotlight] Spotlight | clear | Search by meaning as well as by words, quick actions, answers drawn from your email. 63 switches.
+Spotlight/AllowRefactoredDataMap on
+Spotlight/AppEntities on
+Spotlight/AppSearchV2 on
+Spotlight/DDQuickActions on
+Spotlight/DomainSpecificBPlists on
+Spotlight/EmbeddingDonation on
+Spotlight/EmbeddingImport on
+Spotlight/FileProviderNotifier on
+Spotlight/FullpageRanking on
+Spotlight/GamesDaemon on
+Spotlight/GeoPersonalization on
+Spotlight/HomeKitDaemon on
+Spotlight/IntentModeling on
+Spotlight/KGPeopleSuggestions on
+Spotlight/MailRelevantCommittedSearch on
+Spotlight/MailSemanticSearch on
+Spotlight/MergeSections2023 on
+Spotlight/NotifyForItemUpdatesMail on
+Spotlight/NotifyForItemUpdatesMessages on
+Spotlight/NotifyForItemUpdatesNotifications on
+Spotlight/OnDeviceQULocaleExpansion on
+Spotlight/OnDeviceQueryUnderstanding2024 on
+Spotlight/PerSpindleIndexDaemon on
+Spotlight/PersonalAnswersSiri on
+Spotlight/PersonalAnswersSpotlightUI on
+Spotlight/PersonalizedRanking on
+Spotlight/PersonalizedRanking2024 on
+Spotlight/PhotosIDExtraction on
+Spotlight/PommesInstantAnswers on
+Spotlight/PommesSenderContains_2023 on
+Spotlight/PommesSuggestions2023 on
+Spotlight/PqaL3Ranking on
+Spotlight/PqaLanguageFeature on
+Spotlight/PqaLocaleFeature on
+Spotlight/PreventUnindexOnEviction on
+Spotlight/PriorityIndex on
+Spotlight/RankingDataCollection on
+Spotlight/RemoveSingularFilterForPQA on
+Spotlight/RoleUserIndexDaemon on
+Spotlight/SafariPommesRanking on
+Spotlight/SearchToolAbsoluteThresholding on
+Spotlight/SearchToolEnableFilePreextractedEvents on
+Spotlight/SearchToolL2Ranking on
+Spotlight/SearchToolLLMQueryUnderstanding on
+Spotlight/SearchToolPQAPlus on
+Spotlight/SearchToolPreExtractionRanking on
+Spotlight/SearchToolSearchIndexer on
+Spotlight/ServerResultFeedbackLogging on
+Spotlight/SpotlightJournalHTML on
+Spotlight/SpotlightKnowledge on
+Spotlight/SpotlightKnowledgeEvents on
+Spotlight/SpotlightKnowledgeJournaling on
+Spotlight/SpotlightKnowledgeMegadomePeople on
+Spotlight/SpotlightKnowledgeOfflineLocationLookup on
+Spotlight/SpotlightKnowledgePreExtraction on
+Spotlight/SpotlightKnowledgeTextUnderstanding on
+Spotlight/SpotlightMatchingArrayIndexes on
+Spotlight/SpotlightPlus on
+Spotlight/SuggestionsQuality2024 on
+Spotlight/TextSemanticSearch on
+Spotlight/UniversalSuggestions on
+Spotlight/VectorIndex on
+Spotlight/WorldClock on
+
+[SpotlightKnowledge] Preparing the index | clear | Reads your files and messages in the background to extract important phrases.
+SpotlightKnowledge/HistoricalReportsOnRefactor on
+SpotlightKnowledge/InstantProcessing on
+SpotlightKnowledge/MetricsJobRefactor on
+SpotlightKnowledge/OrderedReindexing on
+SpotlightKnowledge/PriorityProcessingRefactor on
+SpotlightKnowledge/SmarterReindexScheduling on
+SpotlightKnowledge/SpotlightKnowledgePipeline on
+SpotlightKnowledge/SpotlightKnowledgePipelineEmbeddings on
+SpotlightKnowledge/SpotlightKnowledgePipelineKeyphrases on
+SpotlightKnowledge/SpotlightKnowledgePipelineLegacySSR on
+SpotlightKnowledge/SpotlightKnowledgePipelineRefactorStandalone on
+
+[SpotlightUI] Spotlight window | clear | The search interface. `SpotlightPlus` is probably Tahoe's big redesign.
+SpotlightUI/AppIntents on
+SpotlightUI/SnippetModernization on
+SpotlightUI/SpotlightPlus on
+
+[StatusKit] Shared status | clear | Shows your contacts that your notifications are silenced.
+StatusKit/LocalStatusKit on
+StatusKit/PresenceIdleExit on
+StatusKit/PresenceNonWakingPush on
+
+[Stickers] Stickers and Genmoji | clear | One panel for emoji and stickers, plus emoji created by AI.
+Stickers/CombinedStickerPicker_iOS on
+Stickers/CombinedStickerPicker_iPadOS on
+Stickers/CombinedStickerPicker_macOS on
+Stickers/CombinedStickerPicker_visionOS on
+Stickers/DragAndDrop_visionOS on
+Stickers/EmojiCreationV2 on
+Stickers/EmojiCreation_iOS on
+Stickers/EmojiCreation_iPadOS on
+Stickers/EmojiCreation_macOS on
+Stickers/EmojiCreation_visionOS on
+Stickers/FeedbackImageGenerationFailureReportAConcern on
+
+[StorageManagement] Storage page | clear | The colored bars that show what fills your disk.
+(empty)
+
+[StoreKit] In-app purchases | clear | Subscriptions and purchases made inside an app.
+StoreKit/Lisbon on
+StoreKit/NicknameRedesign on
+StoreKit/ProductPageQFA on
+StoreKit/StoreKitUISPILogging on
+StoreKit/UseTransactionCacheManager on
+
+[Summarization] Automatic summaries | clear | Shortens a text or conversation. The switches cover Hindi written in Latin letters.
+Summarization/hi_Latn on
+Summarization/hi_Latn_PriorityClassification on
+Summarization/hi_Latn_Summarization on
+
+[Swift] Swift language | clear | Shows the error details when a Swift program crashes. Useful for developers.
+Swift/backtraceOnCrash on
+
+[SwiftCRLite] Revoked certificates | deduced | Uses a small compact list to check whether a website's certificate has been cancelled.
+(empty)
+
+[SwiftMLS] MLS group encryption | deduced | The standard that protects RCS group chats, rewritten in Swift.
+SwiftMLS/ParticipantKey on
+SwiftMLS/UsePureSwiftImplementation on
+SwiftMLS/ValidateCredentials on
+SwiftMLS/ValidateKeyGeneration on
+
+[SwiftMedia] Glass video controls | deduced | Video playback buttons in the Liquid Glass style.
+SwiftMedia/glassControls on
+
+[SwiftTLS] HTTPS connections in Swift | clear | A new version of web connection encryption, more resistant to memory bugs.
+SwiftTLS/UseSPAKE2PlusRFCVersion on
+
+[SwiftUI] Modern interfaces | clear | The system that draws recent apps. `Solarium` is the internal name of Liquid Glass.
+SwiftUI/Solarium on
+SwiftUI/SolariumTV on
+SwiftUI/clientSideSceneClipping3DDuringResize on
+SwiftUI/gestureContainer on
+SwiftUI/gestureContainersMacOS on
+SwiftUI/gestureContainersVisionOS on
+SwiftUI/gestureContainersWatchOS on
+SwiftUI/gestureInterop on
+
+[Synapse] Links in Quick Notes | clear | Reminds you that a note mentions the web page or email you are viewing.
+Synapse/ReturnToSender on
+
+[SystemExtensions] System extensions | clear | Modules installed by an antivirus, a VPN or a virtual camera. `cmio` is about cameras.
+SystemExtensions/cmio on
+
+[SystemInformation] System Information | deduced | The app that describes your Mac's hardware. `Ocean_3_0` looks like an internal version of it.
+SystemInformation/Ocean_3_0 on
+
+[SystemMigration] Migration Assistant | clear | Copies your data from an old Mac or a Time Machine backup.
+SystemMigration/UseSQLiteRuleStore on
+
+[SystemPolicy] Gatekeeper | clear | Blocks unverified apps on first launch. The switches add script scanning and new rules for overriding a block.
+SystemPolicy/GatekeeperSkipSeenSoftware on
+SystemPolicy/InterpreterScans on
+SystemPolicy/InterpreterScansTelemetry on
+SystemPolicy/NewGatekeeperOverrides on
+SystemPolicy/UnsafeOriginLookup on
+
+[SystemPrefsApp] System Settings | clear | The order of pages in the sidebar. `Pantheon` is a codename, perhaps for the app's redesign.
+SystemPrefsApp/Pantheon on
+SystemPrefsApp/UpdatedPrimaryListOrdering on
+
+[SystemStatus] Privacy dots | clear | The green or orange dot when an app uses the camera or microphone.
+SystemStatus/EmbeddedDaemon on
+
+[TCC] Permission requests | clear | "The app would like to access your contacts." One switch lets an app add events without being able to read your calendar.
+TCC/accessoryDBOptimization on
+TCC/accessoryPermission on
+TCC/bluetoothUIExtension on
+TCC/calendarAddAuth on
+TCC/iconImprovements on
+TCC/reminderPrompt on
+TCC/sessionPidAuth on
+TCC/systemTCCMigration on
+TCC/writeOnlyAuthorization on
+
+[TTSTraining] Creating your Personal Voice | clear | Trains a voice that sounds like you, on the device, for people at risk of losing their speech.
+TTSTraining/use_uaf on
+
+[TV] TV app | clear | Subtitles when you mute or when the film is in another language, Dolby Atmos, content advisories.
+TV/UsePlaybackReporter on
+TV/atmos_passthrough on
+TV/content_advisory_updates on
+TV/interstitials on
+TV/opal on
+TV/subtitlesOnLanguageMismatch on
+TV/subtitlesOnMute on
+TV/subtitlesOnSkipBack on
+
+[TVApp] Apple TV and video pages | clear | The codenames are cars (`aventador`), telescopes (`hubble`) or a pyramid (`menkaure`). What each one does is still hidden.
+TVApp/Derelicte on
+TVApp/SimpleProfiles on
+TVApp/andromeda on
+TVApp/aventador on
+TVApp/chicken on
+TVApp/europa on
+TVApp/eyes_of_the_tv_world on
+TVApp/eyes_of_the_world on
+TVApp/hubble on
+TVApp/hubblescope on
+TVApp/leo on
+TVApp/malone on
+TVApp/menkaure on
+TVApp/menkaureMac on
+TVApp/plato on
+TVApp/redsnapper on
+TVApp/showcase_autoplaysound on
+TVApp/sparkle on
+TVApp/sports_app_live_activities on
+TVApp/swiftMedia_embedded_playback on
+TVApp/timbuktu on
+TVApp/wisent on
+TVApp/zoomer on
+
+[TVRemoteCore] Apple TV remote | clear | The remote built into the iPhone, with text entry.
+(empty)
+
+[TelephonyUtilities] Phone and FaceTime | clear | The biggest file, with 130 switches: call screening, recording, live translation, waiting on hold for you, SharePlay, the Phone app on Mac.
+TelephonyUtilities/AVLessSharePlay on
+TelephonyUtilities/AcceptedContactsLabels on
+TelephonyUtilities/AudioCallTranslation on
+TelephonyUtilities/AudioCallTranslationMac on
+TelephonyUtilities/AudioCallTranslationPad on
+TelephonyUtilities/BetterBlocking on
+TelephonyUtilities/CallExperiencePhoneApp on
+TelephonyUtilities/CallManagerEnabled on
+TelephonyUtilities/CallRecording on
+TelephonyUtilities/CallScreeningEnabled on
+TelephonyUtilities/CallScreeningEnabledM3 on
+TelephonyUtilities/CallScreeningRTTEnabled on
+TelephonyUtilities/CallTranscriptionGASRMigration on
+TelephonyUtilities/CommunicationDetails on
+TelephonyUtilities/CommunicationTrustAdoption on
+TelephonyUtilities/DefaultCallingAppsGracefulFallback on
+TelephonyUtilities/DeviceExpertMigration on
+TelephonyUtilities/DualSimParity on
+TelephonyUtilities/FTLCGeneralASRMigration on
+TelephonyUtilities/FastSyncFirewallDonation on
+TelephonyUtilities/FastSyncPresenceSeparation on
+TelephonyUtilities/FastSyncRecoveryMessageHandling on
+TelephonyUtilities/FullScreenVoicemailDetails on
+TelephonyUtilities/GreenTeaLaguna on
+TelephonyUtilities/HoldAssistQfaLocaleExpansion on
+TelephonyUtilities/IMAVSunset on
+TelephonyUtilities/ImageBadgeRenderer on
+TelephonyUtilities/JunkFiltering on
+TelephonyUtilities/LVMEverywhere on
+TelephonyUtilities/LVMGeneralASRMigration on
+TelephonyUtilities/Laguna on
+TelephonyUtilities/LagunaAudioCallsEnabled on
+TelephonyUtilities/LagunaContinuityCompanionModeInCallBlockCallerSupport on
+TelephonyUtilities/LagunaIncomingCalls on
+TelephonyUtilities/LagunaLiveCaptions on
+TelephonyUtilities/LagunaPullBackEnabled on
+TelephonyUtilities/LiveIDLookup on
+TelephonyUtilities/London on
+TelephonyUtilities/NamePhoto on
+TelephonyUtilities/NamePhotoC3 on
+TelephonyUtilities/NonInterruptingCalls on
+TelephonyUtilities/PhoneAppCoupledRelay on
+TelephonyUtilities/PhoneClassic on
+TelephonyUtilities/PosterSnapshotEnabledMac on
+TelephonyUtilities/ReceptionistEnabled on
+TelephonyUtilities/ReceptionistEnabledMac on
+TelephonyUtilities/ReceptionistEnabledPad on
+TelephonyUtilities/RemoteControl on
+TelephonyUtilities/ScreenSharingSupport on
+TelephonyUtilities/SendTranscriptToRemoteForCall on
+TelephonyUtilities/SendTranscriptToRemoteForFaceTimeAudio on
+TelephonyUtilities/SharePlayInCalls on
+TelephonyUtilities/ShowsLinkNames on
+TelephonyUtilities/SmartHoldingRelay on
+TelephonyUtilities/TapToRadarBannerEnabled on
+TelephonyUtilities/TranscriptTranslation on
+TelephonyUtilities/UPlusNDowngrade on
+TelephonyUtilities/UPlusOneFullBleedHandoffEnabled on
+TelephonyUtilities/UPlusOneScreenSharing on
+TelephonyUtilities/UninstalledAppStoreLockup on
+TelephonyUtilities/UplevelFTA_ProviderName on
+TelephonyUtilities/UsesMediaSafetyNetPillDataSource on
+TelephonyUtilities/VMCatchUpDonation on
+TelephonyUtilities/VideoCallTranslation on
+TelephonyUtilities/VideoCallTranslationMac on
+TelephonyUtilities/VideoCallTranslationPad on
+TelephonyUtilities/VideoMessaging on
+TelephonyUtilities/WaitOnHold on
+TelephonyUtilities/Wallpaper on
+TelephonyUtilities/aTVHandoff on
+TelephonyUtilities/backgroundCamera on
+TelephonyUtilities/callEndedUIBlockAndReport on
+TelephonyUtilities/callExperienceVoicemailDetails on
+TelephonyUtilities/callHistorySearch on
+TelephonyUtilities/callReminders on
+TelephonyUtilities/callerIDSyncMac on
+TelephonyUtilities/callsBusinessMetadataQuery on
+TelephonyUtilities/carPlayBanners on
+TelephonyUtilities/civicBlurPoster on
+TelephonyUtilities/collaborateTogetherEnabled on
+TelephonyUtilities/conversationHandoffEnabled on
+TelephonyUtilities/conversationOneToOneModeEnabled on
+TelephonyUtilities/defaultDialer on
+TelephonyUtilities/expanseEnabled on
+TelephonyUtilities/expanseParticipantIDHashed on
+TelephonyUtilities/expanseTopicStateEnabled on
+TelephonyUtilities/filterGFTaaSCalls on
+TelephonyUtilities/ftCallFilteringHideNotifications on
+TelephonyUtilities/ftlcPrimaryLanguageControlled on
+TelephonyUtilities/ftvSpatialAudioEnabled on
+TelephonyUtilities/gelatoEnabled on
+TelephonyUtilities/granularCallFilteringForFaceTime on
+TelephonyUtilities/greenTeaLinksEnabled on
+TelephonyUtilities/groupFacetimeAsAServiceEnabled on
+TelephonyUtilities/iPadCallRecording on
+TelephonyUtilities/incomingCallNotificationForwarding on
+TelephonyUtilities/increaseCallHistory on
+TelephonyUtilities/isSameWiFiNetworkPingCheck on
+TelephonyUtilities/livePhotoDonation on
+TelephonyUtilities/livePhotoXPCService on
+TelephonyUtilities/lvmExpansionLiveOnEnabled on
+TelephonyUtilities/macCallRecording on
+TelephonyUtilities/mochiEnabled on
+TelephonyUtilities/offrampEnabled on
+TelephonyUtilities/outgoingCallCallerID on
+TelephonyUtilities/phoneLargeFormatUI on
+TelephonyUtilities/phoneLargeFormatUIEnabled on
+TelephonyUtilities/qrPluginEncryptionEnabled on
+TelephonyUtilities/relayCallTranslation on
+TelephonyUtilities/remoteControlClientSideCursor on
+TelephonyUtilities/requestToScreenShare on
+TelephonyUtilities/sc on
+TelephonyUtilities/screenSharingCALayerHostMode on
+TelephonyUtilities/screenSharingDeskViewEnabled on
+TelephonyUtilities/screenSharingDeskViewSqueegeeEnabled on
+TelephonyUtilities/sharePlayAttachmentLedger on
+TelephonyUtilities/sharePlayCanEndWhenInitiatorLeaves on
+TelephonyUtilities/sharePlayDisabled on
+TelephonyUtilities/sharePlayDiscoverabilityEnabled on
+TelephonyUtilities/sharePlayInFaceTimeCanvas on
+TelephonyUtilities/sharePlayLite on
+TelephonyUtilities/shouldRingForIncomingCallEnabled on
+TelephonyUtilities/telephonyCallNotifications on
+TelephonyUtilities/thirdPartyTranslation on
+TelephonyUtilities/uNNotificationsMacOSEnabled on
+TelephonyUtilities/unreliableMessengerEnabled on
+TelephonyUtilities/visionCallRecording on
+TelephonyUtilities/voiceTranslation on
+TelephonyUtilities/voicemailInboxOnIPad on
+TelephonyUtilities/voicemailSearch on
+
+[Terminal] Terminal | clear | `DirectColor` displays 16 million colors, up from 256.
+Terminal/DirectColor on
+
+[TextComposer] Writing Tools, the engine | clear | Rewrites, corrects or changes the tone. Four switches send that work to the large model on Apple's servers.
+TextComposer/EmbeddingsE5 on
+TextComposer/IncludeUsernameMailPrompt on
+TextComposer/PostEditing on
+TextComposer/PostEditingEverywhere on
+TextComposer/PostEditingForHandwriting on
+TextComposer/PostEditingOnPause on
+TextComposer/PostEditingUseBlueDots on
+TextComposer/SmartActions on
+TextComposer/TextComposerDaemon on
+TextComposer/UseDenyListsForWritingTools on
+TextComposer/UseOpenEndedAdjustAdapterPromptTemplate on
+TextComposer/UseOpenEndedPostClassifier on
+TextComposer/UsePromptSanitization on
+TextComposer/UseResponseSanitization on
+TextComposer/UseServerModelForConciseTone on
+TextComposer/UseServerModelForFriendlyTone on
+TextComposer/UseServerModelForMagicRewrite on
+TextComposer/UseServerModelForProfessionalTone on
+
+[TextInputCore] Keyboard correction and suggestions | clear | Grey sentence completion, multilingual keyboard, swipe typing in Japanese, a policy for swear words.
+TextInputCore/EnableLinguisticDataAutoAsset on
+TextInputCore/InlineCompletions on
+TextInputCore/InlineCompletionsFullAcceptanceBySpace on
+TextInputCore/PromoteAutocorrectToInline on
+TextInputCore/PromoteInlineToAutocorrect on
+TextInputCore/UseDDSForABTesting on
+TextInputCore/adaptation_autocorrection_rejection_v2 on
+TextInputCore/add_alternatives_for_retrocorrection on
+TextInputCore/arabic_transliteration on
+TextInputCore/bilingual_suggestions on
+TextInputCore/hide_my_email on
+TextInputCore/india_alphabetic_layouts on
+TextInputCore/inline_completions_everywhere on
+TextInputCore/japanese_quickpath on
+TextInputCore/ml_tap_typing_enabled on
+TextInputCore/modern_candidate_filters on
+TextInputCore/multilingual_keyboard on
+TextInputCore/multiscript_keyboard on
+TextInputCore/multiscript_keyboard_enforce_monoscript_alt_input on
+TextInputCore/multiscript_keyboard_expansion1 on
+TextInputCore/non_hindi_india_emojis on
+TextInputCore/stickers_suggestions_all_languages on
+TextInputCore/stickers_suggestions_cjkth on
+TextInputCore/swear_word_policy_v1 on
+TextInputCore/swear_word_policy_v2 on
+TextInputCore/textinput_number_to_letter_correction on
+TextInputCore/thai_24_key on
+TextInputCore/thai_quickpath on
+TextInputCore/transformer_lm_for_keyboard_english_input on
+TextInputCore/transient_lexicon_ingestion_v2 on
+TextInputCore/use_morpheme_level_lexicon on
+TextInputCore/zhuyin_quickpath on
+
+[TextInputUI] Suggestions on screen | clear | A math result or a text effect offered as you type.
+TextInputUI/keyboard_candidate_multiplexer on
+TextInputUI/keyboard_dot_dot_dot_affordance on
+TextInputUI/keyboard_math_prediction_candidateUI on
+TextInputUI/keyboard_smart_action_candidateUI on
+TextInputUI/keyboard_text_effects_candidateUI on
+TextInputUI/math_solving_bincompat on
+TextInputUI/metronome_phase_one on
+
+[TextRecognition] Reading text in images | clear | The engine behind Live Text. The switch straightens slanted lines.
+TextRecognition/polygon_rectification on
+
+[TextUnderstanding] Extracting facts from text | clear | Spots orders, tickets and documents in your email and pictures.
+TextUnderstanding/ExpandedIDExtraction on
+TextUnderstanding/ExpandedPreextraction on
+TextUnderstanding/MultimodalIDExtraction on
+TextUnderstanding/RealtimeAPI on
+TextUnderstanding/SpotlightInstantReceiver on
+TextUnderstanding/WalletOrderDonation on
+
+[Thingamajig] Sonoma widgets and moving wallpapers | clear | The codename for desktop widgets, aerial video wallpapers and the new lock screen.
+Thingamajig/Aerials on
+Thingamajig/LockScreen on
+Thingamajig/Widgets on
+
+[TimberLorry] Apple support sessions | deduced | Turns on detailed logs during a troubleshooting session with support.
+TimberLorry/EnhancedLoggingDaemon on
+
+[TimeSync] Synchronized clocks | clear | Keeps several audio devices on the same clock, so speakers play without a lag.
+TimeSync/msg_audio_clock on
+TimeSync/msg_ext_sync on
+
+[Tips] Tips | clear | The app and the small bubbles that introduce a feature.
+(empty)
+
+[ToneLibrary] Ringtones | deduced | Ringtones and alert sounds. `Encore` seems to add variations.
+ToneLibrary/EncoreInfinitum on
+ToneLibrary/EncoreRemix on
+
+[Translate] Translate | clear | Translates on the device first (`onDeviceFirst`), with a newer AI model.
+Translate/EnableVisualIntelligenceUI on
+Translate/ai_adapter_inference on
+Translate/asset_services_general_asr on
+Translate/asset_services_uaf on
+Translate/btiSubSentenceSegmentation on
+Translate/lowConfidenceLID on
+Translate/onDeviceFirst on
+Translate/system on
+Translate/translationSemanticSegmentation on
+
+[Transliteration] Typing a language in another alphabet | clear | Type "namaste" and get नमस्ते. Mostly for Indian languages.
+Transliteration/gu_pa_ur_translit on
+Transliteration/str_lm_adoption on
+Transliteration/te_ta_kn_ml_translit on
+
+[Transparency] Contact key verification | clear | Checks that nobody has slipped into your iMessage chats, with a code to compare between you.
+Transparency/ATMilestoneDownload on
+Transparency/ATPatConsistency on
+Transparency/CKVBlockSignOutAppleID on
+Transparency/CKVOptionalEnforcementMetrics on
+Transparency/CKVOptionalMetrics on
+Transparency/KTAccountKeyUI on
+Transparency/KTBackgroundVerificationUI on
+Transparency/KTDeviceList on
+Transparency/KTIneligibleDevicesRemoteUI on
+Transparency/KTMessagesVerification on
+Transparency/KTOptIn on
+Transparency/KTOptInOnAccount on
+Transparency/KTPeerApiV2 on
+Transparency/KTResetButtonUI on
+Transparency/KTStateManagerUI on
+Transparency/KTStaticId on
+Transparency/KTStrictDecoding on
+Transparency/KTSystemFailureUI on
+Transparency/SASTTR on
+Transparency/SWTSplitViewCFU on
+Transparency/SWTStateMachine on
+
+[TrialXP] Remote experiments | clear | Apple can turn on a feature for some people to test it. This service receives those experiments.
+TrialXP/cloudkitRecordEncryptionSupport on
+TrialXP/flatbufferFactorStorageRead on
+TrialXP/flatbufferFactorStorageWrite on
+TrialXP/macOSLaunchDaemonExperimentation on
+
+[TypeToSiriAutoComplete] Type to Siri | clear | Completes your request as you type it.
+TypeToSiriAutoComplete/ftsQuery on
+TypeToSiriAutoComplete/ftsQueryMac on
+TypeToSiriAutoComplete/localizedSuggestions on
+TypeToSiriAutoComplete/searchIndex on
+TypeToSiriAutoComplete/searchIndexMac on
+
+[UIFoundation] Text in interfaces | clear | Adapts text direction and spacing to its language.
+UIFoundation/LanguageAwareString on
+
+[UIKit] iPhone and iPad app interface | clear | Menus, keyboard, cursor, continuous dictation, floating tab bar. `majel` and `jedha` recall Star Trek and Star Wars.
+UIKit/ChamoisSWKeyboard on
+UIKit/LanguageAwareStringAutoAdjustWritingDirectionUITextView on
+UIKit/LanguageAwareStringAutoAdjustWritingDirectionUsingKeyboardAsEffective on
+UIKit/Pegasus on
+UIKit/SecurePreviouslyUsedEmails on
+UIKit/async_text_input_ipad on
+UIKit/async_text_input_iphone on
+UIKit/ati_ui on
+UIKit/bidi_copy_paste on
+UIKit/bidi_undo on
+UIKit/chromeless_bars on
+UIKit/chrysaor on
+UIKit/combined_productivity_tap_gestures on
+UIKit/content_backswipe on
+UIKit/content_text_extraction on
+UIKit/coreanimation_prelayout on
+UIKit/coreanimation_prelayout_linkedon_check on
+UIKit/dci_multiselect on
+UIKit/dci_text_editing_menus on
+UIKit/dictation_accelerated_invocation on
+UIKit/dictation_adaptive_delete_ios on
+UIKit/dictation_continuous on
+UIKit/dictation_cursor_delete_button on
+UIKit/dictation_voice_commands_adjacent_edits on
+UIKit/dictation_voice_commands_gaze_disambiguation_visionos on
+UIKit/dictation_voice_commands_ui_redesign on
+UIKit/dictation_voice_commands_ui_redesign_ros on
+UIKit/drag_transfers on
+UIKit/emoji_enhancements on
+UIKit/enhanced_main_menu on
+UIKit/fluid_zoom_transitions on
+UIKit/gelato on
+UIKit/gestures_framework on
+UIKit/inline_dictation_glow_effect on
+UIKit/inline_dictation_glow_effect_xros on
+UIKit/inline_text_completion_education_ui_enabled on
+UIKit/inline_text_completion_spacebar_accepts on
+UIKit/ipad_type_select on
+UIKit/jedha on
+UIKit/keyboard_autocorrection_push_clear_request on
+UIKit/keyboard_ch_audio_only on
+UIKit/keyboard_dock_use_oval_hit_area on
+UIKit/keyboard_emoji_search on
+UIKit/keyboard_input_numberpad_popover on
+UIKit/keyboard_language_indicator on
+UIKit/keyboard_math_prediction on
+UIKit/keyboard_multilingual_education_ui on
+UIKit/keyboard_oop_using_end_input_session_completion on
+UIKit/keyboard_rti_webkit_spatial on
+UIKit/keyboard_smartreplies_api on
+UIKit/keyboard_smartreplies_mail on
+UIKit/keyboard_smartreplies_messages on
+UIKit/keyboard_smartreplies_wtflow on
+UIKit/keyboard_solarium_feedback on
+UIKit/keyboard_spi_caller_verification on
+UIKit/keyboard_suggestions_only_mode on
+UIKit/keyboard_texteffects_in_candidate_bar on
+UIKit/keyboard_visceral on
+UIKit/layer_naming on
+UIKit/majel on
+UIKit/oop_inline_keyboard_candidates on
+UIKit/productivity_system_gestures on
+UIKit/redesigned_candidate_ui on
+UIKit/redesigned_text_cursor on
+UIKit/redesigned_text_cursor_xros on
+UIKit/scene_backed_text_formatting on
+UIKit/scene_menu_hoist_title_menu on
+UIKit/secure_pasteboard on
+UIKit/solarium_split_keyboard on
+UIKit/staged_dictation_v2 on
+UIKit/suppress_inauthentic_touches on
+UIKit/text_formatting_for_text_view on
+UIKit/textfield_textlayoutmanager on
+UIKit/textview_textlayoutmanager on
+UIKit/textview_textlayoutmanager_include_older_apps on
+UIKit/tv_arrow_button_index_scroll on
+UIKit/tv_context_menu on
+UIKit/tv_focus_active_scene_hid_updates on
+UIKit/tv_grid_keyboard_candidates on
+UIKit/tv_multilingual_keyboards on
+UIKit/tv_rotary on
+UIKit/tv_rotary_scroll on
+UIKit/ucb_redesign on
+UIKit/ui_consistency on
+UIKit/uikit_prelayout on
+UIKit/uip_document_landing_page on
+UIKit/uip_floating_tab_bar on
+UIKit/uip_floating_tab_bar_only on
+UIKit/uip_fluid_transitions on
+UIKit/v1_por_grounding_shadow_behavior on
+UIKit/viewservice_scene_shim_allowed_for_3p_extensions_on_unreleased_hw on
+UIKit/viewservice_scene_shim_undefined8 on
+UIKit/vision_os_keyboard_should_display_writing_tools_candidates_options on
+UIKit/visual_bidi_selections on
+
+[USBMassStorageReporter] USB drive reports | deduced | Reports problems with a USB drive, with a limit on how many are sent.
+USBMassStorageReporter/LaunchTapToRadar on
+USBMassStorageReporter/RateLimitInDaemon on
+
+[UnifiedAssetFramework] Downloading Siri's models | clear | Brings Siri's voices and models through a single channel and drops the old one.
+UnifiedAssetFramework/asset_root_support on
+UnifiedAssetFramework/assetvalidation_enable on
+UnifiedAssetFramework/disable_trial_com_apple_siri_asr_hammer on
+UnifiedAssetFramework/disable_trial_com_apple_siri_dialog on
+UnifiedAssetFramework/disable_trial_com_apple_siri_findmy on
+UnifiedAssetFramework/disable_trial_com_apple_siri_tts on
+UnifiedAssetFramework/disable_trial_com_apple_siri_understanding on
+UnifiedAssetFramework/disable_trial_com_apple_siri_understanding_nl_overrides on
+UnifiedAssetFramework/mobileasset_com_apple_siri_asr_hammer on
+UnifiedAssetFramework/mobileasset_com_apple_siri_dialog on
+UnifiedAssetFramework/mobileasset_com_apple_siri_findmy on
+UnifiedAssetFramework/mobileasset_com_apple_siri_tts on
+UnifiedAssetFramework/mobileasset_com_apple_siri_understanding on
+UnifiedAssetFramework/mobileasset_com_apple_siri_understanding_nl_overrides on
+
+[UnilogProcessing] Mail search statistics | deduced | Analyzes Mail's search logs to measure how good the results are.
+UnilogProcessing/MacMailSearchLogProcessorEnabled on
+
+[UserNotificationCenter] Alerts in the middle of the screen | clear | System windows waiting for you to click OK.
+UserNotificationCenter/UnmanagedSpaceOcclusion on
+
+[UserNotifications] Notifications | clear | Shows app alerts, including iPhone ones mirrored on the Mac (`Oneness`).
+UserNotifications/GreymatterCU on
+UserNotifications/Oneness on
+UserNotifications/UserNotificationsCore on
+UserNotifications/UserNotificationsCoreDesktop on
+
+[VSA] TV subscriptions | clear | Signs in to your TV provider once for every video app.
+VSA/FederatedV2 on
+VSA/MetricsRefactor on
+
+[VideoIntelligence] Understanding videos | deduced | Analyzes what is in a video with a downloaded model.
+VideoIntelligence/MobileAsset on
+
+[VideoProcessing] Video call sharpness | clear | Keeps your face sharp when the connection drops and improves the picture with AI.
+VideoProcessing/face_driven_qpm on
+VideoProcessing/ml_enhancement_1to1_ft on
+VideoProcessing/ml_enhancement_gft_gt96 on
+VideoProcessing/virtualizable_interface on
+
+[ViewBridge] One app's window inside another | clear | Safely shows a piece of interface from another process, such as the file picker.
+ViewBridge/ModernKeyboardEvents on
+
+[VirtualizationCore] Virtual machines | clear | The engine UTM and others can use to run macOS or Linux in a window. The switch concerns networking.
+VirtualizationCore/vmnetEnableVirtIOHeader on
+
+[VisualIntelligence] Live Text and Visual Look Up | clear | Copying text from a photo, lifting a subject, recognizing a plant, analyzing a Mac screenshot.
+VisualIntelligence/Cling on
+VisualIntelligence/ContextAwareDataDetectors on
+VisualIntelligence/LiveObjects on
+VisualIntelligence/LiveText on
+VisualIntelligence/MacScreenCapture on
+VisualIntelligence/OpticalFlowTracking on
+VisualIntelligence/PeopleIntelligence on
+VisualIntelligence/RemoveBackground on
+VisualIntelligence/SceneAwareLookup on
+VisualIntelligence/VisualLookUpDawnDomains on
+VisualIntelligence/VisualLookUpDawnInvocation on
+
+[VisualIntelligenceVisualSearch] Search by image | clear | Finding on the web an object seen in a picture.
+(empty)
+
+[VoiceControl] Voice Control | clear | Doing everything by voice. `swift_coding_mode` is for coding by dictation.
+VoiceControl/input_audio_coexistence_support on
+VoiceControl/swift_coding_mode on
+VoiceControl/use_streaming_dictation on
+VoiceControl/vocabulary_sync on
+
+[VoiceControlLocales] Voice Control languages | clear | Adds Arabic, Korean, Italian, Russian, Turkish and Chinese, among others.
+VoiceControlLocales/ar_SA on
+VoiceControlLocales/en_SG on
+VoiceControlLocales/it_IT on
+VoiceControlLocales/ko_KR on
+VoiceControlLocales/ru_RU on
+VoiceControlLocales/tr_TR on
+VoiceControlLocales/yue_CN on
+VoiceControlLocales/zh_TW on
+
+[VoiceMemos] Voice Memos | clear | Transcription, a second track over the first, spatial recording.
+VoiceMemos/OverdubRecording on
+VoiceMemos/SaveAsNew on
+VoiceMemos/SpatialAudioCapture on
+VoiceMemos/Transcription on
+
+[VoiceProcessor] Echo removal | clear | Removes echo and noise during a call.
+VoiceProcessor/VoiceProcessorFramework on
+
+[Wallet] Wallet and Apple Pay | clear | Boarding passes, online purchases, Apple Cash, access keys, budgeting tips. Many features are limited to the United States.
+Wallet/AccessPassVisibility on
+Wallet/AddPassesiPad on
+Wallet/AppleCardCollectionsReceipts on
+Wallet/AppleCardTransactionRecategorisation on
+Wallet/AppleCardYearlyIncome on
+Wallet/AppleCashCIPReload on
+Wallet/ApplePayUserEducationDemo on
+Wallet/BankConnectPayBill on
+Wallet/BankConnectPostProvisioningCTA on
+Wallet/BankConnectPushNotifications on
+Wallet/BankConnectSpendingSummariesAndHighlights on
+Wallet/BoardingPassEnhancements on
+Wallet/Boskoop on
+Wallet/CardlessMacAutoHandOff on
+Wallet/Cascade on
+Wallet/CashAddressValidationV2 on
+Wallet/CashFDICSignage on
+Wallet/CashGroups on
+Wallet/CashVPAN on
+Wallet/CashVPANInSafari on
+Wallet/ConnectedCardLowBalance on
+Wallet/DeletePassesOnSignout on
+Wallet/DiscoveryCardRedesign on
+Wallet/DocumentDelivery on
+Wallet/EvergreenEducation on
+Wallet/ExpiredPassesRefresh on
+Wallet/FinHealthBillPaymentSuggestions on
+Wallet/FinHealthInsights on
+Wallet/FinHealthPeerPaymentSuggestions on
+Wallet/FinHealthTagsSection on
+Wallet/FinanceKitFinHealthGrouping on
+Wallet/FinanceKitTransactionDetails on
+Wallet/InWalletSearch on
+Wallet/IssuerMessagingFlags on
+Wallet/MPANsUnifiedView on
+Wallet/MacWarsaw on
+Wallet/NavigationMoreButton on
+Wallet/NotificationSettings on
+Wallet/Oslo2024UIUpdates on
+Wallet/OsloDefaultsManagement on
+Wallet/PassesInCloudKit on
+Wallet/PaymentSheetExpressProvisioning on
+Wallet/PaymentSheetHME on
+Wallet/Phoenix on
+Wallet/ProvisioningExtensionCheckInCMPWAC on
+Wallet/RemoteNetworkPayment on
+Wallet/SavingsFDICSignage on
+Wallet/SearchFinHealth on
+Wallet/Shasta on
+Wallet/ShastaProvisioning on
+Wallet/SiriPQADonations on
+Wallet/SpotlightDocumentUnderstandingDonation on
+Wallet/TopUpDeviceAssessments on
+Wallet/WalletDynamicButtons on
+Wallet/WalletFPANUpdates on
+Wallet/WalletFinanceKitTransactionsV2 on
+Wallet/fbd_v2 on
+
+[Wallpaper] Wallpapers | clear | Gradients and live previews in the wallpaper picker.
+Wallpaper/Gradients on
+Wallpaper/LivePreviews on
+
+[WatchKit] Apple Watch apps | clear | Lets a watch app come in one piece, without a separate extension.
+WatchKit/extensionless_watchkit_apps on
+
+[Weather] Weather | clear | Weather in the menu bar, and links specific to Germany and Italy.
+Weather/link_de on
+Weather/link_it on
+Weather/menuBarEnabled on
+
+[WeatherWidget] Weather widget | clear | The forecast on your desktop or in Notification Center.
+(empty)
+
+[WiFiAnalytics] Wi-Fi statistics | clear | Records Wi-Fi drops and speed to spot problems.
+WiFiAnalytics/WAStore on
+
+[WiFiManager] Wi-Fi management | clear | Deals with slow connections (`SlowWiFi`) and spots DNS failures.
+WiFiManager/AirPlayReceiver on
+WiFiManager/DNSSymptoms on
+WiFiManager/DSA on
+WiFiManager/LowPowerScanCore on
+WiFiManager/PHDataUsage on
+WiFiManager/QuickDPS on
+WiFiManager/SlowWiFi on
+WiFiManager/kvr on
+WiFiManager/linkLossSuppression on
+
+[WiFiPolicy] Wi-Fi repair | clear | Measures link quality and tries to recover it when the internet stops responding.
+WiFiPolicy/LinkTestRecovery on
+WiFiPolicy/SoftError on
+WiFiPolicy/WFMeasure on
+
+[WiFiSettingsKit] Wi-Fi network list | clear | The network picker that other settings screens can reuse.
+WiFiSettingsKit/WiFiPicker on
+
+[WiFiVelocity] Wireless Diagnostics | clear | The engine of the hidden tool that opens with Option-click on the Wi-Fi icon.
+WiFiVelocity/PeerTypes on
+WiFiVelocity/RapportServer on
+
+[Widgets] Widgets | clear | Widgets with buttons, iPhone widgets shown on the Mac, separate layers for the glass effect.
+Widgets/AnimatedTransition on
+Widgets/BackgroundAbsentCheck on
+Widgets/ContextualWidgets on
+Widgets/ControlsBuildAndRunHack on
+Widgets/CorrectDominoContentMargins on
+Widgets/FirstPartyContentMargins on
+Widgets/ForceLayerSeparation on
+Widgets/IntelligentWidgets on
+Widgets/InteractiveSystemSmall on
+Widgets/InteractiveWatchOS on
+Widgets/InteractiveWidgets on
+Widgets/RelevanceDuringTimelineReload on
+Widgets/RemoteControls on
+Widgets/ReverseRemoteWidgetSource on
+Widgets/WidgetExtensionRunQOSUtility on
+
+[WindowManager] Stage Manager and window tiling | clear | Stacks windows on the side or snaps them to the edges of the screen.
+(empty)
+
+[WindowServer] Window display | clear | Puts all the windows together into the picture you see. One switch affects HDR brightness on external displays.
+WindowServer/BackCountry on
+WindowServer/CAWindowContent on
+WindowServer/EmitCompactHitchSignposts on
+WindowServer/LevelUpHDRExternalDisplayBrightnessControl on
+WindowServer/PDL on
+WindowServer/WindowMirroring on
+
+[WirelessProximity] Bluetooth detection of nearby devices | clear | The quiet listening that makes the AirPods window appear or finds an AirTag.
+WirelessProximity/BTFindingAPI on
+WirelessProximity/ClientAllowlistEnforcement on
+WirelessProximity/HKScanEnhancements on
+WirelessProximity/HKScanWHB on
+WirelessProximity/ObjectDiscoveryScanOnWatch on
+WirelessProximity/WiproxDaemonDirect on
+
+[Wombat] iPhone as a webcam | clear | The codename for Continuity Camera. `ContinuityCaptureDeskcam` films your desk from above.
+Wombat/ContinuityCapture on
+Wombat/ContinuityCaptureDeskcam on
+Wombat/ContinuityCaptureMic on
+Wombat/ContinuityCaptureOnBoardingUI on
+
+[WombatWisdom] Manual framing for the iPhone webcam | clear | Follows on from Wombat: zooming and moving the frame by hand.
+WombatWisdom/CenterStageEnhancement_ManualAdjustments on
+
+[WorkoutKit] Custom workouts | clear | Intervals, pool swimming, indoor running pace alerts.
+WorkoutKit/IntervalPaceAlertIndoorRunning on
+WorkoutKit/PoolSwimmingCustomWorkouts on
+
+[WritingTools] Writing Tools, the panel | clear | The window that rewrites or summarizes text. `Montara` adds writing with ChatGPT.
+WritingTools/AlternateQuestionnaire_macOS on
+WritingTools/CustomQuestionnaireEntry on
+WritingTools/Formatting_v2 on
+WritingTools/HandlesKeyboardTracking_iOS on
+WritingTools/Montara on
+WritingTools/Montara_FullScreen_SceneHosting on
+WritingTools/Montara_NonInlineClients on
+WritingTools/Montara_Streaming on
+WritingTools/OpenEndedAdjustmentV2_FollowUp on
+WritingTools/Panel_iOS on
+WritingTools/Panel_iPadOS on
+WritingTools/Panel_macOS on
+
+[XCTestInternal] Apple's automated tests | deduced | Internal tools that rerun a failed test, with help from AI (`AgenticRetry`).
+XCTestInternal/AgenticRetry on
+XCTestInternal/ResilientQueries on
+
+[XProtect] macOS antivirus | clear | `CopyPasteBlocking` targets a common trap: a dangerous command you are told to paste into Terminal.
+XProtect/BridgeEngine on
+XProtect/CopyPasteBlocking on
+XProtect/UseDevContainer on
+XProtect/UseTestBundleID on
+XProtect/XProtectCloudKitUpdates on
+XProtect/XProtectEngine on
+
+[Zelkova] Check In | clear | The codename for the Messages feature that tells someone you got home, or that you stopped responding.
+Zelkova/Zelkova on
+Zelkova/Zelkova_BlastDoor on
+Zelkova/Zelkova_Group on
+Zelkova/Zelkova_Handoff on
+Zelkova/Zelkova_Kahana on
+Zelkova/Zelkova_Korea on
+Zelkova/Zelkova_RemoteControl on
+Zelkova/Zelkova_ScheduledSend on
+Zelkova/Zelkova_Suggestions on
+Zelkova/Zelkova_Watch on
+Zelkova/Zelkova_Workout on
+
+[bnns] AI math on the CPU | clear | Speeds up small neural networks. The switch targets the SME instructions of recent Apple chips.
+bnns/sme on
+
+[centaurid] Centauri, an Apple chip | deduced | Starts and updates the firmware of a chip codenamed Centauri. Intel Macs do not have it.
+centaurid/BootRetryPersistence on
+centaurid/CrashAnalytics on
+centaurid/FirmwareBootPerfStats on
+centaurid/OTAPowerTables on
+
+[cloudsettings] Settings synced by iCloud | deduced | Carrying some preferences from one device to another.
+(empty)
+
+[com.apple.mecabra] Japanese and Chinese input, old name | deduced | A duplicate of `Mecabra`, left empty.
+(empty)
+
+[com.apple.siri.metrics.SiriTurnRestatement] Repeated Siri requests | deduced | Counts how often you have to rephrase a request. The file is filled in wrongly: it holds a name and an identifier where switches should be.
+com.apple.siri.metrics.SiriTurnRestatement/bundleIdentifier off
+com.apple.siri.metrics.SiriTurnRestatement/name off
+
+[containermanagerd] Private app folders | clear | Creates the folder reserved for each app and removes it when you delete the app.
+containermanagerd/enable_init_container_providing on
+containermanagerd/multipersona_reconciliation_on_delete on
+
+[cronBTMToggle] Visible cron jobs | clear | Makes the old `cron` scheduler appear in Login Items, where you can turn it off.
+cronBTMToggle/cronBTMCheck on
+
+[duetexpertd] App suggestions | clear | Predicts the app or control you will need next, and sorts notifications.
+duetexpertd/controlCenterSuggestions on
+duetexpertd/notificationCategorization on
+duetexpertd/recentAppsHeuristic on
+duetexpertd/sports on
+duetexpertd/spotlightPlus on
+duetexpertd/zkw_hide_contexts on
+duetexpertd/zkw_routines on
+
+[gseui] Game overlay | deduced | The panel shown over a game, with Game Center and Apple Arcade. `de7bbd8e` is a deliberately unreadable name.
+gseui/arcade_dashboard on
+gseui/de7bbd8e on
+gseui/sign_in_gc_glass_background on
+gseui/sign_in_gc_with_highlights on
+
+[iCloud] iCloud+ offer | deduced | `matterhorn` is the screen that offers more storage. The Home app uses it, probably for camera recording.
+iCloud/matterhorn on
+
+[iCloudDrive] iCloud Drive | clear | Documents edited by several people and stronger privacy for files.
+iCloudDrive/clientSideCollaboration on
+iCloudDrive/enhancedDrivePrivacySupported on
+iCloudDrive/modernExtensionUI on
+
+[iCloudMailSettings] iCloud Mail settings | unclear | `MailAppBocceball` is a codename. The Mail app reads it, for reasons I could not determine.
+iCloudMailSettings/MailAppBocceball on
+
+[iCloudSettings] iCloud settings page | deduced | Using iCloud Drive over cellular data. `stelvio` is a codename.
+iCloudSettings/drivecellular on
+iCloudSettings/stelvio on
+
+[iCloudWeb] iCloud.com | deduced | Searching Photos and Drive from a browser, with help from your Mac.
+iCloudWeb/DriveSearch on
+iCloudWeb/PhotosSearch on
+iCloudWeb/iCloudWebSearch on
+
+[launchd] The Mac's first program | clear | Starts right after the kernel and launches every other service.
+(empty)
+
+[libcoreservices] System folder locations | clear | Tells programs where the system and user folders are.
+(empty)
+
+[libdarwintest] Kernel tests | clear | An internal tool to check the lowest layers of macOS.
+(empty)
+
+[libmalloc] Program memory | clear | Hands out memory. `ZeroOnFree` wipes what is no longer used, so an attacker finds nothing there.
+libmalloc/ProbGuard on
+libmalloc/SecureAllocator_GuardObjects on
+libmalloc/SecureAllocator_ThreadCaching on
+libmalloc/ZeroOnFree on
+
+[loginwindow] Logging in and out | clear | Warns you if processes are still running when you log out.
+loginwindow/prompt_for_remaining_background_processes on
+
+[mDNSResponder] Bonjour and domain names | clear | Finds printers and speakers on the network and looks up website addresses. `dnssec` checks that the answer was not forged.
+mDNSResponder/bonjour_privacy on
+mDNSResponder/dnssec on
+mDNSResponder/presence on
+mDNSResponder/revoke_media_sessions on
+mDNSResponder/srp_nat64 on
+mDNSResponder/srp_on_demand on
+mDNSResponder/srp_replication on
+mDNSResponder/thread_network_resiliency on
+mDNSResponder/unicast_assist_cache on
+
+[objc4] Objective-C language | clear | The base of most older Mac apps. One switch signs classes to stop them from being hijacked.
+objc4/classRxSigning on
+objc4/preoptimizedCaches on
+
+[opendirectoryd] Account service | clear | Checks passwords and user groups on the Mac.
+(empty)
+
+[parsecFBF] Cleaned-up search statistics | deduced | Removes personal details from Spotlight and Safari statistics before they are sent.
+parsecFBF/SearchFeedbackRedaction on
+
+[parsecd] Suggestions from the web | clear | Asks Apple's servers for the answers shown in Siri, Spotlight and Safari.
+parsecd/LookupSearchEngagementGRPC on
+parsecd/LookupSearchGRPC on
+parsecd/PATToken on
+parsecd/ResponseFramework on
+parsecd/SafariSearchEngagementGRPC on
+parsecd/SafariSearchGRPC on
+parsecd/aggregate_store on
+parsecd/aggregate_upload on
+parsecd/session_db on
+
+[powerd] Sleep and battery | clear | Decides when the Mac sleeps and what it does while asleep.
+powerd/CoreSmartPowerNap on
+powerd/dossier on
+
+[powerexperienced] Power modes | clear | Faster charging, reduced performance, and `HotInBackpackMode` for a laptop heating up in a bag.
+powerexperienced/AcceleratedChargingMode on
+powerexperienced/HotInBackpackMode on
+powerexperienced/InUseChargingMode on
+powerexperienced/LongChargingMode on
+powerexperienced/ReducedHiPTarget on
+powerexperienced/ReducedIdleTimer on
+powerexperienced/RestrictedPerfMode on
+
+[smd] Services added by apps | clear | Installs and manages the background programs an app wants to keep running.
+(empty)
+
+[socketfilterfw] macOS firewall | clear | Allows or blocks incoming connections for each app. The switch moves it to the modern network filter system.
+socketfilterfw/NEFilterDataProvider on
+
+[symptomsd] Connection diagnostics | clear | Notices when a Wi-Fi network has lost internet access, so the device can switch.
+symptomsd/bbh_phs_fallback on
+symptomsd/geoip_tracking on
+symptomsd/network_diagnostics on
+
+[usbaudiod] USB sound cards | clear | Runs USB headsets and audio interfaces, with a driver moved out of the kernel.
+usbaudiod/useAUASD on
+
+[uxautomationd] Interface automation | unclear | Going by its name, an internal test robot that clicks in place of a person.
+(empty)
+
+[watchdogd] Watchdog | clear | Checks that the Mac still responds, and forces a restart if it is frozen.
+watchdogd/EnableUnblockReactiveAction on
+
+[wirelessradiomanager] Keeping antennas apart | clear | Stops Wi-Fi, Bluetooth, cellular, GPS and UWB from interfering with one another.
+wirelessradiomanager/ARIFeatureAntTuner on
+wirelessradiomanager/ARIFeatureBTClockAlignment on
+wirelessradiomanager/ARIFeatureCamera on
+wirelessradiomanager/ARIFeatureConditionalMitigation on
+wirelessradiomanager/ARIFeatureGnssIMD on
+wirelessradiomanager/ARIFeatureHPCellular on
+wirelessradiomanager/ARIFeatureNFC on
+wirelessradiomanager/ARIFeatureRxActivityProtect on
+wirelessradiomanager/ARIFeatureSFBM on
+wirelessradiomanager/ARIFeatureStateInd on
+wirelessradiomanager/ARIFeatureTimeSharing on
+wirelessradiomanager/ARIFeatureUSBC on
+wirelessradiomanager/ARIFeatureUwb on
+wirelessradiomanager/DedAntMacHybrid on
+wirelessradiomanager/GpsL1DesireLevelSupport on
+wirelessradiomanager/HFBTEnhancement on
+wirelessradiomanager/HybridNewHW on
+wirelessradiomanager/SharedAntMacHybrid on
+wirelessradiomanager/WRMFeatureHandoverOptimization on
+wirelessradiomanager/WRMFeatureRLHandoverPolicy on
+wirelessradiomanager/sAntHybridiOS on
