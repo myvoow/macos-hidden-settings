@@ -11,9 +11,9 @@ Everything an AI assistant needs to help someone with the hidden settings of mac
 
 | File | Content |
 |---|---|
-| `list.txt` | The explained settings, one per line, in English. About 1110 KB, so search it with `grep` before reading it whole. |
-| `keys.txt` | 6,855 other settings, only with their program, type and default. About 510 KB: always use `grep`. |
-| `names.txt` | 3,151 other names: environment variables, kernel values, JavaScript options and start options. |
+| `list.txt` | The explained settings, one per line, in English. About 1260 KB, so search it with `grep` before reading it whole. |
+| `keys.txt` | 6,386 other settings, only with their program, type and default. About 470 KB: always use `grep`. |
+| `names.txt` | 2,025 other names: environment variables, kernel values, JavaScript options and start options. |
 | `data.json` | The same settings with all translations, categories and the programs that read them. |
 | `tools/flags.py` | Prints the feature flags of the current Mac and their state. |
 | `tools/music.py` | Finds the hidden settings in any Intel copy of Music, without fixed addresses. |
@@ -60,11 +60,11 @@ Everything except Music and the feature flags (the numbers count the lines of `l
 
 | Word | Meaning |
 |---|---|
-| `tested` | Tried in a small test program on macOS 26.7.5, effect seen (79). |
-| `known` | Used and documented publicly for years, and this version still reads it. Not tried again here (462). |
-| `apple` | Apple's own title, help text, manual page or kernel description, inside macOS, says what it is. Not tried here (885). |
-| `read` | The default was read in the code. The effect is guessed from the name (1,204). |
-| `name` | Only the name was found. The effect is guessed from it (5,935). |
+| `tested` | Tried in a small test program or with a Terminal command on macOS 26.7.5, effect seen (111). |
+| `known` | Used and documented publicly for years, and this version still reads it. Not tried again here (568). |
+| `apple` | Apple's own title, help text, manual page or kernel description, inside macOS, says what it is. Not tried here (1,074). |
+| `read` | The default was read in the code. The effect is guessed from the name (1,205). |
+| `name` | Only the name was found. The effect is guessed from it (7,220). |
 
 Music settings:
 
@@ -142,7 +142,7 @@ There is no opposite setting. `com.apple.SwiftUI.DisableSolarium`, often given o
 
 ### What was tested and how
 
-The 21 `tested` settings of apps were passed as launch arguments to small test programs that draw controls, menus and alerts, on the Mac above. The 27 `tested` variables were set for small programs from the terminal, and the 31 `tested` JavaScript options were compared on and off with `jsc`. They were not saved for the whole system, and no Apple app was changed. Settings of the Dock, Finder, Stage Manager and the apps come from their code only.
+The 21 `tested` settings of apps were passed as launch arguments to small test programs that draw controls, menus and alerts, on the Mac above. The 53 `tested` variables were set for small programs from the terminal, and the 37 `tested` JavaScript options were compared on and off with `jsc`. They were not saved for the whole system, and no Apple app was changed. Settings of the Dock, Finder, Stage Manager and the apps come from their code only.
 
 - The Dock still reads the Launchpad settings (`springboard-*`), but Tahoe has no Launchpad.
 - The defaults of Stage Manager and tiling are exact: Apple's own functions were called with empty preferences.

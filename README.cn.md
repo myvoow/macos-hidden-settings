@@ -5,11 +5,11 @@
 macOS 26、系统自带 App 和 Apple Music 的隐藏设置：一份纯文本清单，外加一个写给 AI 看的完整说明。
 
 - [list.txt](https://raw.githubusercontent.com/myvoow/macos-hidden-settings/main/list.txt)：清单，每行一项设置（英文）
-- [keys.txt](https://raw.githubusercontent.com/myvoow/macos-hidden-settings/main/keys.txt) 和 [names.txt](https://raw.githubusercontent.com/myvoow/macos-hidden-settings/main/names.txt)：在代码中找到的另外 10006 个名称，没有说明
+- [keys.txt](https://raw.githubusercontent.com/myvoow/macos-hidden-settings/main/keys.txt) 和 [names.txt](https://raw.githubusercontent.com/myvoow/macos-hidden-settings/main/names.txt)：在代码中找到的另外 8411 个名称，没有说明
 - [AGENTS.md](AGENTS.md)：给 AI 的使用说明，也记录了这些设置已经解锁的功能
 - [data.json](data.json)：同样的设置，macOS 部分附有中文说明
 
-清单里有 8682 项带说明的设置：7023 项属于 macOS 和自带 App（访达、程序坞、台前调度、Safari、照片、FaceTime、邮件等），117 项属于“音乐”，352 个终端变量、292 个内核参数、404 个 JavaScript 选项，以及 494 个命令和系统文件选项（电源、网络共享、启动）。清单还列出了 3323 个 macOS 开关的状态，并根据名称说明了其中 1205 个的作用。
+清单里有 10295 项带说明的设置：7509 项属于 macOS 和自带 App（访达、程序坞、台前调度、Safari、照片、FaceTime、邮件等），117 项属于“音乐”，698 个终端变量、647 个内核参数、466 个 JavaScript 选项，以及 858 个命令和系统文件选项（电源、网络共享、启动、驱动程序）。清单还列出了 3323 个 macOS 开关的状态，并根据名称说明了其中 1205 个的作用。
 
 比如，有六项设置可以恢复 Tahoe 之前的开关、弹出菜单和滑块样式，还有一项可以去掉菜单里的图标。命令都在 [AGENTS.md](AGENTS.md#bring-back-the-controls-from-before-tahoe) 里。
 
@@ -36,7 +36,7 @@ defaults delete com.apple.Music allow-half-stars            # 撤销
 
 ## 注意
 
-其中 79 项用小测试程序实测过，“音乐”的设置只实测过一项。其余各项，清单里都注明了是 macOS 内有苹果自己的说明、早已为人所知，还是根据名称和代码猜的。有 7139 项是猜的，所以请一项一项地试，并备好撤销命令。macOS 的开关几乎都已经是打开状态。
+其中 111 项用小测试程序或在终端里实测过，“音乐”的设置只实测过一项。其余各项，清单里都注明了是 macOS 内有苹果自己的说明、早已为人所知，还是根据名称和代码猜的。有 8425 项是猜的，所以请一项一项地试，并备好撤销命令。macOS 的开关几乎都已经是打开状态。
 
 所有内容都来自一台 2017 款 13 英寸 MacBook Pro（Intel，macOS 26.7.5）。用 `tools` 文件夹里的脚本，可以在其他 Mac 上重新生成清单。
 

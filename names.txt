@@ -81,17 +81,7 @@ ACCELERATE_D09A5D8765AF | libBNNS.dylib
 ACCELERATE_DB267B4233C11 | libBNNS.dylib
 ACCELERATE_DF5AD80B280E | libBNNS.dylib
 ACTIVITY_LOG_STDERR | libsystem_trace.dylib
-AE_PRINT_XML | AE
 AEConvertBookmarksToAliasesHack | AE
-AEDebugFull | AE
-AFP_DEBUG_LEVEL | AppleShareClientCore
-AFSC_MAX_FDS | AppleFSCompression
-AG_ASYNC_LAYOUTS | AttributeGraph
-AG_DEBUG_SERVER | AttributeGraph
-AG_PREFETCH_LAYOUTS | AttributeGraph
-AG_TRACE_FILE | AttributeGraph
-AG_TRACE_STACK_FRAMES | AttributeGraph
-AG_TREE | AttributeGraph
 AG_UNMAP_REUSABLE | AttributeGraph
 AGC_LBRT | AGXMetal13_3, AGXMetalG13X, AGXMetalG14G, AGXMetalG14X and 10 more
 AGC_MAX_LBRT_OVERRIDE | AGXMetal13_3, AGXMetalG13X, AGXMetalG14G, AGXMetalG14X and 10 more
@@ -205,21 +195,15 @@ APPLE_LANGUAGE | usb
 APPLE_LAPACK_FILL_NAN | libBLAS.dylib, libLAPACK.dylib, libSparseBLAS.dylib
 APPLE_PKGKIT_ESCALATING_ROOT | PackageKit, csh, curl, dash and 1 more
 APPLE_SOURCE_APP | libcups.2.dylib
-APPLE_SSH_ADD_BEHAVIOR | ssh-add
 APPLEKEYSTORED_TARGET | applekeystored
 APPLEKEYSTORED_TEST_NO_CLEAN | AppleKeyStore
 APPLICATION_SUPPORT_SERVICE_MACH_NAME | UIKitServices
 APV_DISABLE_COMPUTE_COALESCING | AppleParavirtGPUMetalIOGPUFamily
 ARCH | automountd
 ARCH_DEBUGGER | libusd_ms.dylib
-ARCHPREFERENCE | arch, machine
 AS_SECURE_LOG_FILE | AppleIntelICLGraphicsGLDriver, AppleIntelKBLGraphicsGLDriver, libAMDIL902.dylib, libCoreSymbolicationLTO.dylib and 4 more
-ASDebugDumpApplicationTerminology | AppleScript
 ASDebugDumpLibraryTerminology | AppleScript
 ASDebugDumpSystemTerminology | AppleScript
-ASDebugLibraryLoads | AppleScript
-ASL_DISABLE | libsystem_asl.dylib
-ASL_QUOTA_DISABLED | libsystem_asl.dylib
 ATF_RESULTSDIRECTORY | GPUToolsReplay
 ATFMTL_TEST_MODE | mpsgraphtool
 ATS | FontValidator, fontworker, libATSServer.dylib, libFontRegistry.dylib and 1 more
@@ -237,21 +221,15 @@ AUTH_UID | ipp
 AUTH_USERNAME | ipp, smb
 AUTHBROKER_SERVICE_NAME | AuthBrokerAgent, CFNetwork
 AUTHINSTALL_SSO_FORCE_STEALTH_MODE | accessoryupdaterd, libauthinstall.dylib
-AXR_PRINT_DEBUG_INFO | libAppleEXR.dylib
 bar | libGCNASM.dylib, libLLVMContainer.dylib, openclc
 BIND_ACK_FRAG | DCERPC
 BIND_FRAG | DCERPC
 BL_PRIMARY_BOOTER_INDEX | DiskManagement, IASUtilities, backupd, bless and 5 more
-BL_PRINT_ARGUMENTS | bless
 BLDebugCatalogSearch | bless
 bmalloc_TZoneHeap | JavaScriptCore
-BOM_ASYNC_DEBUG | Bom, CoreUI, assetutil, layerutil
 BOM_CRC32_TYPE | Bom
 BOMBomNewFromDirectory_parallel | Bom
-BOMCOPIER_LOG_OPTION_RESULTS | Bom
-BOMCOPIER_LOGGING | Bom
 BOMFREELISTIMPLEMENTATION | Bom
-BOS_LOG_NO_STDERR | BridgeOSInstall, BridgeOSInstallReporting
 BT_BAUDRATE | BlueTool
 BT_CHIP | BlueTool, bluetoothd
 BT_DEVICE_ADDRESS | BlueTool, bluetoothd
@@ -264,17 +242,13 @@ CA_ACCEL_BACKING | QuartzCore
 CA_AllowUnsafeMainThreadServicing | AudioToolboxCore
 CA_BENCHMARK | PhotosUIPrivate, QuartzCore, UIKitCore
 CA_CGL_RENDERER_ID | QuartzCore
-CA_CLONE_DISPLAY | QuartzCore
 CA_DISABLED_EXTENSIONS | DVDPlayback, QuartzCore
-CA_EMPTY_SHADERS | QuartzCore
 CA_ENABLE_CATALYST_DISPLAY | QuartzCore
 CA_ENABLE_LOCAL_DISPLAY | QuartzCore
 CA_FORCE_LOCAL_SERVER | QuartzCore
 CA_IGNORE_MACH_SEND_ERRORS | QuartzCore
 CA_LOG_CLASS_DESCRIPTIONS | QuartzCore
-CA_MAX_TEXTURE_UNITS | QuartzCore
 CA_MAX_VIEWPORT_SIZE | QuartzCore
-CA_NoVector | CoreAudio, com.apple.cmio.videodriverkithostextension, libAudioToolboxUtility.dylib
 CA_USE_CGTEXTUREDATA | QuartzCore
 CACHE_TEST | AssetCacheManagerUtil
 CAPretendToBeSandboxed | AudioToolboxCore
@@ -290,26 +264,18 @@ CCC_ADD_ARGS | openclc
 CCC_OVERRIDE_OPTIONS | openclc
 CERTTOOL_EXPIRATION_DAYS | certtool
 CFCharacterSetCheckForExpandedSet | CoreFoundation
-CFN_USE_HTTP2_CONNECTION_COALESCING | CFNetwork
-CFN_USE_NW_LOADER | CFNetwork
 CFN_VARY_HEADER_SUPPORT | CFNetwork
 CFNETWORK_HOST_QUEUE_KIND | CFNetwork
-CFNETWORK_IO_LOG | CFNetwork
-CFNETWORK_IO_LOG_STDOUT | CFNetwork
-CFNETWORK_PIPELINE_PACK | CFNetwork
 CFNETWORKAGENT_SERVICE_NAME | CFNetwork, CFNetworkAgent
 CFNETWORKAGENT_TIMEOUT | CFNetworkAgent
-CFNumberDisableCache | CoreFoundation
 CFProcessPath | CoreFoundation, osaapplet, osascript
 CFPropertyListAllowImmutableCollections | CoreFoundation
 CFStringDisableLocalizedNumberFormatting | CoreFoundation
-CFStringDisableROM | CoreFoundation
 CFUUIDVersionNumber | CoreFoundation, uuidgen
 CG_TRANSFORM_SHOW_REF_COUNT_BACKTRACE | CoreGraphics
 CGAllowDebuggingDefaults | CoreGraphics
 CGCOLORCONVERSIONINFO_PLIST_PATH | CoreGraphics
 CHARSETALIASDIR | libcharset.1.dylib
-CHECK_MARKETING_IDIOM | IconServices
 CHECK_REACHABILITY_BEFORE_SCHEDULING | scutil
 CHUNK_BUFFER_LENGTH | ChunkingLibrary
 CHUNK_STORE_UNIT_TESTS | ChunkingLibrary
@@ -323,8 +289,6 @@ CI_EXTENDED_PCS | CoreImage
 CI_METAL_SDOF | CoreImage
 CI_NATIVE_FOCAL_PLANE | CoreImage
 CI_SAFE_DIVIDE | CoreImage
-CI_SDOF_LUT | CoreImage
-CI_SHADER_REPLACEMENT | CoreImage
 CI_SHOULD_INLINE | CoreImage
 CI_SMART_COLOR_USE_CUBE | CoreImage
 CI_SMART_TONE_USE_CUBE | CoreImage
@@ -360,52 +324,34 @@ CL_VWIDTH_8 | libCLVMCPUPlugin.dylib, libcl2module.dylib, libsrc2module.dylib, o
 CLASS | ipp, riousbprint, socket, usb
 CLASSIC_SUFFIX | CoreFoundation, LaunchServices
 CLASSIFICATION | cgbannertopdf, cgtexttopdf, pstops
-CLEAN_FILES_OLDER_THAN_DAYS | dirhelper
 CLLOG_ENCRYPTION_KEY_PATH | liblog_location.dylib
 CM_BUILD | Install, OSInstaller, StorageKit, installer
-COLORFGBG | vim
 COLORS | vim
-COLORSYNC_XPC_ONLY | ColorSync
-COLORTERM | com.apple.Photos.CPLDiagnose, diff, ls
-COLUMNS | ArgumentParserInternal, MLIR_ML, column, csh and 29 more
 com.apple.desktopservices.ArchiveService | ArchiveService
 com.apple.InstallCoordination.StateDumpQueue | installcoordinationd
 com.apple.siri.tts | sirittsd
 com.apple.siri.tts.trainer | SiriTTSTrainingAgent
 com_apple_DI_UIagent_pause | DiskImages UI Agent
-com_apple_diskimages_nohelperwarn | DiskImages, diskimages-helper
 com_apple_diskimages_pause | copy-helper, diskimages-helper
-com_apple_hdid_kernel | diskimages-helper
-com_apple_hdiutil_nodeprecatedwarning | hdiutil
 COMPILER_PATH | libcl2module.dylib, libsrc2module.dylib, openclc
 CONFIGURE_FOR_UNIT_TESTING | PhotoLibraryServicesCore
 CONTENT_LENGTH | admin.cgi, classes.cgi, help.cgi, jobs.cgi and 1 more
 CONTENT_TYPE | admin.cgi, cgpdftopdf, cgtexttopdf, classes.cgi and 7 more
 CoreAudio_AUHostingService_mismatchMode | AudioToolboxCore
 CoreAudio_AUHostingServiceProcessesPolicy | AudioToolboxCore
-CoreAudio_loadAudioConverterOutOfProcess | AudioToolboxCore
-CoreAudio_loadV2AudioUnitsOutOfProcess | AudioToolboxCore
 COREENTITLEMENTS_LOG_FILE | libCoreEntitlements_V2.dylib
-coremedia_assume_audio_device_available | MediaToolbox
 CoreMIDI_ServerVersion | CoreMIDI
 CORESERVICESD_SERVICE_NAME | CarbonCore
-CORESERVICESQUITAFTERLAUNCH | CoreLocationAgent, CoreServicesUIAgent
-CORESVG_VERBOSE | CoreSVG
 CORETEXT_CHECK_EMOJI_FLAG_FOR_UNREGISTERED | CoreText
 CoreThemeLoggingEnabled | CoreThemeDefinition
 CoreUI_PACKING | CoreThemeDefinition
 CoreUI_RADIOSITY_BLUR_METHOD | CoreUI, assetutil, layerutil
-COREUI_USE_MALLOC | CoreUI, assetutil, layerutil
 CoreUI_USELZVN | CoreUI, assetutil, layerutil
 CPLCTL_PHOTOSCTL | com.apple.Photos.CPLDiagnose
 CPROFILE_ENABLE | LocationSupport
-CPSQLDEBUG | AppSupport
-CPSQLEXPLAIN | AppSupport
-CPSQLEXPLAIN_ONLY_NON_INDEXED | AppSupport
 CPSQLEXPLAIN_TABLES | AppSupport
 CPU | automountd
 CR_FORCE_APPLE_INTERNAL | CrashReporterSupport
-CR_LOG_DESTINATION_FILE | TextRecognition
 CR_TUNABLE_PARAMETER_FILE | TextRecognition
 CRDebugPathSanitizer | CrashReporterSupport
 CS_DISABLE_CL_CACHE | ChunkingLibrary
@@ -426,40 +372,28 @@ CS_VISUALIZATION_ARCHIVE_IGNORE_METADATA | CoreServicesStore
 CS_VISUALIZATION_COMPRESSION_LEVEL | CoreServicesStore
 CS_VISUALIZATION_OUTPUT_XML | CoreServicesStore
 CSCHECKLEAKSATEXIT | lsappinfo
-CSDBSQLDEBUG | CoreSDB
 CSLogDir | MetadataUtilities
-CSRUTIL_VERBOSE | csrutil, system-override
 CT_PRESET_FALLBACKS_AND_COMBO_CHARSETS_GENERATION | CoreText
 CT_SKIP_MORX_CONVERSION | CoreText
-CTDisallowUnboundedLayout | CoreText
 CTR_OVERRIDE_BUNDLE | GPURawCounter
 CTR_OVERRIDE_CLASS | GPURawCounter
 CUPS_ANYROOT | libcups.2.dylib
 CUPS_CACHEDIR | cups-driverd, help.cgi, ipp, rss and 1 more
-CUPS_DEBUG_LEVEL | snmp
-CUPS_DISABLE_APPLE_DEFAULT | libcups.2.dylib
 CUPS_DOCROOT | cgbannertopdf, help.cgi
 CUPS_EXPIREDCERTS | libcups.2.dylib
 CUPS_FONTPATH | cupsfilter
-CUPS_GSSSERVICENAME | libcups.2.dylib
-CUPS_MAX_RUN_TIME | snmp
 CUPS_SERVERBIN | cups-deviced, cups-driverd, cupsfilter, cupstestppd and 1 more
 CUPS_SERVERROOT | admin.cgi, cups-lpd, cupsfilter, libcups.2.dylib and 2 more
-CUPS_SNMP_COUNT | ipp, socket
 CUPS_SNMP_VALUE | ipp, socket
 CUPS_STATEDIR | libcups.2.dylib
 CUPS_TRUSTFIRST | libcups.2.dylib
 CUPS_VALIDATECERTS | libcups.2.dylib
 CV_TEXTURE_CACHE_CHROMA_MODE | CoreVideo
-CVSIGNORE | rsync
-CVYUVUploadDebug | CoreVideo
 CX_LOG_LEVEL | SearchKit
 DarwinNotificationLogging | libsystem_notify.dylib
 DCE_DISABLE_HEADER_SIGN | DCERPC
 DCERPCCHARTRANS | DCERPC
 DCETHREAD_DEBUG | DCERPC
-DEBUG_DATA_DETECTION | TextRecognition
-DEBUG_FORM_FIELD_DETECTION | TextRecognition
 DEBUG_PRINT_BEST_BACKTRACE | libChineseTokenizer.dylib
 DEBUG_PRINT_DETECTION_MAPS | TextRecognition
 DEBUG_PRINT_DETECTION_NMS | TextRecognition
@@ -477,46 +411,33 @@ DIALOGENGINE_TEMPLATE_DIR | DialogEngine
 DIALOGENGINE_UNENTITLED_APP | DialogEngine
 DICTATION_VOICE_COMMANDS_ADJACENT_EDITS | EmbeddedAcousticRecognition
 DIFF_OPTIONS | vim
-DIFFCOLORS | diff
 DIRHELPER_USER_DIR_SUFFIX | WebKit, libsystem_coreservices.dylib
 DISABLE_FDR | libsystemstats.dylib
-DISABLE_GC_SYNTHETIC_DEVICE | AppleSyntheticGameController
 DISABLE_GESTALT_DLOPEN | libMobileGestalt.dylib
 DISABLE_NV_VP_FP | AppleMetalOpenGLRenderer
-DISABLE_SYSTEMSTATS | libsystemstats.dylib
 DISKIMAGEOBJECTTRACKING | DiskImages
 DISPATCH_DEBUG_MISSING_POOLS | libdispatch.dylib
-DISPLAY | csh, pico, slapconfig-keygen, ssh and 7 more
 DITTO2 | Bom
 DITTO_TEST_OPTIONS | ditto
-DITTOKEEPBINARIESDIR | ditto
-DITTOKEEPBINARIESPATTERN | ditto
 DMGPTISBOOTABLE | DiskManagement
 DMLC_LOG_STACK_TRACE_DEPTH | XGBoostFramework
 DNSSD_UDS_PATH | libsystem_dnssd.dylib, srp-mdns-proxy
-DONTSTRIP | install
 DontUseSpectralSubtraction | com.apple.SpeechRecognitionCore.speechrecognitiond
 DOWG | Espresso
-DRBurnSpeedInfo | DiscRecording
 DRRemoteLogging | DiscRecording
-DRTestBurnOverride | DiscRecording
-DRVerboseLogging | DiscRecording
 DSTKEYPATH | libresolv.9.dylib
 DSTROOT | smb-migrate-preferences
 DT_FORCE_RESPAWN | atos, filtercalltree, heap, leaks and 4 more
 DT_NO_RESPAWN | atos, filtercalltree, heap, leaks and 4 more
 DT_NO_RESPAWN_TO_DT | atos, filtercalltree, heap, leaks and 4 more
-DT_NO_SCAN_OVERLAY | Symbolication
 DT_PRINT_FIG_SUBCLASSES | Symbolication
 DT_PRINT_NAME_SIMPLIFICATION | Symbolication
 DT_RESPAWN_FOR_NONNATIVE | heap, leaks, stringdups, vmmap
 DT_SKIP_PRECISE_SCANNING_SWIFT_ASYNC_ALLOCATIONS | Symbolication
 DTRACE_DEBUG_REGSET | libdtrace.dylib
-DTRACE_PRINT_RECONSTRUCTED_SCRIPT | libdtrace.dylib
 DYLD_ROOT_PATH | atos, filtercalltree, heap, leaks and 4 more
 DYMTL_TOOLS_DYLIB_PATH | Metal
 ECIINI | eci.dylib
-EDITOR | chfn, chpass, chsh, crontab and 6 more
 EDLINES_DEBUG | CoreImage
 EMACS | csh
 ENABLE_BUFFERED_LOCAL_PLAYBACK | MediaToolbox
@@ -568,7 +489,6 @@ ESPRESSO_USE_I32_OUTPUT | Espresso
 ESPRESSO_USE_UNIQUE_BUNDLE_PATH | Espresso
 ESPRESSO_VALUE_INFERENCE_DUMP_PATH | Espresso
 ESPRESSO_VERBOSE_ANE_ANALYTICS_PRINTING | Espresso
-EventDebug | HIToolbox
 EXTENSION_ID | System Settings
 EXTENSION_KIT_EXTENSION_TYPE | ExtensionFoundation
 FAIL_HW_GL | AppleIntelICLGraphicsGLDriver
@@ -580,12 +500,10 @@ file_encoding | ContextService
 FILEDSNPATH | libiodbc.2.dylib, libiodbcinst.2.dylib
 FILEMGRSHOWPARAMS | CarbonCore
 FINAL_CONTENT_TYPE | cgpdftopdf, cgpdftoraster, gziptoany, ipp and 2 more
-FINGER | finger
 FONT_VALIDATION_USE_LANGUAGE_NAME | libFontValidation.dylib
 FORCE_API_CRASH | libGPUCompilerImpl.dylib
 FORCE_BLOCK_SIZE | Espresso
 FORCE_CLANG_DIAGNOSTICS_CRASH | openclc
-FORCE_UF_COMPRESS_FFSCTL | libarchive.2.dylib
 FP_CALLS | libAMDIL902.dylib
 FP_CALLS_DECISION | libAMDIL902.dylib
 FP_CALLS_MAX | libAMDIL902.dylib
@@ -599,25 +517,17 @@ FP_CALLS_THRESHOLD | libAMDIL902.dylib
 FP_FORCE_FUNC | libAMDIL902.dylib
 FP_SKIP_FUNC | libAMDIL902.dylib
 FPFS_FSCHANGEMONITOR_NODELAY | FileProviderDaemon
-FRAMEPACING_AGGREGATION_WINDOW_IN_SECONDS | FramePacing
-FRAMEPACING_PER_DRAWABLE_SIGNPOSTS | FramePacing
 FRAMEPACING_SEPARATE_PER_DRAWABLE_CATEGORY | FramePacing
 FRANKEN_ROOT | Slideshows
 FS_CACHE_REUSE_ON_REBOOT | libCoreFSCache.dylib
-FTP_PROXY | libxml2.2.dylib
-ftp_proxy | libxml2.2.dylib
 ftp_proxy_password | libxml2.2.dylib
 ftp_proxy_user | libxml2.2.dylib
-FULL_USAGE | asr
 GATEWAY_INTERFACE | libcups.2.dylib
-GC_SYNTHETIC_DEVICE | AppleSyntheticGameController
 GENERATION | anvil, bounce, cleanup, discard and 23 more
 GEO_RR_Log_Formatter_Disabled | liblog_geo.dylib
 GEO_RR_Log_Formatter_Mode | liblog_geo.dylib
 GEO_RR_Log_Formatter_PBText | liblog_geo.dylib
 GESTURES_FRAMEWORK_ENABLED | UIKitCore
-GESTURES_LOGGING_ENABLED | Gestures
-GESTURES_UPDATE_TRACING_ENABLED | Gestures
 GETARGMANDOC | digest-service, gsstool, hod-admin, hxtool and 12 more
 GGL_DISABLE_FBF | VectorKit
 GIGACAGE_ENABLED | JavaScriptCore
@@ -645,33 +555,17 @@ GLR_BREAK_ON_UNSUPPORTED | AppleMetalOpenGLRenderer, libGLDPlugin32023.dylib
 GLR_GPU_PIXEL_CONVERTER | AppleMetalOpenGLRenderer
 GLR_NOOP_PRESENT_FRAMEBUFFER | AppleMetalOpenGLRenderer
 GLR_OVERRIDE_MTL_INDEX | AppleMetalOpenGLRenderer
-GLUT_FPS | GLUT
-GNUSORT_COMPATIBLE_BLANKS | sort
-GNUSORT_NUMERIC_COMPATIBILITY | sort
-GREP_COLOR | bzfgrep, zgrep
-GREP_OPTIONS | bzfgrep, zgrep
 GROUP | csh
 GSSAPI_SPNEGO_NAME | GSS
 GT_DEVELOPMENT_BUILD | gputoolsserviced
-GZIP | gzcat, gzip
-HL_GPU_DEVICE | GraphComputeRT
-HL_NUM_THREADS | GraphComputeRT
 HL_NUMTHREADS | GraphComputeRT
-HL_TRACE_FILE | GraphComputeRT
 HOME | ARDAgent, AVConference, AVFAudio, AccountsUISupportService and 133 more
 HOST | csh
-HOSTALIASES | libresolv.9.dylib
 HPATH | csh
-HTML_TIDY | tidy
 HTTP_COOKIE | admin.cgi, classes.cgi, help.cgi, jobs.cgi and 1 more
-HTTP_ENABLE_EARLY_DATA | Network
-HTTP_PROXY | libxml2.2.dylib
-http_proxy | libxml2.2.dylib
 HTTP_REFERER | jobs.cgi
 HTTP_SERVERMANAGERSESSIONID | acfsSupport
 HTTPS | admin.cgi, classes.cgi, help.cgi, jobs.cgi and 1 more
-HYPERDITTO_ASYNC_BUFFERS | Bom
-HYPERDITTO_RLIMIT_NOFILE | Bom
 IC_APPLICATION_SUPPORT_PATH | ICADevices
 ICALAPPNAME | Calendar
 ICONCOMPILER_GENERATE_BASE_SYSTEM_ICNS | iconutil
@@ -680,57 +574,35 @@ ICONV_MAX_REUSE | libiconv.2.dylib
 ICU_DATA | libicucore.A.dylib
 ICU_ENABLE_TENTATIVE_ERA | libicucore.A.dylib
 IDLE_TIMEOUT_SECS | dirhelper
-IFDCC_LogSizeCalculations | Install
-IFDCC_ReduceFreeSpaceBy | Install
-IFRequirementDebug | Install
 IGNORE_HWTRACE_EXPERIMENTAL_DEFAULTS | libhwtrace.dylib
-IGNORENETWORKFONTDIR | libATSServer.dylib
-IGNOREUSERFONTDIR | libATSServer.dylib
 IIO_Animation | ImageIO
 IIO_CreateHash | ImageIO
 IIO_DebugBlockSet | ImageIO
 IIO_DebugCreateImageConforming | ImageIO
 IIO_DebugDataHandling | ImageIO
-IIO_DISABLE_MULTIPLE_RESOLUTIONS | ImageIO
-IIO_dLogImageIOSPICalls | ImageIO
 IIO_useV3 | ImageIO
-IIOEnableOOP | ImageIO
-IKCameraDebugDragAndDrop | ImageKit
 IKDebugCameraConstraints | ImageKit
 IKDebugCameraInterfaceBuilderMode | ImageKit
-IKDebugCameraPrefs | ImageKit
 IKDebugCameraResourceLoading | ImageKit
 IKDebugCollectionView | ImageKit
-IKDebugDeviceBrowserICA | ImageKit
 IKDebugDeviceBrowserViewConstraints | ImageKit
 IKDebugDeviceBrowserViewInterfaceBuilderMode | ImageKit
-IKDebugDisableMapKit | ImageKit
-IKDebugFolderWatching | ImageKit
-IKDebugICCameraDevice | ImageKit
-IKDebugImageView | ImageKit
 IKDebugImageViewFrameLayers | ImageKit
-IKDebugImageViewLayers | ImageKit
 IKDebugMessageTracer | ImageKit
 IKDebugNImageViewGeometry | ImageKit
 IKDebugNImageViewLayers | ImageKit
 IKDebugNImageViewSelections | ImageKit
 IKDebugPathControl | ImageKit
 IKDebugSaveOptionsConstraints | ImageKit
-IKDebugScanHistogram | ImageKit
-IKDebugScanImageCorrection | ImageKit
 IKDebugScannerConstraintsAdvanced | ImageKit
 IKDebugScannerConstraintsSimple | ImageKit
 IKDebugScannerICDevice | ImageKit
 IKDebugScannerInterfaceBuilderMode | ImageKit
 IKDebugScannerObjects | ImageKit
 IKDebugScannerPrefs | ImageKit
-IKDebugScannerResults | ImageKit
-IKDebugScannerTempFiles | ImageKit
 IKDebugScanViewAPI | ImageKit
 IKDebugScanViewFlow | ImageKit
 IKDebugSlideshowExporting | ImageKit
-IKDebugSlideshowShowDebugger | ImageKit
-IKDebugSlideshowTrace | ImageKit
 IKDebugSlideshowUserScaling | ImageKit
 IKDebugStatusMessages | ImageKit
 IMAGEIO_ENABLE_CACHE | ImageIO
@@ -740,59 +612,37 @@ INNER_PRODUCT_LS | Espresso
 INNER_PRODUCT_RPT | Espresso
 INSTALL_PKG_SESSION_ID | pkgutil
 INSTALL_TARGET_VOLUME | pkgutil
-INSTALLER_DEBUG_PATCH_CHECK | Install
 INSTALLER_DEBUG_READONLY_ROOT | Install
-INSTALLER_ENABLE_P2P | Install
 IOS_SIMULATOR_DEPLOYMENT_TARGET | libcl2module.dylib, libsrc2module.dylib, openclc
 IPERF_NWCONNECTION_EXIT_SLEEP | iperf3-darwin
-IPERF_NWPROTOCOL_REPORT_SPURIOUS_WAKES | iperf3-darwin
 IPHONE_SHARED_RESOURCES_DIRECTORY | IMFoundation, MusicLibrary, libAccessibility.dylib
 IPHONE_SIMULATOR_ROOT | Foundation
 IPHONEOS_DEPLOYMENT_TARGET | libsrc2module.dylib, openclc
-IPP_COPIES | ippeveps
-IPP_FINISHINGS | ippeveps
 IPP_FINISHINGS_DEFAULT | ippeveps
-IPP_JOB_ID | ippeveps
-IPP_JOB_NAME | ippeveps
-IPP_MEDIA | ippeveps
 IPP_MEDIA_COL | ippeveps
 IPP_MEDIA_COL_DEFAULT | ippeveps
 IPP_MEDIA_DEFAULT | ippeveps
-IPP_OUTPUT_BIN | ippeveps
 IPP_OUTPUT_BIN_DEFAULT | ippeveps
-IPP_PAGE_RANGES | ippeveps
-IPP_PRINT_COLOR_MODE | ippeveps
 IPP_PRINT_COLOR_MODE_DEFAULT | ippeveps
-IPP_PRINT_QUALITY | ippeveps
 IPP_PRINT_QUALITY_DEFAULT | ippeveps
-IPP_SIDES | ippeveps
 IPP_SIDES_DEFAULT | ippeveps
-IPPFIND_DEBUG | ippfind
-IPPUSB_DEBUG | ippusbd
-IS_USE_PERSISTENT_CACHE | IconServices
 JAVA_DETECTION_VERBOSE | JavaVM
 JAVA_JVM_LIBRARY | JavaVM
 JAVA_LAUNCHER_VERBOSE | JavaVM, java_home
 JavaScriptCoreUseJIT | JavaScriptCore, JetEngine
 JPEGMEM | TuriCore, libTIFF.dylib
-JQ_COLORS | jq
 JSC_allocationProfilingMode | JavaScriptCore
 JSC_PROFILER_PATH | JavaScriptCore
 JSC_SIGNAL_FOR_GC | JavaScriptCore
 JSC_useAllocationProfiling | JavaScriptCore
 JSC_useJIT | JetEngine
 KEXTD_SPAWNED | kextcache
-KEXTSTAT_LEGACY_MODE | kextstat
 KPEP_DB_PATH | kperfdata
 KRB5_CHECK_RD_REQ_SERVER | Heimdal
-KRB5_CONFIG | Heimdal
-KRB5_KTNAME | Heimdal, ddns-confgen, delv, dig and 3 more
 KRB5_USE_BROKEN_ARCFOUR_STRING2KEY | Heimdal
-KRB5CCNAME | Heimdal, sshd, sshd-session
 KRB5CCPRINCIPAL | Heimdal
 KRBTKFILE | newgrp
 KTRACE_PASSIVE_DATA_SOURCE_PATH | ktrace
-KTRACE_PROVIDER_PATH | ktrace
 LANG | Tcl, admin.cgi, classes.cgi, help.cgi and 13 more
 LASSERVERNAME | lsappinfo
 LAUNCH_DID_REEXEC | launchd
@@ -803,19 +653,12 @@ LC_ALL | Tcl, libicucore.A.dylib, libstdc++.6.dylib, libxo.dylib and 3 more
 LC_CTYPE | Tcl, libxo.dylib, makewhatis, vim
 LC_MESSAGES | libicucore.A.dylib
 LD_LIBRARY_PATH | libLLVMContainer.dylib
-LDAPCONF | LDAP, ldapcompare, ldapdelete, ldapexop and 7 more
-LDAPNOINIT | LDAP, ldapcompare, ldapdelete, ldapexop and 7 more
-LDAPRC | LDAP, ldapcompare, ldapdelete, ldapexop and 7 more
 leAudioRole | bluetoothaudiod
-LESS | CloudDocs, FileProvider, LoggingSupport
-LESSCHARSET | CloudDocs, FileProvider, LoggingSupport
-LESSKEY | lesskey
 LIBCCID_ifdLogLevel | libccid.dylib
 LIBCHARSET_CODESET | libcharset.1.dylib
 LIBCLANG_DISABLE_PCH_VALIDATION | libGPUCompilerImplLazy.dylib, libcl2module.dylib, libsrc2module.dylib, openclc
 LIBCLANG_OBJTRACKING | libGPUCompilerImplLazy.dylib, libcl2module.dylib, libsrc2module.dylib, openclc
 LIBCLANG_TIMING | libGPUCompilerImplLazy.dylib, libcl2module.dylib, libsrc2module.dylib, openclc
-LIBDISPATCH_CONTINUATION_ALLOCATOR | libdispatch.dylib
 LIBELF_SANITY_CHECKS | AMDRadeonX5000MTLDriver, AMDRadeonX6000MTLDriver
 LibpasMallocReportConfig | JavaScriptCore
 LIBRARY_PATH_DIAGNOSTICS_BUNDLES | JavaScriptCore
@@ -827,7 +670,6 @@ LIBTRACE_DRIVERKIT | libsystem_trace.dylib
 LIBUSB_DEBUG | libccid.dylib
 LIBXO_OPTIONS | libxo.dylib
 LIBXSLT_PLUGINS_PATH | libxslt.1.dylib
-LINES | ArgumentParserInternal, csh, digest-service, gsstool and 18 more
 LINGUISTIC_DATA | LanguageModeling
 LK_BENCHMARK | QuartzCore
 LLBUILD_TASK_ID | libGPUCompilerImplLazy.dylib
@@ -844,14 +686,10 @@ LOADER_ENABLE_LOGGING | AMDRadeonX5000MTLDriver, AMDRadeonX6000MTLDriver
 LOADER_OPTIONS_APPEND | AMDRadeonX5000MTLDriver, AMDRadeonX6000MTLDriver
 LOCAL_BUILD_DIR | certtool
 LOCALBASE | calendar
-LOCALDOMAIN | libresolv.9.dylib
 LOCALEDIR | libcups.2.dylib
 LOCALTIME | SearchPersonalization
-LOCATE_PATH | locate
-LOCKPRG | screen
 LOG_USE_CATALOGFILTER | LoggingSupport
 LOG_USE_ESCAPECNTRLCHARS | LoggingSupport
-LOG_USE_MODERNSTREAMING | log
 LOG_USE_STREAMFILTER | LoggingSupport
 LOG_USE_XATTRTIMESPAN | LoggingSupport
 LOGD_NO_SANDBOX | logd
@@ -866,16 +704,11 @@ LS_COLORS | csh
 LS_ENABLE_APP_NOT_FOUND_ALERT_IN_FINDER | LaunchServices
 LS_IN_PROCESS_DATABASE_BUILD_OK | LaunchServices
 LS_NAME_PREFIX | LaunchServices
-LS_NO_IN_PROCESS_DATABASE_BUILD | LaunchServices
-LS_NO_PERSISTENT_PREFS | LaunchServices
 LS_NO_SERVER | LaunchServices
-LS_PREFERRED_LOCALIZATIONS | LaunchServices
 LS_PROCESS_WILL_BE_SANDBOXED | LaunchServices
-LS_SAMESORT | ls
 LS_SUFFIX_FOR_REMOTE_XCTESTS | LaunchServices
 LSD_SERVICE_BASE | LaunchServices
 LSDONOTABORTIFNOASN | HIServices
-LSM_DEBUG | LatentSemanticMapping
 LSSESSIONID | lsappinfo
 LSTM_ANE | Espresso
 LSTM_GPU | Espresso
@@ -886,25 +719,14 @@ MAIL | login, mail, pico
 MAIL_CONFIG | anvil, bounce, cleanup, discard and 37 more
 MAIL_DEBUG | anvil, cleanup, discard, error and 22 more
 MAIL_VERBOSE | anvil, bounce, cleanup, discard and 27 more
-MAILRC | mail
 Malloc | JavaScriptCore
-MALLOC_LOG_FILE | libgmalloc.dylib
 MallocEnableMSLAtLimitWarning | libsystem_malloc.dylib
-MallocErrorSleep | libmalloc_exclaves_introspector, libsystem_malloc.dylib
 MallocHelp | JavaScriptCore, libsystem_malloc.dylib
 MallocLargeDisableASLR | libsystem_malloc.dylib
-MallocLargeExpandedCacheThreshold | libsystem_malloc.dylib
-MallocMaxMediumMagazines | libsystem_malloc.dylib
 MallocMediumActivationThreshold | libsystem_malloc.dylib
-MallocMediumSpaceEfficient | libsystem_malloc.dylib
-MallocMediumZone | libsystem_malloc.dylib
 MallocNanoMaxMagazines | libsystem_malloc.dylib
-MallocProbGuardDebug | libsystem_malloc.dylib
 MallocRecircRetainedRegions | libsystem_malloc.dylib
 MallocSimpleStackLogging | libsystem_malloc.dylib
-MallocStackLoggingNoReaping | MallocStackLogging
-MANPAGER | mandoc
-MANPATH | makewhatis, mandoc, path_helper
 mapred_map_tasks | XGBoostFramework
 mapred_task_id | XGBoostFramework
 mapred_tip_id | XGBoostFramework
@@ -912,34 +734,23 @@ mapreduce_job_maps | XGBoostFramework
 mapreduce_task_id | XGBoostFramework
 MASTERING_TOOLCHAIN_DIR | libAppleArchive.dylib, libParallelCompression.dylib
 MAX_LOOP | libSC.dylib
-MBC_DEBUG | Chess
-MDITEM_SET_TRACE | Metadata
-MDLOG_LEVEL | Metadata
 MDSERVICECONNECTION_LOG_PATH_PREFIX | Metadata
 MECABRA_LOG_DESTINATION | libmecabra.dylib
 MECABRC | Lexicon, libmecab.dylib, libmecabra.dylib
-MEOW_DEBUG | MacinTalk
-METAL_COMPLAIN_ABOUT_SLOPPY_TEXTURE_USAGE | MetalTools
-METAL_DEVICE_WRAPPER_TYPE | GPUToolsCapture, SkyLight
 METAL_MANAGED_TEXTURE | AppleIntelICLGraphicsMTLDriver, AppleIntelKBLGraphicsMTLDriver
-METAL_PERFORMANCE_PER_FRAME_SIGNPOSTS | FramePacing
 METALFE_DISABLE_ATTRIBUTE_PARSING_WORKAROUND | libGPUCompilerImplLazy.dylib
 METALFE_EARLY_REASSOCIATE | libGPUCompilerImpl.dylib
 METALFE_LEGACY_PASS_MANAGER | libGPUCompilerImplLazy.dylib
 METRICS_DISCOVERY_VERBOSE | libigdmd.dylib
 MFI_KEY_PATH | CoreUtils
-MIDIRTP_TIMESTAMP_LOG | AppleMIDINetworkDriver
 MIR_PSEUDO_SRC_HACK | libLLVM.dylib
 MJIT_SEARCH_BUILD_DIR | libruby.2.6.dylib
 MLX_DISABLE_COMPILE | Morpheus
 MLX_HOSTFILE | Morpheus
 MLX_RANK | Morpheus
 MLX_RING_VERBOSE | Morpheus
-MMCS_HTTP_DEBUG_DIR | MMCS
-MMCS_LOG_DIR | MMCS
 MOD_PERL_TRACE | mod_perl.so
 MPS_ALLOW_ALL_PLUGINS | MPSCore
-MPS_ALLOW_REDUCED_PRECISION | MPSCore
 MPS_AUTO_TUNING_GRADIENT_PARAMETERS | MPSNDArray
 MPS_AUTO_TUNING_PARAMETERS | MPSNDArray
 MPS_DEVICE_SET | MPSCore
@@ -949,17 +760,14 @@ MPS_DIRECTCONV_NODMA | MPSNeuralNetwork
 MPS_DISABLE_ALL_PLUGINS | MPSCore
 MPS_DISABLE_CBJ | MPSCore
 MPS_DISABLE_SIMDMATMUL | MPSNeuralNetwork
-MPS_DISABLE_TEXTURE_COMPRESSION | MPSCore
 MPS_ENABLE_GEMM_PLUGIN | MPSCore
 MPS_ENABLE_TEXTURE_WRITE_COMPRESSION | MPSCore
-MPS_GRAPH_CAPTURE_OUTPUT_FOLDER | MPSCore, MPSMatrix, MetalPerformanceShadersGraph
 MPS_GRAPH_ENABLE_ANE_AGGRESSIVE_NET_TRANSPOSE_FUSION | MetalPerformanceShadersGraph
 MPS_GRAPH_ENABLE_ANE_ERRORS_AS_FAILURES | MetalPerformanceShadersGraph
 MPS_GRAPH_ENABLE_ANE_OPT_KERNEL_COALESCING | MetalPerformanceShadersGraph
 MPS_GRAPH_ENABLE_ANE_OVERFLOW_AS_FAILURES | MetalPerformanceShadersGraph
 MPS_GRAPH_SET_ANE_BSS_LIMIT | MetalPerformanceShadersGraph
 MPS_INNER_ITERATIONS | mpsgraphtool
-MPS_LOG_INFO | MPSCore
 MPS_MATMUL_A18_PARAM_TABLE_PATH | MPSNDArray
 MPS_MATMUL_BARRIER_INSIDE | MPSNDArray
 MPS_MATMUL_BARRIER_ITERATIONS | MPSNDArray
@@ -985,8 +793,6 @@ MPS_MATMUL_UNROLLK | MPSNDArray
 MPS_MATMUL_UNROLLM | MPSNDArray
 MPS_MATMUL_UNROLLN | MPSNDArray
 MPS_OUTER_ITERATIONS | mpsgraphtool
-MPS_PREFERED_DEVICE | MetalPerformanceShaders
-MPS_SHADER_PROFILING | MPSCore, MPSNDArray
 MPS_SINGLE_PASS_SPINLOCK_SCAN | MPSCore
 MPS_WINOGRAD_CONV_A18_PARAM_TABLE_PATH | MPSNDArray
 MPSGRAPH_ANE_LIVEIO_LIMIT | MetalPerformanceShadersGraph
@@ -1002,16 +808,13 @@ MPSGRAPH_DISABLE_CC | MetalPerformanceShadersGraph
 MPSGRAPH_DISABLE_GPU_QUANT_OPS | MetalPerformanceShadersGraph
 MPSGRAPH_DISABLE_PARALLEL_TI | MetalPerformanceShadersGraph
 MPSGRAPH_DISABLE_PRE_ENCODE_TI | MetalPerformanceShadersGraph
-MPSGRAPH_DISABLE_QUANTIZED_CONV_FUSION | MetalPerformanceShadersGraph
 MPSGRAPH_DISABLE_REDUCE_GREEDY_ANE_PLACEMENT | MetalPerformanceShadersGraph
-MPSGRAPH_DISABLE_SHAPE_FOLDING | MetalPerformanceShadersGraph
 MPSGRAPH_DUMP_SEGMENTED_COREML_MODULE_TO_FILE | MetalPerformanceShadersGraph
 MPSGRAPH_EMIT_OBJC_DUMP | MetalPerformanceShadersGraph
 MPSGRAPH_EMIT_OBJC_TEST_PATH | MetalPerformanceShadersGraph
 MPSGRAPH_ENABLE_1X1CONV_MATMUL_FUSION | MetalPerformanceShadersGraph
 MPSGRAPH_ENABLE_ANE_FW_TO_FW_SIGNAL | MetalPerformanceShadersGraph
 MPSGRAPH_ENABLE_ANE_LATE_LATCH | MetalPerformanceShadersGraph
-MPSGRAPH_ENABLE_ANE_REAL_TIME_QOS | MetalPerformanceShadersGraph
 MPSGRAPH_ENABLE_ANE_SHARED_EVENTS | MetalPerformanceShadersGraph
 MPSGRAPH_ENABLE_ANE_SYNC_RUN | MetalPerformanceShadersGraph
 MPSGRAPH_ENABLE_ANEC_MODULE_VALIDATION | MetalPerformanceShadersGraph
@@ -1027,19 +830,16 @@ MPSGRAPH_ENABLE_QUANTIZED_CONV_FUSION | MetalPerformanceShadersGraph
 MPSGRAPH_ENABLE_RUNTIME_TI_VERIFIERS | MetalPerformanceShadersGraph
 MPSGRAPH_ENABLE_SHAPE_EQUIVALENCE | MetalPerformanceShadersGraph
 MPSGRAPH_ENABLE_SHAPE_SHIFTING | MetalPerformanceShadersGraph
-MPSGRAPH_ENABLE_SHAPE_SHIFTING_CACHE | MetalPerformanceShadersGraph
 MPSGRAPH_INTERLEAVED_TENSORDATA | MetalPerformanceShadersGraph
 MPSGRAPH_INTERMEDIATES_ARE_TEMPORARY | MetalPerformanceShadersGraph
 MPSGRAPH_KEEP_ANEC_UNIT_NAME_ATTRS | MetalPerformanceShadersGraph
 MPSGRAPH_LEGACY_ANE_QUANTIZATION | MetalPerformanceShadersGraph
-MPSGRAPH_MAX_NUM_PARALLEL_REGIONS | MetalPerformanceShadersGraph
 MPSGRAPH_MIN_NUM_OPS_PER_PARALLEL_REGION | MetalPerformanceShadersGraph
 MPSGRAPH_PLACEMENT_PASS | MetalPerformanceShadersGraph
 MPSGRAPH_SHAPE_SHIFTING_CACHE_THREADS | MetalPerformanceShadersGraph
 MPSGRAPH_SHAPE_TI_MODE | MetalPerformanceShadersGraph
 MPSGRAPH_USE_COMMON_CANONICALIZATION_PASS | MetalPerformanceShadersGraph
 MPSGRAPH_USE_OLD_COST_MODEL_PASS | MetalPerformanceShadersGraph
-MPSGRAPH_VERIFY_TYPE_INFERENCE | MetalPerformanceShadersGraph
 MPSNDARRAY_AUTO_TUNE_FILE_PATH | MPSNDArray
 MPSNDARRAY_DIRECT_CONVOLUTION | MPSNDArray
 MPSNDARRAY_DIRECTCONV_BARRIER_ITERATIONS | MPSNDArray
@@ -1068,50 +868,29 @@ MR_WAIT_FOR_DEBUGGER | mediaremoted
 MS_AMT | RawCamera
 MSC_SVC_DROPDIR | PCSC
 MTE_crashIfNotEnabled | JavaScriptCore
-MTL_BOUNDS_PRINT_PASSES | MTLCompiler
 MTL_COMPAT_DEVICE_NAME | AGXMetal13_3, AGXMetalG13X, AGXMetalG14G, AGXMetalG14X and 10 more
 MTL_COMPILER_SCHEDULER_VERSION | Metal
-MTL_DEBUG_LAYER_VALIDATE_UNRETAINED_RESOURCES | MetalTools
 MTL_DEBUG_LOG_FUNCTIONID_KEYS | Metal
 MTL_ENABLE_TEXTURE_USAGE_UNKNOWN_DEFAULT | Metal
-MTL_IDLE_EXIT_TIMEOUT_SECONDS | MTLCompilerService
 MTL_LEGACY_COMPILER_PROCESS_COUNT | Metal
 MTL_MONOLITHIC_COMPILER | Metal
 MTL_MONOLITHIC_COMPILER_LLVM_VERSION | Metal
 MTL_PRIVATE_ALLOW_CPU_ACCESS | IOGPU
 MTL_SHADER_VALIDATION_COMPILER_INLINING | MetalTools
-MTL_SHADER_VALIDATION_DISABLE_PIPELINES | MetalTools
-MTL_SHADER_VALIDATION_ENABLE_PIPELINES | MetalTools
-MTL_SHADER_VALIDATION_MODE | MetalTools
 MTL_TELEMETRY_EMIT_ON_COMMIT | MetalTools
 MTL_TENSOROPS_RTLIB_PATH | MTLCompiler
 MTL_USE_AIRNT_BA | Metal
 MTL_USE_OFFLINE_COMPILE | AMDMTLBronzeDriver, AMDRadeonX5000MTLDriver, AMDRadeonX6000MTLDriver
 MTL_VERIFY_REFLECTION | Metal
 MTL_XML_COUNTER_NAMES | MetalTools
-MTL_XML_DUMP_COUNTERS | MetalTools
-MTL_XML_DUMP_EVENTS | MetalTools
 MTL_XML_SYNC_BEFORE_SAMPLE | MetalTools
-MTL_XML_TRACE_PATH | MetalTools
-MTLCAPTURE_DISABLE_CADISPLAY | GPUToolsCapture
-MTLFX_DISABLE_LATE_LATCH | MetalFX
-MTLFX_DUMP_TENSORS | MetalFX
-MTLFX_EXECUTION_MODE | MetalFX
-MTLFX_EXPOSURE_TOOL_ENABLED | MetalFX
-MTLFX_FORCE_GPU | MetalFX
-MTLFX_NO_PREWARM | MetalFX
-MTLFX_PRE_BICUBIC | MetalFX
 MTLFX_USE_REF_TENSORS | MetalFX
 MTLREPLAYER_INSERT_BINARY_ARCHIVES | GPUToolsReplay
 MTLREPLAYER_OVERRIDE_DEVICE_REGISTRY_ID | GPUToolsReplay
 MTLTELEMETRY_REPORT_FREQUENCY | GPUToolsCapture
 MTLTRANSPORT_LAUNCH_TIMEOUT | GPUToolsTransport, gputoolsserviced
-MTX_DEBUG | MacinTalk
 MTX_DEBUG_PARAM | MacinTalk
 MTX_DEBUG_PARAM_VALUES | MacinTalk
-NCURSES_ASSUMED_COLORS | libncurses.5.4.dylib
-NCURSES_NO_PADDING | libncurses.5.4.dylib
-NCURSES_NO_UTF8_ACS | libncurses.5.4.dylib
 NCURSES_PRINT_ABI | libncurses.5.4.dylib
 NET_ORDER | delv
 NetFSPluginDebug | NetFS, PlugInLibraryService
@@ -1121,16 +900,10 @@ NEW_IR | AMDRadeonX5000Shared, AMDRadeonX6000Shared
 NEXT_ROOT | Foundation, libsystem_coreservices.dylib
 NLSPATH | csh
 NLUseCRFSuiteMaxEnt | NaturalLanguage
-NO_COLOR | jq, xxd
-no_proxy | libxml2.2.dylib
-NO_SCRIPT | Install
 NOINLINE_SUPPORT | libAMDIL902.dylib
 NOREBIND | csh
 NOUNROLL | libAMDIL902.dylib
 NSAutoreleaseFreedObjectCheckEnabled | backupd
-NSDisableAutoreleasePoolCache | Foundation
-NSRunningFromLaunchd | pbs, talagentd
-NSStringDisableTagged | Foundation
 NSStringEnableTagged | Foundation
 NSSwiftFormatStringValidation | Foundation
 NSSwiftProcessInfo | Foundation
@@ -1140,29 +913,18 @@ NSValueTransformerDisableDeprecationWarnings | Foundation
 NSWarnAboutOldStyleArchiverMethods | Foundation
 NSZombiesEnabled | libobjc.A.dylib
 OATS_CONFIG_ID | MetalPerformanceShadersGraph
-OBJC_DEBUG_SCAN_WEAK_TABLES_INTERVAL_NANOSECONDS | libobjc.A.dylib
 OD_DEBUG_MODE | CFOpenDirectory, libsystem_info.dylib, odproxyd, odutil
 OD_DEBUG_MODULE_DIR | opendirectoryd
 ODBCINI | libiodbc.2.dylib, libiodbcinst.2.dylib
-OMP_NUM_THREADS | TuriCore
 OPENSSL_ALLOW_PROXY_CERTS | libcrypto.0.9.7.dylib, libcrypto.0.9.8.dylib
-OPENSSL_CONF | libcrypto.0.9.7.dylib, libcrypto.0.9.8.dylib, openssl
-OPENSSL_ENGINES | libcrypto.0.9.8.dylib
 OPENSSL_ia32cap | CryptexServer, libwebrtc.dylib
 OPENSSL_X509_TEA_DISABLE | libcrypto.0.9.8.dylib, libcrypto.35.dylib, libcrypto.41.dylib, libcrypto.42.dylib and 4 more
 OS_ACTIVITY_ENABLE_DYNAMIC | DiagnosticExtensionsDaemon
 OS_ACTIVITY_FORMATTER | LoggingSupport, libsystem_trace.dylib
 OS_ACTIVITY_PROPAGATE_MODE | libsystem_trace.dylib
-OS_ACTIVITY_STREAM | libsystem_trace.dylib
 OS_ACTIVITY_TOOLS_OVERSIZE | libsystem_trace.dylib
 OS_INSTALL | Install
-OS_LOG_FAULT_REPORTS | libsystem_trace.dylib
-OSA_LIBRARY_PATH | OpenScripting
-OSA_SYSTEM_ADDITIONS_ONLY | OpenScripting
-OSDEBUGGINGDONOTSHORTENSTRINGS | AE, AEServer, appleeventsd
-OSInstallDebugDontMigrateNetworkSettings | OSInstaller
 OSLogClientType | libsystem_trace.dylib
-OSLogRateLimit | libsystem_trace.dylib
 OSLogRTBufferConfig | libsystem_trace.dylib
 OSP_LOG_TO_STDERR | OSPersonalization
 OT_DAEMON_ALLOW_ALL | threadradiod
@@ -1170,11 +932,7 @@ P4ALIASES | patch
 P4CONFIG | patch
 P4ENVIRON | patch
 P4PORT | patch
-PackageKitVerboseSandboxManager | PackageKit
-PAGER | mandoc, pico
-PATCH_GET | patch
 PATCH_VERBOSE | patch
-PATCH_VERSION_CONTROL | patch
 PATH | ANECompiler, AppleIntelICLGraphicsGLDriver, AppleIntelKBLGraphicsGLDriver, CoreMLSegmenter and 48 more
 PATH_HELPER_ROOT | path_helper
 PATH_I18NMODULE | libiconv.2.dylib
@@ -1184,7 +942,6 @@ PERFC_AGGRESSIVE_DETERMINISTIC_FLAGGING | libRPAC.dylib
 PERFC_AGPC_SKIP_CLASS_STRING | libRPAC.dylib
 PERFC_AGPC_SKIP_METHOD_STRING | libRPAC.dylib
 PERFC_DISABLE_AVCAPTURE_CHECKS | libRPAC.dylib
-PERFC_DISABLE_BACKTRACE | libRPAC.dylib
 PERFC_DISABLE_CONFORMANCE_CHECKS | libRPAC.dylib
 PERFC_DISABLE_NSCONDITION_CHECKS | libRPAC.dylib
 PERFC_DONT_SWIZZLE | libRPAC.dylib
@@ -1209,15 +966,12 @@ PERFC_OVERRIDE_CLEANUP_THRESHOLD | libRPAC.dylib
 PERFC_OVERRIDE_STARTUP_THRESHOLD | libRPAC.dylib
 PERFC_RESET_INSERT_LIBRARIES | libRPAC.dylib
 PERFC_RPAC_DEBUG | libRPAC.dylib
-PERFC_WAIT_THRESHOLD | libRPAC.dylib
-PERFC_XPC_WAIT_THRESHOLD | libRPAC.dylib
 PERFCHECK_COMPARE_PATH | libperfcheck.dylib
 PERFCHECK_TESTING | libperfcheck.dylib
 PERFDATA_NOTES | perfdata
 PERL_DESTRUCT_LEVEL | mod_perl.so
 PH_ENABLE_IMAGE_MANAGER_EVENTS | Photos
 PHOTOSCTL_LIBRARY | PhotoLibraryServices
-PKDebugURLConnection | PackageKit
 PKPACKAGE_CREATE_PATCHES | PackageKit
 PKPACKAGE_CREATE_PATCHES_DESC_PLIST | PackageKit
 PKPACKAGE_CREATE_REQ_FILES | PackageKit
@@ -1226,47 +980,32 @@ PLATFORM_DIR | BootabilityBrain, accessoryupdaterd, libauthinstall.dylib
 PLT_RESOURCE_SIGNPOSTS_ENABLED | Safari
 PodLogLevel | iPodUpdater
 POSIX_PEDANTIC | diff, echo
-POSIXLY_CORRECT | awk, bc, cu, diff and 13 more
-PPD | bcp, cgbannertopdf, cgimagetopdf, cgpdftopdf and 15 more
 PPPDebug | SystemConfiguration
 PPT_SERIALIZE_RESULTS | AppKit, UIKitCore
 PRECOMPILED_DATA | Lexicon
-PRESERVECOMPRESSION | Bom
 PreserveMemgraphSampleAndSymbolStore | Symbolication
 PRINTER | cgbannertopdf, libcups.2.dylib
 PRINTER_INFO | cgbannertopdf
 PRINTER_LOCATION | cgbannertopdf
 PRINTER_NAME | admin.cgi
 PRINTER_STATE_REASONS | ipp
-PRINTTOOL_DEBUG | printtool
 PRINTTOOL_MODE | printtool
 PWD | ANECompiler, MLIR_ML, MetalPerformanceShadersGraph, csh and 15 more
 PWSAltPathPrefix | PasswordServer, mkpassdb
 QA_OVERRIDE_GCC3_OPTIONS | openclc
-QDTEXT_ANTIALIASING | QD
-QDTEXT_MINSIZE | QD
 QSR_ALLOW_MEMLOCK_FAIL | SiriTTS
 QSR_CRASH_ON_WARN | EmbeddedAcousticRecognition, SiriTTS, SiriTTSTraining
 QSR_LME_ALGO | EmbeddedAcousticRecognition
 QUERY_STRING | admin.cgi, classes.cgi, help.cgi, jobs.cgi and 2 more
-QUIC_LOG_DIRECTORY | libquic.dylib
-QUOTING_STYLE | patch
-RA_SERVER | whois
-RANDFILE | libcrypto.0.9.7.dylib, libcrypto.0.9.8.dylib
 RAWCAMERA_BOOSTSPACE | RawCamera
-RAWCAMERA_DENOISE_BAYER | RawCamera
 RAWCAMERA_DUALPIXEL_SECOND_IMAGE | RawCamera
-RAWCAMERA_ENABLE_INFO_OVERLAY | RawCamera
-RAWCAMERA_ENABLE_PRELIMINARY_SUPPORT | RawCamera
 RAWCAMERA_ENABLE_RAW_IMPORT_IN_SPARK | RawCamera
 RAWCAMERA_HUEMAG_MR | RawCamera
 RAWCAMERA_IMAGEBLOCKSET_NOLOCK | RawCamera
 RAWCAMERA_LOAD_OBJC_EARLY | PAImaging
-RAWCAMERA_LOG_WHITEPOINT | RawCamera
 RAWCAMERA_M1 | RawCamera
 RAWCAMERA_M2 | RawCamera
 RAWCAMERA_OVERRIDE_STITCHING | RawCamera
-RAWCAMERA_SIMPLELENSCORRECTION_LOGGING | RawCamera
 RAWCAMERA_USE_RAWCAMERASUPPORT | RawCamera
 RC_BUILDIT | codesign
 RC_DEBUG_OPTIONS | libcl2module.dylib, libsrc2module.dylib, openclc
@@ -1274,15 +1013,11 @@ RC_ProjectName | libGPUCompilerImplLazy.dylib
 RC_XBS | ImageIO, codesign, libhwtrace.dylib, libsqlite3.dylib and 1 more
 RE_ASSET_BACKGROUND_LOADING_ENABLE | CoreRE
 RE_ASSET_BACKGROUND_UNLOADING_ENABLE | CoreRE
-REALTIME_DISABLE_RUNTIME_CHECK | librealtime_safety.dylib
 REEXEC_TO_MATCH_KERNEL | libutil.dylib
 REEXEC_TO_MATCH_LP64NESS | libutil.dylib
 REMOTE_USER | acfsSupport, admin.cgi, classes.cgi, help.cgi and 2 more
 REQUEST_METHOD | admin.cgi, classes.cgi, help.cgi, jobs.cgi and 1 more
 RES_DEBUG | libsystem_info.dylib
-RES_OPTIONS | libresolv.9.dylib
-RES_RETRY | libresolv.9.dylib
-RES_RETRY_TIMEOUT | libresolv.9.dylib
 ROCLOADER_DB | AMDRadeonX5000MTLDriver, AMDRadeonX6000MTLDriver
 RPC_CLIENT_DISC_TIME | DCERPC
 RPC_DEBUG | DCERPC
@@ -1292,9 +1027,6 @@ RPC_SUPPORTED_PROTSEQS | DCERPC
 RSATRACEDEST | EAP-RSA
 RSATRACELEVEL | EAP-RSA
 RSYNC_FMAP_TYPE | rsync
-RSYNC_PARTIAL_DIR | rsync
-RSYNC_PASSWORD | rsync
-RSYNC_RSH | rsync
 RUBY_GLOBAL_METHOD_CACHE_SIZE | libruby.2.6.dylib
 RUBYLIB | libruby.2.6.dylib
 RUBYOPT | libruby.2.6.dylib
@@ -1306,9 +1038,7 @@ SA_DEBUG_KCDATA_STACKSHOT_PRINT_ALL | SampleAnalysis
 SA_DEBUG_KPERF | SampleAnalysis
 SA_DEBUG_KTSYM | SampleAnalysis
 SA_LOG_KTSYM | SampleAnalysis
-SA_LOG_MICROSTACKSHOTS | SampleAnalysis, spindump
 SA_PRINT_KPERF | SampleAnalysis
-SA_PRINT_STACKSHOTS | SampleAnalysis
 SA_VERIFY_FLATBUFFERS | SampleAnalysis
 SA_WORKAROUND_73965546 | SampleAnalysis
 SA_WORKAROUND_93250769 | SampleAnalysis
@@ -1325,92 +1055,52 @@ SCPREFERENCES_PROTECTION_CLASS | scutil
 SCPREFERENCES_REMOVE_WHEN_EMPTY | scutil
 SCPREFERENCES_USE_ENTITLEMENTS | scutil
 SCREENCAP | screen
-SCREENDIR | screen
-SCREENRC | screen
 SCTAnalyzeApp | Shortcut
-SCTIndexDirectoryURL | Shortcut
-SCTTimeLog | Shortcut
 SDKDIR | codesign
 SDKROOT | libcl2module.dylib, libsrc2module.dylib, openclc
 SECURITY_CSP_PAGE_ISOLATE_ALLOCATIONS | Security
 SERVER_ADMIN | mailto
 SERVER_NAME | admin.cgi, classes.cgi, help.cgi, jobs.cgi and 2 more
 SERVER_PORT | admin.cgi, classes.cgi, libcups.2.dylib, printers.cgi and 1 more
-SGML_CATALOG_FILES | xmllint, xsltproc
 SHELL | ArgumentParserInternal, Terminal, apply, chroot and 18 more
 SHLVL | csh
-ShoveDebugContents | PackageKit, deferred_install
 SHOW_HOOKS | httpd
 SI_DISABLE_AGPREF | AMDRadeonX4000GLDriver
 SI_ENABLE_SURFACECOPY | AMDRadeonX4000GLDriver
 SI_ENABLE_SURFACECOPYDMA | AMDRadeonX4000GLDriver
 SIMDUTF_FORCE_IMPLEMENTATION | JavaScriptCore
-SIMPLE_BACKUP_SUFFIX | patch
-SimulateSingleDiskScenario | Install
 SIMULATOR_PRODUCT_CLASS | GPUToolsCapture
 SIMULATOR_ROOT | AppSupport, DMCUtilities, GraphicsServices, LaunchServices and 9 more
 SIMULATOR_RUNTIME_BUILD_VERSION | GPUToolsCapture, LaunchServices
 SIMULATOR_RUNTIME_VERSION | LaunchServices
 SIMULATOR_SHARED_RESOURCES_DIRECTORY | HumanUnderstandingFoundation
-SK_DUMP_TOKENS | SearchKit
 SK_MACH_SERVICE | SpotlightKnowledge
-SK_QUERY_INFO | SearchKit
 SK_SHOW_OSSTATUS | SearchKit
 SKIP_PROCESS_ENUMERATION | heap, leaks, sample, stringdups and 1 more
-SKIP_WEBCONTENT | heap, leaks, stringdups, vmmap
-skipcleanup | Install
-SL_CAPTURE_BACKTRACE | SkyLight
 SLMANDOC | gsstool, hod-admin, hxtool, kadmin and 2 more
 SM_CURRENT_USER_GID | DesktopServicesHelper, DesktopServicesPriv
 SM_CURRENT_USER_UID | DesktopServicesHelper, DesktopServicesPriv, Metadata
 SMOVERRIDEMIGRATIONTARGET | Setup Assistant
 SNMPDLMODPATH | libnetsnmpmibs.25.dylib
 SOFTWARE | cups-deviced, libcups.2.dylib
-SOURCE_DATE_EPOCH | libexslt.0.dylib
-SPELL | pico
-SPINDUMP_IGNORE_SUSPENSION | spindump
-SPINDUMP_SAVE_STACKSHOTS | spindump
-SPOTLIGHT_TRACING | MetadataUtilities
 SQLITE_ACCEPTABLE_OVERALL_VM_STEP | libsqlite3.dylib, sqlite3
 SQLITE_ACCEPTABLE_PAGES_PER_STEP | libsqlite3.dylib, sqlite3
 SQLITE_ACCEPTABLE_RATIO_VM_STEP_TO_STEP | libsqlite3.dylib, sqlite3
-SQLITE_AUTO_TRACE_ML | MusicLibrary
 SQLITE_DEBUG_BREAK | sqlite3
-SQLITE_ENABLE_LOGGING | libsqlite3.dylib, sqlite3
 SQLITE_ENABLE_SEE | libsqlite3.dylib, sqlite3
-SQLITE_ENABLE_VNODE_GUARDS | libsqlite3.dylib, sqlite3
-SQLITE_EXEMPT_PATH_FROM_VNODE_GUARDS | libsqlite3.dylib, sqlite3
-SQLITE_FORCE_PROXY_LOCKING | libsqlite3.dylib, sqlite3
-SQLITE_MALLOC_ZONE | libsqlite3.dylib, sqlite3
-SQLITE_MIN_CACHE_SIZE | libsqlite3.dylib, sqlite3
-SQLITE_SQLLOG_CONDITIONAL | libsqlite3.dylib, sqlite3
-SQLITE_SQLLOG_REUSE_FILES | libsqlite3.dylib, sqlite3
 SRCROOT | Lexicon
 SRX_DEBUG | SpeechRecognition
-SSH_ASKPASS | slapconfig-keygen, ssh, ssh-add, ssh-agent and 5 more
-SSH_ASKPASS_REQUIRE | ssh, ssh-add, ssh-agent, ssh-apple-pkcs11 and 4 more
-SSH_AUTH_SOCK | ActionKit, ssh, ssh-add, ssh-apple-pkcs11 and 4 more
 SSH_CONNECTION | sftp-server, sshd-session
-SSH_PKCS11_HELPER | ssh-agent
-SSH_SK_HELPER | ssh, ssh-add, ssh-agent, ssh-apple-pkcs11 and 2 more
-SSH_SK_PROVIDER | ssh-add, ssh-keygen
 SSO_PASSWD_PATH | krbservicesetup, sso_util
 SSOUtilDebugLevel | slapconfig
 STOCKHOLM_DEVICE | nfcd
-STRIPBIN | install
 STY | screen
-SU_SIDEBAR_DEBUG | Disk Utility
-SU_USAGE_UPDATES_DEBUG | Disk Utility
 SU_USAGE_UPDATES_TIMER_DEBUG | Disk Utility
 SUDO_GID | LoggingSupport, avbdiagnose, sysdiagnosed
 SUDO_UID | LoggingSupport, avbdiagnose, fsck_fskit, installer and 3 more
 SUDO_USER | SafariShared, brctl, libcoreroutine.dylib
 SWC_MOCK_THE_PUBLIC | SharedWebCredentials
-SWIFT_UNEXPECTED_EXECUTOR_LOG_LEVEL | libswift_Concurrency.dylib
-SWIFTUI_DISABLE_MIXED_VIEW_HIERARCHY | SwiftUICore
 SWIFTUI_GESTURE_CONTAINER | SwiftUICore
-SWIFTUI_GRAPH_REUSE_OPTIONS | SwiftUICore
-SWIFTUI_MAC_OUTLINE_ONLY_LIST | SwiftUI
 SYM64_THRESHOLD | libLLVM.dylib
 SYMBOLICATION_DEBUG_SWIFT_ASYNC | Symbolication
 SYMBOLICATION_DEBUG_SWIFT_REMOTE_MIRROR | Symbolication
@@ -1424,17 +1114,12 @@ SYSINFO_CONF_ENABLE | libsystem_info.dylib
 SYSODBCINI | libiodbc.2.dylib, libiodbcinst.2.dylib
 SYSPOLICYDATABASE | Security
 SYSPOLICYNAME | Security
-SYSSCREENRC | screen
 SYSTEM_EXTENSIONS_SKIP_CLIENT_AUTH | SystemExtensions
 SYSTEM_HEAP_USE_DEFAULT_ZONE | JavaScriptCore
 SYSTEM_VERSION_COMPAT | libSystem.B.dylib
-TAPE | bsdtar, pax
-TAR_READER_OPTIONS | bsdtar
-TAR_WRITER_OPTIONS | bsdtar
 TBB_VERSION | libusd_ms.dylib
 TCL_LIBRARY | Tcl
 TCL_PKG_PREFER_LATEST | Tcl
-TEMP | ANECompiler, AppleIntelICLGraphicsGLDriver, AppleIntelKBLGraphicsGLDriver, CoreAppleCVA and 16 more
 TEMPDIR | ANECompiler, AppleIntelICLGraphicsGLDriver, AppleIntelKBLGraphicsGLDriver, CoreAppleCVA and 10 more
 TENNESSEE_ARRAY_CHECK_SORTED | EmbeddedAcousticRecognition
 TENSILE_DB | AMDRadeonX5000MTLDriver, AMDRadeonX6000MTLDriver
@@ -1451,30 +1136,14 @@ THAI_TOK_ROOT | libThaiTokenizer.dylib
 THREADMGRVERBOSE | CarbonCore, csnameddatad
 TK_CONSOLE | Tk
 TK_SILENCE_DEPRECATION | Tk
-TMP | ANECompiler, AppleIntelICLGraphicsGLDriver, AppleIntelKBLGraphicsGLDriver, CoreAppleCVA and 16 more
 TMPDIR | AMPDesktopUI, ANECompiler, AppSupport, AppleIntelICLGraphicsGLDriver and 72 more
 TOOL_RESPAWN_REASON | Symbolication
 TRACE_NO_ANALYTICS | ktrace
-TRACE_PLAN_PATH | ktrace
 TTS_DEBUG | WardaSynthesizer, com.apple.speech.speechsynthesisd
-TTS_FILELOG_DIRECTORY | SiriTTS
-TTS_FILELOG_ENABLE | SiriTTS
-TTS_FILELOG_LEVEL | SiriTTS
-TTS_FILELOG_MAXSIZE | SiriTTS
 TTS_FILELOG_MODULES | SiriTTS
-TURI_MEMORY_LIMIT_IN_MB | TuriCore
 TZDIR | CloudKitDistributedSync, SearchPersonalization
 TZONE_LOGGING | JavaScriptCore
-UCDebugTracing | UpdateCycle
-UNAME_m | uname
 UNAME_MACHINE | uname
-UNAME_n | uname
-UNAME_p | uname
-UNAME_r | uname
-UNAME_s | uname
-UNAME_v | uname
-UNZIP | unzip
-UNZIPOPT | unzip
 USE_APPLEKEYSTORED_PROGRAM | AppleKeyStore
 USE_APPLEKEYSTORED_TEST | AppleKeyStore
 USE_DEFAULT_COMPUTERNAME_WITHOUT_MODEL | SystemConfiguration
@@ -1491,16 +1160,10 @@ USE_MONOLITHIC_COMPILER | Metal
 USER | ARDAgent, CarbonCore, CoreGraphics, EmailCore and 39 more
 USERBREAK | CarbonCore, CoreMedia, CoreUtils, ViceroyTrace
 USERNAME | EmailCore, Heimdal, LDAP, kadmin and 12 more
-UT_MOCK_THE_PUBLIC | uttype
 VALIDATORNAMESUFFIX | FontValidator
 VAR_ACE | EAP-RSA
-VECLIB_MAXIMUM_THREADS | libBLAS.dylib, libLAPACK.dylib, libSparse.dylib, libSparseBLAS.dylib
-VERSION_CONTROL | patch
 VERSION_INFO_STRING | distill, layerutil
 VFX_ENABLE_COLLECTION | VFX
-VIM | vim
-VIM_POSIX | vim
-VISUAL | crontab, csh, sdiff, sqlite3
 VMUEnumeratorValidation | Symbolication
 VPX_SIMD_CAPS | libwebrtc.dylib
 VPX_SIMD_CAPS_MASK | libwebrtc.dylib
@@ -1508,14 +1171,12 @@ VTE_VERSION | curl
 WAIT4DEBUGGER | XPCAcmeService, trustd
 WAYLAND_DISPLAY | ssh, ssh-add, ssh-agent, ssh-apple-pkcs11 and 4 more
 WB_ALLOW_METAL_COMPILATION | CompositorServices
-WEBDAVFS_DEBUG | webdavfs_agent
 WEBKIT_DISABLE_MEMORY_ATTRIBUTION | WebCore
 WebKitMallocForceEnabled | JavaScriptCore
 WebKitPasStatusReporter | JavaScriptCore
 WebKitPerformanceSignpostEnabled | WebCore
 WebKitSystemHeapOverrideEnablement | JavaScriptCore
 WGWIN | Espresso
-WHOIS_SERVER | whois
 WIRELESSDISPLAY_DISABLE_ENCRYPTION | MediaToolbox
 WRAPPER_NAME | Lexicon
 WSDebug | OSServices
@@ -1532,16 +1193,11 @@ XCTestSessionIdentifier | nfsd
 XDG_CACHE_HOME | libAMDIL902.dylib
 XDG_CONFIG_HOME | sqlite3, vim
 XGBOOST_TEST_NPART | XGBoostFramework
-XML_CATALOG_FILES | libxml2.2.dylib
-XML_DEBUG_CATALOG | libxml2.2.dylib
 XML_MEM_BREAKPOINT | libxml2.2.dylib
 XML_MEM_TRACE | libxml2.2.dylib
-XMLLINT_INDENT | xmllint
 XOJIT_DEBUGGER_SUPPORT | XOJIT
-XPC_DEBUG_SERVICES | libxpc.dylib
 XPC_FLAGS | libxpc.dylib
 XPC_NULL_BOOTSTRAP | libxpc.dylib, spindump
-XPC_REMOTE_CONNECTION_H2_WINDOW_SIZE | RemoteXPC
 XPC_SERVICES_UNAVAILABLE | libxpc.dylib
 XPC_UNLOCK_TIMESTAMP | launchd
 XPC_USERSPACE_PIVOTEDROOT | launchd
@@ -1553,38 +1209,19 @@ XYZZY | krbservicesetup, sso_util
 ZDOTDIR | ContentKit
 ZEPHYR_FUSE_SIGMOID_LRELU | Espresso
 ZERO_REGS | libAMDIL902.dylib
-ZIPINFO | unzip
-ZIPINFOOPT | unzip
 
 == KERNEL ==
 # name | value on the test Mac
 debug.acpi_flags | 0
-debug.acpi_layer | 0
-debug.acpi_level | 0
-debug.agpm.LogLevel | 2
 debug.batman | 3
-debug.bpf_debug | 0
-debug.bpf_hdr_comp_enable | 1
-debug.bpf_wantpktap | 0
 debug.brcmfirewirelog | 0
-debug.brcmlinkdebug | 0
-debug.brcmlogging | 0
-debug.defang_watchdogd | 0
-debug.didevice_cache_size_default | 33554432
-debug.didevice_enable_cache | 1
-debug.didevice_queue_depth | 0
-debug.didevice_trace | 0
 debug.intel.GlobalUsageTotal_Busy_nSec | 0
 debug.intel.GlobalUsageTotal_nSec | 0
 debug.intel.IGInterruptControl | 0
 debug.intel.dtraceEnable | 0
 debug.intel.flipCount | 1924838
-debug.intel.gpuUsageEnables | 15
 debug.intel.gpuUsageEnablesCheck | 0
-debug.intel.graphicsFirmwareTracePointEnable | 0
-debug.intel.graphicsTracePointEnable | 0
 debug.intel.kdctlVersion | 2004312080
-debug.intel.mSecCalcGPUBusy | 1000
 debug.intel.oaEnable | 1
 debug.intel.perfEventEnable | 0
 debug.intel.ringBlitUsage | 0
@@ -1597,27 +1234,12 @@ debug.intel.ringOnSample | 0
 debug.intel.ringTakeSample | 0
 debug.intel.ringVEBoxUsage | 0
 debug.intel.ringVEBox_nSec | 0
-debug.intel.schedEnableThrottleOverride | 0
-debug.intel.schedPriCreditsHigh | -1
-debug.intel.schedPriCreditsLow | -1
-debug.intel.schedPriCreditsNormal | -1
-debug.intel.schedPriCreditsNormalHigh | -1
-debug.intel.schedPriElevatePID | -1
-debug.intel.schedPriPreemption | 1
-debug.intel.schedThrottleHighPriByVal | -1
-debug.intel.schedThrottleLowPriByVal | -1
-debug.intel.schedThrottleNormalHighPriByVal | -1
-debug.intel.schedThrottleNormalPriByVal | -1
 debug.intel.swapCount | 0
 debug.intel.telemetryAltConfig | 0
 debug.intel.telemetryConfig | 4102
-debug.intel.telemetryMode | 0
-debug.intel.telemetryNumFrame | 0
 debug.intel.telemetrySampleLocations | 0
 debug.intel.telemetrySpot1 | 0
-debug.intel.telemetryStartFrame | 0
 debug.intel.telemetryStatPasses | 0
-debug.intel.telemetryStopFrame | 0
 debug.intel.telemetryTestCase | 0
 debug.intel.telemetryUsageReportmSec | 1000
 debug.intel.telemetryVersion | 1
@@ -1627,16 +1249,9 @@ debug.intel.temp2 | 0
 debug.intel.temp3 | 0
 debug.intel.temp4 | 0
 debug.intelfb.FBInfo | 0
-debug.intelfb.FakeType2Dongle | 0
 debug.intelfb.IGInterruptControl | 0
-debug.intelfb.enableDECounting | 0
-debug.intelfb.enableGTHWFreqRead | 0
 debug.intelfb.euInfo | 8
 debug.intelfb.fLastRequestedPState | 0
-debug.intelfb.forceDither | 0
-debug.intelfb.forceSlicesEUx | 0
-debug.intelfb.forceSlicesGTx | 0
-debug.intelfb.graphicsTracePointEnable | 0
 debug.intelfb.sliceInfo | 8
 debug.intelfb.temp0 | 0
 debug.intelfb.temp1 | 0
@@ -1645,7 +1260,6 @@ debug.intelfb.temp3 | 0
 debug.intelfb.temp4 | 0
 debug.intelfb.testCase | 0
 debug.ioppf | 0
-debug.iosurface.iofence_ddd | 0
 debug.lowpri_throttle_max_iosize | 131072
 debug.lowpri_throttle_tier1_io_period_msecs | 40
 debug.lowpri_throttle_tier1_io_period_ssd_msecs | 5
@@ -1656,23 +1270,13 @@ debug.lowpri_throttle_tier2_window_msecs | 100
 debug.lowpri_throttle_tier3_io_period_msecs | 200
 debug.lowpri_throttle_tier3_io_period_ssd_msecs | 25
 debug.lowpri_throttle_tier3_window_msecs | 500
-debug.noidle | 0
 debug.sched | 2
-debug.swd_panic | 1
-debug.swd_sleep_timeout | 0
 debug.swd_timeout | 0
-debug.swd_wake_timeout | 0
 debug.toggle_address_reuse | 0
-debug.wlan_ll_debug | 0
 kern.aotmode | 0
 kern.aotmodebits | 0
 kern.bootsignature | ?
-kern.check_openevt | 0
-kern.delayterm | 0
 kern.ds_supgroups_supported | 1
-kern.dtrace.difo_maxsize | 262144
-kern.dtrace.ignore_fbt_blacklist | 0
-kern.eventhandler.debug | 0
 kern.hibernategraphicsready | 0
 kern.hibernatehidready | 0
 kern.hibernatelockscreenready | 0
@@ -1683,139 +1287,67 @@ kern.initproc_spawned | 1
 kern.iokittest | 0
 kern.iossupportversion | 26.7
 kern.ipc.do_recvmsg_x_donttrunc | 0
-kern.ipc.extbkidlercvhiwat | 131072
 kern.ipc.io_policy.log | 0
-kern.ipc.mb_memory_pressure_percentage | 80
 kern.ipc.sendmsg_x_mode | 0
 kern.ipc.sockbuf_waste_factor | 8
 kern.ipc.socket_debug | 0
-kern.ipc.sodefunctlog | 0
 kern.ipc.soqlencomp | 0
 kern.ipc.soqlimitcompat | 1
 kern.ipc.sorecvmincopy | 16384
-kern.ipc.soreserveheadroom | 1
-kern.ipc.sorestrictrecv | 1
-kern.ipc.sorestrictsend | 1
 kern.ipc.sosend_assert_panic | 0
 kern.ipc.sosendbigcl_ignore_capab | 0
 kern.ipc.sosendminchain | 16384
 kern.ipc.sotcdb | 0
-kern.ipc.sothrottlelog | 0
-kern.ipc_portbt | 0
-kern.ipc_voucher_trace_contents | 0
-kern.libmalloc_experiments | 0
 kern.monotonic.pmis | 11787 0
 kern.monotonic.supported | 1
-kern.monotonic.task_thread_counting | 1
 kern.osproductversion | 26.7.5
 kern.osproductversioncompat | ?
 kern.osreleasetype | ?
-kern.pmcallouttimer | 2000
-kern.pmtimeout | 0
 kern.precise_user_kernel_time | 1
 kern.proc_rsr_in_progress | 0
 kern.procname | ?
-kern.progressmeter | 367
-kern.rage_vnode | 0
-kern.sched_allow_NO_SMT_threads | 1
 kern.securelevel | 0
 kern.skywalk.flowswitch.awdl0.ipfm.frag_limit | 256
 kern.skywalk.flowswitch.awdl0.ipfm.queue_limit | 128
 kern.skywalk.flowswitch.en0.ipfm.frag_limit | 256
 kern.skywalk.flowswitch.en0.ipfm.queue_limit | 128
-kern.skywalk.flowswitch.flow_route_expire | 600
-kern.skywalk.flowswitch.gso_mtu | 16384
-kern.skywalk.flowswitch.ip_reass | 2
-kern.skywalk.flowswitch.ipfm_frag_ttl | 60
 kern.skywalk.flowswitch.ipfm_timeout_tcall_ival | 1
-kern.skywalk.flowswitch.rx_agg_tcp | 16384
 kern.skywalk.flowswitch.rx_agg_tcp_host | 2
 kern.skywalk.netif.default_drop | 0
-kern.skywalk.netif.netif_queue_stat_enable | 0
-kern.skywalk.ring_stat_enable | 0
-kern.skywalk.verbose | 0
-kern.split_pagein_io | 1
-kern.sugid_scripts | 0
 kern.suspend_cluster_powerdown | 0
-kern.system_version_compat | 0
-kern.sysv.semmnu | 87381
 kern.tfp.policy | 2
 kern.threadname | ?
 kern.timer.deadline_tracking_bin_1 | 2000000
 kern.timer.deadline_tracking_bin_2 | 5000000
-kern.timer.longterm.scan_interval | 100000
-kern.timer.longterm.scan_limit | 100000
-kern.timer.scan_interval | 40000
-kern.timer.scan_limit | 400000
-kern.timer_coalesce_fp_scale | 3
-kern.timer_coalesce_idle_entry_hard_deadline_max | 5000000
-kern.timer_coalesce_kt_scale | 3
-kern.timer_coalesce_tier0_scale | 3
-kern.timer_coalesce_tier1_scale | 2
-kern.timer_coalesce_tier2_scale | 1
-kern.timer_coalesce_tier3_scale | -2
-kern.timer_coalesce_tier4_scale | -15
-kern.timer_coalesce_tier5_scale | -15
-kern.timer_coalesce_ts_scale | 3
-kern.timer_resort_threshold_ns | 50000000
 kern.trial_deployment_id | -1
 kern.trial_experiment_id | ?
 kern.trial_treatment_id | ?
-kern.ucoredump | 0
 kern.vfsnspace | 0
 kern.vm_max_batch | 256
 kern.vm_max_delayed_work_limit | 32
 kern.willshutdown | 0
 kern.willuserspacereboot | 0
 machdep.eager_timer_evaluation_max | 463854
-machdep.eager_timer_evaluations | 31841
 machdep.misc.interrupt_latency_max | ?
 machdep.misc.nmis | 0
-machdep.misc.timer_queue_trace | ?
 machdep.pmap.kern_pv_reserve | 8000
-machdep.uncore_sample_ctl | 0
-machdep.uncore_sample_interval_ms | 500
 machdep.uncore_sample_mask | 1
 machdep.x86_fp_simd_isr_uses | 0
 machdep.xcpm.mbd_mode | 1
 machdep.xcpm.qos_txfr | 1
 net.cfil.behavior_flags | 0
-net.cfil.close_wait_timeout | 1000
 net.cfil.debug | 1
-net.cfil.log | 3
-net.cfil.log_data | 0
-net.cfil.log_pid | 0
-net.cfil.log_port | 0
 net.cfil.log_proto | 0
 net.cfil.log_stats | 0
 net.cfil.sbtrim | 1
-net.classq.verbose | 0
-net.flow_divert.debug_log | 0
-net.inet.icmp.maskrepl | 0
-net.inet.igmp.debug | 0
-net.inet.igmp.gsrdelay | 10
 net.inet.igmp.legacysupp | 0
 net.inet.igmp.recvifkludge | 1
-net.inet.igmp.sendlocal | 1
-net.inet.igmp.sendra | 1
-net.inet.igmp.v1enable | 1
-net.inet.igmp.v2enable | 1
 net.inet.ip.adj_clear_hwcksum | 0
 net.inet.ip.adj_partial_sum | 1
 net.inet.ip.checkinterface_debug | 0
-net.inet.ip.dummynet.hash_size | 64
 net.inet.ip.dummynet.max_chain_len | 16
-net.inet.ip.force_ipsum | 0
-net.inet.ip.linklocal.in.allowbadttl | 1
-net.inet.ip.log.privacy | 1
-net.inet.ip.mcast.maxgrpsrc | 512
-net.inet.ip.mcast.maxsocksrc | 128
-net.inet.ip.output_perf | 0
 net.inet.ip.output_perf_bins | 0
 net.inet.ip.portrange.ipport_allow_udp_port_exhaustion | 0
-net.inet.ip.rfc6864 | 1
-net.inet.ip.select_srcif_debug | 0
-net.inet.ip.sendsourcequench | 0
 net.inet.ipsec.ah_cleartos | 1
 net.inet.ipsec.ah_net_deflev | 1
 net.inet.ipsec.ah_offsetmask | 0
@@ -1828,112 +1360,38 @@ net.inet.ipsec.esp_net_deflev | 1
 net.inet.ipsec.esp_port | 0
 net.inet.ipsec.esp_randpad | -1
 net.inet.ipsec.esp_trans_deflev | 1
-net.inet.log_restricted | 0
-net.inet.mptcp.dss_csum | 0
-net.inet.mptcp.expected_progress_headstart | 5000
-net.inet.mptcp.mptcp_cap_retr | 4
-net.inet.mptcp.no_first_party | 0
-net.inet.mptcp.nrto | 3
-net.inet.tcp.acc_iaj_react_limit | 200
-net.inet.tcp.allow_syn_prio | 0
-net.inet.tcp.awdl_rtobase | 100
-net.inet.tcp.bg_tether_shift | 1
-net.inet.tcp.cc_debug | 0
-net.inet.tcp.cubic_minor_fixes | 1
-net.inet.tcp.disable_access_to_stats | 1
 net.inet.tcp.fastopen_key | ?
-net.inet.tcp.icmp_may_rst | 1
-net.inet.tcp.link_heuristics_flags | 63
-net.inet.tcp.link_heuristics_rto_min | 3000
 net.inet.tcp.log.bind_anon_port | 0
-net.inet.tcp.log.enable | 4193
-net.inet.tcp.log.local_port_excluded | 0
-net.inet.tcp.log.local_port_included | 0
-net.inet.tcp.log.rate_duration | 60
-net.inet.tcp.log.rate_limit | 1000
-net.inet.tcp.log.remote_port_excluded | 0
-net.inet.tcp.log.remote_port_included | 0
-net.inet.tcp.log.rtt_port | 0
 net.inet.tcp.log.thflags_if_family | 0
-net.inet.tcp.min_iaj_win | 16
-net.inet.tcp.mptcp_preferred_version | 1
-net.inet.tcp.mptcp_version_timeout | 1440
-net.inet.tcp.rcvsspktcnt | 512
-net.inet.tcp.recv_allowed_iaj | 5
-net.inet.tcp.recv_throttle_minwin | 16384
-net.inet.tcp.rfc3465 | 1
-net.inet.tcp.rfc3465_lim2 | 1
-net.inet.tcp.rst_rlc_bucket_ms | 200
-net.inet.tcp.rst_rlc_enable | 1
 net.inet.tcp.rst_rlc_use_ts | 1
-net.inet.tcp.rst_rlc_verbose | 0
-net.inet.tcp.rto_deadline_sojourn_factor | 75
-net.inet.tcp.rtt_recvbg | 1
 net.inet.tcp.rxt_seg_max | 1024
 net.inet.tcp.socket_unlocked_on_output | 1
-net.inet.tcp.syncookie_hmac_sha256 | 0
-net.inet.tcp.timer_fastmode_idlemax | 10
-net.inet.tcp.tso_debug | 0
-net.inet.tcp.use_min_curr_rtt | 1
-net.inet.tcp.use_rto_deadline | 0
 net.inet.udp.log.bind_anon_port | 0
-net.inet.udp.log.enable | 97
-net.inet.udp.log.local_port_excluded | 0
-net.inet.udp.log.local_port_included | 0
-net.inet.udp.log.rate_duration | 60
-net.inet.udp.log.rate_limit | 1000
-net.inet.udp.log.remote_port_excluded | 0
-net.inet.udp.log.remote_port_included | 0
 net.inet.udp.port_unreach_rlc_bucket_ms | 100
 net.inet.udp.port_unreach_rlc_enable | 1
 net.inet.udp.port_unreach_rlc_use_ts | 1
 net.inet.udp.port_unreach_rlc_verbose | 0
-net.inet6.icmp6.errppslimit | 579
 net.inet6.icmp6.errppslimit_random_incr | 500
-net.inet6.icmp6.nd6_accept_6to4 | 1
 net.inet6.icmp6.nd6_maxproxiedsol | 4
 net.inet6.icmp6.nd6_maxsolstgt | 8
 net.inet6.icmp6.nd6_onlink_ns_rfc4861 | 0
-net.inet6.icmp6.nd6_optimistic_dad | 63
-net.inet6.icmp6.nd6_prune | 1
 net.inet6.icmp6.nd6_prune_lazy | 5
-net.inet6.icmp6.nd6_useloopback | 1
-net.inet6.icmp6.rappslimit | 10
-net.inet6.icmp6.suppress_icmp6_port_unreach | 0
 net.inet6.ip6.adj_clear_hwcksum | 0
 net.inet6.ip6.adj_partial_sum | 1
-net.inet6.ip6.cga_conflict_retries | 3
-net.inet6.ip6.check_interface | 1
 net.inet6.ip6.checkinterface_debug | 0
-net.inet6.ip6.clat_debug | 0
 net.inet6.ip6.compliance_profile | 0
-net.inet6.ip6.defmcasthlim | 1
-net.inet6.ip6.gifhlim | 0
-net.inet6.ip6.hdrnestlimit | 15
 net.inet6.ip6.in6_embedded_scope | 1
 net.inet6.ip6.in6_embedded_scope_debug | 0
 net.inet6.ip6.input_perf | 0
 net.inet6.ip6.input_perf_bins | 0
-net.inet6.ip6.log_interval | 5
 net.inet6.ip6.maxchainsent | 50
-net.inet6.ip6.maxfragpackets | 8192
-net.inet6.ip6.maxfrags | 16384
-net.inet6.ip6.mcast.loop | 1
 net.inet6.ip6.mcast.maxgrpsrc | 512
 net.inet6.ip6.mcast.maxsocksrc | 128
-net.inet6.ip6.mcast_pmtu | 0
-net.inet6.ip6.nd6_dad_nonce_max_count | 3
-net.inet6.ip6.neighborgcthresh | 1024
 net.inet6.ip6.only_allow_rfc4193_prefixes | 0
 net.inet6.ip6.output_perf | 0
 net.inet6.ip6.output_perf_bins | 0
 net.inet6.ip6.rr_prune | 5
-net.inet6.ip6.rtexpire | 12
-net.inet6.ip6.rtmaxcache | 128
-net.inet6.ip6.rtminexpire | 10
 net.inet6.ip6.select_src_expensive_secondary_if | 0
-net.inet6.ip6.select_src_strong_end | 1
-net.inet6.ip6.select_srcaddr_debug | 0
 net.inet6.ip6.select_srcif_debug | 0
 net.inet6.ip6.use_defaultzone | 0
 net.inet6.ipsec6.ah_net_deflev | 1
@@ -1944,15 +1402,10 @@ net.inet6.ipsec6.ecn | 0
 net.inet6.ipsec6.esp_net_deflev | 1
 net.inet6.ipsec6.esp_randpad | -1
 net.inet6.ipsec6.esp_trans_deflev | 1
-net.inet6.mld.debug | 0
-net.inet6.mld.gsrdelay | 10
 net.inet6.mld.use_allow | 1
-net.inet6.mld.v1enable | 1
 net.inet6.mld.v2enable | 1
 net.inet6.send.opmode | 1
-net.ipsec.debug | 0
 net.ipsec.max_pending_input | 512
-net.ipsec.ring_size | 64
 net.ipsec.rx_fsw_ring_size | 128
 net.ipsec.tx_fsw_ring_size | 64
 net.ipsec.verify_interface_creation | 0
@@ -1962,43 +1415,26 @@ net.key.blockacq_lifetime | 20
 net.key.esp_auth | 0
 net.key.esp_keymin | 256
 net.key.int_random | 60
-net.key.larval_lifetime | 30
-net.key.prefered_oldsa | 0
 net.key.spi_maxval | 268435455
 net.key.spi_minval | 256
 net.key.spi_trycnt | 1000
-net.link.bond.debug | 0
 net.link.bridge.allow_lro_num_seg | 1
 net.link.bridge.check_dhcp_xid | 1
-net.link.bridge.debug | 0
 net.link.bridge.dhcp_xid_max_entry_count | 64
-net.link.bridge.enable_early_input | 1
 net.link.bridge.output_skip_filters | 1
-net.link.bridge.tso_reduce_mss_forwarding | 110
-net.link.bridge.tso_reduce_mss_tx | 0
-net.link.bridge.txstart | 0
 net.link.bridge.use_dhcp_xid | 0
 net.link.droptap.verbose | 0
-net.link.ether.inet.maxhold_total | 1024
-net.link.ether.inet.probe_intvl | 7
-net.link.ether.inet.proxyall | 0
 net.link.ether.inet.send_conflicting_probes | 1
-net.link.ether.inet.sendllconflict | 0
-net.link.ether.inet.useloopback | 1
 net.link.fake.bsd_mode | 1
 net.link.fake.buflet_size | 512
-net.link.fake.debug | 0
 net.link.fake.expiration_threshold | 500
 net.link.fake.fail_ioctl | 0
 net.link.fake.fcs | 0
-net.link.fake.hwcsum | 0
 net.link.fake.if_adv_intvl | 0
 net.link.fake.link_layer_aggregation_factor | 96
 net.link.fake.llink_cnt | 0
 net.link.fake.log_level | 5
-net.link.fake.low_latency | 0
 net.link.fake.lro | 0
-net.link.fake.max_mtu | 2048
 net.link.fake.multibuflet | 0
 net.link.fake.nxattach | 0
 net.link.fake.pktpool_mode | 0
@@ -2008,71 +1444,40 @@ net.link.fake.separate_frame_header | 0
 net.link.fake.trace_tag | 0
 net.link.fake.trailer_length | 0
 net.link.fake.tso_buf_size | 16384
-net.link.fake.tso_support | 0
 net.link.fake.tx_completion_mode | 0
-net.link.fake.tx_drops | 0
 net.link.fake.tx_exp_policy | 0
 net.link.fake.tx_headroom | 32
 net.link.fake.txstart | 1
 net.link.fake.user_access | 0
-net.link.fake.vlan_tagging | 1
-net.link.fake.wmm_mode | 0
-net.link.generic.system.dlil_input_sanity_check | 0
 net.link.generic.system.enable_netagent | 1
-net.link.generic.system.hwcksum_dbg | 0
 net.link.generic.system.hwcksum_dbg_mode | 0
 net.link.generic.system.hwcksum_dbg_partial_rxoff_adj | 0
 net.link.generic.system.hwcksum_dbg_partial_rxoff_forced | 0
-net.link.generic.system.link_heuristics_delay | 30000
 net.link.generic.system.link_heuristics_flags | 9
-net.link.generic.system.link_heuristics_lqm_max | 0
 net.link.generic.system.management.verbose | 0
-net.link.generic.system.max_magic_search_len | 512
 net.link.generic.system.port_used.verbose | 0
 net.link.generic.system.port_used.wake_pkt_event_delay_if_families | 0 0
-net.link.generic.system.rcvq_trim_pct | 8192
 net.link.generic.system.rxpoll_decay | 2
-net.link.generic.system.rxpoll_freeze_time | 1000000000
-net.link.generic.system.rxpoll_interval_pkts | 0
-net.link.generic.system.rxpoll_interval_time | 1000000
-net.link.generic.system.rxpoll_sample_time | 10000000
-net.link.generic.system.rxpoll_wakeups_hiwat | 100
-net.link.generic.system.rxpoll_wakeups_lowat | 10
 net.link.generic.system.start_delay_disabled | 0
 net.link.generic.system.start_delayed | 0
 net.link.generic.system.threshold_interval | 2
 net.link.generic.system.threshold_notify | 1
 net.link.generic.system.tx_chain_len_count | 0
 net.link.generic.system.ultra_constrained_default_allowed | 0
-net.link.generic.system.wake_pkt_debug | 0
-net.link.iptap.log | 0
 net.link.loopback.dequeue_sc | 0
-net.link.loopback.max_dequeue | 256
 net.link.loopback.sched_model | 0
-net.link.pktap.log | 0
 net.link.redirect.debug | 0
-net.link.vlan.debug | 0
-net.local.dgram.recvspace | 4096
 net.local.stream.tracemdns | 0
-net.mpklog.enabled | 1
-net.mpklog.type | 0
 net.ndrv.multi_max_count | 1024
 net.necp.data_tracing_ifindex | 0
-net.necp.data_tracing_level | 0
 net.necp.data_tracing_match_all | 0
-net.necp.data_tracing_pid | 0
 net.necp.data_tracing_policy_order | 0
-net.necp.data_tracing_port | 0
-net.necp.data_tracing_proto | 0
 net.necp.data_tracing_session_order | 0
-net.necp.debug | 0
 net.necp.dedup_policies | 0
 net.necp.drop_all_level | 0
 net.necp.drop_dest_debug | 0
 net.necp.drop_management_level | 3
 net.necp.drop_unentitled_level | 0
-net.necp.max_clients_per_fd | 100000
-net.necp.max_flows_per_client | 10000
 net.necp.necp_client_tracing_level | 0
 net.necp.necp_client_tracing_pid | 0
 net.necp.observer_message_limit | 256
@@ -2080,39 +1485,20 @@ net.necp.pass_interpose | 1
 net.necp.pass_keepalives | 1
 net.necp.pass_loopback | 1
 net.necp.restrict_multicast | 1
-net.netagent.debug | 5
 net.pktsched.netem.heap_size | 2048
-net.pktsched.netem.sched_output_ival_ms | 1
-net.pktsched.verbose | 0
 net.qos.policy.capable_enabled | 0
 net.qos.policy.restrict_avapps | 0
-net.qos.policy.restricted | 0
-net.qos.policy.wifi_enabled | 0
 net.qos.reset_dscp_to_wifi_ac_map | 0
-net.qos.verbose | 0
 net.restricted_port.verbose | 0
 net.soflow.disable | 0
-net.soflow.log_level | 3
-net.soflow.log_pid | 0
-net.soflow.log_port | 0
-net.soflow.log_proto | 0
 net.soflow.nstat_disable | 0
 net.statistics_privcheck | 0
 net.stats.debug | 0
 net.stats.debug_pid | 0
-net.stats.recvspace | 8192
-net.stats.sendspace | 2048
-net.systm.kctl.autorcvbufmax | 262144
 net.systm.kctl.debug | 0
 net.tracker.extended_idle_timeout | 120
-net.tracker.idle_timeout | 10
-net.tracker.log | 3
-net.utun.max_pending_input | 512
-net.utun.ring_size | 64
 net.utun.rx_fsw_ring_size | 128
 net.utun.tx_fsw_ring_size | 64
-net.vsock.recvspace | 524288
-net.vsock.sendspace | 524288
 security.mac.acm.root_pivot_occurred | 0
 security.mac.amfi.allow_only_platform_code | 0
 security.mac.amfi.force_policy | 0
@@ -2125,234 +1511,83 @@ security.mac.platform_exec_logging | 0
 security.mac.qtn.sandbox_enforce | 1
 security.mac.qtn.user_approved_exec | 1
 security.mac.sandbox.audio_active | 0
-vfs.generic.apfs.rage_inode | 0
-vfs.generic.apfs.rage_purgeable_extents | 1
-vfs.generic.apfs.rangelist_verification_mode | 0
-vfs.generic.apfs.unwritten_freeze_threshold | 4294967296
-vfs.generic.autofs.vnode_recycle_on_inactive | 1
-vfs.generic.hfs.jnl.kdebug.trim | 0
-vfs.generic.hfs.kdebug.allocation | 0
-vfs.generic.lifs.max_inline_io_size | 262144
-vfs.generic.lifs.max_read_blockmap_size | 1048576
-vfs.generic.lifs.max_ssd_read_blockmap_size | 262144
-vfs.generic.lifs.max_ssd_write_blockmap_size | 262144
-vfs.generic.lifs.max_write_blockmap_size | 1048576
-vfs.generic.nfs.client.access_cache_timeout | 60
-vfs.generic.nfs.client.access_delete | 1
-vfs.generic.nfs.client.access_dotzfs | 1
-vfs.generic.nfs.client.access_for_getattr | 0
-vfs.generic.nfs.client.allow_async | 0
-vfs.generic.nfs.client.callback_port | 0
-vfs.generic.nfs.client.debug_ctl | 0
-vfs.generic.nfs.client.default_nfs4domain | ?
-vfs.generic.nfs.client.idmap_ctrl | 1
-vfs.generic.nfs.client.initialdowndelay | 5
-vfs.generic.nfs.client.iosize | 1048576
-vfs.generic.nfs.client.is_mobile | 0
-vfs.generic.nfs.client.max_async_writes | 128
-vfs.generic.nfs.client.nextdowndelay | 30
-vfs.generic.nfs.client.nfsiod_thread_max | 16
-vfs.generic.nfs.client.readlink_nocache | 0
-vfs.generic.nfs.client.root_steals_gss_context | 0
 vfs.generic.nfs.client.split_open_owner | 0
-vfs.generic.nfs.client.squishy_flags | 11
-vfs.generic.nfs.client.statfs_rate_limit | 10
-vfs.generic.nfs.client.tcp_sockbuf | 6291456
-vfs.generic.nfs.client.uninterruptible_pagein | 0
-vfs.generic.nfs.server.async | 0
-vfs.generic.nfs.server.debug_ctl | 0
-vfs.generic.nfs.server.export_hash_size | 64
-vfs.generic.nfs.server.fsevents | 1
-vfs.generic.nfs.server.gss_context_ttl | 28800
-vfs.generic.nfs.server.nfsd_sock_idle_timeout | 3600
-vfs.generic.nfs.server.nfsd_thread_max | 0
-vfs.generic.nfs.server.reqcache_size | 64
-vfs.generic.nfs.server.request_queue_length | 128
-vfs.generic.nfs.server.require_resv_port | 0
-vfs.generic.nfs.server.unprocessed_rpc_max | 67108864
-vfs.generic.nfs.server.upcall_queue_limit | 0
 vfs.generic.nfs.server.upcall_queue_max_seen | 0
-vfs.generic.nfs.server.use_upcall_svc | 1
-vfs.generic.nfs.server.user_stats | 1
-vfs.generic.nfs.server.wg_delay | 1000
-vfs.generic.nfs.server.wg_delay_v3 | 0
-vfs.generic.sync_timeout | 5
-vfs.nspace.prevent_materialization | 0
 vfs.nspace.resolver | 0
-vfs.nspace.thread_prevent_materialization | 0
-vfs.purge_vm_pagers | 1
-vm.apple_protect_pager_cache_limit | 20
-vm.compressor.debug_events | 0
-vm.compressor_eval_period_in_msecs | 250
-vm.compressor_min_csegs_per_major_compaction | 30
-vm.compressor_sample_max_in_msecs | 10000
-vm.compressor_sample_min_in_msecs | 500
-vm.compressor_thrashing_min_per_10msecs | 20
-vm.compressor_thrashing_threshold_per_10msecs | 50
-vm.compressor_timing_enabled | 0
 vm.cs_all_vnodes | 0
 vm.cs_debug | 0
 vm.cs_debug_fail_on_unsigned_code | 0
 vm.cs_enforcement_panic | 0
 vm.cs_force_hard | 0
 vm.cs_force_kill | 0
-vm.darkwake_mode | 0
 vm.enforce_shared_cache_dir | 1
-vm.global_no_user_wire_amount | 2319282340
 vm.lock_contention.global_enable | 1
 vm.lock_contention.local_enable | 0
-vm.log_map_delete_permanent_prot_none | 0
-vm.lz4_max_failure_run_length | -1
-vm.lz4_max_failure_skips | 0
-vm.lz4_max_preselects | 0
-vm.lz4_profitable_bytes | 0
-vm.lz4_run_continue_bytes | 0
-vm.lz4_run_preselection_threshold | -1
-vm.lz4_threshold | 2048
-vm.madvise_free_debug_sometimes | 0
 vm.map_range_oveflows_log | 0
-vm.pageout_protect_realtime | 1
 vm.panic_ws_crash | 0
 vm.prefault_nb_bailout | 0
 vm.prefault_nb_no_page | 0
 vm.prefault_nb_pages | 0
 vm.prefault_nb_wrong_page | 0
-vm.shared_region_destroy_delay | 120
-vm.shared_region_persistence | 0
 vm.shared_region_pivot | 0
-vm.shared_region_trace_level | 1
-vm.shared_region_unnest_logging | 1
-vm.swapfileprefix | ?
-vm.vm_clump_promote_threshold | 4
-vm.vm_debug_events | 0
-vm.vm_page_background_exclude_external | 0
-vm.vm_page_background_mode | 1
-vm.vm_page_background_target | 50000
-vm.vm_page_donate_mode | 1
 vm.vm_page_donate_target_high | 262144
 vm.vm_page_donate_target_low | 100
-vm.wkdm_reeval_threshold | 1536
 
 == JAVASCRIPT ==
 # name | default
-JSC_abbreviateSourceCodeForProfiler | 0
-JSC_airDumpPhaseStats | false
 JSC_airForceBriggsAllocator | false
 JSC_airForceIRCAllocator | false
 JSC_airGreedyRegAllocSplitMultiplier | 2
-JSC_airGreedyRegAllocVerbose | false
 JSC_airLinearScanSpillsEverything | false
-JSC_airLinearScanVerbose | false
-JSC_airRandomizeRegsSeed | 0
 JSC_airValidateGreedRegAlloc | false
-JSC_allowHoistingLICMProbability | 0.5
 JSC_allowNonSPTagging | true
-JSC_alwaysGeneratePCToCodeOriginMap | false
-JSC_alwaysUseShadowChicken | false
-JSC_b3AlwaysFailsBeforeCompile | false
-JSC_b3AlwaysFailsBeforeLink | false
-JSC_checkArrayVoteRatioForHoisting | 1
 JSC_clobberAllRegsInFTLICSlowPath | false
 JSC_crashOnDisallowedVMEntry | false
-JSC_disableBBQConsts | false
 JSC_disassembleBaselineForProfiler | true
-JSC_doubleVoteRatioForDoubleFormat | 2
-JSC_dumpFuzzerAgentPredictions | false
-JSC_dumpSimulatedThrows | false
 JSC_dumpUnlinkedDFGValidation | false
 JSC_dumpZappedCellCrashData | false
 JSC_eagerlyUpdateTopCallFrame | false
-JSC_epsilonMutatorUtilization | 0.01
 JSC_exposeCustomSettersOnGlobalObjectForTesting | false
-JSC_fireExecutableAllocationFuzzAtOrAfter | 0
-JSC_fireExecutableAllocationFuzzRandomly | false
-JSC_fireExecutableAllocationFuzzRandomlyProbability | 0.1
-JSC_fireOSRExitFuzzAtOrAfter | 0
 JSC_fireOSRExitFuzzAtStatic | 0
 JSC_forceCodeBlockLiveness | false
-JSC_forceFencedBarrier | false
-JSC_forceICFailure | false
 JSC_forceTrapAwareStackChecks | false
-JSC_forceUnlinkedDFG | false
 JSC_fuzzAtomicJITMemcpy | false
 JSC_fuzzerPredictionsFile | (empty)
-JSC_gcIncrementScale | 0
-JSC_gcPauseScale | 0.3
-JSC_highCostBaselineProfilingFunctionBytecodeCost | 10000
-JSC_initialRepatchBufferingCountdown | 6
-JSC_logAirRegisterPressure | false
 JSC_markedBlockDumpInfoCount | 0
 JSC_maxB3TailDupBlockSuccessors | 3
-JSC_maxPolymorphicCallVariantListSizeForWasmToJS | 5
-JSC_maximumExecutionCountsBetweenCheckpointsForBaseline | 1000
-JSC_maximumExecutionCountsBetweenCheckpointsForUpperTiers | 30000
-JSC_minimumNumberOfScansBetweenRebalance | 100
-JSC_needDisassemblySupport | false
-JSC_numberOfGCCyclesToRecordForVerification | 3
-JSC_opaqueRootMergeThreshold | 1000
-JSC_optimizeParallelSlotVisitorsForStoppedMutator | false
 JSC_poisonDeadOSRExitVariables | false
-JSC_priorityDeltaOfWasmCompilerThreads | 0
-JSC_rareBlockPenalty | 0.001
-JSC_repatchBufferingCountdown | 6
 JSC_reportMustSucceedExecutableAllocations | false
 JSC_requirePredictionForFileBasedFuzzerAgent | false
 JSC_safepointBeforeEachPhase | true
-JSC_samplingProfilerIgnoreExternalSourceID | false
-JSC_seedForLICMFuzzer | 424242
-JSC_shadowChickenLogSize | 1000
 JSC_shadowChickenMaxTailDeletedFramesSize | 128
-JSC_structureCheckVoteRatioForHoisting | 1
 JSC_thresholdForGlobalLexicalBindingEpoch | 4294967295
 JSC_thresholdForUndesiredMegamorphicAccessVariantListSize | 0.5
-JSC_traceBaselineJITExecution | false
 JSC_useB3CanonicalizePrePostIncrements | false
 JSC_useDoublePredictionFuzzerAgent | false
 JSC_useFileBasedFuzzerAgent | false
-JSC_useJITDebugAssertions | false
 JSC_useKernTCSM | true
 JSC_useNarrowingNumberPredictionFuzzerAgent | false
 JSC_usePolymorphicCallInliningForNonStubStatus | false
 JSC_usePredictionFileCreatingFuzzerAgent | false
 JSC_useRandomizingExecutableIslandAllocation | false
-JSC_useStochasticMutatorScheduler | true
-JSC_useWasmFaultSignalHandler | true
 JSC_useWideningNumberPredictionFuzzerAgent | false
-JSC_validateAbstractInterpreterState | false
-JSC_validateAbstractInterpreterStateProbability | 0.5
-JSC_validateDFGClobberize | false
-JSC_validateDFGExceptionHandling | false
-JSC_validateDFGMayExit | false
-JSC_validateDoesGC | false
-JSC_validateFTLOSRExitLiveness | false
 JSC_validateSerializedValue | false
 JSC_valueProfileFillingRateMonitoringBytecodeCost | 5000
 JSC_verboseExecutableAllocationFuzz | false
 JSC_verboseFTLToJSThunk | false
 JSC_verboseLOLAllocation | false
 JSC_verboseOSRExitFuzz | true
-JSC_verboseObjectAllocationSinking | false
-JSC_verboseSanitizeStack | false
-JSC_verboseValidationFailure | false
-JSC_verboseVerifyGC | false
 JSC_verboseVisitRace | false
-JSC_worklistBaselineLoadWeight | 1
-JSC_worklistDFGLoadWeight | 1
-JSC_worklistFTLLoadWeight | 1
-JSC_worklistLoadFactor | 1
 
 == START OPTIONS ==
 # name (boot-args) | what reads it
--acpi_spurious_intr_assert | AppleACPIPlatform
 -aeaa.fi0 | AppleEthernetAquantiaAqtion
 -aeaa_serdes_enabled | AppleEthernetAquantiaAqtion
 -amd_simnow | AMDRadeonX5000HWLibs, AMDRadeonX5100HWLibs, AMDRadeonX5200HWLibs and 10 more
 -apfs_crypto_leak_panics | apfs
--apfs_flink_panic | apfs
 -apfs_kbnh_disable | apfs
 -apfs_min_prot_enforcement_disable | apfs
 -apfs_min_prot_logging | apfs
--apfs_newvf_enabled | apfs
 -apfs_shared_datavolume | AppleKeyStore
 -apfs_spec_telemetry | apfs
 -apfs_vm_edtforce | apfs
@@ -2361,7 +1596,6 @@ JSC_worklistLoadFactor | 1
 -engineering_sample_hide_status | kernel
 -forcecam1 | AppleIntelCFLGraphicsFramebuffer, AppleIntelKBLGraphicsFramebuffer
 -forcecam2 | AppleIntelCFLGraphicsFramebuffer, AppleIntelKBLGraphicsFramebuffer
--gammahang | AppleIntelICLLPGraphicsFramebuffer
 -IgnoreXCPMRTNotifications | AppleIntelICLLPGraphicsFramebuffer
 -ipcpv_telemetry_enabled | kernel
 -kt-shared | kernel
@@ -2370,9 +1604,7 @@ JSC_worklistLoadFactor | 1
 -noasfu | AppleIntelICLLPGraphicsFramebuffer
 -nocam | AppleIntelCFLGraphicsFramebuffer, AppleIntelICLLPGraphicsFramebuffer, AppleIntelKBLGraphicsFramebuffer
 -noCustomAux | AppleIntelICLLPGraphicsFramebuffer
--noDC9 | AppleIntelICLLPGraphicsFramebuffer
 -panic_ioppf_error | X86PlatformPlugin
--panic_on_unload | AppleIntelCFLGraphicsFramebuffer, AppleIntelICLLPGraphicsFramebuffer, AppleIntelKBLGraphicsFramebuffer
 -qos-policy-allow | kernel
 -restore | AppleCentauriManager, AppleLockdownMode, AppleMobileFileIntegrity and 2 more
 -run-sep-exclaves-test | ExclaveSEPManagerProxy
@@ -2380,43 +1612,14 @@ JSC_worklistLoadFactor | 1
 -sfu | AppleIntelCFLGraphicsFramebuffer, AppleIntelICLLPGraphicsFramebuffer, AppleIntelKBLGraphicsFramebuffer
 -timesync_bringup | IOTimeSyncFamily
 -tpo2_enabled | AppleEthernetAquantiaAqtion
-_discard_airplay_records | IO80211Family
-abtm-ld-panic | AppleBluetoothModule
-abtm-timesync | AppleBluetoothModule
-acio_fw_debug | IOThunderboltFamily
-acio_fw_panic | IOThunderboltFamily
 acio_vsec_reg_write | IOThunderboltFamily
-acioPortDisable | IOThunderboltFamily
-acipc-aer | AppleConvergedPCI
-acipc-bt-skywalkenable | AppleConvergedIPCOLYBTControl
-acipc-console | AppleConvergedPCI
-acipc-coredump-override | AppleConvergedIPCOLYBTControl
-acipc-debug | AppleConvergedPCI
-acipc-disable-panic-bt-coredump | AppleConvergedPCI
 acipc-dumplogs-wlflr | AppleConvergedPCI
 acipc-no-core-after-d3 | AppleConvergedPCI
 acipc-no-mmio-core | AppleConvergedIPCOLYBTControl
-acipc-nodebug | AppleConvergedPCI
-acipc-panic-pwto | AppleConvergedIPCOLYBTControl
 acipc-pcie-disableMSIAddrRewriteWA | AppleConvergedPCI
-acipc-skip-flr-workarounds | AppleConvergedPCI
-acm-ctrl-debug | AppleUSBACM
-acpi_spurious_intr_skip_vector | AppleACPIPlatform
-aeaa.clock.shift | AppleEthernetAquantiaAqtion
-aeaa_override_ptp | AppleEthernetAquantiaAqtion
-aerl.clock.shift | AppleEthernetRL
-aerl_override_ptp | AppleEthernetRL
-agc_intr_fail_panic | AppleMuxControl2
 agdc_entitle | AppleGraphicsDeviceControl
 AGP | ApplePolicyControl
-agpmdebuginternal | AppleGraphicsPowerManagement
-agpmlogmask | AppleGraphicsPowerManagement
-ahcibatchqd | IOAHCIBlockStorage
 ahcibatcht1throttlecount | IOAHCIBlockStorage
-ahcibatchthrottlecount | IOAHCIBlockStorage
-ahciport | AppleAHCIPort
-ahciportmask | AppleAHCIPort
-ahcisatapi | IOAHCISerialATAPI
 aks-bfu | AppleKeyStore
 aks-endpoint | AppleKeyStore
 aks-log-filter | AppleKeyStore
@@ -2447,20 +1650,9 @@ amfi_ready_to_roll | AppleMobileFileIntegrity
 amfi_unrestrict_task_for_pid | AppleMobileFileIntegrity
 amfi_unrestricted_local_signing | AppleMobileFileIntegrity
 amfm-abort | AppleMultiFunctionManagerMac, AppleSunrise
-amfm-debug | AppleMultiFunctionManagerMac
-amfm-extra-regon-delay | AppleMultiFunctionManagerMac
-amfm-link-speed-override | AppleMultiFunctionManagerMac
-amfm-match-timeout | AppleOLYHALMac
-amfm-panic-on-br | AppleMultiFunctionManagerMac
-amfm-panic-on-ld | AppleMultiFunctionManagerMac
 amfm-panic-on-manuals2r-pe-failure | AppleMultiFunctionManagerMac
-amfm-port-en-retry | AppleMultiFunctionManagerMac
-amfm-wl-reg-on-off-delay | AppleMultiFunctionManagerMac
-amfm-wl-reg-on-on-delay | AppleMultiFunctionManagerMac
 aot_mode | kernel
-apfs_corruption_panics | apfs
 apfs_encryption_rolling_optin | apfs
-apfs_lowspc_inline_unlink_min | apfs
 apfs_obj_mem_mgr | apfs
 apfs_rangelist_verification | apfs
 apfs_spec_telemetry | apfs
@@ -2468,187 +1660,96 @@ apfs_swcrypto_lbufcount | apfs
 apfs_swcrypto_lbufsize | apfs
 apfs_swcrypto_sbufcount | apfs
 apfs_swcrypto_sbufsize | apfs
-apfs_swcrypto_threads | apfs
 apple-sunrise-hal | AppleSunrise
 AppleUSBiBridge-debug | AppleUSBiBridge
 AppleUSBUserHCI-isoch | AppleUSBUserHCI
 AppleUSBVHCIFirmwarePort-test | AppleUSBVHCI
 aqc113-dbg-pcierx | AppleEthernetAquantiaAqtion
-aqc113-dbgdump | AppleEthernetAquantiaAqtion
 aqc113-efuse | AppleEthernetAquantiaAqtion
-aqc113-fw | AppleEthernetAquantiaAqtion
 aqc113-lomx | AppleEthernetAquantiaAqtion
-aqc113-resetfail | AppleEthernetAquantiaAqtion
-asmedia-host-boot | AppleUSBXHCIPCI
 asp | AppleSystemPolicy
 asp_disable_bastion | AppleSystemPolicy
 asp_logging | AppleSystemPolicy
-atadisk | IOATABlockStorage
-ATAPIdisk | IOATAPIProtocolTransport
-awdl_bssid | IO80211Family
-awdl_debug_tooLong | IO80211Family
 awdl_disable_dp_umi | IO80211Family
-awdl_disable_serviceDiscovery3 | IO80211Family
-awdl_election_id | IO80211Family
-awdl_fw_election | IO80211Family
-awdl_log_flags_config | AppleBCMWLANCoreMac, IO80211Family
-awdl_log_flags_verbose | IO80211Family
-awdl_low_latency_default_mapping | AppleBCMWLANCoreMac
-awdl_mdns_direct_path | IO80211Family
-awdl_mdns_mode | IO80211Family
-awdl_oper_mode | IO80211Family
-axge-fw-rpf | AppleEthernetAquantiaAqtion
 BATS_TESTPLAN_ID | AppleMobileFileIntegrity
 bcm5701-fakeaddr | AppleBCM5701Ethernet
 bcom.feature.d11seq | AppleBCMWLANCoreMac
 bcom.feature.flags | AppleBCMWLANCoreMac
 bcom.feature.pmmcast | AppleBCMWLANCoreMac
-bcom.wte.thread-priority | AppleBCMWLANCoreMac
 boot-args | IOPlatformPluginFamily
 bootprofile_stackshot_flags | kernel
-bt-hold-flr | AppleBluetoothModule, AppleConvergedIPCOLYBTControl, AppleConvergedPCI
-btdebug-debug | AppleBluetoothDebug
-bw_allocation_panic_value_100_mbps | AppleThunderboltDPAdapterFamily
-bypassthres | AppleIntelCFLGraphicsFramebuffer, AppleIntelKBLGraphicsFramebuffer
 c_debug_events | kernel
 c_ripe_age_s | kernel
-ca.interval | CoreAnalyticsFamily
-ca.maxcount | CoreAnalyticsFamily
-ca.queue | CoreAnalyticsFamily
-ca.ratespan | CoreAnalyticsFamily
-cc.debug.CollectLogAtLowPriority | corecapture
-cc.debug.logThrottleCount | corecapture
-cc.debug.logThrottleWindow | corecapture
-cc.debug.pipe.statistics | corecapture
-cc.debuglog.filter | corecapture
-cc.debuglog.flags | corecapture
 cc.internal | corecapture
 cc.internal.client | corecapture
-cc.logging.iolog | corecapture
-cc.logging.oslog | corecapture
-cdc-ctrl-debug | AppleUSBCDC
-centauri-builtin-disable | AppleCentauriManager
-centauri-ccloglevel | AppleCentauriManager
-centauri-consoleloglevel | AppleCentauriManager
-centauri-dext-launch-timeout | AppleCentauriManager
 centauri-driver-sim-sleep-enable | AppleCentauriManager
 centauri-driverkit | AppleCentauriManager
 centauri-module-factory-env | AppleCentauriManager
-centauri-panic-dext-crash | AppleCentauriManager
 centauri-panic-dext-launch-timeout | AppleCentauriManager
-centauri-panic-link-down | AppleCentauriManager
 centauri-panic-link-training-timeout | AppleCentauriManager
 centauri-reenum-waittime | AppleCentauriManager
 centauri-termination-timeout | AppleCentauriManager
-centauri-warm-reset | AppleCentauriManager
 cflip | ACPI_SMC_PlatformPlugin
 corpse_for_fatal_memkill | kernel
 cs_enforcement_disable | AppleMobileFileIntegrity
 cv_notif_port_required_enforced | kernel
-dbg-ncm-netif | AppleUSBNCM
-dcc | AppleOnboardSerial
 debug_disable | watchdog
 dext_panic_coredump | kernel
 dis_assist_disc_timer | IO80211Family
-disable_p2pBssSteering | IO80211Family
 disable_persona_propagate_check | kernel
-dk.scsicontroller | IOSCSIParallelFamily
 dk.scsicontroller_bundledio | IOSCSIParallelFamily
-dk.scsiperipheral | IOSCSIBlockCommandsDevice, IOSCSIMultimediaCommandsDevice
-dk.serial | IOUserSerial
 dk_panic_on_setpowerstate_hang | kernel
 dk_panic_on_shutdown_hang | kernel
 dyld_flags | kernel
-edm | AppleThunderboltEDMSink, AppleThunderboltEDMSource
 effaceable-enable-full-scan | AppleEffaceableStorage
 effaceable-enable-wipe | AppleEffaceableStorage
 effaceablebce | AppleEffaceableNOR
-enable_aggressive_edca | IO80211Family
-enable_awdl_leaf | IO80211Family
 enable_p2p_dfsp | IO80211Family
 enable_pac_exception | kernel
 EnableGPUSubSamplingForHDR | AppleIntelICLLPGraphicsFramebuffer
-EnableLPVPonPlanar | AppleIntelICLLPGraphicsFramebuffer
 enforce-power-entitlement | kernel
 entitled_dev_max_task_pmem | kernel
 entitled_max_task_pmem | kernel
 exc_via_corpse_forking | kernel
-exdisp_frame_num_stale | EXDisplayPipeH17P, EXDisplayPipeT605X
-exdisp_frame_num_stale_panic | EXDisplayPipeH17P, EXDisplayPipeT605X
 exdisplaypipe_rack_debug | EXDisplayPipeH17P, EXDisplayPipeT605X
 exe_boothash_salt | kernel
 execfailurecrashes | kernel
 fill | kernel
-force-usb-test-mode | AppleUSBXHCI
 forcecountry | IO80211Family
-fwdebug_ignorenode | IOFireWireFamily
 gl9755-ctrl-max-freq-dev | AppleSDXC
 gl9755-dir-count-recv-swthd | AppleSDXC
 gl9755-dir-count-trans | AppleSDXC
-gl9755-disable-decoding | AppleSDXC
 gl9755-enable-transition | AppleSDXC
 gl9755-layer-ver-sel | AppleSDXC
 gpu-pmem-selector | kernel
-hidq_force_usage_pair | IOHIDFamily
-hpm | IOThunderboltFamily
 hv_migs | AppleHV
 hwa | AppleHWAccess
 hwaccess_no_disarm | AppleHWAccess
-if80211_packet_pool_size_be | IO80211Family
-if80211_packet_pool_size_bk | IO80211Family
-if80211_packet_pool_size_vi | IO80211Family
-if80211_packet_pool_size_vo | IO80211Family
 if_management_verbose | kernel
 ifa_debug | kernel
 ifma_debug | kernel
 IGMFG | AppleIntelCFLGraphicsFramebuffer, AppleIntelKBLGraphicsFramebuffer
 imp_interactive_receiver | kernel
 intcoproc_unrestricted | kernel
-io80211.DPS | IO80211Family
 io80211.dps.symp.cca | IO80211Family
-io80211.dps.symp.enabled | IO80211Family
-io80211.dps.symp.netScore | IO80211Family
-io80211.dps.symp.rssi | IO80211Family
-io80211.dps.symp.stallScore | IO80211Family
-io80211.DPSHighCCA | IO80211Family
-io80211.DPSLowCCA | IO80211Family
 io80211.DPSminEnqueued | IO80211Family
-io80211.DPSminFail | IO80211Family
-io80211.DPSminQueued | IO80211Family
 io80211.DPSRate | IO80211Family
 io80211.DPSSymptomsMonitoringPeriod | IO80211Family
 io80211.DPSSymptomsRate | IO80211Family
-io80211.event-pipe.size | IO80211Family
 io80211.iouc.driver.event-pipe.flags | IO80211Family
-io80211.maxDPSCapturePerHour | IO80211Family
 io80211.postCA-unentitled | IO80211Family
-io80211.processBSDCommand.trace | IO80211Family
 io80211.skw.ff.on-demand-if-enable | IO80211Family
-iofence_ddd | IOSurface
-iogpu_force_mapped_memory | IOGPUFamily
-iohidps | IOHIDPowerSource
 ioimageloader.debug.bootbase | IOImageLoader
 ioimageloader.debug.csr-access | AppleBCMWLANCoreMac, IOImageLoader
-ioimageloader.debug.enable | IOImageLoader
 ioimageloader.debug.netbooting | IOImageLoader
 ioimageloader.debug.shastore-forced | IOImageLoader
-ioimageloader.logging | IOImageLoader
 iokit_iomd_setownership_enabled | kernel
-iordma_debug | IORDMAFamily
-iosk_abfs_enable | IOSkywalkFamily
 iosk_abfs_hysteresis_time | IOSkywalkFamily
-iosk_abfs_min_limit | IOSkywalkFamily
 iosk_bt_fix_enable | IOSkywalkFamily
-iosk_debug | IOSkywalkFamily
-iosk_doorbell_limit | IOSkywalkFamily
 iosk_tx_sub_pkt_threshold | IOSkywalkFamily
-iouc.logFlags | IO80211Family
-iouc.logThresholdMS | IO80211Family
-iouether_debug | IOUserEthernet
 IOUSBHostFamily-debug-assert | IOUSBHostFamily
 ipc_control_port_options | kernel
 ipc_portbt | kernel
-kernPOST | watchdog
 kt | kernel
 kt_fixed_zones | kernel
 kt_var_heaps | kernel
@@ -2656,16 +1757,9 @@ kt_var_ptr_heaps | kernel
 lcks | kernel
 Limit2OneMega | PromiseSTEX
 lowlatency_awd_metric_time_lim | IO80211Family
-lowlatency_stats_time_lim | IO80211Family
-lpss_dmac | AppleIntelLpssDmac
 lpss_dmac_chan | AppleIntelLpssDmac
-lpss_gspi | AppleIntelLpssGspi
-lpss_i2c | AppleIntelLpssI2C
-lpss_i2c_ctlr | AppleIntelLpssI2CController
 lpss_i2c_dev | AppleIntelLpssI2CController
-lpss_i2c_disprobe | AppleIntelLpssI2C
 lpss_i2c_user | AppleIntelLpssI2CController
-lpss_spi_ctlr | AppleIntelLpssSpiController
 lq_nslots | kernel
 lq_size_order | kernel
 lw_corpses | kernel
@@ -2675,8 +1769,6 @@ management_control_unrestricted | kernel
 management_data_unrestricted | kernel
 max_unsafe_fixed_quanta | kernel
 max_unsafe_rt_quanta | kernel
-mbasd | AppleUSBODD
-mDNSOffloadUserClient | mDNSOffloadUserClient
 meibootarg | AppleIntelCFLGraphicsFramebuffer, AppleIntelICLLPGraphicsFramebuffer, AppleIntelKBLGraphicsFramebuffer
 memorystatus_aging_stuck_time_s | kernel
 memorystatus_cache_purge_backoff_ns | kernel
@@ -2686,10 +1778,6 @@ memstat_ballast_offset_mb | kernel
 memstat_fg_sort_order | kernel
 memstat_sustained_pressure_max_pri | kernel
 mlx5_disable_pcif | AppleEthernetMLX5
-mpt | AppleLSIFusionMPT
-mptcount | AppleLSIFusionMPT
-ncm-data-maxpool | AppleUSBNCM
-ncm_interface_flags | AppleUSBNCM
 ncsmr | kernel
 nested_panic_max | kernel
 no_paging_space_throttle_delay_ns | kernel
@@ -2703,21 +1791,12 @@ oslog_stream_csize | kernel
 ostt | X86PlatformPlugin
 override_awdl_platform_type | IO80211Family
 override_nan_platform_type | IO80211Family
-override_ptp_egress | AppleEthernetAquantiaAqtion, AppleEthernetRL
-override_ptp_ingress | AppleEthernetAquantiaAqtion, AppleEthernetRL
 pac_replace_ptrs_user | kernel
 panic_on_cs_killed | kernel
 panic_on_dyld_issue | kernel
-pci-dev-mapper | IOPCIFamily
 pci-uncached-link-status | IOPCIFamily
-pci-workloop-timeout-ms | IOPCIFamily
-pci_log_mode | IOPCIFamily
-pci_log_rc | IOPCIFamily
-pci_trace_event_buffer_size | IOPCIFamily
 pcie_cr_adap | AppleThunderboltPCIUpAdapter
 pcie_cr_null | AppleThunderboltPCIUpAdapter
-peer_channel_steer_max_attempt | IO80211Family
-PGCursorAnatomy | AppleParavirtGPU
 phys_carveout_core | kernel
 phys_carveout_mb | kernel
 pmap_ledgers_panic | kernel
@@ -2727,30 +1806,18 @@ poll | kernel
 processor_exit | kernel
 proxima-platform | AppleCentauriManager
 qos_override_mode | kernel
-remote_nmi | IONetworkingFamily
 restricted_data_mode | kernel
 rl.fakeaddr | AppleEthernetRL
 rl.fi0 | AppleEthernetRL
-rl.fw | AppleEthernetRL
 rl.pop | AppleEthernetRL
-rl.rxb | AppleEthernetRL
 rootdev | apfs
 safe_fixed_multiplier | kernel
 safe_rt_multiplier | kernel
-sam | IOSCSIArchitectureModelFamily
-samtrace | IOSCSIArchitectureModelFamily
 sandcat_epochs | AppleEpochManager
 sb_role_account_protections | Sandbox
 sb_serial_reporting | Sandbox
-sbc | IOSCSIBlockCommandsDevice
-sbp2disk | IOFireWireSerialBusProtocolTransport
 sdxc-cd | AppleSDXC
-sdxc-current-sense-enable | AppleSDXC
-sdxc-delay1 | AppleSDXC
 sdxc-delay1_uhs | AppleSDXC
-sdxc-delay2 | AppleSDXC
-sdxc-delay3 | AppleSDXC
-sdxc-enable-aer | AppleSDXC
 sdxc-invert1 | AppleSDXC
 sdxc-invert2 | AppleSDXC
 sdxc-invert3 | AppleSDXC
@@ -2762,17 +1829,9 @@ sdxc-reg60-d0 | AppleSDXC
 sdxc-reg60-d1 | AppleSDXC
 sdxc-reg60-d2 | AppleSDXC
 sdxc-reg60-d3 | AppleSDXC
-sdxc-ssc-enable | AppleSDXC
-sdxc-ssc-step | AppleSDXC
-sdxc-uhs2-sduc | AppleSDXC
-sdxc-uhs_1_voltsel | AppleSDXC
-sdxc-uhs_2_voltsel | AppleSDXC
 sdxc-uhsiiphyrxs | AppleSDXC
 sdxc-uhsiiterm | AppleSDXC
-sdxc_tuning | AppleSDXC
 serial | AppleOnboardSerial
-sidecar_stats_lat_lim | IO80211Family
-sidecar_stats_time_lim | IO80211Family
 sigrestrict | kernel
 skipFWValidation | AppleFirmwareUpdateKext
 smr_call_cnt_cap | kernel
@@ -2780,15 +1839,9 @@ smr_call_size_cap | kernel
 smr_wait_spin_us | kernel
 stackshot_single_thread | kernel
 support_bootcpu_shutdown | kernel
-tb-extended-link-training-grace-period-ms | IOThunderboltFamily
-tb-extended-link-training-timeout-ms | IOThunderboltFamily
-tb_acpi | AppleThunderboltNHI
-tb_clx_options | IOThunderboltFamily
 tb_cp_bps | IOThunderboltFamily
 tb_cp_burst | IOThunderboltFamily
 tb_cp_timer | IOThunderboltFamily
-tb_tmu_mode | IOThunderboltFamily
-tb_trace_history | IOThunderboltFamily
 tbdp_ar_d | AppleThunderboltDPAdapterFamily
 tbdp_ar_i | AppleThunderboltDPAdapterFamily
 tbdp_ar_s | AppleThunderboltDPAdapterFamily
@@ -2796,57 +1849,31 @@ tbdp_at_d | AppleThunderboltDPAdapterFamily
 tbdp_at_i | AppleThunderboltDPAdapterFamily
 tbdp_at_s | AppleThunderboltDPAdapterFamily
 tbdp_dpouttmuconvergenceto | AppleThunderboltDPOutAdapter
-tbdp_evaluation_defer_deadline | AppleThunderboltDPOutAdapter
-tbdp_hpd_tracking_deadline | AppleThunderboltDPOutAdapter
-tbdp_ssc | AppleThunderboltDPAdapterFamily
 tbdp_v_d | AppleThunderboltDPAdapterFamily
 tbdp_v_i | AppleThunderboltDPAdapterFamily
 tbdp_v_s | AppleThunderboltDPAdapterFamily
-tbhpddelay | AppleThunderboltDPOutAdapter
-tbip-stride | AppleThunderboltIP
 tbips | AppleThunderboltNHI
-tblogmode | AppleThunderboltNHI
-tblogxd | IOThunderboltFamily
-tbpciwd | AppleThunderboltPCIUpAdapter
 tbrtpctime | AppleThunderboltNHI
 tbsc | AppleThunderboltDPAdapterFamily, AppleThunderboltDPOutAdapter, IOThunderboltFamily
-tbt_speed_test_flows_print | AppleThunderboltNHISpeedTest
-tbt_speed_test_print_level | AppleThunderboltNHISpeedTest
-tbtest | AppleThunderboltNHI, IOThunderboltFamily
-tbtflags | IOThunderboltFamily
 tcncontrol | AppleIntelCFLGraphicsFramebuffer, AppleIntelICLLPGraphicsFramebuffer, AppleIntelKBLGraphicsFramebuffer
 telemetry_kernel_buffer_size_pow_2 | kernel
 thid_should_crash | kernel
 timer_scan_interval_us | kernel
 timer_scan_limit_us | kernel
-timesync-preferred-gm | IOgPTPPlugin
-timesync_delay_limit | IOgPTPPlugin
 timesync_linkstate_delay1 | IOTimeSyncFamily
 timesync_linkstate_delay2 | IOTimeSyncFamily
-timesync_linkstate_fix | IOTimeSyncFamily
 timesync_log_lucky_filter_ete | IOgPTPPlugin
-timesync_lucky_filter | IOgPTPPlugin
 timesync_lucky_filter_ceiling_method | IOgPTPPlugin
-timesync_lucky_filter_per_cent | IOgPTPPlugin
 timesync_lucky_filter_random_parameters | IOgPTPPlugin
-timesync_lucky_filter_window_size | IOgPTPPlugin
-timesync_panic | IOAVBStreamingPlugin, IOTimeSyncFamily
 timesync_pdelay_denom | IOgPTPPlugin
-timesync_pdelay_filter | IOgPTPPlugin
-timesync_pdelay_interval | IOgPTPPlugin
-timesync_pdelay_limit | IOgPTPPlugin
 timesync_pdelay_numer | IOgPTPPlugin
 timesync_rand_pdelay_base_ms | IOTimeSyncFamily
-timesync_rand_pdelay_period | IOTimeSyncFamily
 timesync_rand_pdelay_range_ms | IOTimeSyncFamily
 timesync_softdma | IOgPTPPlugin
 timesync_support_copresence_domain | IOgPTPPlugin
 timesync_sync_denom | IOgPTPPlugin
-timesync_sync_filter | IOgPTPPlugin
 timesync_sync_numer | IOgPTPPlugin
-timesync_test_interface | IOgPTPPlugin
 timesync_tod_filter | IOgPTPPlugin
-timesync_trace | IOgPTPPlugin
 timesync_ts_mode | IOTimeSyncFamily
 timesync_tsnotifytest | IOTimeSyncFamily
 TransDebugConfig | AppleIntelICLLPGraphicsFramebuffer
@@ -2857,31 +1884,18 @@ trap_telemetry_dump_type | kernel
 tss_should_crash | kernel
 turnstile_max_hop | kernel
 uart.debug.trap | AppleOnboardSerial
-uart.log | AppleOnboardSerial
-uart.log.level | AppleOnboardSerial
-uart.log.size | AppleOnboardSerial
-uart.panic_on_delay | AppleOnboardSerial
 uart.skywalk | AppleOnboardSerial
 ugo | kernel
 unifiedcountry | IO80211Family
 upl_transpose_access_override | kernel
 upl_validation | kernel
-usb-filter-debug | AppleUSBHostPacketFilter
-usb-testmode-device-id | AppleUSBEHCI
 usb-testmode-force | AppleUSBEHCI
-usb-testmode-type | AppleUSBEHCI
 usbaudio_deviceModePanicOnWriteError | AppleUSBAudio
-usbaudio_engines | AppleUSBAudio
-usbaudio_ignoretapstreams | AppleUSBAudio
-usbaudio_tsoffset | AppleUSBAudio
-USBCardReader-ITP | AppleUSBCardReader
-USBCardReader-PS | AppleUSBCardReader
 usepayloadchain | PromiseSTEX
 v3.internal | AppleBCMWLANCoreMac
 validation_disables | kernel
 verbose_panic_flow_logging | kernel
 vfs_purge_vm_pagers | kernel
-vhci | AppleUSBVHCI
 vm_cf_max_buf_size | kernel
 vm_compressor_minor_frag_threshold_pct | kernel
 vm_lock_contention_debug | kernel
@@ -2904,249 +1918,109 @@ vm_reclaim_wma_weight_cur | kernel
 vm_rtfault_records | kernel
 vm_sanitize_telemeter_to_serial | kernel
 vn_dealloc_level | kernel
-VRRTimestampConfig | AppleIntelICLLPGraphicsFramebuffer
 waitq_set_unlink_batch | kernel
-wcl.forceOverrideRoamStatus | IO80211Family
-wcl.roam.panicOnUnhandledEvent | IO80211Family
-wifibt-external | AppleBCMWLANBusInterfacePCIeMac, AppleBCMWLANCoreMac, AppleOLYHALMac
 wifibt.pcie.panicOnPendingBackplaneErrors | AppleBCMWLANBusInterfacePCIeMac
-wlan-disable-socram-dump | AppleOLYHALMac
 wlan-olyhal-abort | AppleOLYHALMac, AppleSunrise
 wlan.11axasr.nopmf | IO80211Family
-wlan.6gTopologyOverride | IO80211Family
 wlan.advisory-period | IO80211Family
 wlan.advisory.intervalMS | IO80211Family
-wlan.aggressive-edca.cca-not-self-threshold | AppleBCMWLANCoreMac
-wlan.aggressive-edca.cca-self-threshold | AppleBCMWLANCoreMac
 wlan.asrcapcheck.bypass | IO80211Family
 wlan.BypassDenyListLA.enabled | IO80211Family
 wlan.ccpipe.FWBusLogs.size | AppleBCMWLANBusInterfacePCIeMac
 wlan.ccpipe.FWEcounterLogs.size | AppleBCMWLANBusInterfacePCIeMac
-wlan.chipuart.enable | AppleOLYHALMac
-wlan.chswitchreport | AppleBCMWLANCoreMac
-wlan.commander.ActiveThres | AppleBCMWLANCoreMac
-wlan.commander.aqs_delay_limit | AppleBCMWLANCoreMac
-wlan.commander.aqs_delay_limit_lp | AppleBCMWLANCoreMac
 wlan.commander.CCForCmdtOutlierAsync | AppleBCMWLANCoreMac
 wlan.commander.CCForCmdtOutlierSync | AppleBCMWLANCoreMac
-wlan.commander.command_complete_timeout | AppleBCMWLANCoreMac
-wlan.commander.command_timeout | AppleBCMWLANCoreMac
-wlan.commander.disablecmdwd | AppleBCMWLANCoreMac
-wlan.commander.oqs_delay_limit | AppleBCMWLANCoreMac
-wlan.commander.oqs_delay_limit_lp | AppleBCMWLANCoreMac
-wlan.commander.OutboundThres | AppleBCMWLANCoreMac
-wlan.commander.panic_rateexceeded | AppleBCMWLANCoreMac
-wlan.commander.paniconchecktimer | AppleBCMWLANCoreMac
-wlan.commander.PendingThresAsync | AppleBCMWLANCoreMac
-wlan.commander.PendingThresSync | AppleBCMWLANCoreMac
-wlan.commander.stats | AppleBCMWLANCoreMac
 wlan.commander.testchecktimer | AppleBCMWLANCoreMac
-wlan.commander.thresholdn | AppleBCMWLANCoreMac
-wlan.commander.thresholdt | AppleBCMWLANCoreMac
-wlan.dbg.biu | IO80211Family
-wlan.debug.abort-init | AppleBCMWLANCoreMac, IO80211Family
 wlan.debug.chanswlimit | AppleBCMWLANCoreMac
-wlan.debug.check-hwlimits | AppleBCMWLANBusInterfacePCIeMac, AppleBCMWLANCoreMac
-wlan.debug.check-hwlimits-forced | AppleBCMWLANBusInterfacePCIeMac, AppleBCMWLANCoreMac
 wlan.debug.checkmsf | AppleBCMWLANCoreMac
-wlan.debug.checksrom | AppleBCMWLANBusInterfacePCIeMac
 wlan.debug.chip-provisioning | AppleBCMWLANBusInterfacePCIeMac
 wlan.debug.cto_wdcount | AppleBCMWLANCoreMac
 wlan.debug.disable_filter_ie | AppleBCMWLANCoreMac
-wlan.debug.disablebcndrift | AppleBCMWLANCoreMac
-wlan.debug.disablebcnmute | AppleBCMWLANCoreMac
-wlan.debug.disablenanho | AppleBCMWLANCoreMac
-wlan.debug.disableScanRandomMac | AppleBCMWLANCoreMac
-wlan.debug.dump-socram.boot | AppleBCMWLANBusInterfacePCIeMac
-wlan.debug.dump-socram.fwtrap | AppleBCMWLANBusInterfacePCIeMac
-wlan.debug.dump-socram.load | AppleBCMWLANBusInterfacePCIeMac
 wlan.debug.EEparams.beaconReporting | AppleBCMWLANCoreMac
 wlan.debug.EEparams.enhancedDisAssociationInfo | AppleBCMWLANCoreMac
 wlan.debug.EEparams.osVersionReporting | AppleBCMWLANCoreMac
 wlan.debug.enableNDD | AppleBCMWLANCoreMac
 wlan.debug.generate-mac | AppleBCMWLANCoreMac
 wlan.debug.handle-dbgcmd | IO80211Family
-wlan.debug.initfailure | AppleBCMWLANCoreMac
-wlan.debug.isNewDevice | AppleBCMWLANCoreMac
-wlan.debug.linkdebug | AppleBCMWLANCoreMac
-wlan.debug.lpsc | AppleBCMWLANCoreMac
-wlan.debug.match-wake-reason | AppleOLYHALMac
 wlan.debug.module-instance | AppleBCMWLANCoreMac
 wlan.debug.nomsf | AppleBCMWLANCoreMac
 wlan.debug.nowdogondisassoc | AppleBCMWLANCoreMac
 wlan.debug.nowsku | AppleBCMWLANCoreMac
 wlan.debug.osVersion | IO80211Family
-wlan.debug.postmessage-error-capture | AppleBCMWLANCoreMac
 wlan.debug.productType | IO80211Family
 wlan.debug.setpower-off.trap | AppleBCMWLANCoreMac
 wlan.debug.setpower-off.trap.boot-seconds | AppleBCMWLANCoreMac
-wlan.debug.single-boot-only | AppleBCMWLANCoreMac
 wlan.debug.skip_old_rx_cal | AppleBCMWLANCoreMac
 wlan.debug.srom-mac | AppleBCMWLANBusInterfacePCIeMac
 wlan.debug.srom-sku | AppleBCMWLANBusInterfacePCIeMac
 wlan.debug.srom-version | AppleBCMWLANBusInterfacePCIeMac
 wlan.debug.tweak.ts | AppleBCMWLANBusInterfacePCIeMac
-wlan.debug.wnm | AppleBCMWLANCoreMac, IO80211Family
-wlan.debug.wpa-rsn | AppleBCMWLANCoreMac
-wlan.dext-crash-behavior | AppleOLYHALMac
-wlan.dext-respawn-timeout-ms | AppleOLYHALMac
 wlan.disableEventSocket | IO80211Family
 wlan.dk | AppleBCMWLANCoreMac
 wlan.dk.fwloading | AppleBCMWLANCoreMac
-wlan.dsa.mode | AppleBCMWLANCoreMac
-wlan.dsa.obswin | AppleBCMWLANCoreMac
 wlan.dsa.params | AppleBCMWLANCoreMac
-wlan.dsa.rssi.lower | AppleBCMWLANCoreMac
-wlan.dsa.rssi.upper | AppleBCMWLANCoreMac
-wlan.ecounters | AppleBCMWLANCoreMac
-wlan.elogs | AppleBCMWLANCoreMac
-wlan.elogs.size1 | AppleBCMWLANCoreMac
-wlan.elogs.size6 | AppleBCMWLANCoreMac
-wlan.elogs.size7 | AppleBCMWLANCoreMac
-wlan.enable.promode5 | IO80211Family
-wlan.enable.wol-prune | AppleBCMWLANCoreMac
 wlan.enableGTK | AppleBCMWLANCoreMac
-wlan.enableLDDebounce | IO80211Family
-wlan.enableNANDebug | AppleBCMWLANCoreMac
-wlan.enhancedlocale | AppleBCMWLANCoreMac
 wlan.entitlement | IO80211Family
-wlan.etrace | AppleBCMWLANCoreMac
 wlan.factory | AppleBCMWLANBusInterfacePCIeMac, AppleBCMWLANCoreMac, IO80211Family
 wlan.forceAllowDup | IO80211Family
 wlan.forced.ts | AppleBCMWLANCoreMac
-wlan.forceJoinDelayOptions | IO80211Family
 wlan.fwcap | AppleBCMWLANCoreMac
 wlan.getDiags | AppleBCMWLANCoreMac
 wlan.h5baud | AppleBCMWLANCoreMac
 wlan.handle-dbgcmd.debug | IO80211Family
-wlan.icmp.enabled | AppleBCMWLANCoreMac
 wlan.internal | IO80211Family
 wlan.ior | AppleBCMWLANCoreMac
 wlan.IsOverrideMacAddressInRegisterEthernetInterface | IO80211Family
 wlan.llw.awdlbssid | AppleBCMWLANCoreMac
-wlan.llw.tx.ring.size | AppleBCMWLANCoreMac
-wlan.log.cflags | AppleBCMWLANCoreMac
-wlan.lqm.analytics | IO80211Family
 wlan.lqm.baseline | IO80211Family
-wlan.lqm.cachesize | IO80211Family
-wlan.lqm.cachetimeout | IO80211Family
 wlan.lqm.decryptError | IO80211Family
 wlan.lqm.detect | IO80211Family
-wlan.lqm.iolog | IO80211Family
-wlan.lqm.oslog | IO80211Family
 wlan.lqm.pnreplay | IO80211Family
-wlan.lqm.qperiod | IO80211Family
 wlan.lqm.unusable | IO80211Family
 wlan.lqm.user | IO80211Family
 wlan.lqmCT.debugLog | IO80211Family
-wlan.lqmCT.enableCrashTracer | IO80211Family
 wlan.lqmCT.ioLog | IO80211Family
 wlan.lqmCT.ipsTriggerSuppressTimeGapSec | IO80211Family
-wlan.lqmCT.lqmUpdatePeriodMSec | IO80211Family
-wlan.lqmCT.ringBufferSize | IO80211Family
 wlan.mrsnoAllowed | AppleBCMWLANCoreMac
-wlan.netmanager.stats-timer-interval | AppleBCMWLANCoreMac
-wlan.panic.aqs | AppleBCMWLANCoreMac
 wlan.panic.factory | AppleBCMWLANCoreMac
-wlan.panic.oqs | AppleBCMWLANCoreMac
-wlan.panic.postmessage | IO80211Family
-wlan.panic.pqs | AppleBCMWLANCoreMac
-wlan.panic.problem | AppleBCMWLANCoreMac
-wlan.panic.queuefull | AppleBCMWLANCoreMac
 wlan.pcie.badrequest_readSocRAM | AppleBCMWLANBusInterfacePCIeMac
-wlan.pcie.bounce | AppleBCMWLANBusInterfacePCIeMac
-wlan.pcie.commitcoalesce | AppleBCMWLANBusInterfacePCIeMac
-wlan.pcie.D0AckLogsdisabled | AppleBCMWLANBusInterfacePCIeMac
 wlan.pcie.debugworkQueuetimeout_ms | AppleBCMWLANBusInterfacePCIeMac
 wlan.pcie.detectsabotage | AppleBCMWLANBusInterfacePCIeMac
-wlan.pcie.deviceWakeWaitBeforePanic | AppleBCMWLANBusInterfacePCIeMac
-wlan.pcie.disablefatalerrorindication | AppleBCMWLANBusInterfacePCIeMac
-wlan.pcie.disablehostinitiatedfwtrap | AppleBCMWLANBusInterfacePCIeMac
 wlan.pcie.disablephasebitcheck | AppleBCMWLANBusInterfacePCIeMac
-wlan.pcie.disablerelaunch | AppleOLYHALMac
-wlan.pcie.DSdisabled | AppleBCMWLANBusInterfacePCIeMac
-wlan.pcie.dumplogbtreset | AppleBCMWLANBusInterfacePCIeMac
 wlan.pcie.enableMFD3AckSoCRAM | AppleBCMWLANBusInterfacePCIeMac
-wlan.pcie.enableptmsupport | AppleBCMWLANBusInterfacePCIeMac
-wlan.pcie.hmap-window-limit | AppleBCMWLANBusInterfacePCIeMac
-wlan.pcie.logCollectionOverride | AppleBCMWLANBusInterfacePCIeMac
 wlan.pcie.logCollectWLAPB | AppleBCMWLANBusInterfacePCIeMac
-wlan.pcie.mmiologdepth | AppleBCMWLANBusInterfacePCIeMac
-wlan.pcie.nolinkdownlogs | AppleBCMWLANBusInterfacePCIeMac
 wlan.pcie.OLYHALToV3DextMsgSequenceEnforcement | AppleOLYHALMac
 wlan.pcie.OLYHALToV3DextMsgTimeoutMS | AppleOLYHALMac
-wlan.pcie.oobdw | AppleBCMWLANBusInterfacePCIeMac
-wlan.pcie.paniconaer | AppleBCMWLANBusInterfacePCIeMac
-wlan.pcie.paniconcommitrings | AppleBCMWLANBusInterfacePCIeMac
-wlan.pcie.paniconhostpollfwtrap | AppleBCMWLANBusInterfacePCIeMac
-wlan.pcie.perstdelay_ms | AppleBCMWLANBusInterfacePCIeMac, AppleOLYHALMac
-wlan.pcie.portenableretry | AppleOLYHALMac
-wlan.pcie.sleepBeforePanic | AppleBCMWLANBusInterfacePCIeMac
 wlan.pcie.tcmAccessWithInactiveCore | AppleBCMWLANBusInterfacePCIeMac
-wlan.pcie.tcmAccessWithTrapTimeout | AppleBCMWLANBusInterfacePCIeMac
-wlan.pcie.tsicmpv6logingenabled | AppleBCMWLANBusInterfacePCIeMac, IO80211Family
-wlan.pcie.tslogingenabled | AppleBCMWLANBusInterfacePCIeMac
 wlan.pcie.txdeq | AppleBCMWLANBusInterfacePCIeMac
-wlan.pcie.useOLYHALDriver | AppleBCMWLANBusInterfacePCIeMac, AppleOLYHALMac
-wlan.PhyCalEcounter.enable | AppleBCMWLANCoreMac
-wlan.PhyEconter.enable | AppleBCMWLANCoreMac
-wlan.platform.panic-on-error | AppleOLYHALMac
-wlan.pm.os_log | IO80211Family
-wlan.pmalert.dutycycle | AppleBCMWLANCoreMac
 wlan.privmac.address | AppleBCMWLANCoreMac, IO80211Family
 wlan.privmac.scanbitmap | AppleBCMWLANCoreMac, IO80211Family
 wlan.proxd.dump | AppleBCMWLANCoreMac
-wlan.qos.enableFlags | AppleBCMWLANCoreMac
-wlan.qos.FCMask | AppleBCMWLANCoreMac
 wlan.ranging.applyRangingoffsetsVsAVP | AppleBCMWLANCoreMac
 wlan.ranging.debug-aborts | IO80211Family
-wlan.ranging.disableOutlierDiscarding | AppleBCMWLANCoreMac
 wlan.rc1cx.enable | AppleBCMWLANCoreMac
 wlan.RegionInfo.override | AppleBCMWLANCoreMac
 wlan.restrictedccode | AppleBCMWLANCoreMac
-wlan.rssicomp.value | AppleBCMWLANCoreMac
-wlan.RssiCorrection.enabled | AppleBCMWLANCoreMac
-wlan.rxchipdelay.scale | AppleBCMWLANBusInterfacePCIeMac
 wlan.sar.nocc | AppleBCMWLANCoreMac
 wlan.sdb.support | AppleBCMWLANCoreMac
 wlan.secureboot.darcheck | AppleBCMWLANBusInterfacePCIeMac
-wlan.skip_reporter | IO80211Family
 wlan.skywalk.ktrace | AppleBCMWLANBusInterfacePCIeMac, AppleBCMWLANCoreMac
 wlan.skywalk.legacy-power-off-mode | AppleBCMWLANCoreMac
-wlan.skywalk.packetpoolsize | AppleBCMWLANCoreMac
-wlan.splitAWDLAFThread | IO80211Family
 wlan.timesync.clkinfologid | AppleBCMWLANCoreMac
-wlan.timesync.debugmissinggpio | AppleBCMWLANCoreMac
 wlan.timesync.delayPostingTSMsgSec | AppleBCMWLANCoreMac
 wlan.timesync.disableGPIOTogglingCheck | AppleBCMWLANCoreMac
-wlan.timesync.enable | AppleBCMWLANCoreMac
-wlan.timesync.filtercoeff | AppleBCMWLANCoreMac
 wlan.timesync.filterdynamicstart | AppleBCMWLANCoreMac
-wlan.timesync.filterinterval | AppleBCMWLANCoreMac
-wlan.timesync.logPeriodMS | AppleBCMWLANCoreMac
 wlan.timesync.maxclkid | AppleBCMWLANCoreMac
 wlan.timesync.minclkid | AppleBCMWLANCoreMac
-wlan.timesync.reportinvalidts | AppleBCMWLANCoreMac
-wlan.timesync.sampleperiodms | AppleBCMWLANCoreMac
-wlan.timesync.tracebuffercount | AppleBCMWLANCoreMac
-wlan.trafficengineering.pktlogenabled | AppleBCMWLANCoreMac
-wlan.ts.aggr | AppleBCMWLANBusInterfacePCIeMac
 wlan.ts.fixed_rate | AppleBCMWLANBusInterfacePCIeMac
 wlan.ts.ignore.ifbmap | AppleBCMWLANBusInterfacePCIeMac
-wlan.ts.retry | AppleBCMWLANBusInterfacePCIeMac
 wlan.ts.rts | AppleBCMWLANBusInterfacePCIeMac
-wlan.tx.submission-queue.size | AppleBCMWLANCoreMac
-wlan.txchipdelay.scale | AppleBCMWLANBusInterfacePCIeMac
 wlan.txcomp.debug | AppleBCMWLANBusInterfacePCIeMac, IO80211Family
-wlan.uartbaud | AppleOLYHALMac, AppleSunrise
 wlan.useIOUCEventPipe | IO80211Family
 wlan.useIOUCWhenPossible | IO80211Family
 wlan.validateMacAddrOption | AppleBCMWLANBusInterfacePCIeMac
 wlan.vpm | IO80211Family
-wlan.wake-data.limit | IO80211Family
 wlan.wclDqMode | IO80211Family
-wlan.wdt.disableLogging | AppleBCMWLANBusInterfacePCIeMac, AppleBCMWLANCoreMac
-wlan.workQueue.create | AppleBCMWLANCoreMac
 wlan.wsec.disassoc | AppleBCMWLANCoreMac
 wlan.wsec.reassoc | AppleBCMWLANCoreMac
 workaround_41447923 | kernel

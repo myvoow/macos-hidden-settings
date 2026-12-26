@@ -1,6 +1,6 @@
 # macOS and Apple Music hidden settings
 # macOS 26.7.5 (25G450), Music 1.6.6, 2017 13-inch MacBook Pro (Intel) with OpenCore Legacy Patcher, 2026-12-26
-# 8682 explained settings: 7023 of macOS and its apps, 352 environment variables, 292 kernel values, 404 JavaScript options, 494 options of commands and system files, 117 Music settings
+# 10295 explained settings: 7509 of macOS and its apps, 698 environment variables, 647 kernel values, 466 JavaScript options, 858 options of commands and system files, 117 Music settings
 # 500 macOS feature flag domains, 3323 flags
 # How to use them, what each word means, how to undo: AGENTS.md
 
@@ -6543,6 +6543,1018 @@ com.apple.AppleMultitouchTrackpad | ForceSuppressed | bool? | ? | known | Turns 
 # Dictation
 com.apple.speech.recognition.AppleSpeechRecognition.prefs | DictationIMUseOnlyOfflineDictation | bool | ? | known | Dictation without Apple's servers.
 
+# Player, sound outputs
+com.apple.avfoundation | UseFigRouteDescriptor | bool | ? | name | New description of the sound outputs.
+com.apple.avfoundation | UseFigRoutingContextResilientRemote | bool | ? | name | Survives a crash of the sound service.
+com.apple.avfoundation | UseRouteConfigUpdatedNotification | bool | ? | name | Is told when an output changes.
+com.apple.avfoundation | AvoidConcurrentKVOForAVPlayerCurrentItem | bool | ? | name | Changes of the current video announced one by one.
+com.apple.avfoundation | videoCompositionHDRDisplayMetadata | dict? | ? | name | HDR details of the edited videos.
+
+# First setup
+com.apple.purplebuddy | ForceNoBuddy | bool | ? | name | Skips the setup.
+com.apple.purplebuddy | SetupDone | bool | ? | name | Says that the setup is finished.
+
+# Finder
+com.apple.Finder | InterfaceLevel | int? | ? | known | Simple Finder or normal Finder.
+com.apple.Finder | ProhibitEject | bool | ? | known | Can no longer eject disks.
+
+# Touch ID
+biometrickitd | debugLogEnabled | bool | ? | name | Detailed logs.
+biometrickitd | debugLogCompactDisabled | bool | ? | name | Does not shorten the logs.
+biometrickitd | ariadneSignpostsEnabled | bool | ? | name | Marks for Apple's measuring tools.
+
+# Touch ID
+com.apple.biometrickitd | enableEnrollVibe | bool? | ? | name | Vibration when a finger is added.
+com.apple.biometrickitd | userStudy | bool | ? | name | Mode for Apple's user studies.
+
+# Books, audiobooks and tests
+com.apple.iBooksX | BKAudioBookSkipBackward | float | ? | name | Seconds for the back button of audiobooks.
+com.apple.iBooksX | BKAudioBookSkipForward | float | ? | name | Seconds for the forward button.
+com.apple.iBooksX | BKRemoteSkipInsteadOfNextTrackDefaultKey | bool | ? | name | The headphones skip some seconds and not a chapter.
+com.apple.iBooksX | BUSimulateAudiobookStoreAvailability | bool? | ? | name | Imitates the presence of the audiobook store.
+com.apple.iBooksX | BKEmulateCellularNetwork | bool | ? | name | Imitates a mobile network.
+com.apple.iBooksX | BKEmulateRoamingNetwork | bool | ? | name | Imitates a network abroad.
+com.apple.iBooksX | BKMenuOnLeft | bool | ? | name | Menu of the reader on the left.
+com.apple.iBooksX | BDSDevelopmentForceAddStoreFailureOnce | string | ? | name | Imitates one failure of the library.
+com.apple.iBooksX | BKUbiquitySimulatedQuotaFetchError | bool | ? | name | Imitates an iCloud space error.
+com.apple.iBooksX | BKPictureBookPaginationForceCrash | bool | ? | name | Makes the picture books crash, to test.
+com.apple.iBooksX | enableKeynoteDebugging | bool | ? | name | Debugs the Keynote animations in books.
+
+# Bluetooth, sound
+com.apple.bluetooth | enableHALEAudio | bool | ? | name | Bluetooth sound of the new kind (LE Audio) as a sound card.
+
+# Bluetooth, logs
+com.apple.MobileBluetooth.debug | LEAudioDebug | bool? | ? | name | Logs of LE Audio.
+com.apple.MobileBluetooth.debug | WIPROX | bool? | ? | name | Logs of the nearby devices.
+
+# Calendar, tests
+com.apple.iCal | CanvasPocketDisabled | bool | ? | name | Hides the area that holds the event being moved.
+com.apple.iCal | CanvasPocketEventIndicatorDisabled | bool | ? | name | Hides its mark.
+com.apple.iCal | CalUIOccurrenceFontOverride | string? | ? | name | Other font for the events.
+com.apple.iCal | CalendarNCHUD | bool | ? | name | Debug window of the notifications.
+com.apple.iCal | syncingDisabled | bool | ? | name | Stops the sync.
+com.apple.iCal | DisableOccurrenceCache | bool | ? | name | Does not keep the computed events.
+com.apple.iCal | DisableExchangeSync | bool | ? | name | Stops the sync with Exchange.
+
+# Calendar, text size
+com.apple.iCal.axbundle | CalUICanvasOccurrenceFontSize | float | ? | name | Text size of the events.
+
+# Remote control of classes (Catalyst)
+-g | CATTaskLogLevel | int? | ? | name | Detail of the task logs.
+-g | CATTransportLogLevel | int? | ? | name | Detail of the exchange logs.
+-g | CATCaptureCallStackSymbols | bool? | ? | name | Notes which code started each task.
+
+# Network requests of the apps
+com.apple.CFNetwork | har-capture-amp | bool? | ? | name | Records the exchanges with Apple's shops in a HAR file.
+com.apple.CFNetwork | har-capture-pid-date | bool? | ? | name | Adds the date and the process number to the file name.
+com.apple.CFNetwork | com.apple.cfnetwork.ats.hardfailures | bool | ? | name | Stops the app when a connection is not secure.
+
+# Downloads of system parts
+com.apple.MobileAsset | DownloadManagerSyncDelaySecs | int? | ? | name | Pause between two syncs of the downloads.
+com.apple.MobileAsset | forceInProcessDownloads | bool? | ? | name | Downloads in the service itself.
+
+# Printing
+-g | PrintKitBrowseNAN | bool | ? | name | Looks for printers directly by Wi-Fi.
+-g | PrintKitPreserveControlFiles | bool | ? | name | Keeps the files that describe each print.
+-g | PrintKitPreserveJobFiles | bool | ? | name | Keeps the printed files.
+-g | PrintKitAlwaysURF | bool | ? | name | Always sends the AirPrint format.
+-g | PrintKitOptionalURF | bool | ? | name | Can do without the AirPrint format.
+-g | com.apple.ippusb.loglevel | string | ? | name | Detail of the logs of USB printers.
+
+# Printing
+com.apple.print | com.apple.print.apple.enableT42 | bool | ? | name | Sends TrueType fonts to PostScript printers.
+com.apple.print | OptimizeMonoPages | bool? | ? | name | Prints pages without color faster.
+
+# Print Center
+com.apple.printcenter | com.apple.printcenter.everyJob | bool | ? | name | Shows all the prints.
+
+# Voices
+com.apple.speech.voice.prefs | VoiceRateDataArray | array? | ? | name | Speed of each voice.
+com.apple.speech.voice.prefs | VoiceVolumeDataArray | array? | ? | name | Volume of each voice.
+com.apple.speech.voice.prefs | PreferredVoiceForLocales | dict? | ? | name | Preferred voice for each language.
+com.apple.speech.voice.prefs | SystemTTSLanguage | string? | ? | name | Language of the system voice.
+
+# Voices
+com.apple.speech.recognition.AppleSpeechRecognition.prefs | DoNotDownloadVoices | bool? | ? | name | Never downloads voices.
+
+# Voices
+com.apple.speech.voice.prefs | SOSpeechInstallationManagerDebugFlags | int | ? | name | Debugging of the voice downloads.
+
+# Voice Control
+com.apple.speech.recognition.AppleSpeechRecognition.prefs | CACLabelFontSize | float? | ? | name | Text size of the numbers on screen.
+com.apple.speech.recognition.AppleSpeechRecognition.prefs | DictationIMForceAllCommandsToBeActive | bool | ? | name | All voice commands at the same time.
+com.apple.speech.recognition.AppleSpeechRecognition.prefs | DoNotDownloadLanguages | bool? | ? | name | Never downloads languages.
+
+# Shortcuts with AI
+-g | llmActionNucleusSampling | bool | ? | name | More varied answers of the AI action.
+-g | use_model_ignore_hwc | bool | ? | name | AI action without checking the Mac.
+
+# Wi-Fi and Bluetooth recordings
+com.apple.corecaptured | max_preserved_captures | int? | ? | name | Recordings kept.
+com.apple.corecaptured | prune_dir_days | int? | ? | name | Days before they are deleted.
+com.apple.corecaptured | prune_dir_os_upgrade_ctl | bool? | ? | name | Cleans them after an update of macOS.
+
+# Learning of the habits
+coreduetd | CDDVerboseKeyString | bool | ? | name | Detailed names in the logs.
+coreduetd | EnableInteractionRepopulation | bool | ? | name | Rebuilds the history of the contacts.
+
+# System messages
+com.apple.coreservices.uiagent | CSUIShowAppleInternalButton | bool | ? | name | Shows a button for Apple's staff.
+
+# Diagnostics
+com.apple.da | WR.diagnosticsEnabled | bool? | ? | name | Diagnoses the slow actions.
+com.apple.da | WR.telemetryEnabled | bool? | ? | name | Sends measures of these actions.
+com.apple.da | WR.workflows | array? | ? | name | Actions watched.
+com.apple.da | memgraph.CountLimit | int? | ? | name | Memory pictures kept.
+com.apple.da | discardStackshotData | bool | ? | name | Panic report without the state of the programs.
+com.apple.da | disableRemotedWatchdog | bool | ? | name | Does not watch the link with the T2 chip.
+com.apple.da | cpuHotspotReportPercentage | int? | ? | name | Share of CPU from which a report is written.
+com.apple.da | allowMicrostackshotPersistence | bool? | ? | name | Keeps the small samples of activity.
+com.apple.da | systemstats_full_time_percent_external | int? | ? | name | Share of time fully recorded.
+
+# Liquid Glass
+com.apple.DesignLibrary | SolariumEnableHomeScreenExteriorEffects | bool? | ? | name | Glass effects outside the icons of the home screen.
+com.apple.DesignLibrary | SolariumEnableKeyboardExteriorEffects | bool? | ? | name | Glass effects around the keyboard.
+com.apple.DesignLibrary | SolariumKeyboardUpdateRate | float? | ? | name | Refresh speed of the glass of the keyboard.
+
+# Finder and copies
+com.apple.desktopservices | InlineProgress | bool | ? | name | Progress shown in the Finder window.
+com.apple.desktopservices | QOSClass | int | ? | name | Priority of the copies.
+
+# Apple Diagnostics and reports
+-g | directoriesCleanupDryRun | bool | ? | name | Pretends to clean the folders.
+-g | verboseNetworking | bool | ? | name | Detailed network logs.
+
+# Link between Xcode tools
+-g | CompressionMinSizeThreshold | int | ? | name | Size from which the data is compressed.
+-g | DefaultBlockCompressionType | int | ? | name | Kind of compression.
+-g | DTXConnectionTracer | bool | ? | name | Traces the messages.
+
+# Update of the T2 chip
+com.apple.EmbeddedOSInstall | FakeSuccessfulRestore | bool | ? | name | Imitates a successful update.
+com.apple.EmbeddedOSInstall | ForceNetworkError | bool | ? | name | Imitates a network error.
+com.apple.EmbeddedOSInstall | ForcePersonalizationError | bool | ? | name | Imitates a refusal by Apple's server.
+
+# App extensions
+-g | EXAssertionLoggingEnabled | bool | ? | name | Logs what keeps an extension awake.
+-g | NSExtensionDiscoveryLoggingEnabled | bool | ? | name | Logs the search for extensions.
+-g | NSExtensionUseAlternateRules | bool? | ? | name | Other rules to show the extensions.
+
+# Data for Siri suggestions
+-g | FeatureStoreMaximumSizeBeforeCompression | int | ? | name | Size from which the data is compressed.
+-g | FeatureStoreMaxStreamSizeInMB | int | ? | name | Largest size of one kind of data.
+-g | FeatureStoreQueueQoS | string | ? | name | Priority of this work.
+-g | SuggestionsMailIntelligenceSPILogging | bool | ? | name | Logs the Mail suggestions.
+-g | SuggestionsHashedSessionsLogging | int | ? | name | Logs the sessions without names.
+-g | SuggestionsContactSharingNegativeSamplingRate | float | ? | name | Share of unused suggestions studied.
+
+# Cloud folders
+-g | FPMaxChildrenCountForScanOverride | int | ? | name | Largest folder scanned at once.
+-g | com.apple.fileproviderd.debug.sleepOnStartDuration | int | ? | name | Pause at the start of the service, for a debugger.
+-g | com.apple.fileproviderd.importCookieExpiration | float | ? | name | How long an import stays valid.
+
+# Find My, tests
+com.apple.findmy | distanceUnitPref | string | ? | name | Unit of the distances.
+com.apple.findmy | FMSimulateLatency | float? | ? | name | Imitates a slow network.
+com.apple.findmy | liveAnimationTimeoutDuration | float | ? | name | How long the live position moves.
+
+# Files and texts of the apps
+-g | NSFileWrapperLogsLess | bool | ? | name | Fewer logs about packages.
+-g | NSKVODeallocateCleansUpBeforeThrowing | bool | ? | name | Cleans the observers before an error.
+-g | NSXMLParserRestoreOldExternalEntityBehavior | bool | ? | name | Old reading of external XML files.
+
+# Game controllers
+-g | WantsGCControllerSpatialGamepad | bool? | ? | name | Accepts the controllers followed in space.
+-g | DualSenseSupportMode | string | ? | name | How the PS5 controller is handled.
+-g | DualShock4SupportMode | string | ? | name | How the PS4 controller is handled.
+
+# Help
+com.apple.helpd | LogLevel | int | ? | name | Detail of the logs.
+com.apple.helpd | LogSpecific | int | ? | name | Parts that write logs.
+com.apple.helpd | UseStrictTidy | bool | ? | name | Strict cleaning of the pages.
+
+# Help
+com.apple.helpviewer | DevMode | bool | ? | name | Mode for authors of help books.
+
+# Home, tests
+com.apple.Home | enableDebugUI | bool | ? | name | Debug windows.
+com.apple.Home | cameraClipsOverrideDemoHLSDuration | float | ? | name | Length of the demo clips.
+com.apple.Home | HUDownloadControlShouldShowDownloadedIndicator | bool | ? | name | Shows what is already downloaded.
+
+# Mail, server and quotes
+com.apple.mail | DisableCONDSTORE | bool | ? | name | Turns off the quick sync of read marks.
+com.apple.mail | DisableQRESYNC | bool | ? | name | Turns off the quick resume of the sync.
+com.apple.mail | MinFetchChunkSize | int | ? | name | Smallest piece downloaded.
+com.apple.mail | ColorQuoterColorIncoming | bool | ? | known | Colors the quotes in received messages.
+com.apple.mail | HeaderDetail | string | ? | name | Detail of the headers shown.
+com.apple.mail | LogAppleFileConversion | bool | ? | name | Logs the conversion of Mac files.
+com.apple.mail | EFSQLVerboseDebugLoggingEnabled | bool | ? | name | Logs each database request.
+com.apple.mail | CNAutocompleteProbesLogEnabled | bool | ? | name | Logs the sources of the suggested addresses.
+
+# Mail, text size
+com.apple.mail.axbundle | NSFontSize | int | ? | name | Text size.
+com.apple.mail.axbundle | NSFixedPitchFontSize | int | ? | name | Size of the fixed-width text.
+
+# Spatial and 180 degree videos
+-g | EnableAudioSync | bool | ? | name | Keeps the sound with the picture.
+-g | forceHdrMode | int | ? | name | Forces the kind of HDR.
+-g | LogPtsDetails | bool | ? | name | Logs the time of each picture.
+
+# Bluetooth window
+-g | BluetoothInquiryCacheTimeout | float? | ? | name | How long a device found stays in the list.
+
+# Kerberos sign-in
+com.apple.NetworkAuthenticationHelper | GSSEnable | bool | ? | name | Turns on the common sign-in.
+com.apple.NetworkAuthenticationHelper | VNCSupportIAKerb | bool | ? | name | Kerberos for screen sharing.
+
+# Text prediction
+com.apple.LanguageModeling | LMDebug | int | ? | name | Detail of the logs.
+com.apple.LanguageModeling | MontrealFullCacheSize | int | ? | name | Memory of the prediction model.
+com.apple.LanguageModeling | MontrealSparseCacheSize | int | ? | name | Second memory of this model.
+
+# Text prediction
+-g | LMDisableMobileAssets | bool | ? | name | Does not use the downloaded models.
+
+# Fonts
+-g | XTypeNeverAllowAutoDownload | bool? | ? | name | Never downloads missing fonts.
+-g | XTypeLogAutoDownload | bool? | ? | name | Logs these downloads.
+
+# Fonts
+com.apple.FontRegistry.user | DebugUpdateCheckPeriod | float? | ? | name | Time between two checks of the fonts.
+
+# Maps, pictures and fonts
+com.apple.Maps | MKCommonSnapshotRegionCoef | float | ? | name | Zoom margin of the small maps.
+com.apple.Maps | MKCommonSnapshotRegionMinInset | float | ? | name | Smallest margin of the small maps.
+
+# Subtitles
+com.apple.mediaaccessibility | MACaptionDefaultActiveProfile | string? | ? | name | Subtitle style in use.
+com.apple.mediaaccessibility | MACaptionDefaultAlternateActiveProfile | string? | ? | name | Second subtitle style.
+
+# Playback commands
+com.apple.mobileipod | DiscoveryDebugEnabled | bool | ? | name | Logs the search for speakers.
+com.apple.mobileipod | SiriShouldRouteCommandsToLegacyMusicApplication | bool | ? | name | Siri talks to the old Music app.
+
+# Playback commands
+-g | remotecontrol-ignore-non-local-devices | bool | ? | name | Ignores the devices of the network.
+-g | stress-cycler-enabled-mode | bool | ? | name | Changes the state all the time, to test.
+
+# Metal
+com.apple.Metal | MetalForceCaptureEnabled | bool? | ? | name | Allows the recording of the graphics.
+com.apple.Metal | UseGlobalISel | int | ? | name | Other way of compiling the programs of the graphics card.
+com.apple.Metal | MetalTelemetryInterval | int | ? | name | Time between two measures.
+com.apple.Metal | LogLoweredShaders | bool | ? | name | Logs the compiled programs.
+
+# Mac Catalyst toolbars
+-g | UXBackButtonMenuEnabled | bool | ? | name | Menu of the previous pages on the back button.
+
+# Connection to a server
+com.apple.NetworkAuthorization | ShowAuthUI | bool | ? | name | Shows the sign-in window.
+com.apple.NetworkAuthorization | TimeToLive | int | ? | name | How long an answer is kept.
+
+# Notification Center
+com.apple.notificationcenterui | debugBlun | bool | ? | name | Shows the technical details of the notifications.
+
+# Network and AirDrop
+com.apple.NetworkBrowser | EnableODiskBrowsing | bool? | ? | known | Shows the shared CD drives of other Macs.
+com.apple.NetworkBrowser | DisableAirDrop | bool? | ? | known | Turns off AirDrop.
+com.apple.NetworkBrowser | BrowseAllInterfaces | bool? | ? | known | AirDrop also by cable and on old Macs.
+
+# Link with Apple's notification server
+com.apple.persistentconnection | PCForceMinHBI | int | ? | name | Shortest time between two signs of life.
+com.apple.persistentconnection | PCForceDemoMaxHBI | int | ? | name | Longest time in demonstration.
+com.apple.persistentconnection | PCWiFiInterface | string? | ? | name | Name of the Wi-Fi port.
+
+# Calls with Siri
+com.apple.TelephonyUtilities.PhoneIntentHandler | IntentHandlerISOCountryCodeInternalOverride | string | ? | name | Forced country.
+com.apple.TelephonyUtilities.PhoneIntentHandler | UseLegacyContactResolution | bool | ? | name | Old search for the contact.
+com.apple.TelephonyUtilities.PhoneIntentHandler | UseLegacyHandleResolution | bool | ? | name | Old search for the number.
+
+# Photos, library and spatial photos
+com.apple.Photos | com.apple.Photos.SuppressMaintenanceTasks | bool | ? | name | No maintenance tasks.
+com.apple.Photos | persistentHistoryPercentThreshold | int | ? | name | Share of the history that starts a cleaning.
+com.apple.Photos | PLTriggerExcessiveHistorySizeRebuild | bool | ? | name | Rebuilds a library whose history is too big.
+
+# Photos, library and spatial photos
+com.apple.mobileslideshow | PhotosPlayer.disablePrivatePlayerQueue | bool | ? | name | Live Photos on the common queue.
+com.apple.mobileslideshow | PhotosPlayer.enablePixelBufferPoolSharing | bool | ? | name | Shares the memory of the Live Photos.
+
+# Photos, library and spatial photos
+com.apple.Photos | SpatialPhotoDisableGyroFilter | bool | ? | name | No smoothing of the movement in spatial photos.
+com.apple.Photos | SpatialPhotoDisableLightSourceReference | bool | ? | name | No light effect in spatial photos.
+com.apple.Photos | SpatialPhotoDisableMotionPowerConservation | bool | ? | name | Keeps the motion sensors on.
+com.apple.Photos | CPLGenerateHEIFImageDerivatives | bool? | ? | name | HEIF previews for iCloud.
+com.apple.Photos | CPLLogDerivativesDrop | bool | ? | name | Logs the previews that are not made.
+com.apple.Photos | PhotosDiagnosticsAppleArchive | bool | ? | name | Report in Apple's archive format.
+com.apple.Photos | MediaConversionServiceKeepTemporaryFiles | bool | ? | name | Keeps the temporary files of the conversions.
+com.apple.Photos | PHMediaFormatConversionKeepTemporaryFiles | bool | ? | name | The same for exports.
+com.apple.Photos | MediaConversionServiceUseSSIMOutputCorruptionCheck | bool? | ? | name | Compares the converted photo with the original.
+com.apple.Photos | PXPhotosGridEnableStacksReviewUI | bool? | ? | name | Window to sort the similar photos.
+com.apple.Photos | PXGViewEnvironmentHideFocusRing | bool | ? | name | Hides the keyboard frame around a photo.
+com.apple.Photos | PhotosViewTracing | bool | ? | name | Traces the views.
+com.apple.Photos | OKFacesPositionDebugEnabled | bool | ? | name | Shows the faces in the slideshows.
+com.apple.Photos | disableCoalescedPlayingRecordsUpdates | bool | ? | name | Updates each playing video separately.
+com.apple.Photos | debugTryDolbyInEdit | bool | ? | name | Tries Dolby Vision during editing.
+
+# Live Photos
+com.apple.mobileslideshow | ISKDebugIsEnabled | bool | ? | name | Debugs the Live Photos.
+
+# Photo wallpapers
+com.apple.PhotosUIPrivate.PhotosPosterProvider | PI_PARALLAX_EMULATE_BACKDROP | bool | ? | name | Imitates the blur behind the clock.
+com.apple.PhotosUIPrivate.PhotosPosterProvider | PI_PARALLAX_EMULATE_CALLSERVICES | bool | ? | name | Imitates an incoming call.
+
+# Preview
+com.apple.Preview | PVEnableLayerBackedWindow | bool | ? | name | Window drawn by the graphics card.
+com.apple.Preview | PVImagePrintingScaleToFitMode | int | ? | name | Fits the whole picture or fills the page.
+com.apple.Preview | PDFKitSuppressRedactionDiscoverabilityAlertKey | bool | ? | name | Hides the warning about redaction.
+
+# Focus modes and habits
+-g | RemoveModeSwitchCooldown | bool | ? | name | No pause between two mode changes.
+-g | RemoveModeSwitchEaseIn | bool | ? | name | Changes the mode at once.
+-g | RemoveCalendarRefreshCoalesce | bool | ? | name | Reads the calendar at each change.
+
+# Reminders
+remindd | PollCloudKitWhenLaunchingAndBackgrounding | bool | ? | name | Asks iCloud at opening and closing.
+
+# Safari, protection against fraud
+com.apple.Safari | DebugSafeBrowsingTestUpdateInterval | float? | ? | name | Time between two updates of the list of fraudulent sites.
+
+# Screen Sharing
+com.apple.ScreenSharing | observeInitially | bool | ? | name | Opens in "look only" mode.
+com.apple.ScreenSharing | panControl | bool | ? | name | How the picture moves when it is too big.
+
+# Script menu
+com.apple.ScriptEditor.ScriptManager | SortFolderItemsFirst | bool | ? | name | Folders first.
+com.apple.ScriptEditor.ScriptManager | SortScriptMenuItems | bool | ? | name | Sorts the scripts by name.
+com.apple.ScriptEditor.ScriptManager | UseSubmenuForScripts | bool | ? | name | Scripts in a submenu.
+
+# Siri, announcements and errors
+-g | ShowErrorCodes | bool | ? | name | Shows the error codes.
+-g | SRDSessionExpirationInSeconds | int | ? | name | Seconds before a conversation ends.
+
+# System Settings
+com.apple.systempreferences | com.apple.systempreferences.debug | bool | ? | name | Debug mode.
+com.apple.systempreferences | enableTTR | bool | ? | name | Button to report a bug to Apple.
+com.apple.systempreferences | maxContentWidth | float | ? | name | Largest width of a page.
+
+# Windows reopened after a restart
+talagentd | RestoreMiniaturizedWindows | bool | ? | name | Reopens also the windows in the Dock.
+talagentd | BitmapExpiration | float | ? | name | How long the picture of a window is kept.
+talagentd | KeyChangeInterval | float | ? | name | Time between two key changes.
+
+# Apple TV Remote
+com.apple.TVRemoteCore | TVRemoteEnableAWDL | bool | ? | name | Direct Wi-Fi with the Apple TV.
+com.apple.TVRemoteCore | TVRemotePersistOnLockScreen | bool | ? | name | Stays on the lock screen.
+com.apple.TVRemoteCore | TVRemoteWakeToRemoteOnLockScreenDisabled | bool | ? | name | Does not open the remote when the screen wakes.
+
+# Video decoding
+com.apple.coremedia | VTDecodeServer | bool? | ? | name | Decodes in a separate process.
+com.apple.coremedia | VTEncodeServer | bool? | ? | name | Encodes in a separate process.
+com.apple.coremedia | H264GVAPixelFormat | string? | ? | name | Picture format of the H.264 decoder.
+com.apple.coremedia | ThreadCountH264SWDecoder | int | ? | name | Tasks of the software H.264 decoder.
+com.apple.coremedia | debug_sei | bool | ? | name | Logs the hidden data of the video.
+com.apple.coremedia | mirroring_resolution | string? | ? | name | Size of the picture sent by AirPlay.
+
+# AirPlay
+com.apple.airplay | forceAirPlay2NTP | bool | ? | name | Forces the old clock with AirPlay 2.
+
+# Text in images (Live Text)
+-g | DimmingOpacity | float | ? | name | Darkness around the text.
+-g | DimmingRadius | float | ? | name | Rounding of this area.
+-g | DebugVisionKitCatalystTranslation | bool | ? | name | Debugs the translation.
+
+# Weather
+com.apple.weather | feature.enhancedAQIView.overridesEnabled | bool | ? | name | Forces the new air quality page.
+com.apple.weather | feature.enhancedAQIView.scaleOverridesEnabled | bool | ? | name | Forces its scale.
+
+# Web Inspector
+com.apple.WebInspector | IgnoreVersionedProtocol | bool | ? | name | Accepts a device with another version.
+com.apple.WebInspector | SimulateCustomerInstall | bool | ? | name | Behaves as on a customer's Mac.
+
+# Web views in the apps
+-g | WebKitDebugIdentifyWebViews | bool | ? | name | Gives a name to each web view.
+-g | WebKitWebGPUEnableSafeMathMode | bool | ? | name | Exact math in WebGPU.
+-g | WebKitWebGPUSwiftEnabled | bool? | ? | name | WebGPU version written in Swift.
+
+# WidgetKit Simulator
+com.apple.widgetkit.simulator | showDates | bool? | ? | name | Shows the dates of the widget.
+com.apple.widgetkit.simulator | showRelevance | bool? | ? | name | Shows its importance.
+com.apple.widgetkit.simulator | allowLinks | bool? | ? | name | Links can be clicked.
+
+# Accessibility checks
+com.apple.Accessibility | shouldPerformValidationsAtRuntime | bool | ? | name | Checks that the apps still have the expected parts.
+
+# Apple ads
+com.apple.ap.promotedcontentd | disablePromotedContentDaemonSubsequentAdsFetch | bool | ? | name | Does not prepare the next ads.
+
+# Wi-Fi menu
+com.apple.menuextra.airport | com.apple.wifi_health.menu_ui | string | ? | name | Shows the state of the Wi-Fi.
+
+# Services of Music and TV
+-g | sendChangeNotifications | bool | ? | name | Tells the apps when a cover changes.
+-g | useAutoShutdown | bool | ? | name | The service stops when nobody uses it.
+-g | MusicShouldFakeTVEpisodes | bool | ? | name | Imitates TV episodes.
+
+# App Store
+com.apple.AppStore | refreshingUpdatesAlwaysHitsServer | bool | ? | name | Always asks the server for the updates.
+
+# Video encoder of the T2 chip
+com.apple.avebridge | AppleAVEBridge_PreferLowPower | bool? | ? | name | Prefers low power.
+com.apple.avebridge | AppleAVEBridge_Sendx420 | bool? | ? | name | Sends the video in 10 bits.
+
+# Common clock of the sound
+com.apple.audio.AppleTimeSyncAudioClock | ClockIsStable | bool | ? | name | Treats the clock as stable.
+com.apple.audio.AppleTimeSyncAudioClock | ClockUsesRawAlgorithm | bool | ? | name | No smoothing of the clock.
+
+# Audio MIDI Setup
+com.apple.audio.AudioMIDISetup | setStereoLayoutSeparatelyPref | bool | ? | name | Left and right chosen separately.
+
+# Sound engine
+com.apple.coreaudio | drc-compression-profile | int | ? | name | Strength of the volume leveling.
+com.apple.coreaudio | acoustic_id | int | ? | name | Acoustic profile of the Mac.
+
+# Video information window
+com.apple.avfoundationcf.videoperformancehud | show_complete_uri | bool | ? | name | Shows the whole address of the video.
+
+# Video information window
+com.apple.avfoundationcf | perf_logging_to_file | bool? | ? | name | Writes the measures in a file.
+
+# Login items
+com.apple.backgroundtaskmanagement | AlwaysSuppressNotifications | bool? | ? | name | Never announces new background items.
+
+# Login items
+com.apple.backgroundtaskmanagement.agent | UseAlerts | bool | ? | name | Alerts that stay on screen.
+
+# Emoji and symbols
+com.apple.CharacterPaletteIM | CVSkipPopoverAnimation | bool? | ? | name | No animation of the emoji window.
+com.apple.CharacterPaletteIM | CVFontSize | float? | ? | name | Size of the symbols.
+
+# Color of the screens
+colorsync.displayservices | ColorSyncDisplayServicesLog | bool? | ? | name | Logs of the screen service.
+
+# Color of the screens
+com.apple.ColorSync | ColorSyncUserAgentLog | bool? | ? | name | Logs of the user service.
+
+# Link between Apple devices
+com.apple.rapport | clClientEnabled | bool? | ? | name | Uses the link of nearby devices.
+com.apple.rapport | clServerEnabled | bool? | ? | name | Answers nearby devices.
+
+# Contacts
+com.apple.AddressBook | ABUseLegacyMessages | bool | ? | name | Old link with Messages.
+com.apple.AddressBook | ABDisableNullSearchIndexRepair | bool | ? | name | Does not repair the empty search index.
+com.apple.AddressBook | ABUseDistinctIcons | bool | ? | name | Different icon for each account.
+com.apple.AddressBook | CNDisableSpotlightIndexing | int | ? | name | Contacts not in Spotlight.
+
+# Messages
+com.apple.messages | EnableGroupPhoto | bool | ? | name | Photo of a group.
+
+# Handwriting
+com.apple.CoreHandwriting | HWRLineLengthRatioThreshold | float? | ? | name | Length needed to count a line of text.
+
+# Icons and pictures of the interface
+-g | CUIUseDeferredImageRendering | bool | ? | name | Draws the pictures later.
+-g | CUIUseShapeEffects | bool? | ? | name | Shadow and relief effects on shapes.
+
+# Disk images
+com.apple.frameworks.diskimages | burn-no-underrun-protection | bool? | ? | name | Burns without protection against interruptions.
+
+# Disk Utility
+com.apple.DiskUtility | ShouldEnableDestroyStartupVolumeCommands | bool | ? | name | Allows the commands that erase the startup disk.
+com.apple.DiskUtility | ShouldAllowModifyCoreStorage | bool | ? | name | Allows changes to old CoreStorage disks.
+
+# Low disk space
+com.apple.diskspaced | debugLog | bool | ? | name | Logs of the warnings.
+
+# Disk management
+com.apple.diskmanagement | EngLog | bool | ? | name | Logs for Apple's engineers.
+
+# Exchange
+com.apple.ExchangeSource | EWSPollingFrequency | float? | ? | name | Time between two checks.
+com.apple.ExchangeSource | LogOfflineQueue | bool | ? | name | Logs the actions waiting for the network.
+
+# Exchange
+-g | LogEWSAutodiscoveryActivity | bool | ? | name | Logs the search for the server.
+-g | DADiagnosticsEnabled | bool | ? | name | Diagnostics of the accounts.
+
+# Folder Actions
+com.apple.FolderActionsDispatcher | timeIntervalForCoalescingFolderChanges | float? | ? | name | Seconds used to group the changes.
+com.apple.FolderActionsDispatcher | timeIntervalNeededToThinkFileIsDoneBeingModified | float? | ? | name | Seconds without a change before a file counts as finished.
+
+# Graphics cards
+-g | GPUWranglerMaskedGPUs | array? | ? | name | Graphics cards hidden from the apps.
+
+# Trackpad
+com.apple.MultitouchSupport | DisableClickWaveformAdaptation | bool | ? | name | Always the same feeling of the click.
+com.apple.MultitouchSupport | DisableForceThresholdAdaptation | bool | ? | name | Does not adapt to the force of your finger.
+
+# Icons
+com.apple.IconServicesAgent | LogBindings | bool? | ? | name | Logs the link between files and icons.
+com.apple.IconServicesAgent | LogRequests | bool? | ? | name | Logs the requests for icons.
+
+# Images
+com.apple.ImageIO | IIOHDRMetalHarvestBinaryArchive | bool? | ? | name | Saves the compiled HDR programs.
+
+# Images
+-g | ImageIO_untwiddle_for_CG | bool? | ? | name | Reorders the pixels for the old drawing engine.
+
+# Slideshow screen saver
+com.apple.ScreenSaver.iLife-Slideshow-Extension | spansScreensKey | bool | ? | name | Slideshow over all the screens.
+com.apple.ScreenSaver.iLife-Slideshow-Extension | styleKey | string | ? | name | Style of the slideshow.
+
+# Keyboard Setup Assistant
+com.apple.KeyboardSetupAssistant | KSASkip | bool | ? | name | Does not open the assistant.
+com.apple.KeyboardSetupAssistant | KSADebugTreatAllKeyboardsAsUnknown | bool | ? | name | Treats all keyboards as unknown.
+
+# TV app, parental limits
+com.apple.iTunes | restrictGames | bool? | ? | name | Limits the games by age.
+com.apple.iTunes | gamesLimit | int? | ? | name | Highest age allowed.
+
+# Tests in Xcode
+testmanagerd | XCTDEnableAdditionalKeyboardLogging | bool | ? | name | Logs the typed keys of the tests.
+testmanagerd | ScreenRecordingForce32BGRAPixelFormat | bool | ? | name | Records the screen with the simplest color format.
+
+# Tests in Xcode
+-g | XCTQueryDebugLogging | bool | ? | name | Logs the search for the elements.
+-g | XCTDisableAttributeKeyPathAnalysis | bool | ? | name | Reads all the details of each element.
+-g | UseLegacyElementType | bool | ? | name | Old names of the elements.
+-g | ArrayCountOverride | int? | ? | name | Forced number of elements.
+
+# Mirrored screens and windows
+-g | NSSelectiveMirroringEnabled | bool | ? | name | Copies only some windows to the other screen.
+-g | NSSelectiveMirrorLoggingEnabled | bool | ? | name | Logs this copy.
+-g | NSRemoteViewControllerSubclassesToIgnore | array? | ? | name | Windows of extensions to ignore.
+
+# Time Machine
+com.apple.TimeMachine | TMUseLegacyAliasFormat | bool | ? | name | Saves the disk in the old alias format.
+
+# Time zone
+com.apple.preference.datetime.timezone | com.apple.preferences.timezone.new.selected_city | dict? | ? | known | City chosen for the time zone.
+com.apple.preference.datetime.timezone | com.apple.preferences.timezone.selected_city | array? | ? | known | The same in the old format.
+
+# Tips inside the apps (TipKit)
+-g | com.apple.TipKit.DisableDisplayFrequency | bool | ? | name | Shows the tips without waiting between two.
+-g | com.apple.TipKit.ProcessUsageInterval | float | ? | name | How long a use of the app counts.
+
+# Tips
+tipsd | clearKVS | string | ? | name | Erases the tips saved in iCloud.
+tipsd | listKVS | string | ? | name | Lists the tips saved in iCloud.
+
+# Tips
+-g | contextualTipsInactive | bool | ? | name | No tips in the apps.
+
+# Translation window
+-g | SkipTranslation | bool | ? | name | Shows the window without translating.
+-g | ShowOverlaysOnly | bool | ? | name | Shows only the text over the picture.
+-g | SaveAudioRecordings | bool | ? | name | Keeps the voice recordings.
+
+# Pages, Numbers and Keynote engine
+-g | TSKAVPlayerControllerDisableGaplessLooping | bool | ? | name | Small pause when a video starts again.
+-g | TSKPencilAnnotationUIStateDefaultToolTypeKey | int | ? | name | Default drawing tool.
+-g | TSPAVAssetResourceLoadingDisableEntireLengthAvailableOnDemand | bool | ? | name | Reads the videos of the document piece by piece.
+-g | TSWPUseLargeMaximumFontSize | bool | ? | name | Allows very large text sizes.
+
+# Zoom, last state
+com.apple.universalaccess | closeViewZoomFactorBeforeTermination | float | ? | name | Zoom when it was last turned off.
+com.apple.universalaccess | closeViewZoomPreviousFocusFollowModeKey | int | ? | name | Previous way of following the pointer.
+
+# Smart cards
+com.apple.security.smartcard | SlotNameWithUSBLocation | bool? | ? | name | Adds the USB port to the name of the reader.
+com.apple.security.smartcard | AllowAlternativeFiDi | bool? | ? | name | Accepts a variant of the card chip.
+
+# Webcams
+com.apple.UVCFamily.cf | kUVCCameraExtensionSupportAllUVCPlatforms | bool? | ? | name | New webcam driver on all Macs.
+com.apple.UVCFamily.cf | UVCFamilyConfiguration | dict? | ? | name | Options of this driver.
+
+# Shortcuts in other apps
+-g | ShareSheetShortcutsPresent | bool | ? | name | Shortcuts in the share menu.
+-g | WFShortcutsDrawerVisibilityLevel | string | ? | name | Actions shown to the user.
+-g | MarkdownSymbolSyntax | bool | ? | name | Formatting signs in the text fields.
+-g | PlainTextMarkdownSyntax | bool | ? | name | Shows these signs without applying them.
+-g | WFShowTestAutomationButton | bool | ? | name | Button to test an automation.
+-g | AppIntentsLegacyViewAnnotationsEnabled | bool | ? | name | Old link between the views and the actions.
+
+# Animated wallpapers
+-g | Enable60fps | bool | ? | name | 60 pictures per second.
+-g | EnableFrameChart | bool | ? | name | Graph of the picture times.
+
+# Safari, tabs
+com.apple.Safari | reusableTabManagerCleanupDelaySeconds | float | ? | name | Seconds before a closed tab is really freed.
+com.apple.Safari | SafariDebugOverrideLaunchMode | int | ? | name | Forced kind of start.
+
+# Wi-Fi and Bluetooth together
+com.apple.WirelessRadioManager.debug | CoexDebug | bool? | ? | name | Logs how the two share the air.
+com.apple.WirelessRadioManager.debug | ForceTDD | bool? | ? | name | Forces them to speak one after the other.
+
+# "Word of the Day" screen saver
+com.apple.WordOfTheDay | debug_mode | bool | ? | name | Debug mode.
+com.apple.WordOfTheDay | dictionary_id | string | ? | name | Dictionary used.
+
+# Japanese kana table
+com.apple.50onPaletteIM | 50onPaletteAutoTerminateInterval | int | ? | name | Time before it closes by itself.
+
+# Accessibility Reader
+com.apple.accessibility.AccessibilityReader | SystemTTSLanguage | string | ? | name | Reading language.
+
+# Speak selection
+com.apple.accessibility.AXVisualSupportAgent | SpeakSelectionSpeakingRateRatio | float | ? | name | Reading speed.
+
+# Contacts, sync
+com.apple.AddressBook.sync | ABSDoNotRegisterAlertTool | bool | ? | name | No sync alerts.
+
+# Apple events from other Macs
+com.apple.AEServer | EPPCOutgoingPortDefault | int? | ? | name | Network port used to speak to the other Mac.
+
+# Apple Account
+com.apple.AOSAccounts | ForceAOSAccountsLite | bool? | ? | name | Light version of the account page.
+
+# Network sound (AVB)
+com.apple.audio.AppleAVBAudio | InternalErrorReportingDisabled | bool | ? | name | Does not report the errors.
+
+# JPEG images
+com.apple.applejpeg | aj_log_errors | bool? | ? | name | Logs the errors of damaged pictures.
+
+# Remote power control
+com.apple.lightsoutmanagementd | EthernetSleep | bool? | ? | name | Keeps the cable network during sleep.
+
+# Restore of a disk image (asr)
+com.apple.asr | ForceInvert | bool | ? | name | Copies in the opposite way.
+
+# Switch Control
+com.apple.Accessibility.SwitchControl | GatherAnalyticsOnBailOut | bool | ? | name | Measures when it stops in an emergency.
+
+# Sound effects engine
+-g | AUDSPGraphEnableAudioCaptures | bool | ? | name | Allows recording inside the effects.
+-g | adm_enable_debug_dump | bool? | ? | name | Saves the state of the effects.
+-g | AUFilePlayer_AutoPlay | int | ? | name | Starts the file at once.
+
+# Archive Utility
+com.apple.archiveutility.auhelperservice | TAO-extra-pathname-extensions | array? | ? | name | Other file endings to open as archives.
+
+# Memoji
+-g | avatarKit.disableSubdivision | bool | ? | name | Simpler shapes.
+
+# Accessibility tests
+-g | AXAutomationIgnoreLogging | bool | ? | name | No logs during the automatic tests.
+-g | enableMetadataCameraForMac | bool | ? | name | Face data from the Mac's camera.
+
+# Interface of iPad apps
+-g | BSUIVibrancyEffectViewDisabled | bool | ? | name | No translucent texts.
+-g | VerboseTouchAuthenticationLogging | bool | ? | name | Detailed logs of the touches.
+-g | UINSSystemPreferencesShowAllSettings | bool | ? | name | Shows all the settings pages.
+
+# Bluetooth assistant
+com.apple.BluetoothSetupAssistant | KeyboardPairingOverridePINCode | string? | ? | name | Forced code to pair a keyboard.
+
+# Boot Camp Assistant
+com.apple.bootcampassistant | ForceStop | bool? | ? | name | Stops the assistant.
+
+# Update of the T2 chip
+com.apple.bridgeOSUpdateProxy | RemoteDeviceType | string? | ? | name | Kind of chip looked for.
+
+# Crash reports
+-g | enableThirdPartySymbolication | bool | ? | name | Function names also for other companies' apps.
+-g | HIDResponseDelayReportThresholdMs | int | ? | name | Delay of a click, in ms, from which a report is written.
+
+# Messages for Business
+-g | AllowsInternalTestURIs | bool | ? | name | Accepts Apple's test links.
+-g | BCSMaxPIRConcurrency | int | ? | name | Hidden requests at the same time.
+
+# Barcodes
+com.apple.CIBarcode | AztecDebugSequence | bool | ? | name | Debugs the Aztec codes.
+
+# Clock icon in the Dock
+com.apple.ClockDockTile | com.apple.clock.docktile.showSecondHand | bool | ? | name | Second hand on the icon.
+
+# Capture and streaming
+-g | MuxerDebugLevel | int | ? | name | Detail of the logs of the recorded file.
+
+# Background tasks
+com.apple.xpc.activity2 | DisableSmartPowerNap | bool | ? | name | No smart tasks during sleep.
+
+# Notes in Spotlight
+com.apple.Notes.SpotlightIndexExtension | EnableIndexInExtension | bool | ? | name | Indexes without opening Notes.
+
+# Embedded speech recognition
+-g | EnableSpeechProfileJSONDump | bool | ? | name | Writes your vocabulary in a readable file.
+-g | ASRAutomaticCompilationOverride | bool | ? | name | Prepares the model by itself.
+
+# Virtual machines
+-g | ConfigurationURLOverride | string? | ? | name | Other list of macOS images.
+
+# Colors window
+-g | enableCocoaColorPanel | bool? | ? | name | New color window in old apps.
+
+# "Message" screen saver
+com.apple.ScreenSaver.Computer-Name | MESSAGE | string | ? | known | Text shown.
+
+# Clipboard
+-g | EnablePasteboardPrivacyDeveloperPreview | bool | ? | apple | Warns when an app reads the clipboard without a paste.
+
+# Vibrations
+com.apple.corehaptics | ignore_custom_audio_limit | bool | ? | name | No size limit for the sounds of vibrations.
+
+# Spotlight
+com.apple.SpotlightServer | USE_CTS | bool | ? | name | Leaves the time of the work to the system.
+
+# 3D objects
+-g | com.apple.RealityIO.disableSubd | bool | ? | name | Does not smooth the shapes.
+-g | com.apple.re.disableRenderThread | bool | ? | name | Draws in the main task.
+
+# App database (Launch Services)
+-g | CSStoreAssertOnIncorrectQueue | bool? | ? | name | Stops when the base is used in a wrong way.
+
+# Disks
+com.apple.CoreServicesInternal | DataPartitionIsVolume | bool? | ? | name | Shows the data part as a separate disk.
+
+# Old encrypted disks (CoreStorage)
+com.apple.corestorage.corestoraged | DelayEncryptionUpToMinutes | int | ? | name | Waits up to this many minutes before encrypting.
+
+# Crash reports
+com.apple.CrashReporterSupportHelper | DebugLog | bool? | ? | name | Detailed logs.
+
+# Create ML
+-g | com.apple.createml.disableAnalyticsLogging | bool | ? | name | No usage statistics.
+
+# Security updates in the background
+com.apple.security.cryptexd | ForceReadWriteInstall | bool? | ? | name | Installs in a place that can be changed.
+
+# Downloaded data
+com.apple.DataDeliveryServices | timerOverrideDuration | int | ? | name | Time between two checks.
+
+# Dates and addresses in texts
+-g | com.apple.datadetectors.ui.disableIDSReachabilityCheck | bool | ? | name | Does not check if a number has iMessage.
+
+# Desk View
+com.apple.DeskCam | setup-overlay-alpha | float? | ? | name | Transparency of the setup frame.
+
+# CD and DVD burning
+com.apple.DiscRecording | BurnSupport | string? | ? | name | Burners accepted.
+
+# CD and DVD burning
+-g | DRBurnOptionsEraseFirst | bool | ? | name | Erases the disc before burning.
+-g | DREraseOptionsEraseType | string? | ? | name | Quick or complete erase.
+
+# Displays settings
+com.apple.Displays-Settings.extension | com.apple.sidecar.display | bool | ? | name | Shows the iPad among the screens.
+
+# T2 chip or Touch Bar system
+com.apple.eoshostd | com.apple.eoshostd.ForceCustomerMode | bool | ? | name | Behaves as on a normal Mac.
+
+# Accessories
+-g | DebugWACLogging | bool | ? | name | Logs the Wi-Fi setup of an accessory.
+-g | GCPartnersEnable | bool | ? | name | Extra parts for game controllers.
+
+# FaceTime
+com.apple.FaceTime | ForceDisablePowerSaver | bool? | ? | name | No energy saving in calls.
+
+# Flurry screen saver
+com.apple.Flurry | StreamThickness | float | ? | known | Thickness of the rays.
+
+# Focus modes, settings page
+-g | ShowDebugUI | bool | ? | name | Debug window.
+
+# Photos and videos, processing
+com.apple.Photos | com.apple.Futhark.disable_multithreading | bool? | ? | name | Computes in a single task.
+com.apple.Photos | MediaBrowserViewAwaitCalmWindowSizeBeforeShifingDisplayMode | bool? | ? | name | Waits for a stable window before changing the view.
+
+# OpenGL
+com.apple.opengl | acceleratedSWRast | bool | ? | name | Faster drawing without a graphics card.
+
+# Hearing health with AirPods
+com.apple.ConnectedAudio | forceShowHearingAid | bool | ? | name | Shows the hearing aid page.
+
+# Siri suggestions
+-g | EnableHandoffSuggestionNotifications | bool | ? | name | Suggests Handoff by notification.
+
+# Messages icon in the Dock
+com.apple.iChat | Log.DockTilePlugin | bool | ? | name | Logs the number on the icon.
+
+# iCloud Drive
+-g | ttr.force | bool | ? | name | Always offers to report a bug.
+
+# Image Capture
+com.apple.ImageCaptureExtension2 | devices-v2 | dict? | ? | name | Cameras and scanners known.
+
+# Installer
+com.apple.installer | ShowLog | bool | ? | name | Shows the log window.
+
+# Installer
+-g | IFVerboseInstallLog | bool | ? | name | Detailed logs.
+
+# Siri and actions of the apps
+-g | kEnableEnhancedSiriUI | bool | ? | name | New Siri windows for the apps.
+
+# Internet Accounts
+com.apple.internetaccounts | logLevel | int? | ? | name | Detail of the logs.
+
+# System alerts for devices
+com.apple.IOUIAgent | LDCMV4DisableUI | bool | ? | name | No warning about water in the USB-C port.
+
+# Previews of Pages, Numbers and Keynote
+com.apple.iWork.iWorkQuickLookGenerator | SFTDefaultsShowCompleteCurrencyList | bool | ? | name | Shows all the currencies of the world.
+
+# Keyboard settings
+com.apple.Keyboard-Settings.extension | KB_KeyRepeatThreshold | float | ? | name | Pause before a key repeats.
+
+# Keychain Access
+com.apple.keychainaccess | ClearLogMessages | bool | ? | name | Logs without hidden parts.
+
+# Korean keyboard
+com.apple.inputmethod.Korean | CandidateFontSize | float | ? | name | Size of the choices.
+
+# Chinese keyboards of other tables
+com.apple.inputmethod.PluginIM | PIMCandidateFontSizeKey | float | ? | name | Size of the choices.
+
+# Chinese handwriting
+com.apple.inputmethod.ChineseHandwriting | AppleSelectedHandwritingLanguage | string | ? | name | Kind of Chinese recognized.
+
+# Sunrise and sunset
+-g | sunriseSunsetUpdateIntervalSeconds | float | ? | name | Seconds between two computations.
+
+# Sound engine
+com.apple.coreaudio | RTAID_EnableAdditionalDetection_tvOS | bool | ? | name | More search for sound defects.
+
+# Chinese and Japanese input
+-g | MecabraLogLevel | int | ? | name | Detail of the logs.
+
+# Script Editor
+com.apple.ScriptEditor.Library | LibraryWindowVisible | bool | ? | name | Library window open.
+
+# Script Editor
+-g | OSAAutomaticDataDetectionEnabled | bool | ? | name | Finds dates and links in the scripts.
+-g | OSAAutomaticTextReplacementEnabled | bool | ? | name | Replaces the text while typing.
+
+# Time zones
+com.apple.timezoneupdates | TimeZoneUpdatesLoggingLevel | int? | ? | name | Detail of the logs.
+
+# Link previews
+-g | LPShowDebugIndicators | bool | ? | name | Shows the technical details of the preview.
+
+# Live Captions and Live Speech
+-g | saveTranscribedTextAndAudio | bool | ? | name | Keeps the text and the sound of the captions.
+
+# Spotlight, index
+com.apple.spotlight | ImporterTextLimitInK | int? | ? | name | Most text read in a file, in KB.
+
+# Signed and encrypted mail
+com.apple.messagesecurity | logCMSDecodingFailures | bool? | ? | name | Logs the messages that cannot be read.
+
+# Messages
+com.apple.MobileSMS | kSpokenMessageWhitelistLevel | int | ? | name | Whose messages are read aloud.
+
+# Message at login
+com.apple.noticeboard | NBDebugMode | bool? | ? | name | Debug mode.
+com.apple.noticeboard | NotifyInterval | float? | ? | name | Time between two messages.
+
+# Background downloads
+com.apple.nsurlsessiond | ConnectionPoolLimit | int | ? | name | Connections at the same time.
+
+# Spelling of other languages
+com.apple.OpenSpell | NSSpellCheckerIdleTimeout | float | ? | name | Seconds before the checker stops.
+
+# Volume and brightness display
+-g | EnableSystemBanners | bool? | ? | name | Banners at the top instead of the big square.
+
+# Wallet
+com.apple.passkit | RunInForeground | bool | ? | name | Shows the viewer as a normal app.
+
+# Photo Booth
+com.apple.PhotoBooth | NSFullScreenTransitionDuration | float? | ? | name | Length of the full screen animation.
+
+# Ranking of the suggestions
+-g | ProactiveRerankingDisabled | bool | ? | name | Does not sort them by your interests.
+
+# Podcasts
+com.apple.podcasts | com.apple.podcasts.iTunesFakeArtwork | bool | ? | name | False covers.
+
+# Energy log
+com.apple.powerlogd | FullMode | bool? | ? | name | Complete log.
+com.apple.powerlogd | DuetDisabled | bool? | ? | name | Without the usage habits.
+
+# Xcode previews
+-g | EnableSignpostsLogging | bool | ? | name | Marks for Apple's measuring tools.
+
+# Drawing engine
+-g | CAEnableMetalWhippet | bool | ? | name | Variant of the Metal drawing.
+-g | RBAllowDebuggingDefaults | bool? | ? | name | Accepts the debug settings of SwiftUI drawing.
+
+# 3D previews
+com.apple.RAQLPreviewExtension | overridePreferredIblVersionKey | int | ? | name | Kind of lighting.
+
+# Screen recording
+com.apple.replayd | RPHideStatusBar | bool | ? | name | Hides the status bar.
+
+# Suggested replies
+-g | RKSuppressGeneralStatementResponse | bool | ? | name | No reply for simple sentences.
+
+# AirPlay choice
+-g | highlightsRoutesSuggestedByCoriander | bool | ? | name | Highlights the suggested speakers.
+
+# VoiceOver, Braille
+-g | SCROBrailleDriverReverseUSBLoadOrder | bool | ? | name | Tries the drivers in the opposite order.
+
+# Screen Sharing
+-g | SSKSignposts | int | ? | name | Marks for the measuring tools.
+
+# Passwords shared between sites and apps
+com.apple.SharedWebCredentials | skipClampingRetryDelaySecs | bool? | ? | name | No limit for the pause between two tries.
+
+# Shazam
+-g | com.apple.shazamd.rematch.signatureexpirationseconds | float | ? | name | Seconds during which a sound is searched again.
+
+# Shortcuts
+com.apple.shortcuts | NSRecentDocumentsLimit | int? | ? | name | Number of recent items.
+
+# Sidecar
+com.apple.SidecarDisplayAgent | NSEventSidecarTouchesEnabled | bool | false | read | Touches of the iPad in the Mac apps.
+
+# Siri
+-g | ListenAfterSpeakingDisabled | bool | ? | name | Does not listen again after an answer.
+-g | ForceSiriLanguageCodes | array? | ? | name | Forced languages.
+-g | suppressSnippets | bool | ? | name | No music card.
+-g | pommesGRRThreshold | float | ? | name | Certainty needed for a web answer.
+
+# Music, AutoMix
+com.apple.Music | _SonicDailyAssetDownloadLimitKB | int | ? | name | Most data downloaded per day for AutoMix, in KB.
+com.apple.Music | MusicKeepLocalControlShouldShowDownloadedIndicator | bool | ? | name | Shows the mark of downloaded songs.
+
+# Spotlight, search by meaning
+-g | enableEmbeddingsHigherQoS | bool? | ? | name | Higher priority for this work.
+-g | SpotlightEmbeddingGenTimeoutTailspin | bool | ? | name | Records the system when this work is too slow.
+
+# Spotlight
+com.apple.Spotlight | parsecEnabled | bool | ? | name | Answers from Apple's servers.
+
+# Stickies
+com.apple.Stickies | CollapseWhenArranging | bool? | ? | name | Folds the notes when they are arranged.
+
+# Stickers
+-g | ShowStickers | bool | ? | name | Shows the stickers with the emoji.
+
+# System Information
+com.apple.SystemProfiler | compressUploads | bool | ? | name | Compresses the report sent to Apple.
+
+# VPN and modems
+com.apple.networkConnect | LOG_SC_CHANGES | bool? | ? | name | Logs the network changes.
+
+# Input menu
+-g | TextInputMenuDebugTracing | bool | ? | name | Traces the keyboard menu.
+
+# Voices
+com.apple.voiced | DisableGryphon | bool | ? | name | Turns off a kind of new voice.
+
+# Voices
+-g | maxRecents | int | ? | name | Recent phrases kept.
+
+# Updates of AirPods and accessories
+com.apple.mobileaccessoryupdater | mobileAssetCacheDuration | int | ? | name | How long the list of updates is kept.
+
+# Updates of AirPods and accessories
+com.apple.UARPUpdaterServiceLegacyAudio | simulateCoreSpeechNotRespoding | bool | ? | name | Imitates Siri not answering during the update.
+
+# Updates of accessories
+com.apple.DarwinAccessoryUpdate.A2525 | DoNotUpdateRecoveryDFU | bool | ? | name | Leaves an accessory in recovery mode as it is.
+
+# Video encoding
+com.apple.videoprocessing | PFrameQpOffset | int? | ? | name | Quality of the intermediate pictures.
+
+# Image analysis
+-g | VISIONCORE_LOG_ALL_MESSAGES | bool | ? | name | Logs everything.
+-g | CSU_UseEspressoCPUEngine | bool | ? | name | Runs the scene model on the processor.
+
+# Voice Memos
+com.apple.VoiceMemos | RCReloadStockRecordings | bool | ? | name | Puts Apple's sample recordings back.
+
+# Welcome window
+-g | com.apple.Welcome.ShowAllContent | bool | ? | name | Shows all the new features.
+
+# Swift tools
+-g | com.apple.xojit.num_threads | int | ? | name | Tasks used to compile the previews.
+
+# Messages, statistics
+com.apple.Messages | EnableAWDHotShip | bool | ? | name | Sends the statistics at once.
+
+# Reminders
+-g | TIMERRUNNING | bool | ? | name | Imitates a running timer.
+
+# Digital keys and cards
+-g | LogTransactionDetails | bool | ? | name | Logs the details of the contactless exchanges.
+
+# Machine learning in the apps
+-g | VUGenerationNumNeighbors | int? | ? | name | Neighbors compared when faces are grouped.
+-g | VUGenerationDuplicateThreshold | float? | ? | name | From when two photos count as the same.
+
+# Print dialog
+-g | com.apple.print.allowRemotePDEs | bool? | ? | name | Options of the printer in a separate process.
+
+# Printers of managed Macs
+com.apple.mcxprinting | AllowLocalPrinters | bool | ? | apple | Allows printers other than the listed ones.
+
+# Home hub
+com.apple.homed | EnableThreadNetwork | bool | ? | name | Uses the Thread network.
+
+# Voice Memos button
+com.apple.VoiceMemos.RecordWidget | RCEnableOverdubForAllDevices | bool | ? | name | Recording over a recording on all devices.
+
 # Finder, windows and views
 com.apple.finder | AppleShowAllExtensions | bool | false | known | Shows all file extensions. Also in the settings.
 com.apple.finder | FXEnableExtensionChangeWarning | bool | true | known | Warning before you change an extension. Also in the settings.
@@ -8829,6 +9841,378 @@ AMDMTL_COMPUTESHADER_FORCEWAVESIZE | AMD Metal drivers | name | Group size for c
 AMDMTL_PIXELSHADER_FORCEWAVESIZE | AMD Metal drivers | name | Group size for pixels.
 AMDMTL_VERTEXSHADER_FORCEWAVESIZE | AMD Metal drivers | name | Group size for shapes.
 
+# Files and archives
+UNZIP | unzip, zip, tar, rsync, ditto | tested | Options added to every `unzip`.
+UNZIPOPT | unzip, zip, tar, rsync, ditto | known | The same under another name.
+ZIPINFO | unzip, zip, tar, rsync, ditto | tested | Options added to every `zipinfo`.
+ZIPINFOOPT | unzip, zip, tar, rsync, ditto | tested | The same under another name.
+GZIP | unzip, zip, tar, rsync, ditto | tested | Options added to every `gzip`.
+TAPE | unzip, zip, tar, rsync, ditto | tested | Default file or drive for `tar`.
+TAR_READER_OPTIONS | unzip, zip, tar, rsync, ditto | known | Reading options of `tar`.
+TAR_WRITER_OPTIONS | unzip, zip, tar, rsync, ditto | tested | Writing options of `tar`, such as the compression level.
+CVSIGNORE | unzip, zip, tar, rsync, ditto | known | Files that `rsync -C` leaves out.
+RSYNC_RSH | unzip, zip, tar, rsync, ditto | known | Program that `rsync` uses to reach the other computer.
+RSYNC_PARTIAL_DIR | unzip, zip, tar, rsync, ditto | known | Folder of the unfinished files.
+RSYNC_PASSWORD | unzip, zip, tar, rsync, ditto | known | Password for an `rsync` server.
+DITTOKEEPBINARIESDIR | unzip, zip, tar, rsync, ditto | name | Folder where `ditto` keeps the replaced programs.
+DITTOKEEPBINARIESPATTERN | unzip, zip, tar, rsync, ditto | name | Which programs it keeps.
+BOMCOPIER_LOGGING | unzip, zip, tar, rsync, ditto | name | Logs of the copies made by `ditto` and the installer.
+BOMCOPIER_LOG_OPTION_RESULTS | unzip, zip, tar, rsync, ditto | name | Logs the options used.
+BOM_ASYNC_DEBUG | unzip, zip, tar, rsync, ditto | name | Debugs the parallel copies.
+HYPERDITTO_ASYNC_BUFFERS | unzip, zip, tar, rsync, ditto | name | Memory blocks used by the parallel copies.
+HYPERDITTO_RLIMIT_NOFILE | unzip, zip, tar, rsync, ditto | name | Files open at the same time during the copy.
+PRESERVECOMPRESSION | unzip, zip, tar, rsync, ditto | name | Keeps the compressed files compressed.
+AFSC_MAX_FDS | unzip, zip, tar, rsync, ditto | name | Files open at the same time by the disk compression.
+FORCE_UF_COMPRESS_FFSCTL | unzip, zip, tar, rsync, ditto | name | Compresses the files with the system function.
+LS_SAMESORT | unzip, zip, tar, rsync, ditto | tested | `ls` sorts files of the same date in the same direction.
+DIFFCOLORS | unzip, zip, tar, rsync, ditto | tested | Colors of `diff`.
+POSIXLY_CORRECT | unzip, zip, tar, rsync, ditto | known | The tools follow the POSIX standard strictly.
+GREP_COLOR | unzip, zip, tar, rsync, ditto | tested | Color of the matches.
+GREP_OPTIONS | unzip, zip, tar, rsync, ditto | tested | Options added to every `grep`.
+GNUSORT_COMPATIBLE_BLANKS | unzip, zip, tar, rsync, ditto | name | `sort` treats the spaces like the GNU version.
+GNUSORT_NUMERIC_COMPATIBILITY | unzip, zip, tar, rsync, ditto | name | `sort` reads the numbers like the GNU version.
+STRIPBIN | unzip, zip, tar, rsync, ditto | known | Program used by `install -s`.
+DONTSTRIP | unzip, zip, tar, rsync, ditto | known | `install` keeps the debug data.
+CLEAN_FILES_OLDER_THAN_DAYS | unzip, zip, tar, rsync, ditto | name | Age of the temporary files that macOS deletes, in days.
+LOCATE_PATH | unzip, zip, tar, rsync, ditto | known | Database used by `locate`.
+PATCH_GET | unzip, zip, tar, rsync, ditto | known | `patch` fetches the missing files from version control.
+PATCH_VERSION_CONTROL | unzip, zip, tar, rsync, ditto | known | Kind of backup made by `patch`.
+VERSION_CONTROL | unzip, zip, tar, rsync, ditto | known | The same for other tools.
+SIMPLE_BACKUP_SUFFIX | unzip, zip, tar, rsync, ditto | known | End of the name of the backups.
+QUOTING_STYLE | unzip, zip, tar, rsync, ditto | known | How the special names are written.
+
+# Terminal tools
+COLUMNS | shells, man, less, screen, vim | tested | Width of the Terminal, in characters.
+LINES | shells, man, less, screen, vim | known | Height of the Terminal, in lines.
+EDITOR | shells, man, less, screen, vim | known | Text editor opened by the tools.
+VISUAL | shells, man, less, screen, vim | known | The same, used first.
+PAGER | shells, man, less, screen, vim | tested | Program that shows long texts.
+MANPAGER | shells, man, less, screen, vim | tested | The same for `man`.
+MANPATH | shells, man, less, screen, vim | known | Folders of the manuals.
+LESS | shells, man, less, screen, vim | known | Options added to every `less`.
+LESSCHARSET | shells, man, less, screen, vim | known | Text encoding of `less`.
+LESSKEY | shells, man, less, screen, vim | known | File of the keys of `less`.
+TMP | shells, man, less, screen, vim | known | Temporary folder of some tools.
+TEMP | shells, man, less, screen, vim | known | The same under another name.
+DISPLAY | shells, man, less, screen, vim | known | X11 screen used by the programs.
+SCREENDIR | shells, man, less, screen, vim | known | Folder of the `screen` sessions.
+SCREENRC | shells, man, less, screen, vim | known | Settings file of `screen`.
+SYSSCREENRC | shells, man, less, screen, vim | known | Common settings file of `screen`.
+LOCKPRG | shells, man, less, screen, vim | known | Program that locks a `screen` session.
+VIM | shells, man, less, screen, vim | known | Folder of the files of Vim.
+VIM_POSIX | shells, man, less, screen, vim | known | Vim behaves like the old vi.
+COLORFGBG | shells, man, less, screen, vim | known | Colors of the Terminal, to choose light or dark.
+COLORTERM | shells, man, less, screen, vim | known | Says that the Terminal shows millions of colors.
+NO_COLOR | shells, man, less, screen, vim | tested | Turns off the colors of many tools.
+JQ_COLORS | shells, man, less, screen, vim | tested | Colors of `jq`.
+NCURSES_ASSUMED_COLORS | shells, man, less, screen, vim | known | Default colors of the text programs.
+NCURSES_NO_PADDING | shells, man, less, screen, vim | known | No pauses for old screens.
+NCURSES_NO_UTF8_ACS | shells, man, less, screen, vim | known | Lines drawn with normal characters.
+FINGER | shells, man, less, screen, vim | known | Options added to every `finger`.
+MAILRC | shells, man, less, screen, vim | known | Settings file of `mail`.
+SPELL | shells, man, less, screen, vim | known | Spelling program of `pico`.
+UNAME_m | shells, man, less, screen, vim | tested | Kind of machine given by `uname -m`.
+UNAME_p | shells, man, less, screen, vim | tested | Processor given by `uname -p`.
+UNAME_r | shells, man, less, screen, vim | tested | Kernel version given by `uname -r`.
+UNAME_s | shells, man, less, screen, vim | tested | System name given by `uname -s`.
+UNAME_v | shells, man, less, screen, vim | tested | Long version given by `uname -v`.
+UNAME_n | shells, man, less, screen, vim | tested | Computer name given by `uname -n`.
+ARCHPREFERENCE | shells, man, less, screen, vim | known | Order of the processors tried by `arch`.
+WHOIS_SERVER | shells, man, less, screen, vim | known | Server asked by `whois`.
+RA_SERVER | shells, man, less, screen, vim | known | The same for the network routes.
+HTML_TIDY | shells, man, less, screen, vim | known | Settings file of `tidy`.
+XMLLINT_INDENT | shells, man, less, screen, vim | tested | Indentation used by `xmllint --format`.
+XML_CATALOG_FILES | shells, man, less, screen, vim | known | List of local copies of XML files.
+SGML_CATALOG_FILES | shells, man, less, screen, vim | known | The same for SGML.
+XML_DEBUG_CATALOG | shells, man, less, screen, vim | known | Shows the search in these lists.
+SOURCE_DATE_EPOCH | shells, man, less, screen, vim | known | Fixed date used in the built files.
+CSRUTIL_VERBOSE | shells, man, less, screen, vim | name | Detailed messages of `csrutil`.
+KEXTSTAT_LEGACY_MODE | shells, man, less, screen, vim | tested | Old list of `kextstat`.
+FULL_USAGE | shells, man, less, screen, vim | tested | Full help of `asr`.
+
+# SSH, Kerberos and network
+SSH_ASKPASS | ssh, kinit, curl, all programs | known | Program that asks for the password in a window.
+SSH_ASKPASS_REQUIRE | ssh, kinit, curl, all programs | known | When this program is used: `never`, `prefer` or `force`.
+SSH_AUTH_SOCK | ssh, kinit, curl, all programs | known | File used to talk to the key agent.
+SSH_SK_HELPER | ssh, kinit, curl, all programs | known | Program that talks to the security keys.
+SSH_SK_PROVIDER | ssh, kinit, curl, all programs | known | Library for the security keys.
+SSH_PKCS11_HELPER | ssh, kinit, curl, all programs | known | Program that talks to the smart cards.
+APPLE_SSH_ADD_BEHAVIOR | ssh, kinit, curl, all programs | known | `macos` gives back the old options `-K` and `-A` of `ssh-add`.
+KRB5_CONFIG | ssh, kinit, curl, all programs | known | Kerberos settings file.
+KRB5CCNAME | ssh, kinit, curl, all programs | known | Place of the Kerberos tickets.
+KRB5_KTNAME | ssh, kinit, curl, all programs | known | File of the Kerberos keys.
+RES_OPTIONS | ssh, kinit, curl, all programs | known | Options of the DNS requests, as in `resolv.conf`.
+LOCALDOMAIN | ssh, kinit, curl, all programs | known | Domain added to short names.
+HOSTALIASES | ssh, kinit, curl, all programs | known | File of short names for sites.
+RES_RETRY | ssh, kinit, curl, all programs | name | Number of DNS tries.
+RES_RETRY_TIMEOUT | ssh, kinit, curl, all programs | name | Seconds between two DNS tries.
+HTTP_PROXY | ssh, kinit, curl, all programs | known | Network relay for the XML tools.
+FTP_PROXY | ssh, kinit, curl, all programs | known | The same for FTP.
+http_proxy | ssh, kinit, curl, all programs | known | Network relay of many tools.
+ftp_proxy | ssh, kinit, curl, all programs | known | The same for FTP.
+no_proxy | ssh, kinit, curl, all programs | known | Sites reached without the relay.
+OPENSSL_CONF | ssh, kinit, curl, all programs | tested | Settings file of OpenSSL.
+RANDFILE | ssh, kinit, curl, all programs | known | File of random data of OpenSSL.
+OPENSSL_ENGINES | ssh, kinit, curl, all programs | known | Folder of the OpenSSL plug-ins.
+LDAPCONF | ssh, kinit, curl, all programs | known | Settings file of the LDAP tools.
+LDAPRC | ssh, kinit, curl, all programs | known | Personal settings file of these tools.
+LDAPNOINIT | ssh, kinit, curl, all programs | known | Ignores all the LDAP settings files.
+WEBDAVFS_DEBUG | ssh, kinit, curl, all programs | name | Logs of the WebDAV servers.
+AFP_DEBUG_LEVEL | ssh, kinit, curl, all programs | name | Detail of the logs of old Apple servers.
+QUIC_LOG_DIRECTORY | ssh, kinit, curl, all programs | name | Folder of the QUIC (HTTP/3) logs.
+IPERF_NWPROTOCOL_REPORT_SPURIOUS_WAKES | ssh, kinit, curl, all programs | name | The speed test counts the useless wakes.
+CFNETWORK_IO_LOG | ssh, kinit, curl, all programs | name | Logs the network data of the apps.
+CFNETWORK_IO_LOG_STDOUT | ssh, kinit, curl, all programs | name | Shows these logs in the Terminal.
+CFN_USE_NW_LOADER | ssh, kinit, curl, all programs | name | New loading engine of the apps.
+CFN_USE_HTTP2_CONNECTION_COALESCING | ssh, kinit, curl, all programs | name | One HTTP/2 connection for several sites.
+CFNETWORK_PIPELINE_PACK | ssh, kinit, curl, all programs | name | Packs several requests together.
+HTTP_ENABLE_EARLY_DATA | ssh, kinit, curl, all programs | name | Sends the request with the first network packet.
+XPC_REMOTE_CONNECTION_H2_WINDOW_SIZE | ssh, kinit, curl, all programs | name | Data in transit between two devices.
+
+# Printing
+CUPS_GSSSERVICENAME | lp, ipptool, printer programs | known | Kerberos name of the print service.
+CUPS_DEBUG_LEVEL | lp, ipptool, printer programs | name | Detail of the logs of the printer programs.
+CUPS_DISABLE_APPLE_DEFAULT | lp, ipptool, printer programs | name | The same under another name.
+CUPS_MAX_RUN_TIME | lp, ipptool, printer programs | name | Longest search for printers.
+CUPS_SNMP_COUNT | lp, ipptool, printer programs | name | Network questions sent to find a printer.
+PPD | lp, ipptool, printer programs | known | Description file of the printer, for `lp` filters.
+IPP_COPIES | lp, ipptool, printer programs | known | Copies asked, given to the program of a virtual printer.
+IPP_JOB_NAME | lp, ipptool, printer programs | known | Name of the print.
+IPP_JOB_ID | lp, ipptool, printer programs | known | Number of the print.
+IPP_MEDIA | lp, ipptool, printer programs | known | Paper size.
+IPP_PAGE_RANGES | lp, ipptool, printer programs | known | Pages asked.
+IPP_SIDES | lp, ipptool, printer programs | known | One side or two sides.
+IPP_PRINT_COLOR_MODE | lp, ipptool, printer programs | known | Color or black.
+IPP_PRINT_QUALITY | lp, ipptool, printer programs | known | Print quality.
+IPP_OUTPUT_BIN | lp, ipptool, printer programs | known | Output tray.
+IPP_FINISHINGS | lp, ipptool, printer programs | known | Staples, holes and folds.
+IPPFIND_DEBUG | lp, ipptool, printer programs | name | Debugs the search for printers.
+IPPUSB_DEBUG | lp, ipptool, printer programs | name | Debugs the USB printers.
+PRINTTOOL_DEBUG | lp, ipptool, printer programs | name | Debugs the print tool.
+
+# Image Capture and image views
+IKDebugCameraPrefs | Image Capture, Preview | name | Logs the camera settings.
+IKCameraDebugDragAndDrop | Image Capture, Preview | name | Debugs the dragging of photos.
+IKDebugFolderWatching | Image Capture, Preview | name | Logs the watched folder.
+IKDebugICCameraDevice | Image Capture, Preview | name | Logs the answers of the camera.
+IKDebugDeviceBrowserICA | Image Capture, Preview | name | Logs the devices found.
+IKDebugDisableMapKit | Image Capture, Preview | name | No map for the photos.
+IKDebugImageView | Image Capture, Preview | name | Debugs the image view.
+IKDebugImageViewLayers | Image Capture, Preview | name | Shows its layers.
+IKDebugScanHistogram | Image Capture, Preview | name | Debugs the histogram of the scan.
+IKDebugScanImageCorrection | Image Capture, Preview | name | Debugs the color correction of the scan.
+IKDebugScannerTempFiles | Image Capture, Preview | name | Logs the temporary files.
+IKDebugScannerResults | Image Capture, Preview | name | Logs the result of the scan.
+IKDebugSlideshowShowDebugger | Image Capture, Preview | name | Shows the debug window of the slideshow.
+IKDebugSlideshowTrace | Image Capture, Preview | name | Traces the slideshow.
+
+# Images: reading and writing
+IIOEnableOOP | programs that open images | name | Reads the images in a separate process.
+IIO_DISABLE_MULTIPLE_RESOLUTIONS | programs that open images | name | Ignores the smaller versions kept in the file.
+IIO_dLogImageIOSPICalls | programs that open images | name | Logs each private function called.
+RAWCAMERA_DENOISE_BAYER | programs that open images | name | Removes the noise before the colors are rebuilt.
+RAWCAMERA_ENABLE_PRELIMINARY_SUPPORT | programs that open images | name | Opens the photos of cameras not finished yet.
+RAWCAMERA_ENABLE_INFO_OVERLAY | programs that open images | name | Writes the technical details on the photo.
+RAWCAMERA_LOG_WHITEPOINT | programs that open images | name | Logs the white balance.
+RAWCAMERA_SIMPLELENSCORRECTION_LOGGING | programs that open images | name | Logs the lens correction.
+AXR_PRINT_DEBUG_INFO | programs that open images | name | Debugs the EXR images.
+CORESVG_VERBOSE | programs that open images | name | Detailed logs of the SVG images.
+CI_SDOF_LUT | programs that open images | name | Color table of the portrait effects.
+CI_SHADER_REPLACEMENT | programs that open images | name | Replaces the programs of the filters.
+CVYUVUploadDebug | programs that open images | name | Debugs the video pictures sent to the graphics card.
+
+# Windows and animations
+CA_CLONE_DISPLAY | any app | name | Copies the picture to the other screen.
+CA_EMPTY_SHADERS | any app | name | Empty drawing programs, to measure the rest.
+CA_MAX_TEXTURE_UNITS | any app | name | Images used at the same time.
+SL_CAPTURE_BACKTRACE | any app | name | Notes which code asks for a window.
+UCDebugTracing | any app | name | Traces the updates of the interface.
+GESTURES_LOGGING_ENABLED | any app | name | Logs the gestures.
+GESTURES_UPDATE_TRACING_ENABLED | any app | name | Traces the updates of the gestures.
+SWIFTUI_GRAPH_REUSE_OPTIONS | any app | name | How SwiftUI uses its views again.
+SWIFTUI_DISABLE_MIXED_VIEW_HIERARCHY | any app | name | Does not mix SwiftUI views with the old ones.
+SWIFTUI_MAC_OUTLINE_ONLY_LIST | any app | name | Always the folding list of the Mac.
+AG_ASYNC_LAYOUTS | any app | name | SwiftUI prepares the layouts in the background.
+AG_DEBUG_SERVER | any app | name | Opens the debug server of SwiftUI.
+AG_PREFETCH_LAYOUTS | any app | name | Prepares the layouts in advance.
+AG_TRACE_FILE | any app | name | File of the SwiftUI trace.
+AG_TRACE_STACK_FRAMES | any app | name | Detail of this trace.
+AG_TREE | any app | name | Records the tree of the views.
+CTDisallowUnboundedLayout | any app | name | Refuses texts of endless width.
+QDTEXT_ANTIALIASING | any app | name | Smooth text in very old apps.
+QDTEXT_MINSIZE | any app | name | Smallest smooth text in these apps.
+EventDebug | any app | name | Shows the mouse and keyboard events of the app.
+GLUT_FPS | any app | known | Shows the frame rate of GLUT programs.
+COREUI_USE_MALLOC | any app | name | Icons in the normal memory.
+CHECK_MARKETING_IDIOM | any app | name | Uses the large marketing icon.
+IS_USE_PERSISTENT_CACHE | any app | name | Keeps the icons on the disk.
+COLORSYNC_XPC_ONLY | any app | name | Color profiles only through the service.
+
+# Metal and MetalFX
+MTLFX_FORCE_GPU | games and 3D apps | name | Upscaling by the graphics card.
+MTLFX_NO_PREWARM | games and 3D apps | name | Does not prepare the upscaling in advance.
+MTLFX_EXPOSURE_TOOL_ENABLED | games and 3D apps | name | Tool that shows the brightness used.
+MTLFX_DISABLE_LATE_LATCH | games and 3D apps | name | Does not wait for the last moment to read the picture.
+MTLFX_DUMP_TENSORS | games and 3D apps | name | Saves the data of the model.
+MTLFX_EXECUTION_MODE | games and 3D apps | name | Way of running the upscaling.
+MTLFX_PRE_BICUBIC | games and 3D apps | name | Simple enlargement before the model.
+FRAMEPACING_PER_DRAWABLE_SIGNPOSTS | games and 3D apps | name | Marks each picture for the measuring tools.
+FRAMEPACING_AGGREGATION_WINDOW_IN_SECONDS | games and 3D apps | name | Seconds used for the average.
+METAL_PERFORMANCE_PER_FRAME_SIGNPOSTS | games and 3D apps | name | The same with the time of the graphics card.
+MTL_SHADER_VALIDATION_MODE | games and 3D apps | name | Kind of check of the graphics programs.
+MTL_SHADER_VALIDATION_ENABLE_PIPELINES | games and 3D apps | name | Only checks these effects.
+MTL_SHADER_VALIDATION_DISABLE_PIPELINES | games and 3D apps | name | Does not check these effects.
+MTL_DEBUG_LAYER_VALIDATE_UNRETAINED_RESOURCES | games and 3D apps | name | Finds the objects freed too early.
+MTL_XML_DUMP_COUNTERS | games and 3D apps | name | Writes the counters of the graphics card.
+MTL_XML_DUMP_EVENTS | games and 3D apps | name | Writes the graphics events.
+MTL_XML_TRACE_PATH | games and 3D apps | name | File of these events.
+MTL_BOUNDS_PRINT_PASSES | games and 3D apps | name | Shows the steps of the memory check.
+MTL_IDLE_EXIT_TIMEOUT_SECONDS | games and 3D apps | name | Seconds before the compiler stops.
+MTLCAPTURE_DISABLE_CADISPLAY | games and 3D apps | name | Records without the screen.
+METAL_DEVICE_WRAPPER_TYPE | games and 3D apps | known | Turns on the Metal check of an app.
+METAL_COMPLAIN_ABOUT_SLOPPY_TEXTURE_USAGE | games and 3D apps | name | Warns about images badly declared.
+MPS_PREFERED_DEVICE | games and 3D apps | name | Graphics card used for the computations.
+MPS_LOG_INFO | games and 3D apps | name | Logs of the computations on the graphics card.
+MPS_SHADER_PROFILING | games and 3D apps | name | Measures these computations.
+MPS_ALLOW_REDUCED_PRECISION | games and 3D apps | name | Faster but less exact computations.
+MPS_DISABLE_TEXTURE_COMPRESSION | games and 3D apps | name | No compression of the images.
+MPS_GRAPH_CAPTURE_OUTPUT_FOLDER | games and 3D apps | name | Folder of the recorded models.
+CA_NoVector | games and 3D apps | name | Sound computations without the fast instructions.
+
+# AI models on the graphics card (MPSGraph)
+MPSGRAPH_MAX_NUM_PARALLEL_REGIONS | Core ML, PyTorch | name | Parts of the model prepared together.
+MPSGRAPH_DISABLE_SHAPE_FOLDING | Core ML, PyTorch | name | Does not compute the sizes in advance.
+MPSGRAPH_DISABLE_QUANTIZED_CONV_FUSION | Core ML, PyTorch | name | Does not merge the compressed computations.
+MPSGRAPH_ENABLE_ANE_REAL_TIME_QOS | Core ML, PyTorch | name | Highest priority on the Neural Engine.
+MPSGRAPH_VERIFY_TYPE_INFERENCE | Core ML, PyTorch | name | Checks the guessed kinds of data.
+MPSGRAPH_ENABLE_SHAPE_SHIFTING_CACHE | Core ML, PyTorch | name | Keeps the prepared sizes.
+HL_NUM_THREADS | Core ML, PyTorch | known | Tasks of the Halide computations.
+HL_GPU_DEVICE | Core ML, PyTorch | known | Graphics card used by Halide.
+HL_TRACE_FILE | Core ML, PyTorch | known | Trace file of Halide.
+OMP_NUM_THREADS | Core ML, PyTorch | known | Tasks of the OpenMP computations.
+VECLIB_MAXIMUM_THREADS | Core ML, PyTorch | known | Tasks of Apple's matrix computations.
+TURI_MEMORY_LIMIT_IN_MB | Core ML, PyTorch | name | Memory of Create ML, in MB.
+
+# Finding slow or wrong code (Xcode)
+PERFC_DISABLE_BACKTRACE | libRPAC, Xcode tools | name | Reports without the list of functions.
+PERFC_WAIT_THRESHOLD | libRPAC, Xcode tools | name | Wait from which a report is written.
+PERFC_XPC_WAIT_THRESHOLD | libRPAC, Xcode tools | name | The same for requests to a service.
+DT_NO_SCAN_OVERLAY | libRPAC, Xcode tools | name | The memory tools do not add the Swift knowledge.
+SKIP_WEBCONTENT | libRPAC, Xcode tools | name | `heap` ignores the web pages.
+SPINDUMP_SAVE_STACKSHOTS | libRPAC, Xcode tools | name | `spindump` keeps the raw data.
+SPINDUMP_IGNORE_SUSPENSION | libRPAC, Xcode tools | name | `spindump` ignores the paused programs.
+KTRACE_PROVIDER_PATH | libRPAC, Xcode tools | name | Plug-ins of `ktrace`.
+TRACE_PLAN_PATH | libRPAC, Xcode tools | name | Folder of the recording plans of `trace`.
+MallocStackLoggingNoReaping | libRPAC, Xcode tools | name | Keeps the logs of memory after the end of the program.
+MALLOC_LOG_FILE | libRPAC, Xcode tools | known | File of the messages of the memory guard.
+MallocErrorSleep | libRPAC, Xcode tools | known | Pause after a memory error, for a debugger.
+MallocMaxMediumMagazines | libRPAC, Xcode tools | name | Groups of medium memory blocks.
+MallocMediumZone | libRPAC, Xcode tools | name | Turns on the zone of medium blocks.
+MallocMediumSpaceEfficient | libRPAC, Xcode tools | name | This zone takes less memory.
+MallocProbGuardDebug | libRPAC, Xcode tools | name | Debugs the random memory guard.
+MallocLargeExpandedCacheThreshold | libRPAC, Xcode tools | name | Memory of the Mac from which more large blocks are kept.
+OBJC_DEBUG_SCAN_WEAK_TABLES_INTERVAL_NANOSECONDS | libRPAC, Xcode tools | name | Time between two checks of the weak links.
+LIBDISPATCH_CONTINUATION_ALLOCATOR | libRPAC, Xcode tools | name | Special memory for the tasks.
+SWIFT_UNEXPECTED_EXECUTOR_LOG_LEVEL | libRPAC, Xcode tools | name | What Swift does when code runs in the wrong task.
+NSStringDisableTagged | libRPAC, Xcode tools | name | Short texts always in memory.
+NSDisableAutoreleasePoolCache | libRPAC, Xcode tools | name | Does not keep the lists of objects to free.
+CFNumberDisableCache | libRPAC, Xcode tools | name | Does not keep the common numbers.
+CFStringDisableROM | libRPAC, Xcode tools | name | Does not use the texts already in memory.
+REALTIME_DISABLE_RUNTIME_CHECK | libRPAC, Xcode tools | name | No check of the real time code.
+XPC_DEBUG_SERVICES | libRPAC, Xcode tools | name | Services started with the debugger.
+OS_ACTIVITY_STREAM | libRPAC, Xcode tools | name | Where the messages of the program go.
+OS_LOG_FAULT_REPORTS | libRPAC, Xcode tools | name | Report for each serious error message.
+OSLogRateLimit | libRPAC, Xcode tools | name | Most messages per second.
+LOG_USE_MODERNSTREAMING | libRPAC, Xcode tools | name | New live mode of `log`.
+ASL_DISABLE | libRPAC, Xcode tools | name | Turns off the old system journal.
+ASL_QUOTA_DISABLED | libRPAC, Xcode tools | name | No limit in this journal.
+DTRACE_PRINT_RECONSTRUCTED_SCRIPT | libRPAC, Xcode tools | name | Shows the script read by DTrace.
+SA_PRINT_STACKSHOTS | libRPAC, Xcode tools | name | Shows the raw samples.
+SA_LOG_MICROSTACKSHOTS | libRPAC, Xcode tools | name | Logs the small samples.
+
+# SQLite, Core Data and system databases
+SQLITE_ENABLE_LOGGING | programs that use a database | name | Logs of SQLite.
+SQLITE_MIN_CACHE_SIZE | programs that use a database | name | Smallest memory of SQLite.
+SQLITE_MALLOC_ZONE | programs that use a database | name | Separate memory for SQLite.
+SQLITE_ENABLE_VNODE_GUARDS | programs that use a database | name | Stops a program that touches the database file directly.
+SQLITE_EXEMPT_PATH_FROM_VNODE_GUARDS | programs that use a database | name | File without this protection.
+SQLITE_FORCE_PROXY_LOCKING | programs that use a database | known | Special locks for network disks.
+SQLITE_SQLLOG_CONDITIONAL | programs that use a database | known | Only logs the chosen databases.
+SQLITE_SQLLOG_REUSE_FILES | programs that use a database | known | Uses the same log files again.
+SQLITE_AUTO_TRACE_ML | programs that use a database | name | Traces the requests of the music library.
+CPSQLDEBUG | programs that use a database | name | Logs the database requests of old Apple apps.
+CPSQLEXPLAIN | programs that use a database | name | Explains these requests.
+CPSQLEXPLAIN_ONLY_NON_INDEXED | programs that use a database | name | Only the slow ones.
+CSDBSQLDEBUG | programs that use a database | name | Logs the requests of the contacts and other bases.
+SK_DUMP_TOKENS | programs that use a database | name | Shows the words indexed by SearchKit.
+SK_QUERY_INFO | programs that use a database | name | Shows the details of a search.
+SPOTLIGHT_TRACING | programs that use a database | name | Traces Spotlight.
+MDLOG_LEVEL | programs that use a database | name | Detail of the Spotlight logs.
+MDITEM_SET_TRACE | programs that use a database | name | Traces the changes of the file details.
+
+# Installing and updating
+INSTALLER_DEBUG_PATCH_CHECK | installer, softwareupdate, pkgutil | name | Debugs the check of the small updates.
+INSTALLER_ENABLE_P2P | installer, softwareupdate, pkgutil | name | Shares the installs between Macs.
+IFRequirementDebug | installer, softwareupdate, pkgutil | name | Shows why a package is refused.
+IFDCC_LogSizeCalculations | installer, softwareupdate, pkgutil | name | Logs the computed size.
+IFDCC_ReduceFreeSpaceBy | installer, softwareupdate, pkgutil | name | Imitates a disk with less free space.
+SimulateSingleDiskScenario | installer, softwareupdate, pkgutil | name | Behaves as if there were a single disk.
+NO_SCRIPT | installer, softwareupdate, pkgutil | name | Does not run the scripts of the package.
+skipcleanup | installer, softwareupdate, pkgutil | name | Keeps the temporary files.
+PKDebugURLConnection | installer, softwareupdate, pkgutil | name | Logs the downloads of packages.
+PackageKitVerboseSandboxManager | installer, softwareupdate, pkgutil | name | Logs the temporary folders.
+ShoveDebugContents | installer, softwareupdate, pkgutil | name | Logs each moved file.
+OSInstallDebugDontMigrateNetworkSettings | installer, softwareupdate, pkgutil | name | Does not copy the network settings.
+BOS_LOG_NO_STDERR | installer, softwareupdate, pkgutil | name | T2 update messages not in the Terminal.
+SU_SIDEBAR_DEBUG | installer, softwareupdate, pkgutil | name | Debugs the sidebar of Disk Utility.
+SU_USAGE_UPDATES_DEBUG | installer, softwareupdate, pkgutil | name | Debugs the space shown by Disk Utility.
+com_apple_hdiutil_nodeprecatedwarning | installer, softwareupdate, pkgutil | name | `hdiutil` hides the warnings about old options.
+com_apple_diskimages_nohelperwarn | installer, softwareupdate, pkgutil | name | Hides the warnings of the disk image service.
+com_apple_hdid_kernel | installer, softwareupdate, pkgutil | name | Old disk images inside the kernel.
+BL_PRINT_ARGUMENTS | installer, softwareupdate, pkgutil | tested | `bless` shows its options.
+
+# Apps and services
+LS_NO_PERSISTENT_PREFS | launched programs | name | Does not save the default apps.
+LS_PREFERRED_LOCALIZATIONS | launched programs | name | Languages used for the names of the apps.
+LS_NO_IN_PROCESS_DATABASE_BUILD | launched programs | name | Does not build the app list inside the program.
+AEDebugFull | launched programs | name | Shows every Apple event in detail.
+AE_PRINT_XML | launched programs | name | Shows the events in XML.
+OSDEBUGGINGDONOTSHORTENSTRINGS | launched programs | name | Does not cut the long texts.
+OSA_LIBRARY_PATH | launched programs | known | Other folders of script libraries.
+OSA_SYSTEM_ADDITIONS_ONLY | launched programs | name | Only loads Apple's script additions.
+ASDebugLibraryLoads | launched programs | name | Shows the script libraries loaded.
+ASDebugDumpApplicationTerminology | launched programs | name | Shows the words of the controlled app.
+MBC_DEBUG | launched programs | name | Debug menu of Chess.
+CORESERVICESQUITAFTERLAUNCH | launched programs | name | Closes the agent after its start, to test.
+SCTIndexDirectoryURL | launched programs | name | Folder of the Shortcuts index.
+SCTTimeLog | launched programs | name | Measures this index.
+CR_LOG_DESTINATION_FILE | launched programs | name | File of the text recognition logs.
+DEBUG_DATA_DETECTION | launched programs | name | Debugs the dates and addresses found.
+DEBUG_FORM_FIELD_DETECTION | launched programs | name | Debugs the form fields found.
+TTS_FILELOG_ENABLE | launched programs | name | Logs of the Siri voices in a file.
+TTS_FILELOG_DIRECTORY | launched programs | name | Folder of this file.
+TTS_FILELOG_LEVEL | launched programs | name | Detail of these logs.
+TTS_FILELOG_MAXSIZE | launched programs | name | Largest size of this file.
+MEOW_DEBUG | launched programs | name | Debugs the old voices.
+MTX_DEBUG | launched programs | name | Debugs the pronunciation of the old voices.
+LSM_DEBUG | launched programs | name | Debugs the text sorting used by the spam filter.
+DRVerboseLogging | launched programs | name | Detailed logs of disc burning.
+DRBurnSpeedInfo | launched programs | name | Shows the burning speed.
+DRTestBurnOverride | launched programs | name | Forces a test without burning.
+MMCS_LOG_DIR | launched programs | name | Folder of the iCloud transfer logs.
+MMCS_HTTP_DEBUG_DIR | launched programs | name | Folder of the copied exchanges.
+MIDIRTP_TIMESTAMP_LOG | launched programs | name | Logs the time of the network MIDI notes.
+CoreAudio_loadV2AudioUnitsOutOfProcess | launched programs | name | Old audio plug-ins in a separate process.
+CoreAudio_loadAudioConverterOutOfProcess | launched programs | name | Sound conversion in a separate process.
+coremedia_assume_audio_device_available | launched programs | name | Plays even without a sound card.
+NSRunningFromLaunchd | launched programs | name | Behaves as a background service.
+GC_SYNTHETIC_DEVICE | launched programs | name | Creates a false game controller.
+DISABLE_GC_SYNTHETIC_DEVICE | launched programs | name | Forbids the false controllers.
+UT_MOCK_THE_PUBLIC | launched programs | name | Behaves as on a public Mac for the file types.
+DISABLE_SYSTEMSTATS | launched programs | name | No energy statistics from this program.
+IGNOREUSERFONTDIR | launched programs | name | Ignores your own fonts.
+IGNORENETWORKFONTDIR | launched programs | name | Ignores the fonts of the network.
+
 == KERNEL ==
 # name | value on the test Mac | evidence | effect
 
@@ -9159,6 +10543,387 @@ net.link.vlan.log_level | 5 | apple | Detail of the VLAN log.
 net.link.bond.log_level | 5 | apple | Detail of the log of grouped links.
 net.key.natt_keepalive_interval | 20 | known | Seconds between two signs of life of a VPN behind a router.
 net.key.debug | 0 | known | Logs the keys exchange of IPsec VPNs.
+
+# Shared folders: NFS server
+vfs.generic.nfs.server.nfsd_thread_max | 0 | name | Most tasks answering the other computers.
+vfs.generic.nfs.server.nfsd_sock_idle_timeout | 3600 | name | Seconds before an unused connection is closed.
+vfs.generic.nfs.server.async | 0 | apple | Answers before the data is really on the disk. Faster, but data can be lost in a power cut.
+vfs.generic.nfs.server.fsevents | 1 | apple | Tells the Finder and other apps about changes made by the other computers.
+vfs.generic.nfs.server.request_queue_length | 128 | apple | Requests waiting at the same time.
+vfs.generic.nfs.server.reqcache_size | 64 | apple | Recent requests kept, to recognize the repeats.
+vfs.generic.nfs.server.export_hash_size | 64 | apple | Size of the table of shared folders.
+vfs.generic.nfs.server.user_stats | 1 | apple | Statistics per user.
+vfs.generic.nfs.server.wg_delay | 1000 | apple | Pause used to group the writes, in microseconds (version 2).
+vfs.generic.nfs.server.wg_delay_v3 | 0 | apple | The same for version 3.
+vfs.generic.nfs.server.gss_context_ttl | 28800 | name | How long an unused Kerberos sign-in is kept.
+vfs.generic.nfs.server.require_resv_port | 0 | apple | Only accepts requests from the system ports (under 1024).
+vfs.generic.nfs.server.use_upcall_svc | 1 | name | Separate tasks receive the network packets.
+vfs.generic.nfs.server.upcall_queue_limit | 0 | name | Most packets waiting for these tasks.
+vfs.generic.nfs.server.unprocessed_rpc_max | 67108864 | name | Most requests waiting per connection.
+vfs.generic.nfs.server.debug_ctl | 0 | name | Logs of the NFS server.
+
+# Shared folders: NFS client
+vfs.generic.nfs.client.nfsiod_thread_max | 16 | apple | Most background tasks for reading and writing.
+vfs.generic.nfs.client.max_async_writes | 128 | name | Writes sent without waiting for the answer.
+vfs.generic.nfs.client.allow_async | 0 | apple | Accepts the folders mounted with the `async` option.
+vfs.generic.nfs.client.access_cache_timeout | 60 | apple | Seconds during which the permissions are remembered.
+vfs.generic.nfs.client.access_for_getattr | 0 | apple | Asks for the permissions with the details of the file.
+vfs.generic.nfs.client.access_dotzfs | 1 | name | Checks the permissions of the hidden .zfs folders.
+vfs.generic.nfs.client.access_delete | 1 | name | Checks the permission to delete.
+vfs.generic.nfs.client.statfs_rate_limit | 10 | apple | Most requests per second for the free space.
+vfs.generic.nfs.client.iosize | 1048576 | apple | Size of the read and write blocks.
+vfs.generic.nfs.client.initialdowndelay | 5 | apple | Seconds without an answer before the first "server not responding".
+vfs.generic.nfs.client.nextdowndelay | 30 | apple | Seconds before the next message.
+vfs.generic.nfs.client.is_mobile | 0 | apple | This computer moves: gives up more quickly when the server is gone.
+vfs.generic.nfs.client.squishy_flags | 11 | name | When the client gives up quickly.
+vfs.generic.nfs.client.callback_port | 0 | apple | Port on which the NFS 4 server calls back.
+vfs.generic.nfs.client.default_nfs4domain | ? | apple | Default domain of the NFS 4 users.
+vfs.generic.nfs.client.idmap_ctrl | 1 | name | How the user names are linked to the Mac's.
+vfs.generic.nfs.client.readlink_nocache | 0 | name | Always asks the server where a link goes.
+vfs.generic.nfs.client.tcp_sockbuf | 6291456 | name | Size of the network memory.
+vfs.generic.nfs.client.uninterruptible_pagein | 0 | apple | A program reading a mapped file cannot be stopped.
+vfs.generic.nfs.client.root_steals_gss_context | 0 | name | The administrator can use the Kerberos sign-in of a user.
+vfs.generic.nfs.client.debug_ctl | 0 | name | Logs of the NFS client.
+
+# Disks and files
+vfs.generic.sync_timeout | 5 | name | Longest wait when all the disks are written.
+vfs.generic.apfs.rage_inode | 0 | apple | Frees sooner the file details read by quick scans.
+vfs.generic.apfs.rage_purgeable_extents | 1 | apple | Frees sooner what is read during the search for purgeable space.
+vfs.generic.apfs.unwritten_freeze_threshold | 4294967296 | apple | Amount written at once from which the other tasks are told to wait.
+vfs.generic.apfs.rangelist_verification_mode | 0 | apple | How APFS checks its lists of blocks.
+vfs.generic.lifs.max_inline_io_size | 262144 | apple | Largest read done directly for the disks handled by an app.
+vfs.generic.lifs.max_read_blockmap_size | 1048576 | apple | Largest single read on these disks.
+vfs.generic.lifs.max_write_blockmap_size | 1048576 | apple | Largest single write.
+vfs.generic.lifs.max_ssd_read_blockmap_size | 262144 | apple | Largest single read when the disk is an SSD.
+vfs.generic.lifs.max_ssd_write_blockmap_size | 262144 | apple | Largest single write when the disk is an SSD.
+vfs.generic.autofs.vnode_recycle_on_inactive | 1 | apple | Frees at once the automatic network folders that are not used.
+vfs.generic.hfs.kdebug.allocation | 0 | apple | Traces the space given to files on Mac OS Extended disks.
+vfs.generic.hfs.jnl.kdebug.trim | 0 | apple | Traces the blocks given back to the SSD.
+vfs.nspace.prevent_materialization | 0 | name | This program never downloads a cloud file by opening it.
+vfs.nspace.thread_prevent_materialization | 0 | name | The same for a single task.
+vfs.purge_vm_pagers | 1 | apple | `purge` also empties the files mapped in memory.
+kern.split_pagein_io | 1 | name | Splits the big reads of programs in memory.
+kern.rage_vnode | 0 | name | This program does not keep the files it reads in memory.
+
+# Memory and swap
+vm.global_no_user_wire_amount | 2319282340 | name | Memory that programs can never lock.
+vm.compressor_min_csegs_per_major_compaction | 30 | name | Blocks needed before compressed memory is packed again.
+vm.compressor_eval_period_in_msecs | 250 | name | Time between two checks of the compressed memory.
+vm.compressor_sample_min_in_msecs | 500 | name | Shortest measure of its use.
+vm.compressor_sample_max_in_msecs | 10000 | name | Longest measure of its use.
+vm.compressor_thrashing_threshold_per_10msecs | 50 | name | Reads per 10 ms from which the Mac counts as overloaded.
+vm.compressor_thrashing_min_per_10msecs | 20 | name | Smallest number of reads that counts.
+vm.compressor_timing_enabled | 0 | name | Measures the compression time.
+vm.swapfileprefix | ? | name | Start of the name of the swap files.
+vm.vm_page_donate_mode | 1 | name | Programs can give their pages back before they are asked.
+vm.vm_page_background_mode | 1 | name | Treats separately the memory of background apps.
+vm.vm_page_background_target | 50000 | name | Memory left to these apps.
+vm.vm_page_background_exclude_external | 0 | name | Does not count their files.
+vm.darkwake_mode | 0 | name | Memory of the work done during sleep is freed first.
+vm.madvise_free_debug_sometimes | 0 | apple | Sometimes empties the memory that a program said it no longer needs, to find mistakes.
+vm.shared_region_destroy_delay | 120 | name | Seconds before the shared system code of the last program is freed.
+vm.shared_region_persistence | 0 | name | Keeps this shared code even when nobody uses it.
+vm.shared_region_trace_level | 1 | name | Detail of the logs about it.
+vm.shared_region_unnest_logging | 1 | name | Logs the programs that change this code for themselves.
+vm.pageout_protect_realtime | 1 | name | Does not slow the real time tasks to free memory.
+vm.apple_protect_pager_cache_limit | 20 | name | Protected programs kept ready in memory.
+vm.vm_clump_promote_threshold | 4 | apple | Pages in use from which 16 KB are kept together.
+vm.log_map_delete_permanent_prot_none | 0 | name | Logs the programs that empty a permanent memory zone.
+vm.vm_debug_events | 0 | name | Traces the memory events.
+vm.compressor.debug_events | 0 | name | Traces the events of the compressed memory.
+
+# Memory: choice of the compression
+vm.lz4_threshold | 2048 | name | Result of the fast method from which the stronger one is tried.
+vm.lz4_profitable_bytes | 0 | name | Bytes that must be saved for it to be worth it.
+vm.lz4_max_failure_skips | 0 | name | Pages skipped after several failures.
+vm.lz4_max_failure_run_length | -1 | name | Failures in a row before a pause.
+vm.lz4_max_preselects | 0 | name | Pages for which the strong method is chosen directly.
+vm.lz4_run_preselection_threshold | -1 | name | Successes in a row before this direct choice.
+vm.lz4_run_continue_bytes | 0 | name | Gain needed to go on with the strong method.
+vm.wkdm_reeval_threshold | 1536 | name | When the fast method is tried again.
+
+# Clock and grouping of the tasks
+kern.timer_coalesce_kt_scale | 3 | name | How much the timers of the kernel may be late, to group the wakes.
+kern.timer_coalesce_fp_scale | 3 | name | The same for the priority tasks.
+kern.timer_coalesce_ts_scale | 3 | name | The same for the normal tasks.
+kern.timer_coalesce_tier0_scale | 3 | name | The same for the most urgent level.
+kern.timer_coalesce_tier1_scale | 2 | name | The same for level 1.
+kern.timer_coalesce_tier2_scale | 1 | name | The same for level 2.
+kern.timer_coalesce_tier3_scale | -2 | name | The same for level 3.
+kern.timer_coalesce_tier4_scale | -15 | name | The same for level 4.
+kern.timer_coalesce_tier5_scale | -15 | name | The same for the least urgent level.
+kern.timer_coalesce_idle_entry_hard_deadline_max | 5000000 | name | Longest delay when the processor goes to sleep.
+kern.timer_resort_threshold_ns | 50000000 | name | Shift from which a timer is sorted again.
+kern.timer.scan_limit | 400000 | name | Longest time spent sorting the timers at once.
+kern.timer.scan_interval | 40000 | name | Time between two sorts.
+kern.timer.longterm.scan_limit | 100000 | name | The same for the far timers.
+kern.timer.longterm.scan_interval | 100000 | name | Time between two sorts of the far timers.
+kern.sched_allow_NO_SMT_threads | 1 | name | Lets a program refuse to share a core with another one.
+machdep.eager_timer_evaluations | 31841 | name | Number of timers treated in advance.
+machdep.uncore_sample_ctl | 0 | apple | Turns on the measure of the common part of the processor.
+machdep.uncore_sample_interval_ms | 500 | name | Time between two measures, in ms.
+machdep.misc.timer_queue_trace | ? | apple | Traces the queue of the timers.
+
+# Crash data and system state
+kern.drivercorefile | ? | name | Name and place of the crash files of drivers.
+kern.ucoredump | 0 | name | New kind of crash file for programs.
+kern.sugid_scripts | 0 | name | Lets the scripts change user. Off for safety.
+kern.system_version_compat | 0 | name | Tells this program that macOS is version 10.16, for old apps.
+kern.delayterm | 0 | name | A stop request waits until the program is ready.
+kern.check_openevt | 0 | apple | Tells the program when it opens certain files.
+kern.pmtimeout | 0 | apple | Longest wait for the drivers at sleep.
+kern.pmcallouttimer | 2000 | apple | Time from which a slow driver is noted.
+kern.progressmeter | 367 | name | Bar shown on the wake screen.
+kern.ipc_portbt | 0 | name | Notes which code opens the message ports.
+kern.ipc_voucher_trace_contents | 0 | apple | Traces the content of the tickets passed between programs.
+kern.eventhandler.debug | 0 | apple | Debugs the internal events of the kernel.
+kern.dtrace.difo_maxsize | 262144 | apple | Largest DTrace program.
+kern.dtrace.ignore_fbt_blacklist | 0 | apple | DTrace may also watch the risky functions.
+kern.monotonic.task_thread_counting | 1 | apple | Counts the instructions of each program.
+kern.libmalloc_experiments | 0 | name | Tests of the memory of the programs.
+kern.sysv.semmnu | 87381 | name | Undo entries of the old semaphores.
+debug.noidle | 0 | name | The processor never sleeps.
+debug.swd_sleep_timeout | 0 | name | Seconds before a stuck sleep causes a panic.
+debug.swd_wake_timeout | 0 | name | Seconds before a stuck wake causes a panic.
+debug.swd_panic | 1 | name | Panic when sleep or wake is stuck.
+debug.defang_watchdogd | 0 | name | The watchdog no longer causes panics.
+debug.acpi_level | 0 | name | Detail of the firmware logs (ACPI).
+debug.acpi_layer | 0 | name | Parts of the firmware that write logs.
+debug.brcmlogging | 0 | apple | Logs of the Broadcom Wi-Fi card.
+debug.brcmlinkdebug | 0 | apple | Logs of the link with the router.
+debug.wlan_ll_debug | 0 | apple | Debugs the low delay Wi-Fi.
+debug.agpm.LogLevel | 2 | apple | Logs of the graphics power management.
+debug.iosurface.iofence_ddd | 0 | apple | Depth of the search for graphics tasks that wait for each other.
+debug.didevice_trace | 0 | apple | Traces the disk images.
+debug.didevice_queue_depth | 0 | apple | Requests at the same time on a disk image.
+debug.didevice_enable_cache | 1 | apple | Memory for the disk images.
+debug.didevice_cache_size_default | 33554432 | apple | Size of this memory.
+debug.bpf_debug | 0 | name | Debugs the packet capture.
+debug.bpf_hdr_comp_enable | 1 | name | Smaller headers in the captures.
+debug.bpf_wantpktap | 0 | name | Captures also the name of the program.
+
+# Intel graphics
+debug.intelfb.forceDither | 0 | apple | Forces the mix of nearby colors on screen.
+debug.intelfb.FakeType2Dongle | 0 | apple | Treats an HDMI adapter as a recent one.
+debug.intelfb.forceSlicesGTx | 0 | apple | Forces the number of blocks of the chip in use.
+debug.intelfb.forceSlicesEUx | 0 | apple | Forces the number of units per block.
+debug.intelfb.graphicsTracePointEnable | 0 | apple | Traces the screen part.
+debug.intelfb.enableDECounting | 0 | apple | Counts the events of the screen part.
+debug.intelfb.enableGTHWFreqRead | 0 | apple | Reads the real speed of the chip.
+debug.intel.graphicsTracePointEnable | 0 | apple | Traces the 3D part.
+debug.intel.graphicsFirmwareTracePointEnable | 0 | apple | Traces the firmware of the chip.
+debug.intel.gpuUsageEnables | 15 | apple | Measures the use of the chip.
+debug.intel.mSecCalcGPUBusy | 1000 | apple | Time between two measures, in ms.
+debug.intel.schedPriPreemption | 1 | apple | An urgent task can stop another one.
+debug.intel.schedPriElevatePID | -1 | apple | Number of the program that becomes a priority.
+debug.intel.schedPriCreditsHigh | -1 | apple | Share of the urgent tasks.
+debug.intel.schedPriCreditsNormalHigh | -1 | apple | Share of the rather urgent tasks.
+debug.intel.schedPriCreditsNormal | -1 | apple | Share of the normal tasks.
+debug.intel.schedPriCreditsLow | -1 | apple | Share of the background tasks.
+debug.intel.schedEnableThrottleOverride | 0 | apple | Turns on the slowdowns below.
+debug.intel.schedThrottleLowPriByVal | -1 | apple | Slows the background tasks.
+debug.intel.schedThrottleNormalPriByVal | -1 | apple | Slows the normal tasks.
+debug.intel.schedThrottleNormalHighPriByVal | -1 | apple | Slows the rather urgent tasks.
+debug.intel.schedThrottleHighPriByVal | -1 | apple | Slows the urgent tasks.
+debug.intel.telemetryMode | 0 | apple | Kind of measures of the graphics.
+debug.intel.telemetryStartFrame | 0 | apple | First picture measured.
+debug.intel.telemetryStopFrame | 0 | apple | Last picture measured.
+debug.intel.telemetryNumFrame | 0 | apple | Number of pictures measured.
+
+# Network: TCP connections
+net.inet.tcp.mptcp_preferred_version | 1 | name | Version of Multipath TCP tried first.
+net.inet.tcp.mptcp_version_timeout | 1440 | apple | Minutes before this version is tried again.
+net.inet.tcp.rfc3465 | 1 | name | Speeds up by the data received and not by the number of answers.
+net.inet.tcp.rfc3465_lim2 | 1 | apple | Speeds up twice as fast at the start.
+net.inet.tcp.use_min_curr_rtt | 1 | apple | Judges the network by the best of the last 4 delays.
+net.inet.tcp.awdl_rtobase | 100 | apple | First wait before sending again on direct Wi-Fi.
+net.inet.tcp.rcvsspktcnt | 512 | apple | Packets received before the answers are grouped.
+net.inet.tcp.link_heuristics_flags | 63 | apple | What TCP does when the Wi-Fi is weak.
+net.inet.tcp.link_heuristics_rto_min | 3000 | name | Shortest wait before sending again on a weak network.
+net.inet.tcp.allow_syn_prio | 0 | name | Sends the first packet of a connection before the others.
+net.inet.tcp.recv_allowed_iaj | 5 | apple | Irregularity accepted between two packets of a background download.
+net.inet.tcp.acc_iaj_react_limit | 200 | apple | Total irregularity from which this download slows down.
+net.inet.tcp.min_iaj_win | 16 | apple | Smallest window of this download.
+net.inet.tcp.rtt_recvbg | 1 | apple | Background downloads slow down by the network delay.
+net.inet.tcp.recv_throttle_minwin | 16384 | apple | Smallest window of a slowed download.
+net.inet.tcp.bg_tether_shift | 1 | apple | Limits the background uploads through a phone.
+net.inet.tcp.cubic_minor_fixes | 1 | apple | Small corrections of the speed control.
+net.inet.tcp.cc_debug | 0 | apple | Records the speed control.
+net.inet.tcp.icmp_may_rst | 1 | apple | A "refused" message from the network can end a connection being opened.
+net.inet.tcp.tso_debug | 0 | apple | Logs the cutting of the data by the card.
+net.inet.tcp.rst_rlc_enable | 1 | apple | Groups the refusals sent.
+net.inet.tcp.rst_rlc_bucket_ms | 200 | apple | Time used for this grouping, in ms.
+net.inet.tcp.rst_rlc_verbose | 0 | apple | Logs these refusals.
+net.inet.tcp.syncookie_hmac_sha256 | 0 | apple | Stronger protection against false connections.
+net.inet.tcp.use_rto_deadline | 0 | apple | Gives a deadline to the packets sent again.
+net.inet.tcp.rto_deadline_sojourn_factor | 75 | apple | Length of this deadline, in percent.
+net.inet.tcp.timer_fastmode_idlemax | 10 | apple | Rounds without work before the timer slows down.
+net.inet.tcp.disable_access_to_stats | 1 | apple | Hides the TCP statistics from the programs.
+net.inet.mptcp.expected_progress_headstart | 5000 | apple | Time given to Multipath TCP before Wi-Fi counts as too slow.
+net.inet.mptcp.nrto | 3 | apple | Failed sends before the other network is used.
+net.inet.mptcp.mptcp_cap_retr | 4 | apple | Tries before Multipath TCP is given up.
+net.inet.mptcp.dss_csum | 0 | apple | Checks the data of Multipath TCP.
+net.inet.mptcp.no_first_party | 0 | apple | No exception for Apple's apps.
+
+# Network: logs of the connections
+net.inet.tcp.log.enable | 4193 | name | What to log about TCP connections.
+net.inet.tcp.log.local_port_included | 0 | name | Only logs this port of the Mac.
+net.inet.tcp.log.remote_port_included | 0 | name | Only logs this port of the other side.
+net.inet.tcp.log.local_port_excluded | 0 | name | Does not log this port of the Mac.
+net.inet.tcp.log.remote_port_excluded | 0 | name | Does not log this port of the other side.
+net.inet.tcp.log.rate_limit | 1000 | name | Most lines in a given time.
+net.inet.tcp.log.rate_duration | 60 | name | Length of this time, in seconds.
+net.inet.tcp.log.rtt_port | 0 | name | Port whose delay is logged.
+net.inet.udp.log.enable | 97 | name | What to log about UDP connections.
+net.inet.udp.log.local_port_included | 0 | name | Only logs this port of the Mac.
+net.inet.udp.log.remote_port_included | 0 | name | Only logs this port of the other side.
+net.inet.udp.log.local_port_excluded | 0 | name | Does not log this port of the Mac.
+net.inet.udp.log.remote_port_excluded | 0 | name | Does not log this port of the other side.
+net.inet.udp.log.rate_limit | 1000 | name | Most lines in a given time.
+net.inet.udp.log.rate_duration | 60 | name | Length of this time, in seconds.
+net.inet.log_restricted | 0 | apple | Logs the network restrictions of the apps.
+net.inet.ip.log.privacy | 1 | name | Hides the addresses in these logs.
+net.soflow.log_level | 3 | name | Detail of the logs of the data flows.
+net.soflow.log_port | 0 | name | Port followed.
+net.soflow.log_pid | 0 | name | Program followed.
+net.soflow.log_proto | 0 | name | Protocol followed.
+net.cfil.log | 3 | name | Detail of the logs of the content filters.
+net.cfil.log_port | 0 | name | Port followed.
+net.cfil.log_pid | 0 | name | Program followed.
+net.cfil.log_data | 0 | name | Logs the data passed.
+net.cfil.close_wait_timeout | 1000 | name | Wait for the filter before a connection is closed.
+net.necp.debug | 0 | name | Logs of the network rules of the apps.
+net.necp.data_tracing_level | 0 | name | Detail of the trace of these rules.
+net.necp.data_tracing_pid | 0 | name | Program followed.
+net.necp.data_tracing_port | 0 | name | Port followed.
+net.necp.data_tracing_proto | 0 | name | Protocol followed.
+net.necp.max_clients_per_fd | 100000 | name | Most connections followed per program.
+net.necp.max_flows_per_client | 10000 | name | Most paths per connection.
+net.tracker.log | 3 | name | Logs the connections to known trackers.
+net.tracker.idle_timeout | 10 | name | How long a tracker is remembered.
+net.mpklog.enabled | 1 | apple | Logs the packets at each level of the network.
+net.mpklog.type | 0 | apple | Place of these logs.
+net.netagent.debug | 5 | name | Logs of the network agents (VPN, sign-in).
+net.flow_divert.debug_log | 0 | name | Logs of the connections sent through an app's VPN.
+net.link.pktap.log | 0 | name | Logs of the captures by program.
+net.link.iptap.log | 0 | name | Logs of the captures of IP packets.
+
+# Network: IPv4 and local network
+net.inet.ip.sendsourcequench | 0 | apple | Asks a sender that is too fast to slow down. Old method.
+net.inet.ip.linklocal.in.allowbadttl | 1 | apple | Accepts local packets that crossed a router.
+net.inet.ip.mcast.maxgrpsrc | 512 | apple | Most filtered sources per group.
+net.inet.ip.mcast.maxsocksrc | 128 | apple | Most filtered sources per connection.
+net.inet.ip.force_ipsum | 0 | apple | Always computes the check of the packets by software.
+net.inet.ip.select_srcif_debug | 0 | apple | Logs the choice of the network port.
+net.inet.ip.output_perf | 0 | apple | Measures the sending.
+net.inet.ip.rfc6864 | 1 | apple | New way of numbering the packets.
+net.inet.ip.dummynet.hash_size | 64 | apple | Size of the table of the network simulator.
+net.inet.icmp.maskrepl | 0 | name | Answers those who ask for the network mask.
+net.inet.igmp.sendra | 1 | apple | Marks the group messages for the routers.
+net.inet.igmp.sendlocal | 1 | apple | Also announces the groups of the local network.
+net.inet.igmp.v1enable | 1 | apple | Accepts version 1 of the group messages.
+net.inet.igmp.v2enable | 1 | apple | Accepts version 2.
+net.inet.igmp.gsrdelay | 10 | apple | Shortest time between two answers, in seconds.
+net.inet.igmp.debug | 0 | name | Logs of the group messages.
+net.link.ether.inet.proxyall | 0 | name | Answers for all the other computers. For a relay.
+net.link.ether.inet.useloopback | 1 | name | Speaks to itself without going through the network card.
+net.link.ether.inet.probe_intvl | 7 | name | Time between two searches of a neighbor.
+net.link.ether.inet.sendllconflict | 0 | name | Announces the address conflicts of the local network.
+net.link.ether.inet.maxhold_total | 1024 | name | Most packets waiting for the address of a neighbor.
+
+# Network: IPv6
+net.inet6.ip6.maxfragpackets | 8192 | apple | Most packets in pieces being rebuilt.
+net.inet6.ip6.maxfrags | 16384 | apple | Most pieces kept.
+net.inet6.ip6.hdrnestlimit | 15 | name | Most extra headers in a packet.
+net.inet6.ip6.defmcasthlim | 1 | name | Distance of the group packets.
+net.inet6.ip6.gifhlim | 0 | name | Distance of the packets of a tunnel.
+net.inet6.ip6.rtexpire | 12 | name | Seconds before an unused route is forgotten.
+net.inet6.ip6.rtminexpire | 10 | name | Shortest value of this time.
+net.inet6.ip6.rtmaxcache | 128 | name | Routes kept before the cleaning becomes faster.
+net.inet6.ip6.neighborgcthresh | 1024 | name | Neighbors kept in memory.
+net.inet6.ip6.mcast_pmtu | 0 | name | Finds the packet size also for groups.
+net.inet6.ip6.check_interface | 1 | apple | Checks that a packet arrives by the right port.
+net.inet6.ip6.select_srcaddr_debug | 0 | apple | Logs the choice of the address.
+net.inet6.ip6.select_src_strong_end | 1 | apple | Only uses the addresses of the port that sends.
+net.inet6.ip6.log_interval | 5 | name | Seconds between two identical messages.
+net.inet6.ip6.clat_debug | 0 | name | Logs of IPv4 through an IPv6 network.
+net.inet6.ip6.cga_conflict_retries | 3 | name | New address tries after a conflict.
+net.inet6.ip6.nd6_dad_nonce_max_count | 3 | apple | Echoes of its own address search that are ignored.
+net.inet6.ip6.mcast.loop | 1 | apple | The Mac hears its own group messages.
+net.inet6.icmp6.nd6_prune | 1 | name | Seconds between two cleanings of old addresses.
+net.inet6.icmp6.nd6_optimistic_dad | 63 | name | Uses an address before it is checked.
+net.inet6.icmp6.errppslimit | 579 | name | Most error messages per second.
+net.inet6.icmp6.rappslimit | 10 | name | Most router announcements read per second.
+net.inet6.icmp6.nd6_useloopback | 1 | name | Speaks to itself without the network card.
+net.inet6.icmp6.nd6_accept_6to4 | 1 | name | Accepts the addresses of the old 6to4 tunnels.
+net.inet6.icmp6.suppress_icmp6_port_unreach | 0 | apple | Does not say that a port is closed.
+net.inet6.mld.v1enable | 1 | apple | Accepts the first version of the IPv6 groups.
+net.inet6.mld.gsrdelay | 10 | apple | Shortest time between two answers, in seconds.
+net.inet6.mld.debug | 0 | name | Logs of the IPv6 groups.
+
+# Network: cards, bridges and queues
+net.link.generic.system.link_heuristics_delay | 30000 | name | Pause before the weak network mode.
+net.link.generic.system.link_heuristics_lqm_max | 0 | apple | Quality under which this mode starts.
+net.link.generic.system.dlil_input_sanity_check | 0 | apple | Checks the received packets.
+net.link.generic.system.wake_pkt_debug | 0 | name | Logs the packet that wakes the Mac.
+net.link.generic.system.rxpoll_wakeups_hiwat | 100 | apple | Wakes from which the card is read at regular times.
+net.link.generic.system.rxpoll_wakeups_lowat | 10 | apple | Wakes under which this mode stops.
+net.link.generic.system.rxpoll_interval_time | 1000000 | apple | Time between two readings.
+net.link.generic.system.rxpoll_interval_pkts | 0 | apple | Packets between two readings.
+net.link.generic.system.rxpoll_sample_time | 10000000 | apple | Time used to measure the traffic.
+net.link.generic.system.rxpoll_freeze_time | 1000000000 | apple | Shortest time before the mode changes again.
+net.link.generic.system.rcvq_trim_pct | 8192 | apple | Share of a full queue that is kept.
+net.link.generic.system.max_magic_search_len | 512 | apple | Bytes read to find a wake packet.
+net.link.generic.system.hwcksum_dbg | 0 | apple | Debugs the packet checks made by the card.
+net.link.loopback.max_dequeue | 256 | apple | Internal packets treated at once.
+net.link.bond.debug | 0 | apple | Debugs the grouped network cards.
+net.link.vlan.debug | 0 | apple | Debugs the virtual networks (VLAN).
+net.link.bridge.debug | 0 | apple | Debugs the network bridges.
+net.link.bridge.tso_reduce_mss_tx | 0 | apple | Makes the sent packets smaller, for machines that badly accept big ones.
+net.link.bridge.tso_reduce_mss_forwarding | 110 | apple | The same for the passing packets.
+net.link.bridge.txstart | 0 | apple | Sends through a separate task.
+net.link.bridge.enable_early_input | 1 | apple | Receives the packets earlier.
+net.link.fake.debug | 0 | apple | Debugs the false network cards (feth).
+net.link.fake.max_mtu | 2048 | apple | Largest packet of these cards.
+net.link.fake.tx_drops | 0 | apple | These cards lose packets from time to time, to test.
+net.link.fake.hwcsum | 0 | apple | These cards pretend to check the packets.
+net.link.fake.vlan_tagging | 1 | apple | These cards accept VLANs.
+net.link.fake.wmm_mode | 0 | apple | These cards imitate the Wi-Fi priorities.
+net.link.fake.tso_support | 0 | apple | These cards accept big blocks of data.
+net.link.fake.low_latency | 0 | apple | Extra queue with a low delay.
+net.pktsched.verbose | 0 | apple | Logs of the sending queues.
+net.classq.verbose | 0 | apple | Logs of the traffic classes.
+net.pktsched.netem.sched_output_ival_ms | 1 | apple | Step of the network simulator, in ms.
+net.qos.verbose | 0 | name | Logs of the traffic priorities.
+net.qos.policy.restricted | 0 | name | Only the chosen apps can mark their traffic as urgent.
+net.qos.policy.wifi_enabled | 0 | name | These priorities on Wi-Fi.
+net.utun.ring_size | 64 | name | Packets waiting in a VPN tunnel.
+net.utun.max_pending_input | 512 | name | Most packets received and not yet treated in a tunnel.
+net.ipsec.ring_size | 64 | name | The same for an IPsec tunnel.
+net.ipsec.debug | 0 | name | Logs of the IPsec tunnels.
+net.vsock.sendspace | 524288 | apple | Largest message sent to a virtual machine.
+net.vsock.recvspace | 524288 | apple | Largest message received from a virtual machine.
+net.stats.sendspace | 2048 | name | Memory of the network statistics when sending.
+net.stats.recvspace | 8192 | name | Memory of these statistics when receiving.
+net.systm.kctl.autorcvbufmax | 262144 | name | Largest memory for the links between programs and drivers.
+net.local.dgram.recvspace | 4096 | name | Memory of the messages between programs.
+kern.skywalk.flowswitch.rx_agg_tcp | 16384 | apple | Groups the received packets.
+kern.skywalk.flowswitch.gso_mtu | 16384 | apple | Size of the grouped packets that are sent.
+kern.skywalk.flowswitch.ip_reass | 2 | apple | Rebuilds the packets in pieces.
+kern.skywalk.flowswitch.ipfm_frag_ttl | 60 | name | How long the pieces are kept.
+kern.skywalk.flowswitch.flow_route_expire | 600 | name | Seconds before an unused route is forgotten.
+kern.skywalk.netif.netif_queue_stat_enable | 0 | apple | Statistics of the queues of the card.
+kern.skywalk.ring_stat_enable | 0 | apple | Statistics of the memory rings.
+kern.skywalk.verbose | 0 | apple | Logs of the new network engine.
+kern.ipc.sorestrictrecv | 1 | apple | Applies the limits on received data (one network only).
+kern.ipc.sorestrictsend | 1 | apple | The same for sent data.
+kern.ipc.soreserveheadroom | 1 | apple | Prepares the messages in a single block.
+kern.ipc.extbkidlercvhiwat | 131072 | apple | Data received that wakes a very quiet background app.
+kern.ipc.sodefunctlog | 0 | name | Logs the connections cut by the system.
+kern.ipc.sothrottlelog | 0 | name | Logs the slowed connections.
+kern.ipc.mb_memory_pressure_percentage | 80 | apple | Use of the network memory from which the apps must free some.
+net.key.larval_lifetime | 30 | name | Seconds to finish the exchange of the VPN keys.
+net.key.prefered_oldsa | 0 | name | Keeps the old VPN key as long as possible.
 
 == JAVASCRIPT ==
 # name | default | evidence | effect
@@ -9588,6 +11353,74 @@ JSC_testTheFTL | false | name | Checks the fastest version.
 JSC_ftlCrashes | false | name | Stops the program in the fastest version.
 JSC_airRandomizeRegs | false | name | Mixes the registers.
 JSC_libpasScavengeContinuously | false | name | Frees memory all the time.
+
+# JavaScript, compilation in detail
+JSC_forceICFailure | false | name | Imitates failed shortcuts to the object properties.
+JSC_forceUnlinkedDFG | false | name | Always the shared form of the second compiler.
+JSC_repatchBufferingCountdown | 6 | name | Uses seen before a shortcut is written again.
+JSC_initialRepatchBufferingCountdown | 6 | name | The same for the first shortcut.
+JSC_alwaysUseShadowChicken | false | name | Always keeps the trace of the hidden calls.
+JSC_shadowChickenLogSize | 1000 | name | Size of this trace.
+JSC_needDisassemblySupport | false | name | Prepares the compiled code to be shown.
+JSC_b3AlwaysFailsBeforeCompile | false | name | Makes the last compiler fail before its work, to test.
+JSC_b3AlwaysFailsBeforeLink | false | name | Makes it fail at the end, to test.
+JSC_useJITDebugAssertions | false | name | Checks inside the compiled code.
+JSC_worklistLoadFactor | 1 | name | Work that adds one more compiler task.
+JSC_worklistBaselineLoadWeight | 1 | name | Weight of the first compiler in this count.
+JSC_worklistDFGLoadWeight | 1 | name | Weight of the second compiler.
+JSC_worklistFTLLoadWeight | 1 | name | Weight of the last compiler.
+JSC_priorityDeltaOfWasmCompilerThreads | 0 | name | Priority of the WebAssembly compiler tasks.
+JSC_maximumExecutionCountsBetweenCheckpointsForBaseline | 1000 | name | Most runs before the use of a function is checked again.
+JSC_maximumExecutionCountsBetweenCheckpointsForUpperTiers | 30000 | name | The same for the fast code.
+JSC_highCostBaselineProfilingFunctionBytecodeCost | 10000 | name | Size from which a function is costly to measure.
+JSC_structureCheckVoteRatioForHoisting | 1 | name | Majority needed to check an object only once.
+JSC_checkArrayVoteRatioForHoisting | 1 | name | The same for arrays.
+JSC_doubleVoteRatioForDoubleFormat | 2 | name | Majority needed to keep a number with decimals.
+JSC_rareBlockPenalty | 0.001 | name | Weight of the code that almost never runs.
+JSC_maxPolymorphicCallVariantListSizeForWasmToJS | 5 | name | Kinds of functions remembered from WebAssembly.
+JSC_useWasmFaultSignalHandler | true | name | Catches the bad memory accesses of WebAssembly.
+JSC_disableBBQConsts | false | apple | WebAssembly constants handled like the other values.
+
+# JavaScript, memory cleaning in detail
+JSC_epsilonMutatorUtilization | 0.01 | name | Share of time under which the program counts as stopped.
+JSC_useStochasticMutatorScheduler | true | name | Shares the time at random between the program and the cleaning.
+JSC_gcPauseScale | 0.3 | name | Length of the pauses of the cleaning.
+JSC_gcIncrementScale | 0 | name | Work of the cleaning during each allocation.
+JSC_optimizeParallelSlotVisitorsForStoppedMutator | false | name | Tunes the cleaning tasks for a stopped program.
+JSC_minimumNumberOfScansBetweenRebalance | 100 | name | Objects read before the work is shared again.
+JSC_opaqueRootMergeThreshold | 1000 | name | Groups of objects merged at once.
+JSC_verboseVerifyGC | false | name | Details of the check of the cleaning.
+JSC_numberOfGCCyclesToRecordForVerification | 3 | name | Cleanings kept for this check.
+JSC_forceFencedBarrier | false | name | Always the strictest order of the memory writes.
+
+# JavaScript, tests of the engine
+JSC_validateDoesGC | false | name | Checks the places where a cleaning may start.
+JSC_verboseValidationFailure | false | name | Details when a check fails.
+JSC_validateDFGClobberize | false | apple | Checks what the second compiler says it changes.
+JSC_validateDFGMayExit | false | apple | Checks where the fast code may stop.
+JSC_validateDFGExceptionHandling | false | apple | Checks the errors in the fast code.
+JSC_validateFTLOSRExitLiveness | false | name | Checks the values kept when the fast code stops.
+JSC_validateAbstractInterpreterState | false | name | Checks what the compiler guessed about the values.
+JSC_validateAbstractInterpreterStateProbability | 0.5 | name | Share of the functions checked.
+JSC_dumpSimulatedThrows | false | apple | Shows the last imitated error.
+JSC_fireExecutableAllocationFuzzRandomly | false | name | Sometimes refuses memory for the compiled code, to test.
+JSC_fireExecutableAllocationFuzzRandomlyProbability | 0.1 | name | How often.
+JSC_fireExecutableAllocationFuzzAtOrAfter | 0 | name | From which request.
+JSC_fireOSRExitFuzzAtOrAfter | 0 | name | Makes the fast code stop from this time on, to test.
+JSC_dumpFuzzerAgentPredictions | false | name | Shows the random guesses used in the tests.
+JSC_seedForLICMFuzzer | 424242 | name | Start of the random numbers of a test.
+JSC_allowHoistingLICMProbability | 0.5 | name | Share of the computations moved out of loops in this test.
+JSC_samplingProfilerIgnoreExternalSourceID | false | apple | The profiler puts together the same code loaded several times.
+JSC_alwaysGeneratePCToCodeOriginMap | false | apple | Always keeps the link between the compiled code and the script.
+JSC_abbreviateSourceCodeForProfiler | 0 | name | Shortens the code shown by the profiler.
+JSC_traceBaselineJITExecution | false | tested | Shows each instruction run by the code of the first compiler.
+JSC_airLinearScanVerbose | false | name | Details of the quick register choice.
+JSC_airGreedyRegAllocVerbose | false | tested | Details of the careful register choice.
+JSC_airRandomizeRegsSeed | 0 | name | Mixes the registers at random, to test.
+JSC_logAirRegisterPressure | false | tested | Shows how many registers are missing.
+JSC_verboseSanitizeStack | false | tested | Shows when the old data of the stack is erased.
+JSC_verboseObjectAllocationSinking | false | tested | Shows the objects that the compiler avoids creating.
+JSC_airDumpPhaseStats | false | tested | Figures about the register choice.
 
 == COMMANDS AND FILES ==
 # command or file | name | value | evidence | effect
@@ -10101,6 +11934,370 @@ boot-args | cc.debuglog.level | number | name | Detail of these captures.
 boot-args | cc.debug.logAfterWD | 0 or 1 | name | Captures after the watchdog of the chip.
 boot-args | iosk_tx_sub_timeout | number | name | Longest wait before packets are sent.
 boot-args | iosk_poll_interval | number | name | Time between two checks of the network queues.
+boot-args | wlan.debug.linkdebug | 0 or 1 | name | Logs the state of the connection.
+boot-args | wlan.log.cflags | number | name | Parts of the Wi-Fi driver that write logs.
+boot-args | wlan.elogs | 0 or 1 | name | Event logs of the Wi-Fi card.
+boot-args | wlan.elogs.size1 | number | name | Size of the first event log.
+boot-args | wlan.elogs.size6 | number | name | Size of event log 6.
+boot-args | wlan.elogs.size7 | number | name | Size of event log 7.
+boot-args | wlan.ecounters | 0 or 1 | name | Counters sent by the card at regular times.
+boot-args | wlan.etrace | 0 or 1 | name | Trace of the events of the card.
+boot-args | wlan.PhyEconter.enable | 0 or 1 | name | Counters of the radio part.
+boot-args | wlan.PhyCalEcounter.enable | 0 or 1 | name | Counters of the radio calibration.
+boot-args | wlan.trafficengineering.pktlogenabled | 0 or 1 | name | Logs the packets of the traffic control.
+boot-args | wlan.debug.wpa-rsn | 0 or 1 | name | Logs the security negotiation with the router.
+boot-args | wlan.debug.wnm | 0 or 1 | name | Logs the roaming hints of the router.
+boot-args | wlan.debug.lpsc | 0 or 1 | name | Logs the low power scans.
+boot-args | wlan.debug.initfailure | 0 or 1 | name | Imitates a failed start of the card.
+boot-args | wlan.debug.abort-init | number | name | Stops the start of the driver at a given step.
+boot-args | wlan.debug.postmessage-error-capture | 0 or 1 | name | Records the state when a message fails.
+boot-args | wlan.debug.dump-socram.load | 0 or 1 | name | Saves the card's memory when the firmware is loaded.
+boot-args | wlan.debug.dump-socram.boot | 0 or 1 | name | Saves the card's memory at its start.
+boot-args | wlan.debug.dump-socram.fwtrap | 0 or 1 | name | Saves the card's memory when its firmware crashes.
+boot-args | wlan-disable-socram-dump | 0 or 1 | name | Never saves the card's memory.
+boot-args | wlan.debug.checksrom | 0 or 1 | name | Checks the data stored in the card.
+boot-args | wlan.debug.check-hwlimits | 0 or 1 | name | Checks the limits of the card.
+boot-args | wlan.debug.check-hwlimits-forced | 0 or 1 | name | Always does this check.
+boot-args | wlan.debug.isNewDevice | 0 or 1 | name | Behaves as on a new Mac.
+boot-args | wlan.debug.single-boot-only | 0 or 1 | name | Loads the firmware only once.
+boot-args | wlan.debug.match-wake-reason | 0 or 1 | name | Logs why Wi-Fi woke the Mac.
+boot-args | wlan.pcie.logCollectionOverride | number | name | Forces the kind of recordings collected.
+boot-args | wlan.pcie.dumplogbtreset | 0 or 1 | name | Saves the logs when Bluetooth restarts.
+boot-args | wlan.pcie.mmiologdepth | number | name | Number of accesses to the card kept in the log.
+boot-args | wlan.pcie.nolinkdownlogs | 0 or 1 | name | No logs when the card goes away.
+boot-args | wlan.pcie.D0AckLogsdisabled | 0 or 1 | name | No logs of the card's wake answers.
+boot-args | wlan.wdt.disableLogging | 0 or 1 | name | No logs of the driver's watchdog.
+boot-args | wlan.pcie.tslogingenabled | 0 or 1 | name | Logs the time of the packets.
+boot-args | wlan.pcie.tsicmpv6logingenabled | 0 or 1 | name | The same for the IPv6 network messages.
+boot-args | wlan.lqm.iolog | 0 or 1 | name | Quality of the connection in the kernel log.
+boot-args | wlan.lqm.oslog | 0 or 1 | name | Quality of the connection in the system log.
+boot-args | wlan.lqm.analytics | 0 or 1 | name | Statistics about this quality.
+boot-args | wlan.lqm.cachesize | number | name | Measures of quality kept.
+boot-args | wlan.lqm.cachetimeout | number | name | How long they are kept.
+boot-args | wlan.lqm.qperiod | number | name | Time between two measures.
+boot-args | wlan.lqmCT.enableCrashTracer | 0 or 1 | name | Report when the connection becomes very bad.
+boot-args | wlan.lqmCT.ringBufferSize | number | name | Measures kept for this report.
+boot-args | wlan.lqmCT.lqmUpdatePeriodMSec | milliseconds | name | Time between two measures for this report.
+boot-args | wlan.pm.os_log | 0 or 1 | name | Logs the power changes of Wi-Fi.
+boot-args | wlan.dbg.biu | 0 or 1 | name | Debugs the interface with the card.
+boot-args | wlan.skip_reporter | 0 or 1 | name | No statistics from the Wi-Fi driver.
+boot-args | iouc.logFlags | number | name | Logs of the requests sent by programs.
+boot-args | iouc.logThresholdMS | milliseconds | name | Time from which a request counts as slow.
+boot-args | io80211.processBSDCommand.trace | 0 or 1 | name | Traces the old network commands.
+boot-args | io80211.event-pipe.size | number | name | Size of the queue of Wi-Fi events.
+boot-args | ioimageloader.logging | 0 or 1 | name | Logs the loading of the firmware.
+boot-args | ioimageloader.debug.enable | 0 or 1 | name | Debugs this loading.
+boot-args | wlan.panic.problem | 0 or 1 | name | Panic at the first problem of the card.
+boot-args | wlan.panic.queuefull | 0 or 1 | name | Panic when a queue is full.
+boot-args | wlan.panic.oqs | number | name | Panic when the outgoing queue is stuck.
+boot-args | wlan.panic.pqs | number | name | Panic when the waiting queue is stuck.
+boot-args | wlan.panic.aqs | number | name | Panic when the active queue is stuck.
+boot-args | wlan.panic.postmessage | number | name | Panic at a given message.
+boot-args | wlan.pcie.paniconaer | 0 or 1 | name | Panic at a PCI Express error of the card.
+boot-args | wlan.pcie.paniconcommitrings | 0 or 1 | name | Panic when the card's queues are not accepted.
+boot-args | wlan.pcie.paniconhostpollfwtrap | 0 or 1 | name | Panic when the Mac finds a crash of the firmware by itself.
+boot-args | wlan.pcie.sleepBeforePanic | milliseconds | name | Pause before the panic.
+boot-args | wlan.pcie.deviceWakeWaitBeforePanic | milliseconds | name | Wait for the card to wake before the panic.
+boot-args | wlan.pcie.disablefatalerrorindication | 0 or 1 | name | Does not report the serious errors of the card.
+boot-args | wlan.pcie.disablehostinitiatedfwtrap | 0 or 1 | name | The Mac no longer stops the firmware by itself.
+boot-args | wlan.pcie.tcmAccessWithTrapTimeout | 0 or 1 | name | Imitates a bad access to the memory of the card.
+boot-args | wlan.platform.panic-on-error | 0 or 1 | name | Panic at any error of the Wi-Fi platform.
+boot-args | wlan.commander.panic_rateexceeded | 0 or 1 | name | Panic when too many commands fail.
+boot-args | wlan.commander.paniconchecktimer | 0 or 1 | name | Panic when a command does not end.
+boot-args | wcl.roam.panicOnUnhandledEvent | 0 or 1 | name | Panic at an unknown event during a change of router.
+boot-args | wlan.commander.command_timeout | milliseconds | name | Longest wait for an answer of the card.
+boot-args | wlan.commander.command_complete_timeout | milliseconds | name | Longest wait for the end of a command.
+boot-args | wlan.commander.stats | 0 or 1 | name | Statistics about the commands.
+boot-args | wlan.commander.thresholdn | number | name | Number of failures that starts a repair.
+boot-args | wlan.commander.thresholdt | number | name | Time during which these failures are counted.
+boot-args | wlan.commander.disablecmdwd | 0 or 1 | name | Turns off the watchdog of the commands.
+boot-args | wlan.commander.oqs_delay_limit | milliseconds | name | Longest time in the outgoing queue.
+boot-args | wlan.commander.oqs_delay_limit_lp | milliseconds | name | The same in low power.
+boot-args | wlan.commander.aqs_delay_limit | milliseconds | name | Longest time in the active queue.
+boot-args | wlan.commander.aqs_delay_limit_lp | milliseconds | name | The same in low power.
+boot-args | wlan.commander.OutboundThres | number | name | Alert level of the outgoing queue.
+boot-args | wlan.commander.ActiveThres | number | name | Alert level of the active queue.
+boot-args | wlan.commander.PendingThresSync | number | name | Alert level of the direct commands.
+boot-args | wlan.commander.PendingThresAsync | number | name | Alert level of the delayed commands.
+boot-args | wlan.workQueue.create | 0 or 1 | name | Separate queue for the Wi-Fi work.
+boot-args | bcom.wte.thread-priority | number | name | Priority of the Wi-Fi task.
+boot-args | wlan.tx.submission-queue.size | number | name | Packets waiting to be sent.
+boot-args | wlan.llw.tx.ring.size | number | name | The same for the low delay mode.
+boot-args | wlan.skywalk.packetpoolsize | number | name | Packets reserved in memory.
+boot-args | if80211_packet_pool_size_vo | number | name | Packets reserved for voice.
+boot-args | if80211_packet_pool_size_vi | number | name | Packets reserved for video.
+boot-args | if80211_packet_pool_size_be | number | name | Packets reserved for normal traffic.
+boot-args | if80211_packet_pool_size_bk | number | name | Packets reserved for background traffic.
+boot-args | wlan.pcie.hmap-window-limit | number | name | Memory of the Mac that the card may use.
+boot-args | wlan.pcie.commitcoalesce | 0 or 1 | name | Groups the sends to the card.
+boot-args | wlan.txchipdelay.scale | number | name | Factor for the delay of the card when sending.
+boot-args | wlan.rxchipdelay.scale | number | name | Factor for the delay of the card when receiving.
+boot-args | wlan.rssicomp.value | number | name | Correction of the signal strength.
+boot-args | wlan.RssiCorrection.enabled | 0 or 1 | name | Turns on this correction.
+boot-args | wlan.qos.enableFlags | number | name | Kinds of priority traffic.
+boot-args | wlan.qos.FCMask | number | name | Traffic whose flow is controlled.
+boot-args | wlan.aggressive-edca.cca-self-threshold | number | name | Share of the air used by the Mac before it speaks more softly.
+boot-args | wlan.aggressive-edca.cca-not-self-threshold | number | name | The same with the traffic of the others.
+boot-args | enable_aggressive_edca | 0 or 1 | name | Takes the air more quickly than the others.
+boot-args | wlan.dsa.mode | number | name | Way of choosing between the antennas.
+boot-args | wlan.dsa.obswin | number | name | Time used to compare the antennas.
+boot-args | wlan.dsa.rssi.upper | number | name | Signal above which the antenna is kept.
+boot-args | wlan.dsa.rssi.lower | number | name | Signal under which it is changed.
+boot-args | wlan.enhancedlocale | 0 or 1 | name | Finds the country with more hints.
+boot-args | wlan.chswitchreport | 0 or 1 | name | Reports the changes of channel.
+boot-args | wlan.debug.disablebcnmute | 0 or 1 | name | Does not mute the beacons of the router.
+boot-args | wlan.debug.disablebcndrift | 0 or 1 | name | Ignores the clock drift of the router.
+boot-args | wlan.enable.promode5 | 0 or 1 | name | Special mode on the 5 GHz band.
+boot-args | wlan.6gTopologyOverride | number | name | Forced kind of 6 GHz network.
+boot-args | wlan.enableLDDebounce | 0 or 1 | name | Waits a little before saying that the network is lost.
+boot-args | wlan.forceJoinDelayOptions | number | name | Forced delay before joining a network.
+boot-args | wcl.forceOverrideRoamStatus | 0 or 1 | name | Replaces the result of the change of router.
+boot-args | wlan.enable.wol-prune | 0 or 1 | name | Removes useless reasons to wake the Mac.
+boot-args | wlan.icmp.enabled | 0 or 1 | name | The card answers pings during sleep.
+boot-args | wlan.wake-data.limit | number | name | Data kept when Wi-Fi wakes the Mac.
+boot-args | wlan.pmalert.dutycycle | number | name | Activity from which a power alert is written.
+boot-args | wlan.netmanager.stats-timer-interval | number | name | Time between two readings of the statistics.
+boot-args | wlan.ranging.disableOutlierDiscarding | 0 or 1 | name | Keeps the strange distance measures.
+boot-args | wlan.debug.disableScanRandomMac | 0 or 1 | name | Real address of the card during the searches.
+boot-args | wlan.timesync.enable | 0 or 1 | name | Common clock with the Wi-Fi card.
+boot-args | wlan.timesync.sampleperiodms | milliseconds | name | Time between two measures of the clock.
+boot-args | wlan.timesync.filterinterval | number | name | Measures used for the smoothing.
+boot-args | wlan.timesync.filtercoeff | number | name | Strength of the smoothing.
+boot-args | wlan.timesync.tracebuffercount | number | name | Measures kept in the trace.
+boot-args | wlan.timesync.logPeriodMS | milliseconds | name | Time between two logs of the clock.
+boot-args | wlan.timesync.reportinvalidts | 0 or 1 | name | Reports the wrong times.
+boot-args | wlan.timesync.debugmissinggpio | 0 or 1 | name | Logs the missing clock signals.
+boot-args | wlan.pcie.enableptmsupport | 0 or 1 | name | Precise clock through PCI Express.
+boot-args | wlan.ts.retry | 0 or 1 | name | Also times the repeated packets.
+boot-args | wlan.ts.aggr | 0 or 1 | name | Also times the grouped packets.
+boot-args | awdl_oper_mode | number | name | Way of working of the direct Wi-Fi.
+boot-args | awdl_bssid | address | name | Forced address of the group of devices.
+boot-args | awdl_election_id | number | name | Chance of this Mac to lead the group.
+boot-args | awdl_fw_election | 0 or 1 | name | The card chooses the leader of the group.
+boot-args | awdl_mdns_mode | number | name | How the services are announced.
+boot-args | awdl_mdns_direct_path | 0 or 1 | name | Announces the services without going through the system.
+boot-args | awdl_disable_serviceDiscovery3 | 0 or 1 | name | Turns off the third version of the service search.
+boot-args | awdl_log_flags_config | number | name | Logs of the settings of the direct Wi-Fi.
+boot-args | awdl_log_flags_verbose | number | name | Detailed logs.
+boot-args | awdl_debug_tooLong | number | name | Time from which an operation counts as too long.
+boot-args | awdl_low_latency_default_mapping | number | name | Priority of the low delay traffic.
+boot-args | enable_awdl_leaf | 0 or 1 | name | This Mac follows the group without leading.
+boot-args | _discard_airplay_records | 0 or 1 | name | Ignores the AirPlay announcements by direct Wi-Fi.
+boot-args | sidecar_stats_lat_lim | number | name | Delay of Sidecar from which it is noted.
+boot-args | sidecar_stats_time_lim | number | name | Length of the statistics of Sidecar.
+boot-args | lowlatency_stats_time_lim | number | name | Length of the statistics of the low delay mode.
+boot-args | disable_p2pBssSteering | 0 or 1 | name | Does not change the band to help AirDrop.
+boot-args | peer_channel_steer_max_attempt | number | name | Most attempts to move another device to a better channel.
+boot-args | wlan.splitAWDLAFThread | 0 or 1 | name | Separate task for the direct Wi-Fi.
+boot-args | wlan.enableNANDebug | 0 or 1 | name | Debugs the nearby device search.
+boot-args | wlan.debug.disablenanho | 0 or 1 | name | No handover for the nearby devices.
+boot-args | io80211.DPS | 0 or 1 | name | Finds when the data is stuck.
+boot-args | io80211.DPSHighCCA | number | name | Share of busy air counted as high.
+boot-args | io80211.DPSLowCCA | number | name | Share of busy air counted as low.
+boot-args | io80211.DPSminFail | number | name | Failures needed for an alert.
+boot-args | io80211.DPSminQueued | number | name | Waiting packets needed for an alert.
+boot-args | io80211.maxDPSCapturePerHour | number | name | Most recordings per hour.
+boot-args | io80211.dps.symp.enabled | 0 or 1 | name | Uses also the signs seen by the system.
+boot-args | io80211.dps.symp.rssi | number | name | Signal needed for this alert.
+boot-args | io80211.dps.symp.netScore | number | name | Network score needed for this alert.
+boot-args | io80211.dps.symp.stallScore | number | name | Stuck score needed for this alert.
+boot-args | wlan.pcie.portenableretry | number | name | Tries to turn on the card's port.
+boot-args | wlan.pcie.perstdelay_ms | milliseconds | name | Pause after the reset of the card.
+boot-args | wlan.pcie.disablerelaunch | 0 or 1 | name | Does not start the card again after a crash.
+boot-args | wlan.pcie.DSdisabled | 0 or 1 | name | The card never sleeps deeply.
+boot-args | wlan.pcie.bounce | 0 or 1 | name | Copies the data through a middle memory.
+boot-args | wlan.pcie.oobdw | 0 or 1 | name | Wakes the card with a separate wire.
+boot-args | wlan.uartbaud | number | name | Speed of the debug link of the card.
+boot-args | wlan.chipuart.enable | 0 or 1 | name | Turns on this debug link.
+boot-args | wlan.dext-respawn-timeout-ms | milliseconds | name | Pause before the driver starts again.
+boot-args | wlan.dext-crash-behavior | number | name | What to do after a crash of the driver.
+boot-args | wlan.pcie.useOLYHALDriver | 0 or 1 | name | New link driver of the card.
+boot-args | wifibt-external | 0 or 1 | name | Uses a Wi-Fi and Bluetooth card outside the Mac.
+boot-args | amfm-debug | number | name | Logs of the Wi-Fi and Bluetooth chip manager.
+boot-args | amfm-link-speed-override | number | name | Forced PCI Express speed of this chip.
+boot-args | amfm-panic-on-ld | 0 or 1 | name | Panic when this chip goes away.
+boot-args | amfm-panic-on-br | 0 or 1 | name | Panic at a bad request of this chip.
+boot-args | amfm-port-en-retry | number | name | Tries to turn on its port.
+boot-args | amfm-extra-regon-delay | milliseconds | name | Extra pause after its power on.
+boot-args | amfm-wl-reg-on-on-delay | milliseconds | name | Pause after the Wi-Fi part is turned on.
+boot-args | amfm-wl-reg-on-off-delay | milliseconds | name | Pause after the Wi-Fi part is turned off.
+boot-args | amfm-match-timeout | milliseconds | name | Longest wait for this manager.
+boot-args | btdebug-debug | number | name | Debugs the Bluetooth driver.
+boot-args | bt-hold-flr | 0 or 1 | name | Does not reset the Bluetooth part alone.
+boot-args | abtm-ld-panic | 0 or 1 | name | Panic when Bluetooth goes away.
+boot-args | abtm-timesync | 0 or 1 | name | Common clock with the Bluetooth chip.
+boot-args | acipc-debug | number | name | Logs of the link with the Bluetooth chip.
+boot-args | acipc-console | 0 or 1 | name | Shows the console of this chip.
+boot-args | acipc-nodebug | 0 or 1 | name | Turns off the debugging of this chip.
+boot-args | acipc-aer | 0 or 1 | name | PCI Express error reports of this chip.
+boot-args | acipc-skip-flr-workarounds | 0 or 1 | name | Skips the fixes used at the reset.
+boot-args | acipc-disable-panic-bt-coredump | 0 or 1 | name | No memory copy of the chip during a panic.
+boot-args | acipc-panic-pwto | 0 or 1 | name | Panic when the chip does not wake in time.
+boot-args | acipc-coredump-override | number | name | Forces the copy of the chip's memory.
+boot-args | acipc-bt-skywalkenable | 0 or 1 | name | New network path for Bluetooth.
+boot-args | rl.rxb | number | name | Size of the receive memory of the Realtek card.
+boot-args | rl.fw | 0 or 1 | name | Loads the firmware of the Realtek card.
+boot-args | aerl.clock.shift | number | name | Precision of the clock of the Realtek card.
+boot-args | aerl_override_ptp | 0 or 1 | name | Replaces the clock correction of the Realtek card.
+boot-args | aeaa_override_ptp | 0 or 1 | name | The same for the 10 gigabit card.
+boot-args | aeaa.clock.shift | number | name | Precision of the clock of the 10 gigabit card.
+boot-args | override_ptp_ingress | number | name | Clock correction for the received packets.
+boot-args | override_ptp_egress | number | name | Clock correction for the sent packets.
+boot-args | aqc113-dbgdump | 0 or 1 | name | Saves the state of the 10 gigabit card.
+boot-args | aqc113-resetfail | 0 or 1 | name | Imitates a failed reset of this card.
+boot-args | aqc113-fw | number | name | Version of the firmware of this card.
+boot-args | axge-fw-rpf | 0 or 1 | name | The card filters the received packets.
+boot-args | tbip-stride | number | name | Pieces used at the same time by the Thunderbolt network.
+boot-args | ncm-data-maxpool | number | name | Memory of the network by USB.
+boot-args | dbg-ncm-netif | number | name | Debugs the network by USB.
+boot-args | ncm_interface_flags | number | name | Options of the network by USB.
+boot-args | iouether_debug | number | name | Debugs the virtual network cards.
+boot-args | remote_nmi | 0 or 1 | name | A special network packet stops the Mac for a debugger.
+boot-args | iordma_debug | number | name | Debugs the direct memory link between Macs.
+boot-args | iosk_debug | number | name | Debugs the new network drivers.
+boot-args | iosk_doorbell_limit | number | name | Packets sent before the card is told.
+boot-args | iosk_abfs_enable | 0 or 1 | name | Automatic size of the network queues.
+boot-args | iosk_abfs_min_limit | number | name | Smallest size of these queues.
+boot-args | tblogmode | number | name | Where the Thunderbolt logs go.
+boot-args | tblogxd | 0 or 1 | name | Logs the exchanges between two Macs.
+boot-args | tbtflags | number | name | Options of the Thunderbolt driver.
+boot-args | tbtest | number | name | Test mode of Thunderbolt.
+boot-args | tb_trace_history | number | name | Events kept in the trace.
+boot-args | tb_tmu_mode | number | name | Way of sharing the clock.
+boot-args | tb_clx_options | number | name | Power saving states of the cable.
+boot-args | tb-extended-link-training-timeout-ms | milliseconds | name | Longer setup of the cable.
+boot-args | tb-extended-link-training-grace-period-ms | milliseconds | name | Extra time for this setup.
+boot-args | tb_acpi | 0 or 1 | name | Uses the firmware tables for Thunderbolt.
+boot-args | tbpciwd | 0 or 1 | name | Watches the PCI cards behind Thunderbolt.
+boot-args | tbhpddelay | milliseconds | name | Pause before a new screen is announced.
+boot-args | tbdp_hpd_tracking_deadline | number | name | Longest time to follow a plugged screen.
+boot-args | tbdp_evaluation_defer_deadline | number | name | Longest wait before the screen is tested.
+boot-args | tbdp_ssc | 0 or 1 | name | Spreads the signal of the screen to reduce radio noise.
+boot-args | bw_allocation_panic_value_100_mbps | number | name | Panic at a given speed shared with a screen.
+boot-args | edm | number | name | Debugs the sound to Thunderbolt screens.
+boot-args | tbt_speed_test_print_level | number | name | Detail of the cable speed test.
+boot-args | tbt_speed_test_flows_print | 0 or 1 | name | Shows each stream of this test.
+boot-args | acio_fw_debug | number | name | Logs of the Thunderbolt firmware.
+boot-args | acio_fw_panic | 0 or 1 | name | Panic when this firmware crashes.
+boot-args | acioPortDisable | number | name | Thunderbolt ports turned off.
+boot-args | hpm | number | name | Debugs the chip of the USB-C ports.
+boot-args | agc_intr_fail_panic | 0 or 1 | name | Panic when the graphics switch does not answer.
+boot-args | timesync_sync_filter | number | name | Smoothing of the common clock.
+boot-args | timesync_trace | 0 or 1 | name | Traces the common clock.
+boot-args | timesync_pdelay_limit | number | name | Longest delay accepted between two devices.
+boot-args | timesync_pdelay_filter | number | name | Smoothing of this delay.
+boot-args | timesync_pdelay_interval | number | name | Time between two measures of this delay.
+boot-args | timesync-preferred-gm | 0 or 1 | name | This Mac prefers to give the time.
+boot-args | timesync_lucky_filter | 0 or 1 | name | Only keeps the best measures.
+boot-args | timesync_lucky_filter_window_size | number | name | Number of measures compared.
+boot-args | timesync_lucky_filter_per_cent | percent | name | Share of measures kept.
+boot-args | timesync_delay_limit | number | name | Longest delay accepted.
+boot-args | timesync_test_interface | name | name | Network port used for the tests.
+boot-args | timesync_panic | 0 or 1 | name | Panic when the clock fails.
+boot-args | timesync_rand_pdelay_period | 0 or 1 | name | Measures at random times.
+boot-args | timesync_linkstate_fix | 0 or 1 | name | Fix for a cable plugged again.
+boot-args | ahciport | number | name | Logs of the SATA ports.
+boot-args | ahciportmask | number | name | SATA ports used.
+boot-args | ahcibatchqd | number | name | Commands grouped for a SATA disk.
+boot-args | ahcibatchthrottlecount | number | name | Limit of these groups when the disk is busy.
+boot-args | ahcisatapi | number | name | Logs of the SATA disc drives.
+boot-args | atadisk | number | name | Logs of the old ATA disks.
+boot-args | ATAPIdisk | number | name | Logs of the old ATA disc drives.
+boot-args | sbp2disk | number | name | Logs of the FireWire disks.
+boot-args | fwdebug_ignorenode | number | name | FireWire device ignored by the debugger.
+boot-args | sam | number | name | Logs of the SCSI commands.
+boot-args | samtrace | number | name | Trace of the SCSI commands.
+boot-args | sbc | number | name | Logs of the SCSI disks.
+boot-args | dk.scsiperipheral | 0 or 1 | name | New system driver for SCSI devices.
+boot-args | dk.scsicontroller | 0 or 1 | name | New system driver for SCSI cards.
+boot-args | mpt | number | name | Logs of the LSI cards.
+boot-args | mptcount | number | name | Commands at the same time on these cards.
+boot-args | sdxc_tuning | number | name | Way of tuning the SD reader.
+boot-args | sdxc-uhs2-sduc | 0 or 1 | name | Accepts the very large SD cards.
+boot-args | sdxc-enable-aer | 0 or 1 | name | PCI Express error reports of the SD reader.
+boot-args | sdxc-uhs_1_voltsel | number | name | Voltage of the fast cards.
+boot-args | sdxc-uhs_2_voltsel | number | name | Voltage of the very fast cards.
+boot-args | sdxc-delay1 | number | name | First signal delay of the SD reader.
+boot-args | sdxc-delay2 | number | name | Second signal delay.
+boot-args | sdxc-delay3 | number | name | Third signal delay.
+boot-args | sdxc-ssc-enable | 0 or 1 | name | Spreads the clock of the reader to reduce radio noise.
+boot-args | sdxc-ssc-step | number | name | Strength of this spreading.
+boot-args | sdxc-current-sense-enable | 0 or 1 | name | Measures the current of the card.
+boot-args | gl9755-disable-decoding | 0 or 1 | name | Special mode of the GL9755 reader.
+boot-args | USBCardReader-ITP | number | name | Pause before the USB card reader sleeps.
+boot-args | USBCardReader-PS | 0 or 1 | name | Energy saving of the USB card reader.
+boot-args | mbasd | 0 or 1 | known | Accepts the Apple SuperDrive on Macs that refuse it.
+boot-args | apfs_swcrypto_threads | number | name | Tasks that encrypt the disk by software.
+boot-args | apfs_corruption_panics | 0 or 1 | name | Panic when the disk is damaged.
+boot-args | apfs_lowspc_inline_unlink_min | number | name | Free space under which files are deleted at once.
+boot-args | -apfs_flink_panic | alone | name | Panic at an error of the fast links.
+boot-args | -apfs_newvf_enabled | alone | name | New way of preparing the volumes.
+boot-args | usb-testmode-device-id | number | name | USB device used for the signal test.
+boot-args | usb-testmode-type | number | name | Kind of USB signal test.
+boot-args | force-usb-test-mode | number | name | Puts a USB port in test mode.
+boot-args | usb-filter-debug | number | name | Debugs the filter of USB packets.
+boot-args | usbaudio_engines | number | name | Number of sound streams by USB.
+boot-args | usbaudio_tsoffset | number | name | Clock offset of the USB sound.
+boot-args | usbaudio_ignoretapstreams | 0 or 1 | name | Ignores the copies of the sound.
+boot-args | acm-ctrl-debug | number | name | Debugs the USB modems.
+boot-args | cdc-ctrl-debug | number | name | Debugs the USB communication devices.
+boot-args | vhci | number | name | Debugs the virtual USB ports.
+boot-args | asmedia-host-boot | 0 or 1 | name | Starts the ASMedia USB chips.
+boot-args | iohidps | number | name | Debugs the batteries of keyboards and mice.
+boot-args | hidq_force_usage_pair | number | name | Imitates a kind of keyboard or mouse.
+boot-args | dk.serial | 0 or 1 | name | New system driver for serial ports.
+boot-args | uart.log | 0 or 1 | name | Logs of the serial port.
+boot-args | uart.log.level | number | name | Detail of these logs.
+boot-args | uart.log.size | number | name | Size of these logs.
+boot-args | uart.panic_on_delay | number | name | Panic when the serial port is too slow.
+boot-args | dcc | 0 or 1 | name | Debug console of the processor.
+boot-args | lpss_dmac | number | name | Debugs the memory copies of the small Intel ports.
+boot-args | lpss_gspi | number | name | Debugs the Intel SPI port.
+boot-args | lpss_i2c | number | name | Debugs the Intel I2C port.
+boot-args | lpss_i2c_ctlr | number | name | Debugs its controller.
+boot-args | lpss_i2c_disprobe | 0 or 1 | name | Does not look for the I2C devices.
+boot-args | lpss_spi_ctlr | number | name | Debugs the SPI controller.
+boot-args | agpmlogmask | number | name | Logs of the graphics power management.
+boot-args | agpmdebuginternal | 0 or 1 | name | Internal debugging of this management.
+boot-args | -gammahang | alone | name | Imitates a stuck color table of the screen.
+boot-args | -panic_on_unload | alone | name | Panic when the Intel graphics driver stops.
+boot-args | bypassthres | number | name | Threshold for the direct memory path of the Intel screen.
+boot-args | -noDC9 | alone | name | The Intel graphics never use the deepest sleep.
+boot-args | EnableLPVPonPlanar | 0 or 1 | name | Low power video on a normal image layer.
+boot-args | VRRTimestampConfig | number | name | Clock of the variable refresh rate.
+boot-args | -acpi_spurious_intr_assert | alone | name | Panic at a false firmware interruption.
+boot-args | acpi_spurious_intr_skip_vector | number | name | False interruption to ignore.
+boot-args | kernPOST | number | name | Tests of the kernel at startup.
+boot-args | mDNSOffloadUserClient | number | name | Debugs the network card that answers during sleep.
+boot-args | ca.maxcount | number | name | Most events counted by Apple's statistics.
+boot-args | ca.interval | number | name | Time between two sends of these statistics.
+boot-args | ca.queue | number | name | Events waiting.
+boot-args | ca.ratespan | number | name | Time used to limit the events.
+boot-args | cc.logging.oslog | 0 or 1 | name | Recordings of drivers in the system log.
+boot-args | cc.logging.iolog | 0 or 1 | name | The same in the kernel log.
+boot-args | cc.debug.pipe.statistics | 0 or 1 | name | Statistics about these recordings.
+boot-args | cc.debug.logThrottleCount | number | name | Most logs in a given time.
+boot-args | cc.debug.logThrottleWindow | number | name | Length of this time.
+boot-args | cc.debug.CollectLogAtLowPriority | 0 or 1 | name | Collects the logs slowly.
+boot-args | cc.debuglog.filter | text | name | Only keeps these logs.
+boot-args | cc.debuglog.flags | number | name | Kinds of logs.
+boot-args | pci_log_mode | number | name | Where the PCI logs go.
+boot-args | pci_log_rc | number | name | PCI port whose events are logged.
+boot-args | pci_trace_event_buffer_size | number | name | Size of the PCI trace.
+boot-args | pci-workloop-timeout-ms | milliseconds | name | Longest PCI operation.
+boot-args | pci-dev-mapper | 0 or 1 | name | One memory map per PCI card.
+boot-args | iofence_ddd | 0 or 1 | name | Finds the graphics tasks that wait for each other.
+boot-args | iogpu_force_mapped_memory | 0 or 1 | name | Keeps the memory of the graphics card visible.
+boot-args | PGCursorAnatomy | number | name | Pointer in virtual machines.
+boot-args | centauri-consoleloglevel | number | name | Console logs of Apple's own Wi-Fi chip.
+boot-args | centauri-ccloglevel | number | name | Recording logs of this chip.
+boot-args | centauri-builtin-disable | 0 or 1 | name | Turns off this chip.
+boot-args | centauri-warm-reset | 0 or 1 | name | Restarts this chip without cutting its power.
+boot-args | centauri-panic-link-down | 0 or 1 | name | Panic when this chip goes away.
+boot-args | centauri-panic-dext-crash | 0 or 1 | name | Panic when its driver crashes.
+boot-args | centauri-dext-launch-timeout | number | name | Longest start of its driver.
+boot-args | exdisp_frame_num_stale | number | name | Late pictures accepted by the secure screen.
+boot-args | exdisp_frame_num_stale_panic | 0 or 1 | name | Panic when there are too many.
 
 == MUSIC ==
 # key | type | default | evidence | effect
