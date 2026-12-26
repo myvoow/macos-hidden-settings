@@ -1,7 +1,7 @@
 # Every setting found in the code of macOS 26.7.5 (25G450, Intel) that no program ever writes and that list.txt does not explain
 # domain | program | key | type | default
 # "*" as domain: a shared library, so use -g for all apps or the domain of one app. "?": not known
-# 6355 lines, 5466 different keys. What to trust and how to use them: AGENTS.md
+# 5672 lines, 4883 different keys. What to trust and how to use them: AGENTS.md
 
 * | _AppIntents_SwiftUI | AppIntentsIntelligenceProviderAuditModeEnabled | bool | ?
 * | _AppIntentsServices_ToolKit | ThrowOnDuplicateDispatchers | bool | ?
@@ -148,10 +148,6 @@
 * | AdPlatformsCommon | disableAdsPreFetch7006 | bool | ?
 * | AEBookPlugins | BKStyleManagerLastStyle | ? | ?
 * | AirPlayRoutePrediction | MicroLocationCorrelationGracePeriod | float | ?
-* | AirPlayService | BeepOnError | ? | ?
-* | AirPlayService | LogDebugAsNormal | ? | ?
-* | AirPlayService | LogToFile | ? | ?
-* | AirPlayService | SyncLogToFile | ? | ?
 * | AMPDeviceDiscoveryAgent | devices-persistent-id | ? | ?
 * | AMPDeviceDiscoveryAgent | persistentUserID | ? | ?
 * | AMPDevicesAgent | disableArtistConnect | ? | ?
@@ -186,12 +182,8 @@
 * | amsengagementd | activityObserverAppScheduleCheckInFrequency | float | ?
 * | amsengagementd | AppleLocaleSetup | ? | ?
 * | amsengagementd | backlogSizeLimit | int | ?
-* | amsengagementd | disableEngagementFlushDelay | bool | ?
 * | amsengagementd | jsForceUpdateMap | dict | ?
-* | amsengagementd | marketing-item-cache-enabled | bool | ?
 * | amsengagementd | mercury-sync-cache-type-ids | array | ?
-* | amsengagementd | mercury-sync-polling-interval | int | ?
-* | amsengagementd | mercury-sync-retry-max-count | int | ?
 * | amsengagementd | mercury-sync-retry-time-multiplier | float | ?
 * | amsengagementd | metricsIdentifierSyncThresholdInterval | float | ?
 * | amsengagementd | podcastsEventsEnabled | bool | ?
@@ -220,121 +212,31 @@
 * | AppAttestInternal | allowPrivAPI | bool | ?
 * | AppIntentsServices | ThrowOnDuplicateDispatchers | bool | ?
 * | AppKit | __NSForceNonAdvanceShow | bool | ?
-* | AppKit | __NSiOSMacClientLogging | bool | false
 * | AppKit | _NS_4445425547 | bool | false
-* | AppKit | _NSAccessibilityDoNotAdjustCarbonAXWindows | bool | ?
 * | AppKit | _NSAppAllowsNonTrustedUGID | bool | computed
-* | AppKit | _NSForcePrePantherBezierGlyph | bool | ?
 * | AppKit | _NSIsUKMFeatureEnabled | bool | computed
 * | AppKit | _NSOpenPanelLayerBackedContentViewConsideredHarmful | bool | computed
 * | AppKit | _NSSharingServiceGelatoICloudShimEnabled | bool | true
-* | AppKit | _NSShouldBeginTransitionOnParentViewControllerAppearance | bool | computed
 * | AppKit | menuBarOptions | dict | ?
-* | AppKit | NSAccessibilityCollectionViewShouldAllowNavigationAutomaticallyAcrossSections | bool | computed
-* | AppKit | NSAccessibilityCollectionViewShouldIgnoreSupplementaryItemsForBackwardCompatibilityForiWorkApps | bool | computed
-* | AppKit | NSAccessibilityCollectionViewShouldShouldVendVisibleOnlyChildren | bool | computed
-* | AppKit | NSAddServiceFilters | bool | true
 * | AppKit | NSAlwaysMatchRequestedMaskOf1 | bool | computed
 * | AppKit | NSApplicationFunctionRowControllerIsWebKitPluginProcess | bool | computed
-* | AppKit | NSApplicationLaunchSignpostsDeferred | bool | true
 * | AppKit | NSAssumeClientWantsDynamicPropertyAccessors | bool | false
-* | AppKit | NSAutoCreateWindowRef | bool | computed
-* | AppKit | NSAutomaticallyTrackKeyValueDependencies | bool | true
 * | AppKit | NSColorPickerPageableNameListDefaults | ? | ?
 * | AppKit | NSColorPickerSlidersDefaults | ? | ?
 * | AppKit | NSColorPickerUserDefaults | ? | ?
-* | AppKit | NSConservativeTAMICConstraintCreation | bool | false
 * | AppKit | NSConvolutionOverride1 | float | 0
-* | AppKit | NSDraggingRunLoopActivity | int | computed
-* | AppKit | NSDynamicPropertiesCaptureDependencyContextMetadata | bool | false
-* | AppKit | NSEventNilMeansAny | bool | computed
-* | AppKit | NSFocusWindowRef | bool | true
 * | AppKit | NSFontPanelAttributes | ? | ?
 * | AppKit | NSGroupTouchBarItemHasInstanceTypeClassConstructor | bool | computed
-* | AppKit | NSImageAllowsTemporaryNamedImageSymbolHack | bool | computed
-* | AppKit | NSImageCompositeFromRectIsInRepCoords | bool | computed
-* | AppKit | NSImageImageNamedShouldGiveBackInstanceOfReceiverForKitAndMainBundleImages | bool | computed
-* | AppKit | NSInstallAutoreleasePoolsOnCurrentThreadIfNecessary | bool | computed
 * | AppKit | NSLifeguardTestable | bool | false
-* | AppKit | NSMenuLoadsWeakDelegateWithoutRetainAutorelease | bool | computed
-* | AppKit | NSMenuSetCurrentEventBeforePerforming | bool | computed
-* | AppKit | NSMenuValidateArrayAttributeMethods | bool | false
-* | AppKit | NSMoveHelperUseCommonMode | bool | false
-* | AppKit | NSNextResponderForEventCallsAPI | bool | computed
-* | AppKit | NSOpenGLViewAllowUpdateLayer | bool | computed
-* | AppKit | NSPopoverSetWindowsContentViewController | bool | computed
-* | AppKit | NSPreferUsingEngineFrame | bool | computed
-* | AppKit | NSPretendsToBeSavePanel | bool | computed
-* | AppKit | NSRerouteVisualEffectViewsFromDecorationViewToTitleBarView | bool | computed
-* | AppKit | NSResponderSetNextResponderAllowsDeallocatingResponders | bool | computed
-* | AppKit | NSResponderUnsetsDeallocatedNextResponders | bool | true
-* | AppKit | NSSafeApertureCompatibilitySetsEnvironmentVariables | bool | true
-* | AppKit | NSSavePanelShouldOverwriteAllowedFileTypesInDeprecatedAPIs | bool | computed
 * | AppKit | NSScrollViewIdentifierForLiveScroll | string | ?
 * | AppKit | NSScrollViewIndexForLiveScroll | int | computed
-* | AppKit | NSSharingServiceUsesItemProvider | bool | true
-* | AppKit | NSSplitViewItemConsiderChildrenLayersActionForKey | bool | true
 * | AppKit | NSSurfaceResolution | ? | ?
-* | AppKit | NSTableViewCallHighlightSelectionForBackgroundAnimations | bool | computed
-* | AppKit | NSTableViewCanUseStarMetrics | bool | computed
-* | AppKit | NSTableViewEnforceAutoresizingMaskWhenInClipView | bool | computed
-* | AppKit | NSTableViewExteriorFocusPolicy | ? | ?
-* | AppKit | NSTableViewRowForViewCanLookIntoUpdateData | bool | computed
-* | AppKit | NSTableViewSetObjectValueOnCellsForAnimations | bool | computed
-* | AppKit | NSTabView_AllowNonTamicItemViews | bool | computed
-* | AppKit | NSTabViewControllerToolbarDelegateCompability | bool | true
-* | AppKit | NSTextFieldCellSubclassOverridesDrawBezeledBackground | bool | computed
-* | AppKit | NSTextFieldGalaIntrinsicContentSizeBehavior | bool | computed
-* | AppKit | NSThemeFramePopoverDetachmentWorkaround40668688 | bool | computed
-* | AppKit | NSThemeFrameSkipUpdatingTitleBarFieldWhenLayingOut | bool | computed
-* | AppKit | NSToolbarItemSendsActionFromDefaultCustomMenuFormRepresentation | bool | computed
-* | AppKit | NSToolbarItemViewerCompatabilitySelectionWidget | bool | computed
-* | AppKit | NSToolbarItemViewerRequiredEngineHosting | bool | computed
-* | AppKit | NSToolbarItemViewerRequiresAdditionalMinHeightConstraint | bool | computed
-* | AppKit | NSTrackingAreaAKPostEvents | bool | computed
-* | AppKit | NSTrackingAreaAKPostEventsAtBack | bool | computed
 * | AppKit | NSUserDictionaryReplacementItems | ? | ?
-* | AppKit | NSViewAvoidAssertInRemoveGeometryInWindowSensitiveSubview | bool | computed
-* | AppKit | NSViewBackingLayerAllowLayoutManagers | bool | computed
-* | AppKit | NSViewBackingLayerCatchSettingLayoutManagerException | bool | computed
-* | AppKit | NSViewBackingLayerDiagnoseSetMasksToBoundsCallsNSViewSetClipsToBounds | bool | false
-* | AppKit | NSViewBackingLayerSetCornerRadiusCallsNSViewSetClipsToBounds | bool | true
-* | AppKit | NSViewBackingLayerSetMasksToBoundsCallsNSViewSetClipsToBounds | bool | true
-* | AppKit | NSViewBackingLayerSetOpaque | bool | computed
-* | AppKit | NSViewBuildLayerTreeOnForcibleDisplay | bool | computed
-* | AppKit | NSViewCleanupConstraintsOnTAMIC | bool | computed
-* | AppKit | NSViewDisplayRectIgnoringOpacityLegacyBehavior | bool | computed
-* | AppKit | NSViewDoLayoutBeforeSetDefaultKeyViewLoop | bool | computed
-* | AppKit | NSViewEnableLayerRenderInContextForRecursiveDrawing | bool | true
-* | AppKit | NSViewFixupNilFromMakeBackingLayer | bool | computed
-* | AppKit | NSViewForceBaseUsesLayerCoordinatesWhenLayerBacked | bool | computed
-* | AppKit | NSViewIgnoreBackgroundColorInSetValueForKey | bool | computed
 * | AppKit | NSViewIsWebKitPluginProcess | bool | computed
-* | AppKit | NSViewLayerBackWindowFrameViaWantsLayerGeometryTest | bool | computed
-* | AppKit | NSViewLayoutCheckForResizeSubviewsOverride | bool | computed
-* | AppKit | NSViewLayoutIntegralizationRespectsBoundsTransform | bool | false
-* | AppKit | NSViewManageLayerTreeLoosely | bool | computed
-* | AppKit | NSViewOverwriteMissingGeometry | bool | computed
-* | AppKit | NSViewRecursivelySetsBackgroundStyle | bool | computed
-* | AppKit | NSViewScrollByInvokesNXScroll | bool | computed
-* | AppKit | NSViewSetSuperviewAllowsDeallocatingSuperviews | bool | computed
-* | AppKit | NSViewSetWindowAllowsDeallocatingWindows | bool | computed
-* | AppKit | NSViewSkipTAMICForHostingEngines | bool | false
-* | AppKit | NSViewUseDefaultLayerCTMForFlippedViews | bool | computed
-* | AppKit | NSViewUseEngineHostPreferredSizeConstraints | bool | true
 * | AppKit | NSViewWindowUnsafeUnretained | bool | computed
-* | AppKit | NSWindowAllowLocalContexts | bool | false
-* | AppKit | NSWindowAllowNonNilSetParentWindow | bool | computed
-* | AppKit | NSWindowControllerSendLoadWindowWhenLoadingNib | bool | computed
-* | AppKit | NSWindowControllerSupports10_10Features | bool | ?
 * | AppKit | NSWindowDebugValidateSecurityOfSuperlayers | bool | false
-* | AppKit | NSWindowDelegateLifetimeBug | bool | computed
 * | AppKit | NSWindowResetDragMarginsBackgroundThreadExceptionCheckPlugin | bool | computed
 * | AppKit | NSWindowShadowSpec | ? | ?
-* | AppKit | NSWindowSupportsAutoLayoutValidSize | bool | computed
-* | AppKit | NSWindowSupportsTitlebarAccessoryViewControllerWithTopAttribute | bool | computed
-* | AppKit | NSWindowSuppressWillAndDidCloseNotificationsFromTUINSWindow | bool | computed
-* | AppKit | NSWindowUseNSLayoutGuideForContentLayoutGuide | bool | computed
 * | AppKit | Warning - Unknown arrow position in NSPopUpButtonCell: %ld.  Treating as NSPopUpArrowAtBottom. | bool | true
 * | AppleCVA | com.apple.applecva.facekit | ? | ?
 * | AppleCVA | com.apple.applecva.force_espresso_engine | ? | ?
@@ -608,10 +510,6 @@
 * | askpermissiond | language-tag | string | ?
 * | askpermissiond | push-notifications/environment | string | ?
 * | ASRBridge | MaxEagerRCAllowed | string | ?
-* | AssessmentService | BeepOnError | ? | ?
-* | AssessmentService | LogDebugAsNormal | ? | ?
-* | AssessmentService | LogToFile | ? | ?
-* | AssessmentService | SyncLogToFile | ? | ?
 * | assistantd | persistentGroupUUID | ? | ?
 * | assistantd | tightSyncGroupUUID | ? | ?
 * | assistantd | tightSyncIsGroupLeader | bool | ?
@@ -826,10 +724,6 @@
 * | CallstackAnalysis | TPCPartialMatchLastNAPIBoundary | int | ?
 * | CallstackAnalysis | TPCPartialMatchLastNThirdPartyFrames | int | ?
 * | CarbonCore | AppleMeasurementUnits | ? | ?
-* | CardDAVService | BeepOnError | ? | ?
-* | CardDAVService | LogDebugAsNormal | ? | ?
-* | CardDAVService | LogToFile | ? | ?
-* | CardDAVService | SyncLogToFile | ? | ?
 * | CarPlay | CPXPCRetryDelay | ? | ?
 * | CDDataAccessExpress | DAAPSEnv | ? | ?
 * | CDDataAccessExpress | DAShouldLogPassword | bool | ?
@@ -845,12 +739,8 @@
 * | CDMFoundation | PrescribedAjaxTool | string | ?
 * | CDMFoundation | PSC override | string | ?
 * | CDMFoundation | SNLC override | string | ?
-* | CertificateService | BeepOnError | ? | ?
 * | CertificateService | HTTPUtil_LogProtectionSpace | bool | ?
-* | CertificateService | LogDebugAsNormal | ? | ?
-* | CertificateService | LogToFile | ? | ?
 * | CertificateService | SimulateODFailureNetworkUser | bool | ?
-* | CertificateService | SyncLogToFile | ? | ?
 * | CFNetwork | com.apple.CFNetwork.ForceIOPath | ? | ?
 * | ChatKit | AlwaysShowMadridRegistration | bool | ?
 * | ChatKit | cloudkit-sync-ui-tests | int | ?
@@ -908,31 +798,22 @@
 * | cloudphotod | _CPLPreviousOSBuildVersion | ? | ?
 * | cloudphotod | CPLAcceptOwnedShareURL | bool | ?
 * | cloudphotod | CPLAllowEPPCapabilityCheckOnNonPrivateDatabases | bool | ?
-* | cloudphotod | CPLAlwaysFetchExistingSharedScopeFromTransport | bool | ?
 * | cloudphotod | CPLCloudKitGateKeeperTranscodeType | string | ?
 * | cloudphotod | CPLCloudKitUseGateKeeper | ? | ?
 * | cloudphotod | CPLCloudPhotosAvailabilityServiceName | string | ?
 * | cloudphotod | CPLDefaultFeatureCompatibleVersion | ? | ?
 * | cloudphotod | CPLDefaultServerFeatureVersion | int | ?
-* | cloudphotod | CPLDisableWorkaroundFor94171958 | bool | ?
 * | cloudphotod | CPLDontAddBoundaryKeyToCKAssetReferences | bool | ?
 * | cloudphotod | CPLDontAskToWipeDatabase | bool | ?
 * | cloudphotod | CPLEngineInfo | dict | ?
 * | cloudphotod | CPLFailCloudKitTransportTaskClass | string | ?
-* | cloudphotod | CPLForceRejectClasses | array | ?
-* | cloudphotod | CPLForceRejectIdentifiers | array | ?
 * | cloudphotod | CPLIgnoredPulledIdentifiers | ? | ?
-* | cloudphotod | CPLRejectVideoStreamingAtContentLevel | bool | ?
-* | cloudphotod | CPLRejectVideoStreamingIntents | string | ?
 * | cloudphotod | CPLResourceRecordPropertiesToEncrypt | ? | ?
-* | cloudphotod | CPLSimulatedLearnMoreLink | string | ?
 * | cloudphotod | CPLSimulateQuarantinedSharedLibraryExitZoneName | string | ?
-* | CloudPhotoLibrary | CPLAllowInactiveSharedLibrary | bool | ?
 * | CloudPhotoLibrary | CPLAlwaysAutoEnableEPP | bool | ?
 * | CloudPhotoLibrary | CPLAlwaysCreateEPPMomentShare | bool | ?
 * | CloudPhotoLibrary | CPLAutomaticallyFixBadSparsePrivateAsset | ? | ?
 * | CloudPhotoLibrary | CPLDisableEPPCapabilityCheck | bool | ?
-* | CloudPhotoLibrary | CPLDisableWorkaroundFor101242629 | ? | ?
 * | CloudPhotoLibrary | CPLDontProcessStagedScopes | bool | ?
 * | CloudPhotoLibrary | CPLFailSyncSessionOnScopeBusy | bool | ?
 * | CloudPhotoLibrary | CPLLocalConfigurationPrefix | string | ?
@@ -1024,12 +905,8 @@
 * | CompositorNonUI | com.apple.compositor.temporal-anti-aliasing.inner-periphery-override | float | ?
 * | CompositorNonUI | com.apple.compositor.temporal-anti-aliasing.speed-of-light | bool | ?
 * | CompositorServices | remote-compositor.metadata-Pframes-enabled | bool | ?
-* | ConfigurationProfilesUI | BeepOnError | ? | ?
 * | ConfigurationProfilesUI | HTTPUtil_LogProtectionSpace | bool | ?
-* | ConfigurationProfilesUI | LogDebugAsNormal | ? | ?
-* | ConfigurationProfilesUI | LogToFile | ? | ?
 * | ConfigurationProfilesUI | SimulateODFailureNetworkUser | bool | ?
-* | ConfigurationProfilesUI | SyncLogToFile | ? | ?
 * | ConsoleKit | CSKLoadTimeRangeIdentifier | ? | ?
 * | Contact | QLUseRemotePersonView | bool | ?
 * | Contacts | CNEnableGemini | bool | ?
@@ -1090,12 +967,6 @@
 * | CoreIDVShared | debug.web-presentment.disable-signature-validation | bool | ?
 * | CoreIDVShared | ExperimentGroup | string | ?
 * | CoreImage | com.apple.CoreImage.PerspectiveACVersion | ? | ?
-* | CoreImage | MaxAccelFFTDiff | ? | ?
-* | CoreImage | MaxAccelMagDev | ? | ?
-* | CoreImage | MaxAccelPitch | ? | ?
-* | CoreImage | MaxPixelTilt | ? | ?
-* | CoreImage | MinimumCroppedArea | ? | ?
-* | CoreImage | MinPixelTilt | ? | ?
 * | CoreImage | ProximityToCenter | ? | ?
 * | CoreJapaneseEngine | TrashWithoutDeletingSentJapaneseInputLog | bool | ?
 * | CoreLocation | DeriveCrumbsFromUpsampledLocationsForCLTSP | bool | ?
@@ -1109,9 +980,6 @@
 * | CoreMedia | ts_cop_ntp_trace | ? | ?
 * | CoreMedia | ts_tod_trace | ? | ?
 * | CoreMedia | vm_page_utilities | ? | ?
-* | CoreMedia | weak_avoid_cf_spi | ? | ?
-* | CoreMedia | weak_hash_dump | ? | ?
-* | CoreMedia | zero_size_terminator_atom | ? | ?
 * | CoreMediaStream | AKAddTestApplicationHeader | int | ?
 * | CoreMediaStream | MPSStateResponseOverride | string | ?
 * | CoreMediaStream | MSASPhoneInvitationDebugFakeAlbumUUID | ? | ?
@@ -1121,109 +989,12 @@
 * | CoreMotionAlgorithms | VerboseLoggingEnabled | bool | ?
 * | CoreRC | CoreIRAppleRemotePrefPairedUID | ? | ?
 * | CoreRC | remotes | array | ?
-* | CoreRE | allowAssetReferencesToSysEnvFramework | ? | ?
 * | CoreRE | allowSharingEyeTransformsViaDrawableQueue | ? | ?
-* | CoreRE | Breakthrough.circularFeatherBezierCP1y | ? | ?
-* | CoreRE | Breakthrough.circularFeatherBezierCP2y | ? | ?
-* | CoreRE | Breakthrough.FeatherBezierCP1y | ? | ?
-* | CoreRE | Breakthrough.FeatherBezierCP2y | ? | ?
-* | CoreRE | breakthroughOverlapAllowanceDefocusThresholdH | ? | ?
-* | CoreRE | breakthroughOverlapAllowanceDefocusThresholdNonPlanar | ? | ?
-* | CoreRE | breakthroughOverlapAllowanceDefocusThresholdV | ? | ?
-* | CoreRE | breakthroughSystem:enableBreakthroughTextureGenerationSkip | ? | ?
-* | CoreRE | ca.brightness.enhancement.ui.content.value | ? | ?
-* | CoreRE | ca.brightness.enhancement.ui.label.value | ? | ?
-* | CoreRE | ca.hdr.override.enableHDRLayersForceRedraw | ? | ?
-* | CoreRE | CARECommitLayerIdOnMainThread | ? | ?
-* | CoreRE | CAREEnableCALayerClientTransformOp | ? | ?
-* | CoreRE | CAREEnableCANWFallback | ? | ?
-* | CoreRE | CAREEnableEntityDisabledWhenContextReleased | ? | ?
-* | CoreRE | CAREEnableEscapeLayer | ? | ?
-* | CoreRE | CAREEnableExecuteBlockOnMainThreadAsync | ? | ?
-* | CoreRE | CAREEnableFlushInCAProtocol | ? | ?
-* | CoreRE | CAREEnableForceWhippet | ? | ?
-* | CoreRE | CAREEnableGetHostContextId | ? | ?
-* | CoreRE | CAREEnableKeepAlive | ? | ?
-* | CoreRE | CAREEnableOptInAllNonCAREEntities | ? | ?
-* | CoreRE | CAREEnablePCTCachePorts | ? | ?
-* | CoreRE | CAREEnablePCTCropping | ? | ?
-* | CoreRE | CAREEnablePCTOverdrawMitigation | ? | ?
-* | CoreRE | CAREEnablePreparePhaseStashingAndSeparatedOptions | ? | ?
-* | CoreRE | CAREEnableSyncDataGathering | ? | ?
-* | CoreRE | CAREEnableUIBrightnessEnhancementOverride | ? | ?
 * | CoreRE | CAREEnableVisualProxyEntitlementCheck | ? | ?
-* | CoreRE | CAREGeometryBackDepthForSpecularLayerOverride | ? | ?
-* | CoreRE | CAREGeometryFlatDepthForSpecularLayerOverride | ? | ?
-* | CoreRE | CAREGeometryFrontDepthForNormalForSpecularLayerOverride | ? | ?
-* | CoreRE | CAREGeometryFrontDepthForSpecularLayerOverride | ? | ?
-* | CoreRE | CAREGeometryMajorSegmentCountOverride | ? | ?
-* | CoreRE | CAREGeometryMinorSegmentCountOverride | ? | ?
-* | CoreRE | CAREPCTOverdrawMitigationThreshold | ? | ?
-* | CoreRE | CARERetainCALayerEntities | ? | ?
-* | CoreRE | CAREVisibilityControlsEntityActivity | ? | ?
-* | CoreRE | CAREVisibilityControlsEntityActivitySwizzles | ? | ?
-* | CoreRE | clipping.SDFTextures.partitionSize | ? | ?
-* | CoreRE | clipping.SDFTextures.usePregenerated | ? | ?
-* | CoreRE | clipping.SDFTextures.writeToFile | ? | ?
-* | CoreRE | com.apple.re.CAREEnableClientMemoryAttribution | ? | ?
-* | CoreRE | com.apple.re.shouldConfigureTuningForSTSLabels | ? | ?
 * | CoreRE | com.apple.renetwork.multipeerservice | dict | ?
 * | CoreRE | debugOptionsSyncLevelPPO | ? | ?
-* | CoreRE | decodeShaderGraphViaXPC | ? | ?
-* | CoreRE | depthBiasGroupNormalAngleCosine | ? | ?
-* | CoreRE | depthBypassClamp | ? | ?
-* | CoreRE | depthBypassSlopeScale | ? | ?
-* | CoreRE | depthBypassZBias | ? | ?
-* | CoreRE | DepthMitigation.ImmersiveEnvSituationalAwarenessChangeThreshold | ? | ?
-* | CoreRE | disableComputeReadAfterWrite | ? | ?
-* | CoreRE | disableFadeTechniqueMappingOverride | ? | ?
-* | CoreRE | embeddedStereoContentClippingPlaneBias | ? | ?
-* | CoreRE | enableAltSharedApp | ? | ?
-* | CoreRE | enableArgumentBuffersInVMs | ? | ?
-* | CoreRE | EnableCALayerSyncLoopback | ? | ?
-* | CoreRE | enableCAProtocolLayerNWRealtimePriority | ? | ?
-* | CoreRE | enableDepthPatch | ? | ?
-* | CoreRE | enableMeshDepthFallbackWhenFlattening | ? | ?
-* | CoreRE | enableMeshPartDepthBiasInSortGroup | ? | ?
-* | CoreRE | EnableMeshPayload | ? | ?
-* | CoreRE | enablePbrToSurfaceShaderConversion | ? | ?
-* | CoreRE | enablePortalEmbeddedInMeshNode | ? | ?
-* | CoreRE | enableRenderGraphResourceAliasingWhenCaching | ? | ?
 * | CoreRE | enableRenderOnTopSPIEntitlement | ? | ?
-* | CoreRE | enableReportingComponentsWithoutExplicitRealityFileSerializationTag | ? | ?
-* | CoreRE | enableStaticOcclusionFarDistanceMitigation | ? | ?
-* | CoreRE | flywheelFrameCountThreshold | ? | ?
-* | CoreRE | forceColorRangeScaler | ? | ?
-* | CoreRE | GraphicsSystemMaterialParametersDirtyTracking | ? | ?
-* | CoreRE | MeshShadow.PlaneProxy.xBottom | ? | ?
-* | CoreRE | MeshShadow.PlaneProxy.xTop | ? | ?
-* | CoreRE | MeshShadow.PlaneProxy.yBottom | ? | ?
-* | CoreRE | MeshShadow.PlaneProxy.yTop | ? | ?
-* | CoreRE | MeshShadow.PlaneProxy.zBottom | ? | ?
-* | CoreRE | MeshShadow.PlaneProxy.zTop | ? | ?
-* | CoreRE | mpsFailOnMiss | ? | ?
-* | CoreRE | needsArgumentBufferTextureEmulation | ? | ?
-* | CoreRE | NotifyChangedCulledLayers | ? | ?
 * | CoreRE | protection.options | ? | ?
-* | CoreRE | shaderValidationMaterialFilter | ? | ?
-* | CoreRE | SpatialMediaBillboardingHeadboxMinimumAngleDeltaUpdateThreshold | ? | ?
-* | CoreRE | SpatialMediaBillboardingHeadboxSignedDistanceToBiConeUpdateThreshold | ? | ?
-* | CoreRE | suppressNetworkReparentMarkDirty | ? | ?
-* | CoreRE | TransformServiceFlushOnQuery | ? | ?
-* | CoreRE | UIBreakthrough.FeatherCP1y | ? | ?
-* | CoreRE | UIBreakthrough.FeatherCP2y | ? | ?
-* | CoreRE | UIBreakthrough.FeatherMaxFalloffUIBreakthroughSSRadius | ? | ?
-* | CoreRE | UISortingEnableCARESortingManagerV2 | ? | ?
-* | CoreRE | UISortingEnableCodirectionalAsSortGroup | ? | ?
-* | CoreRE | UISortingEnableUISorterByCodirectionalGroupConfig | ? | ?
-* | CoreRE | UISortingEnableUISorterByFocusLevel | ? | ?
-* | CoreRE | useBlockingWaitWithManualDispatch | ? | ?
-* | CoreRE | useFocusLevelComponentAsRenderPassGroup | ? | ?
-* | CoreRE | useSnapshotOPACK | ? | ?
-* | CoreRE | video.override.legacy_hardware_transfer_function_variant_selection | ? | ?
-* | CoreRE | video.override.pfrm.enablement | ? | ?
-* | CoreRE | video.sdr.basey.coefficient | ? | ?
-* | CoreRE | VisualDepthCustomMaterial.enforceVisualDepthCustomMaterial | ? | ?
 * | CoreRecognition | com.apple.CoreRecognition.disable_prefix_check | ? | ?
 * | CoreRecognition | com.apple.CoreRecognition.enable_shared_insights | bool | ?
 * | CoreRoutineSettingsOSX | FrequentLocationsDeveloperEnabled | ? | ?
@@ -1316,19 +1087,11 @@
 * | EnforcementService | TrackingEnforced | bool | ?
 * | EnhancedLoggingState | environment | ? | ?
 * | EnhancedLoggingState | Server | int | ?
-* | EraseService | BeepOnError | ? | ?
-* | EraseService | LogDebugAsNormal | ? | ?
-* | EraseService | LogToFile | ? | ?
-* | EraseService | SyncLogToFile | ? | ?
 * | EventKit | CalendarsExcludedFromNotifications | ? | ?
 * | EventKitExternalSync | defaultSyncMode | string | ?
 * | ExceptionHandling | NSExceptionHandlingMask | int | ?
 * | ExceptionHandling | NSExceptionHangingMask | int | ?
 * | ExceptionHandling | NSExceptionLoggingConnectionName | string | ?
-* | ExchangeService | BeepOnError | ? | ?
-* | ExchangeService | LogDebugAsNormal | ? | ?
-* | ExchangeService | LogToFile | ? | ?
-* | ExchangeService | SyncLogToFile | ? | ?
 * | ExchangeWebServices | EWSDisableMessageTracingServerVersions | bool | ?
 * | ExtraPatches | QCDebuggingVideoInput | bool | ?
 * | ExtraPatches | QCVideoInputImage | string | ?
@@ -1374,18 +1137,6 @@
 * | FileProviderDaemon | ManagementKnownFolderSyncingAllowList | array | ?
 * | FileProviderDaemon | ManagementRemoteSyncingAllowList | array | ?
 * | FileProviderDaemon | reportTTRAttempts | bool | ?
-* | FileVaultEscrowService | BeepOnError | ? | ?
-* | FileVaultEscrowService | LogDebugAsNormal | ? | ?
-* | FileVaultEscrowService | LogToFile | ? | ?
-* | FileVaultEscrowService | SyncLogToFile | ? | ?
-* | FirewallService | BeepOnError | ? | ?
-* | FirewallService | LogDebugAsNormal | ? | ?
-* | FirewallService | LogToFile | ? | ?
-* | FirewallService | SyncLogToFile | ? | ?
-* | FirmwarePasswordService | BeepOnError | ? | ?
-* | FirmwarePasswordService | LogDebugAsNormal | ? | ?
-* | FirmwarePasswordService | LogToFile | ? | ?
-* | FirmwarePasswordService | SyncLogToFile | ? | ?
 * | FMCore | PerfMon | bool | ?
 * | FMF | NSPersonNameDefaultShouldPreferNicknamesPreference | bool | ?
 * | FMFCore | publicAPSToken | string | ?
@@ -1393,10 +1144,6 @@
 * | FMIPCore | publicAPSToken | string | ?
 * | FMNetworking | FMNetworking.fmip.token | string | ?
 * | fontd | ALT_ATS_FRAMEWORK_PATH | ? | ?
-* | FontService | BeepOnError | ? | ?
-* | FontService | LogDebugAsNormal | ? | ?
-* | FontService | LogToFile | ? | ?
-* | FontService | SyncLogToFile | ? | ?
 * | FontValidator | ALT_ATS_FRAMEWORK_PATH | ? | ?
 * | fontworker | ALT_ATS_FRAMEWORK_PATH | ? | ?
 * | Foundation | NSLinguisticDataPath | ? | ?
@@ -1473,17 +1220,7 @@
 * | Geode | paimaging.master.smallerTileThreshold | bool | ?
 * | GeoServices | CountryProviders | ? | ?
 * | GeoServices | MapsFeatureFreedom | bool | ?
-* | GPUToolsCapture | GPUDebugger.DYFuture.HardAssertMainThread | bool | ?
-* | GPUToolsCapture | GPUDebugger.DYFuture.LogPerformance | bool | ?
-* | GPUToolsCapture | GPUDebugger.DYFuture.SoftAssertMainThread | bool | ?
 * | GPUToolsCapture | GPUDebugger.ReplayerEnvironment | dict | ?
-* | GPUToolsReplay | GPUDebugger.DYFuture.HardAssertMainThread | bool | ?
-* | GPUToolsReplay | GPUDebugger.DYFuture.LogPerformance | bool | ?
-* | GPUToolsReplay | GPUDebugger.DYFuture.SoftAssertMainThread | bool | ?
-* | GPUToolsReplay | GPUDebugger.ShaderProfiler.DebugObjectIdPatch | bool | ?
-* | GPUToolsReplay | HeliosDebug | bool | ?
-* | GPUToolsReplay | HeliosForce | bool | ?
-* | GPUToolsReplay | HeliosIgnoreMissingInstancingTag | bool | ?
 * | GPUToolsTransport | GPUToolsReplayerPreferXPCService | bool | ?
 * | GPUToolsTransport | GPUToolsTransportServiceDaemonConnectionTimeout | ? | ?
 * | GPUWrangler | GPUWranglerClientFlags | int | ?
@@ -1535,26 +1272,16 @@
 * | HIToolbox | AppleAssistiveTouchIMAllowed | ? | ?
 * | HIToolbox | AppleCurrentKeyboardLayoutInputSourceID | ? | ?
 * | HIToolbox | AppleDateResID | ? | ?
-* | HIToolbox | AppleDebugPrintWindowList | ? | ?
 * | HIToolbox | AppleDefaultInputMethodOfClass | ? | ?
-* | HIToolbox | AppleIronwoodModOnlyTap | ? | ?
-* | HIToolbox | AppleIronwoodTapOnlyModifiers | ? | ?
 * | HIToolbox | AppleItlbKeys | ? | ?
 * | HIToolbox | AppleKeyboardPreviousScript | ? | ?
 * | HIToolbox | AppleKeyboardScript | ? | ?
 * | HIToolbox | AppleKeyboardScripts | ? | ?
-* | HIToolbox | AppleMagnifiedMode | bool | ?
 * | HIToolbox | AppleNumberResID | ? | ?
 * | HIToolbox | ApplePersistence | ? | ?
 * | HIToolbox | AppleSavedCurrentInputSource | ? | ?
 * | HIToolbox | AppleSelectedInputMethodsOfClass | ? | ?
 * | HIToolbox | AppleTimeResID | ? | ?
-* | HIToolbox | AppleTISLocalCFPrefsRead | ? | ?
-* | HIToolbox | AppleUseSpeechPrefDictationAutoEnable | ? | ?
-* | HIToolbox | HIEnableMBModeAndOptionsLogging | ? | ?
-* | HIToolbox | HIEnableRVLogging | ? | ?
-* | HIToolbox | HIMenuScanBarCount | ? | ?
-* | HIToolbox | HIMenuShowCount | ? | ?
 * | HIToolbox | HIMenuSupportMenuKeyMatchPriority | bool | ?
 * | HIToolbox | HIOmitUKMControlModifier | bool | ?
 * | HIToolbox | HIShouldInsertUncountedItems | ? | ?
@@ -1563,22 +1290,12 @@
 * | HIToolbox | NSEnableAppKitMenu | bool | ?
 * | HIToolbox | NSRestoresWorkspaceAtLaunch | ? | ?
 * | HIToolbox | NSTextInsertionPointBlinkPeriod | ? | ?
-* | HIToolbox | TISDisableAbortOnNonMainThread | ? | ?
-* | HIToolbox | TSMClientSimulation | ? | ?
-* | HIToolbox | TSMTestFirstRectForRange | ? | ?
-* | HIToolbox | TSMTraceAssistiveTouch | ? | ?
-* | Home | forceAccessoryAnalyticsOnboarding | bool | ?
 * | Home | forceShowQAUtility1 | ? | ?
 * | Home | hasUpdatedToSunrise | bool | ?
 * | Home | HFCachedScrubberTimeScaleKey | ? | ?
 * | Home | HFFirstRunLocationServices | ? | ?
-* | Home | HFForceAccessoryNamingMigrationKey | bool | ?
 * | Home | HFForcedResidentSupportsSharedEventTriggerActivationState | bool | ?
-* | Home | HFForceInstallationGuideUseStagingURLKey | bool | ?
-* | Home | HFForceMigrationOnboardingKey | bool | ?
-* | Home | HFForceStoreUseStagingURLKey | bool | ?
 * | Home | HFForceUserPresenceAuthorized | bool | ?
-* | Home | HFHelloImAMacKey | bool | ?
 * | Home | HFPreferencesReadsCompleteTrackingKey | bool | ?
 * | Home | HFUserHasDismissedAudioAnalysisOnboarding | dict | ?
 * | Home | HFUserHasDismissedHomeHubMigrationBannerForThisDevice | dict | ?
@@ -1871,7 +1588,6 @@
 * | IMDaemonCore | trustkit-decision-taptoradar-suppress | bool | ?
 * | IMDPersistence | IMDIndexingThrottles | dict | ?
 * | IMDPersistence | SuppressMigrationAlerts | bool | ?
-* | IMFoundation | custom-ids-bag-url | ? | ?
 * | IMFoundation | disableCertPinning | bool | ?
 * | IMFoundation | env | ? | ?
 * | IMFoundation | Log.RemoteObjects | ? | ?
@@ -1899,9 +1615,6 @@
 * | IntelligentRoutingMediaBundles | ignoredPresetEligibilityBundles | array | ?
 * | IOKit | allocator | ? | ?
 * | iPodUpdater | updater-library-debug-level | ? | ?
-* | ISPExclaveKitServices | dataCollectionBufferDumpEnabled | ? | ?
-* | ISPExclaveKitServices | newSharedMemoryBufferDumpEnabled | ? | ?
-* | ISPExclaveKitServices | newSharedMemoryReplayEnabled | ? | ?
 * | ISPExclaveKitServices | searApprovedPathFlag | ? | ?
 * | iTunesCloud | ICDefaultsKeyAllowUntrustedHosts | bool | ?
 * | iTunesCloud | ICDefaultsKeyBypassBagSanityChecks | bool | ?
@@ -1926,14 +1639,7 @@
 * | JSApp | BKHotReloadEnabled | bool | ?
 * | JSApp | OfflineJSACache_ | bool | ?
 * | JSApp | ScriptingLocalStorage | ? | ?
-* | KeyboardServices | KSUserWordSaveDynamic | ? | ?
-* | KeyboardServices | KSUserWordSaveLanguageModel | ? | ?
-* | KeyboardServices | KSUserWordSizeMultiplier | ? | ?
-* | KeyboardServices | KSUserWordSortDynamic | ? | ?
-* | KeyboardServices | KSUserWordSortLanguageModel | ? | ?
-* | KeyboardServices | KSUserWordSortNegativeLearning | ? | ?
 * | KeyboardServices | KSUserWordSortVulgarWordUsageDatabase | ? | ?
-* | KeyboardServices | TRCKSyncMaxCountThreshold | int | ?
 * | KeynoteQuicklook | DebugEnableMotionBackgroundAttributeBlending | bool | ?
 * | KeynoteQuicklook | InspectRandomNumberSeed | bool | ?
 * | KnowledgeGraphKit | com.apple.knowledgegraph.databaseopenstackcapture | bool | ?
@@ -1959,7 +1665,6 @@
 * | libATSServer.dylib | ALT_ATS_FRAMEWORK_PATH | ? | ?
 * | libATSServer.dylib | DontTrimMScmaps | ? | ?
 * | libATSServer.dylib | LOG_METADATA_FILE_MATCH_FAIL | ? | ?
-* | libAudioStatistics.dylib | careporting_enable_perfwriter | ? | ?
 * | libauthinstall.dylib | AuthInstallEnableLocalSigning | bool | ?
 * | libauthinstall.dylib | AuthInstallSSOEnv | ? | ?
 * | libauthinstall.dylib | AuthInstallSSOForceLegacyMode | bool | ?
@@ -1981,10 +1686,6 @@
 * | LoginUIKit | LUITestSupportCurrentDisplayConfiguration | int | ?
 * | LoginUIKit | ProductType | ? | ?
 * | Lookup | LUDiagnosticLogLinguisticTags | bool | ?
-* | MAIDService | BeepOnError | ? | ?
-* | MAIDService | LogDebugAsNormal | ? | ?
-* | MAIDService | LogToFile | ? | ?
-* | MAIDService | SyncLogToFile | ? | ?
 * | Mail | AddGmailLabelsToEmlxMinimumID | ? | ?
 * | Mail | AttachmentMIMESnipUpgradeState | int | ?
 * | Mail | BackfillDateLastViewedAttributeMarker | ? | ?
@@ -2061,16 +1762,8 @@
 * | Matter | disableTimeSyncLossDetection | bool | ?
 * | MatterPlugin | MatterPluginAlwaysEnableIsInRemoteMode | ? | ?
 * | MatterPlugin | MTRPluginMaxActiveClientSessions | ? | ?
-* | MCXToolsInterface | BeepOnError | ? | ?
-* | MCXToolsInterface | LogDebugAsNormal | ? | ?
-* | MCXToolsInterface | LogToFile | ? | ?
 * | MCXToolsInterface | SimulateODFailureNetworkUser | bool | ?
-* | MCXToolsInterface | SyncLogToFile | ? | ?
-* | MDMService | BeepOnError | ? | ?
-* | MDMService | LogDebugAsNormal | ? | ?
-* | MDMService | LogToFile | ? | ?
 * | MDMService | SimulateODFailureNetworkUser | bool | ?
-* | MDMService | SyncLogToFile | ? | ?
 * | mds_stores | TestSleep | int | ?
 * | MediaAnalysis | SensitiveContentAnalysisTestMode | ? | ?
 * | MediaAnalysisServices | SensitiveContentAnalysisTestMode | ? | ?
@@ -2229,7 +1922,6 @@
 * | NewsCore | FCSubscriptionControllerNotificationChannelsLastUpdateDateKey | ? | ?
 * | NewsCore | feed_endpoint | string | ?
 * | NewsCore | metrics/metricsUrl | url | ?
-* | NewsCore | news.demo.allow_long_state_restoration | bool | ?
 * | NewsCore | news.modules.today_feed.last_offline_refresh_date | ? | ?
 * | NewsCore | news.news_personalization.cluster_config_overrides.json | string | ?
 * | NewsCore | news.news_personalization.people_also_read_config_overrides.json | string | ?
@@ -2250,7 +1942,6 @@
 * | NewsCore | personalization_whitelist_additions | string | ?
 * | NewsCore | provider_user_id | string | ?
 * | NewsCore | running_ui_automation | bool | ?
-* | NewsCore | simulate_server_side_data_reset | bool | ?
 * | NewsCore | web_authentication_local_server_ip_address | string | ?
 * | NewsCore | widget_assigned_user_id | string | ?
 * | NewsFeed | news.location.current_location | dict | ?
@@ -2320,7 +2011,6 @@
 * | parsecd | PARAppWhitelistSignature | string | ?
 * | parsecd | PARBagURL | string | ?
 * | parsecd | Search Queries Data Sharing Status | int | ?
-* | parsecd | Session Language | string | ?
 * | parsecd | useAPSEnvironmentDevelopment | bool | ?
 * | passd | PDPassSignalManagerVersion | float | ?
 * | passd | PDTransitMarketGeoNotificationSent | dict | ?
@@ -2500,17 +2190,13 @@
 * | photolibraryd | PLMigrationEnableCopyResources | ? | ?
 * | photolibraryd | PLPostMigrationValidationCheck | ? | ?
 * | PhotoLibraryServices | BackgroundResourceUploadClassicModeOverride | ? | ?
-* | PhotoLibraryServices | DisableBackgroundUploadHostTimer | bool | ?
 * | PhotoLibraryServices | indexIgnoreANOD | bool | ?
 * | PhotoLibraryServices | MigrationServiceKeepLegacyMetadata | ? | ?
 * | PhotoLibraryServices | MomentGenerationOptionsDictionary | ? | ?
 * | PhotoLibraryServices | PADisablePhotosBlastDoorProcessing | bool | ?
 * | PhotoLibraryServices | PLBackgroundJobServiceBlockedWorkersUserDefaultsKey | ? | ?
-* | PhotoLibraryServices | PLCCSSDisallowComputeSyncPayloadDownload | bool | ?
 * | PhotoLibraryServices | PLCCSSIgnoreShouldIngestChecks | bool | ?
 * | PhotoLibraryServices | PLCCSSKeepMADPayloadAfterWrapperGeneration | bool | ?
-* | PhotoLibraryServices | PLCCSSSkipServerFFCheck | bool | ?
-* | PhotoLibraryServices | PLCCSSSkipUploadPolicyChecks | bool | ?
 * | PhotoLibraryServices | PLCloudPersistentHistoryTransactionCoalescingLimit | ? | ?
 * | PhotoLibraryServices | PLExcludeDetectedFaceFromComputeSyncPayload | bool | ?
 * | PhotoLibraryServices | PLRebuildUserNotificationSnoozeUntilTime | float | ?
@@ -2554,15 +2240,8 @@
 * | PhotosImagingFoundation | __32s_422 | bool | ?
 * | PhotosIntelligence | countryCode | string | ?
 * | PhotosIntelligence | forceWidgetEntryUUID | string | ?
-* | PhotosIntelligence | kPNAssetsSelectionUsingOverlappingMomentsThreshold | float | ?
 * | PhotosIntelligence | kPNChapterCuratorFeatureTypesForDistribution | ? | ?
-* | PhotosIntelligence | kPNChapterValidatorMatchingRatioThresholdPerShotForFocusedChapters | float | ?
-* | PhotosIntelligence | kPNChapterValidatorMinimumNumberOfMatchingShotsForFocusedChapters | int | ?
-* | PhotosIntelligence | kPNChapterValidatorMinimumRatioOfMatchingShotsForFocusedChapters | float | ?
-* | PhotosIntelligence | kPNChapterValidatorMinimumRatioOfNonoverlappingAssetsForDistinctShot | float | ?
-* | PhotosIntelligence | kPNRetrievalThresholdGlobalTraitsScopedAssets | float | ?
 * | PhotosIntelligence | kPNUseOtherQueryTokenAssetsForEventDisambiguation | bool | ?
-* | PhotosIntelligence | kPNUsePhotoKitBatchSPIForRetrieval | bool | ?
 * | PhotosIntelligence | PNAjaxDawToken | string | ?
 * | PhotosIntelligence | PNAppleMusicMCPrivacyDisclosureState | string | ?
 * | PhotosIntelligence | PNAssetCurationLocale | string | ?
@@ -2619,10 +2298,6 @@
 * | PhotosUIPrivate | PUWallpaperPosterEditorDisableWorkaroundFor141650509 | bool | ?
 * | PhotosUIPrivate | PUWallpaperWorkaroundNoGyroEventsInGallery | bool | ?
 * | PhotosUserAccountUpdaterTool | PUAUPhotosMigrationPluginIsEnabled | ? | ?
-* | PlugInKitService | BeepOnError | ? | ?
-* | PlugInKitService | LogDebugAsNormal | ? | ?
-* | PlugInKitService | LogToFile | ? | ?
-* | PlugInKitService | SyncLogToFile | ? | ?
 * | PMBrowser | dnssd servicetype: | string | ?
 * | PMBrowser | Kind | string | ?
 * | PMBrowser | Name | string | ?
@@ -2865,9 +2540,6 @@
 * | SafetyKit | SAEmergencyResponseVoiceCallTimeout | ? | ?
 * | SafetyKit | SAMostRecentCrashDetectionEvent | ? | ?
 * | SafetyKit | SAServerMockAuthorizationPromptAnswer | ? | ?
-* | SampleService | LogDebugAsNormal | ? | ?
-* | SampleService | LogToFile | ? | ?
-* | SampleService | SyncLogToFile | ? | ?
 * | ScreenReader | ignoreAppleScriptVerificationForVoiceOver | bool | ?
 * | ScreenReader | sel_titleDescription | string | ?
 * | ScreenReader | sel_valueDescription | string | ?
@@ -2909,20 +2581,10 @@
 * | ScreenTimeCore | STAppInfoCacheForcingAMSNilResponse | bool | ?
 * | ScreenTimeCore | UseValidationContainer | bool | ?
 * | ScreenTimeSettingsFoundation | countryCode | string | ?
-* | SearchAds | ClickExpirationOverride | string | ?
 * | SearchAds | EnableRequestedTemplate | bool | ?
-* | SearchAds | FrequencyCapExpirationOverride | string | ?
 * | SearchAds | IsBaselineRequest | bool | ?
-* | SearchAds | MaxClickElementsOverride | string | ?
-* | SearchAds | MaxFrequencyCapElementsOverride | string | ?
 * | SearchAds | ODMLDataRequest | bool | ?
 * | SearchAds | PrivacyDataKey | string | ?
-* | SearchAds | ReverseGeolocationThresholdOverride | string | ?
-* | SearchAds | SLPClickExpirationOverride | string | ?
-* | SearchAds | SLPFrequencyCapExpirationOverride | string | ?
-* | SearchAds | SLPMaxClickElementsOverride | string | ?
-* | SearchAds | SLPMaxFrequencyCapElementsOverride | string | ?
-* | SearchAds | SLPReverseGeolocationThresholdOverride | string | ?
 * | SearchAds | StorefrontLanguageLocale | string | ?
 * | SearchAds | TargetingAdServerURL | string | ?
 * | SearchAds | ToroAdServerURL | string | ?
@@ -2945,7 +2607,6 @@
 * | Sentry | forceAcceptAppLaunch | bool | ?
 * | Sentry | lowerThresholdForWakeDiagnostics | bool | ?
 * | SEService | vienna.credential.present | bool | ?
-* | SESShared | com.apple.CarKeysTests.enableCertificationLogging | bool | ?
 * | SessionCore | DelayStartup | bool | ?
 * | SessionCore | suiabudget | bool | ?
 * | SessionCore | XPCInputBudgetDuration | float | ?
@@ -2998,10 +2659,6 @@
 * | SignpostSupport | SignpostSupportOverrideDefaultGlitchTimeRatioConcurrentAdjustment | ? | ?
 * | SignpostSupport | SignpostSupportOverrideDefaultGlitchTimeRatioContributedVersion | ? | ?
 * | Silex | loose_layouting_threshold_override | float | ?
-* | SingleSignOnService | BeepOnError | ? | ?
-* | SingleSignOnService | LogDebugAsNormal | ? | ?
-* | SingleSignOnService | LogToFile | ? | ?
-* | SingleSignOnService | SyncLogToFile | ? | ?
 * | Siri | SIRI_MENU | string | ?
 * | SiriAnalytics | Simulate Customer Image | bool | ?
 * | SiriAnalytics | Tail to OSLog | bool | ?
@@ -3150,30 +2807,16 @@
 * | storekitagent | save-user-review | url | ?
 * | storekitagent | SKIncludeConsumableInAppPurchaseHistory | ? | ?
 * | STSXPCHelperClient | BTOOBDataExtras | bool | ?
-* | Suggestions | SGTAutoselectFinderTypingScope | bool | ?
-* | Suggestions | SGTRawSuggestionCreatesToken | bool | ?
-* | Suggestions | SGTSenderContainsSuggestionLast | bool | ?
 * | SwiftMLS | InitialEraId | int | ?
 * | Synapse | lastShowIndicatorTime | float | ?
 * | Synapse | shouldDisableTemporarily | ? | ?
 * | Synapse | SYFormFillingCoachingDisabled | ? | ?
 * | SyncServices | CheckShouldSyncClientForEntityNames | bool | ?
-* | SyncServices | DeviceParticipantTimeoutInterval | float | ?
 * | SyncServices | ISyncClientPushCacheSize | int | ?
 * | SyncServices | ISyncValidatePushedChangesAndRecords | bool | ?
-* | SyncServices | OtherParticipantTimeoutInterval | float | ?
-* | SyncServices | SyncAlertReceiveTimeout | ? | ?
-* | SyncServices | SyncAlertSendTimeout | ? | ?
-* | SyncServices | SyncServicesDisableExtendedFiltering | bool | ?
-* | SyncServices | SyncServicesShouldRequireLowercaseTypes | bool | ?
 * | SyncServices | SyncServicesShouldValidateClients | bool | ?
 * | SyncServices | SyncServicesShouldValidateTypesInSchemas | bool | ?
-* | SyncServices | SyncServicesSuppressLogAlways | bool | ?
-* | SyncServices | SyncServicesTestSharedNetworkHome | bool | ?
-* | SyncServices | SyncUIDaemonReceiveTimeout | ? | ?
-* | SyncServices | SyncUIDaemonSendTimeout | ? | ?
 * | SyncServices | WaitAtEnd | bool | ?
-* | SyncServices | WatchdogInterval | float | ?
 * | SystemMigration | dsAttrTypeNative:LinkedIdentity | data | ?
 * | SystemMigration | dsAttrTypeStandard:AuthenticationAuthority | data | ?
 * | SystemMigration | dsAttrTypeStandard:GeneratedUID | data | ?
@@ -3182,11 +2825,7 @@
 * | SystemMigration | dsAttrTypeStandard:RecordName | data | ?
 * | SystemMigration | dsAttrTypeStandard:UniqueID | data | ?
 * | SystemMigrationNetwork | XMArchiveVerboseDebug | bool | ?
-* | SystemPolicyService | BeepOnError | ? | ?
-* | SystemPolicyService | LogDebugAsNormal | ? | ?
-* | SystemPolicyService | LogToFile | ? | ?
 * | SystemPolicyService | SimulateODFailureNetworkUser | bool | ?
-* | SystemPolicyService | SyncLogToFile | ? | ?
 * | tccd | TCC.IconGenerator.OverrideCachedIcons | bool | ?
 * | TelephonyUtilities | appleCareHandles | string | ?
 * | TelephonyUtilities | conversationLinkBaseURL | string | ?
@@ -3672,20 +3311,9 @@ com.apple.appleaccount | AppleAccount | ConfigurationDomain | ? | ?
 com.apple.appleaccount | AppleAccount | ConfigurationPlistURL | ? | ?
 com.apple.appleaccounttransparencyd | AppleAccountTransparency | AATBackgroundTaskIntervalOverride | int | ?
 com.apple.appleaccounttransparencyd | AppleAccountTransparency | AATForceNotTransparentOverride | bool | ?
-com.apple.AppleGVA | AppleGVA | allowNonTT | bool | ?
 com.apple.AppleGVA | AppleGVA | burstSize | int | ?
-com.apple.AppleGVA | AppleGVA | enableGVALB | ? | ?
 com.apple.AppleGVA | AppleGVA | enableRVRA1Log | ? | ?
-com.apple.AppleGVA | AppleGVA | enableSyslogBranchQT0 | ? | ?
-com.apple.AppleGVA | AppleGVA | FaceTimeDecoderForceDoCheckSum | ? | ?
 com.apple.AppleGVA | AppleGVA | FaceTimeDecoderForceDoChecksum | ? | ?
-com.apple.AppleGVA | AppleGVA | FacetimeEncoderChecksumCycle | int | ?
-com.apple.AppleGVA | AppleGVA | forcePOCInc | ? | ?
-com.apple.AppleGVA | AppleGVA | GVACrashOnBufferFailure | bool | ?
-com.apple.AppleGVA | AppleGVA | gvaPPWait | ? | ?
-com.apple.AppleGVA | AppleGVA | gvaSurfaceCopyNoWait | ? | ?
-com.apple.AppleGVA | AppleGVACore | enableGVALB | ? | ?
-com.apple.AppleGVA | AppleGVACore | GVACrashOnBufferFailure | bool | ?
 com.apple.AppleGVA | AppleGVAHEVCDecoder | gvaMetalId | ? | ?
 com.apple.AppleGVA | AppleGVAVPXDecoder | gvaMetalId | ? | ?
 com.apple.AppleGVAHEVC | AppleGVAHEVCEncoder | checkIsReadyForMetalSubmission | ? | ?
@@ -3698,7 +3326,6 @@ com.apple.appleseed.FeedbackAssistant | Feedback Assistant | ScreenshotMaskInver
 com.apple.appleseed.FeedbackAssistant | Feedback Assistant | ShowSubmittedCount | bool | ?
 com.apple.AppleServiceToolkit | AppleServiceToolkit | CustomServerURL | ? | ?
 com.apple.AppleServiceToolkit | AppleServiceToolkit | Server | ? | ?
-com.apple.AppleShareClient | AppleShareClientCore | afp_ssh_allow | ? | ?
 com.apple.AppleSpell | AppleSpell | NSSpellCheckerContainerTransitionComplete | bool | ?
 com.apple.AppleSpell | AppleSpell | NSSpellCheckerDictionaryContainerTransitionComplete | bool | ?
 com.apple.AppleSpell | AppleSpell | NSUserDictionaryReplacementItems | ? | ?
@@ -3799,9 +3426,6 @@ com.apple.assertiond | RunningBoard | BKExpireTaskCompletionsQuickly | bool | ?
 com.apple.AssetCacheLocatorService | AssetCacheLocatorService | LocateURL | ? | ?
 com.apple.AssetCacheLocatorService | AssetCacheLocatorService | SkipEVCheck | bool | ?
 com.apple.assistant | SiriInference | Location Search Strategy | ? | ?
-com.apple.assistant.backedup | AssistantServices | Session Language | ? | ?
-com.apple.assistant.backedup | eligibilityd | Session Language | ? | ?
-com.apple.assistant.backedup | TrialServer | Session Language | ? | ?
 com.apple.assistant.managedconfiguration | AssistantServices | allowSiriServerLogging | bool | ?
 com.apple.assistant.support | AssistantServices | ADTestAccess | bool | ?
 com.apple.assistant.support | HIToolbox | Dictation Enabled | ? | ?
@@ -3835,7 +3459,6 @@ com.apple.backgroundtaskmanagement.agent | BackgroundTaskManagementAgent | AutoL
 com.apple.backgroundtaskmanagement.agent | BackgroundTaskManagementAgent | ManagedNotificationMuzzleExpirationDate | float | ?
 com.apple.BezelServices | BezelServices | PreferenceDefaultsCompatibilityVersion | ? | ?
 com.apple.bluetooth | bluetoothd | adjustHIDSniffForStereoSCO | ? | ?
-com.apple.bluetooth | bluetoothd | btvcDefaultAdvRSSI | ? | ?
 com.apple.Bluetooth | bluetoothd | enableSpecialSniffTransitions | ? | ?
 com.apple.Bluetooth | IOBluetooth | BRPairedDevices | ? | ?
 com.apple.Bluetooth | IOBluetooth | DeviceCache | ? | ?
@@ -3849,7 +3472,6 @@ com.apple.Bluetooth | IOBluetooth | MagicCloudPairedDevices | ? | ?
 com.apple.Bluetooth | IOBluetooth | PairedDevices | ? | ?
 com.apple.Bluetooth | IOBluetooth | PANDevices | ? | ?
 com.apple.Bluetooth | IOBluetooth | USBBluetoothHIDDevices | ? | ?
-com.apple.bluetooth | Matter | EnableBluetoothCentralMatterClientDeveloperMode | bool | ?
 com.apple.Bluetooth.plist | bluetoothd | CoreBluetoothCache | ? | ?
 com.apple.Bluetooth.plist | bluetoothd | DeviceCache | ? | ?
 com.apple.Bluetooth.plist | bluetoothd | HIDDevices | ? | ?
@@ -4001,7 +3623,6 @@ com.apple.coremedia | CMCapture | iris_autotrim_svm | ? | ?
 com.apple.coremedia | CMContinuityCaptureCore | MediaStreamTypeForAudio | ? | ?
 com.apple.coremedia | CMContinuityCaptureCore | MediaStreamTypeForVideo | ? | ?
 com.apple.coremedia | CMContinuityCaptureCore | Transport | ? | ?
-com.apple.coremedia | CoreImage | CI_LOG_DUALRED | ? | ?
 com.apple.coremedia | CoreMedia | figregistry_ignore_codesign | bool | ?
 com.apple.coremedia | H16ISP.mediacapture | ISPDebugTreatPropertyWriteKeysAsVolatile | ? | ?
 com.apple.coremedia | MediaExperience | ForceEnforcementOfDeviceDetailsEntitlement | bool | ?
@@ -4083,7 +3704,6 @@ com.apple.displaycalibrator | Pro Display Calibrator | aftLumaOnly | int | ?
 com.apple.displaycalibrator | Pro Display Calibrator | alertStyleSheet | bool | ?
 com.apple.displaycalibrator | Pro Display Calibrator | anyDisplay | bool | ?
 com.apple.displaycalibrator | Pro Display Calibrator | bypassGamma | bool | ?
-com.apple.displaycalibrator | Pro Display Calibrator | bypassLuminanceCal | bool | ?
 com.apple.displaycalibrator | Pro Display Calibrator | bypassPrimary | bool | ?
 com.apple.displaycalibrator | Pro Display Calibrator | bypassValidation | bool | ?
 com.apple.displaycalibrator | Pro Display Calibrator | captureDisplay | bool | ?
@@ -4091,9 +3711,7 @@ com.apple.displaycalibrator | Pro Display Calibrator | coolDown | bool | ?
 com.apple.displaycalibrator | Pro Display Calibrator | coolDownDeg | int | ?
 com.apple.displaycalibrator | Pro Display Calibrator | enterExitLuma | int | ?
 com.apple.displaycalibrator | Pro Display Calibrator | enterExitLumaTwice | bool | ?
-com.apple.displaycalibrator | Pro Display Calibrator | ForceEnableFineTuneOnInternal | bool | ?
 com.apple.displaycalibrator | Pro Display Calibrator | forceHostAppVT | ? | ?
-com.apple.displaycalibrator | Pro Display Calibrator | GQATestMode | bool | ?
 com.apple.displaycalibrator | Pro Display Calibrator | greaterThanOne | bool | ?
 com.apple.displaycalibrator | Pro Display Calibrator | loadDummyData | int | ?
 com.apple.displaycalibrator | Pro Display Calibrator | noDisplay | bool | ?
@@ -4105,14 +3723,8 @@ com.apple.displaycalibrator | Pro Display Calibrator | project | ? | ?
 com.apple.displaycalibrator | Pro Display Calibrator | repeatBackground | int | ?
 com.apple.displaycalibrator | Pro Display Calibrator | repeatLuma | int | ?
 com.apple.displaycalibrator | Pro Display Calibrator | repeatRecover | bool | ?
-com.apple.displaycalibrator | Pro Display Calibrator | repeatTest | bool | ?
 com.apple.displaycalibrator | Pro Display Calibrator | sampleVT | bool | ?
-com.apple.displaycalibrator | Pro Display Calibrator | skipBeginCalValidation | bool | ?
 com.apple.displaycalibrator | Pro Display Calibrator | sumNotOne | bool | ?
-com.apple.displaycalibrator | Pro Display Calibrator | testCommitData | bool | ?
-com.apple.displaycalibrator | Pro Display Calibrator | testData | int | ?
-com.apple.displaycalibrator | Pro Display Calibrator | testDataFailMode | int | ?
-com.apple.displaycalibrator | Pro Display Calibrator | testValidationData | bool | ?
 com.apple.displaycalibrator | Pro Display Calibrator | warmUp | bool | ?
 com.apple.displaycalibrator | Pro Display Calibrator | WarmupTimeJ427 | int | ?
 com.apple.dock | Dock | app-bindings | ? | ?
@@ -4449,41 +4061,16 @@ com.apple.iCal | Calendar | use-dashes | bool | ?
 com.apple.iCal | Calendar | variant | string | ?
 com.apple.iCal | Calendar | width | float | ?
 com.apple.iCal | CalendarFoundation | CalTimeZoneKey | ? | ?
-com.apple.icloud.managed | AOSAccounts | DisableBookmarksiCloudSetting | bool | ?
-com.apple.icloud.managed | AOSAccounts | DisableCalendariCloudSetting | bool | ?
-com.apple.icloud.managed | AOSAccounts | DisableCloudSync | bool | ?
-com.apple.icloud.managed | AOSAccounts | DisableDesktopAndDocumentsSetting | bool | ?
 com.apple.icloud.managed | AOSAccounts | DisableFMMiCloudSetting | bool | ?
 com.apple.icloud.managed | AOSAccounts | DisableKeychainCloudSync | bool | ?
-com.apple.icloud.managed | AOSAccounts | DisableNotesiCloudSetting | bool | ?
-com.apple.icloud.managed | AOSAccounts | DisableRemindersiCloudSetting | bool | ?
-com.apple.icloud.managed | CalendarFoundation | DisableCalendariCloudSetting | ? | ?
-com.apple.icloud.managed | ConfigurationProfiles | DisableBookmarksiCloudSetting | ? | ?
-com.apple.icloud.managed | ConfigurationProfiles | DisableCalendariCloudSetting | ? | ?
-com.apple.icloud.managed | ConfigurationProfiles | DisableCloudSync | ? | ?
-com.apple.icloud.managed | ConfigurationProfiles | DisableDesktopAndDocumentsSetting | ? | ?
-com.apple.icloud.managed | ConfigurationProfiles | DisableFreeformiCloudSetting | ? | ?
-com.apple.icloud.managed | ConfigurationProfiles | DisableImagePlaygroundiCloudSetting | ? | ?
 com.apple.icloud.managed | ConfigurationProfiles | DisableKeychainCloudSync | ? | ?
-com.apple.icloud.managed | ConfigurationProfiles | DisableNotesiCloudSetting | ? | ?
-com.apple.icloud.managed | ConfigurationProfiles | DisableRemindersiCloudSetting | ? | ?
 com.apple.icloud.managed | CoreCDP | DisableKeychainCloudSync | bool | ?
 com.apple.icloud.managed | iCloudQuotaUI | DisablePrivateRelayiCloudSetting | bool | ?
-com.apple.icloud.managed | ManagedClientAgent | DisableBookmarksiCloudSetting | ? | ?
-com.apple.icloud.managed | ManagedClientAgent | DisableCalendariCloudSetting | ? | ?
-com.apple.icloud.managed | ManagedClientAgent | DisableCloudSync | ? | ?
-com.apple.icloud.managed | ManagedClientAgent | DisableDesktopAndDocumentsSetting | ? | ?
-com.apple.icloud.managed | ManagedClientAgent | DisableFreeformiCloudSetting | ? | ?
-com.apple.icloud.managed | ManagedClientAgent | DisableImagePlaygroundiCloudSetting | ? | ?
 com.apple.icloud.managed | ManagedClientAgent | DisableKeychainCloudSync | ? | ?
-com.apple.icloud.managed | ManagedClientAgent | DisableNotesiCloudSetting | ? | ?
-com.apple.icloud.managed | ManagedClientAgent | DisableRemindersiCloudSetting | ? | ?
 com.apple.icloud.managed | networkserviceproxy | DisablePrivateRelayiCloudSetting | bool | ?
 com.apple.icloud.managed | SafariCore | DisableKeychainCloudSync | bool | ?
 com.apple.icloud.managed | Security | DisableKeychainCloudSync | bool | ?
-com.apple.icloud.managed | StorageManagementService | DisableDesktopAndDocumentsSetting | bool | ?
 com.apple.icloud.managed | TrustedPeersHelper | DisableKeychainCloudSync | bool | ?
-com.apple.icloud.managed | VoiceMemos | DisableCloudSync | bool | ?
 com.apple.identityservicesd | identityservicesd | ABCOnQueryCacheDifference | bool | ?
 com.apple.identityservicesd | identityservicesd | AllowKTPhoneOnly | bool | ?
 com.apple.identityservicesd | identityservicesd | AlwaysPairAsTinker | bool | ?
@@ -4754,8 +4341,6 @@ com.apple.mdmclient | mdmclient | AllowAnyDMFCaller | ? | ?
 com.apple.mdmclient | mdmclient | AllowManualRenewalOfMDMDeliveredProfiles | ? | ?
 com.apple.mdmclient | mdmclient | AllowPollWithoutPushNotification | ? | ?
 com.apple.mdmclient | mdmclient | AltPrivateFolder | ? | ?
-com.apple.mdmclient | mdmclient | AlwaysCheckForExpiringProfiles | ? | ?
-com.apple.mdmclient | mdmclient | AlwaysLogWaitForNetwork | ? | ?
 com.apple.mdmclient | mdmclient | AlwaysResetSessionInConnect | ? | ?
 com.apple.mdmclient | mdmclient | AutoRenewCertificatesEnabled | ? | ?
 com.apple.mdmclient | mdmclient | AutoRenewSCEPCertificates | ? | ?
@@ -4770,22 +4355,15 @@ com.apple.mdmclient | mdmclient | CertsAlwaysExpireSoon | ? | ?
 com.apple.mdmclient | mdmclient | CrashOnInstallProfile | ? | ?
 com.apple.mdmclient | mdmclient | CurrentUserCantMigrate | ? | ?
 com.apple.mdmclient | mdmclient | Debug_GetExpiringCertsIgnoresPayloadType | ? | ?
-com.apple.mdmclient | mdmclient | DebugLogDisabledComponents | ? | ?
-com.apple.mdmclient | mdmclient | DelayMDMProgress | ? | ?
-com.apple.mdmclient | mdmclient | DelayPreLoginAtEnd | ? | ?
-com.apple.mdmclient | mdmclient | DelayPreLoginAtStart | ? | ?
-com.apple.mdmclient | mdmclient | DelaySecsBeforeFetchCloudConfig | ? | ?
 com.apple.mdmclient | mdmclient | DelayUserAuthenticate | ? | ?
 com.apple.mdmclient | mdmclient | DelayUserAuthenticateSeconds | ? | ?
 com.apple.mdmclient | mdmclient | DEPAutoPollTestMode | ? | ?
 com.apple.mdmclient | mdmclient | DeviceInfoAttestationReissueInterval | ? | ?
 com.apple.mdmclient | mdmclient | DisableATS | ? | ?
 com.apple.mdmclient | mdmclient | DisableCertPoll | ? | ?
-com.apple.mdmclient | mdmclient | DisableIdleQuit | ? | ?
 com.apple.mdmclient | mdmclient | DisablePreLoginNotificationDialog | ? | ?
 com.apple.mdmclient | mdmclient | DisablePushMagicCheck | ? | ?
 com.apple.mdmclient | mdmclient | DisableUnenrollmentNotification | ? | ?
-com.apple.mdmclient | mdmclient | DisplayPreLoginProgressImmediately | ? | ?
 com.apple.mdmclient | mdmclient | DontFilterUEPayloads | ? | ?
 com.apple.mdmclient | mdmclient | DontSendUserConfiguration | ? | ?
 com.apple.mdmclient | mdmclient | DontUpdateLocalHostName | ? | ?
@@ -4797,10 +4375,8 @@ com.apple.mdmclient | mdmclient | ExtendMigrationDeadlineShortAfterLogin | ? | ?
 com.apple.mdmclient | mdmclient | FailReissueUCRTWithActivationLock | ? | ?
 com.apple.mdmclient | mdmclient | FilterAllAsIfFromUE | ? | ?
 com.apple.mdmclient | mdmclient | FilterMDMAsIfFromUE | ? | ?
-com.apple.mdmclient | mdmclient | ForceDarkWake | ? | ?
 com.apple.mdmclient | mdmclient | ForceiOSAppTrue | ? | ?
 com.apple.mdmclient | mdmclient | ForceListenToDEP | ? | ?
-com.apple.mdmclient | mdmclient | ForceNoDarkWake | ? | ?
 com.apple.mdmclient | mdmclient | ForcePreserveRestoreSkipKey | ? | ?
 com.apple.mdmclient | mdmclient | ForceTokenUpdateRetry | ? | ?
 com.apple.mdmclient | mdmclient | HaveFixFor78275104 | ? | ?
@@ -4816,21 +4392,13 @@ com.apple.mdmclient | mdmclient | KeepInstalledProfiles | ? | ?
 com.apple.mdmclient | mdmclient | LocalPolicySupportsSMB5 | ? | ?
 com.apple.mdmclient | mdmclient | LogBearerToken | ? | ?
 com.apple.mdmclient | mdmclient | LogConnectionDetails | ? | ?
-com.apple.mdmclient | mdmclient | LogIdleQuitChecks | ? | ?
 com.apple.mdmclient | mdmclient | LogKeychainEvents | ? | ?
-com.apple.mdmclient | mdmclient | LogManagedAppsSandboxContents | ? | ?
 com.apple.mdmclient | mdmclient | MaxProfilesInPurgatoryPerUser | ? | ?
 com.apple.mdmclient | mdmclient | MDMMigrationViaSettings | ? | ?
-com.apple.mdmclient | mdmclient | NagIntervalFailsafe | ? | ?
-com.apple.mdmclient | mdmclient | NagIntervalFirstNetworkDelay | ? | ?
-com.apple.mdmclient | mdmclient | NagIntervalNagUIMandatory | ? | ?
-com.apple.mdmclient | mdmclient | NagIntervalRetryFetchCloudConfig | ? | ?
 com.apple.mdmclient | mdmclient | NeverSimulateUCRTReissue | ? | ?
 com.apple.mdmclient | mdmclient | NoFMME | ? | ?
 com.apple.mdmclient | mdmclient | NoFollowUpForPurgatory | ? | ?
 com.apple.mdmclient | mdmclient | NotifyAboutExpiredCerts | ? | ?
-com.apple.mdmclient | mdmclient | PreLoginServerConnectionDelay | ? | ?
-com.apple.mdmclient | mdmclient | PreLoginSimulateNotNow | ? | ?
 com.apple.mdmclient | mdmclient | ProcessAllCommandsAtMacBuddy | ? | ?
 com.apple.mdmclient | mdmclient | ProcessAllCommandsAtPreLogin | ? | ?
 com.apple.mdmclient | mdmclient | PruneOldInstallRecordsOften | ? | ?
@@ -4842,12 +4410,8 @@ com.apple.mdmclient | mdmclient | SCEP_KeysNonExtractableByDefault | ? | ?
 com.apple.mdmclient | mdmclient | SilenceAssertPendingMAIDNotNow | ? | ?
 com.apple.mdmclient | mdmclient | SilenceRunAtBootErrors | ? | ?
 com.apple.mdmclient | mdmclient | SimulateBadPushMagic | ? | ?
-com.apple.mdmclient | mdmclient | SimulateHTTPStatusCode | ? | ?
 com.apple.mdmclient | mdmclient | SimulateInProvDEPPeriod | ? | ?
 com.apple.mdmclient | mdmclient | SimulateNeedToReissueUCRTForDEP | ? | ?
-com.apple.mdmclient | mdmclient | SimulateOrphanedInstallRequest | ? | ?
-com.apple.mdmclient | mdmclient | SimulatePendingRMAccountCreationFailure | ? | ?
-com.apple.mdmclient | mdmclient | SimulateRetryAfter | ? | ?
 com.apple.mdmclient | mdmclient | SimulateTestUser | ? | ?
 com.apple.mdmclient | mdmclient | SimulateUCRTReissue | ? | ?
 com.apple.mdmclient | mdmclient | SimulateUCRTReissueFailure | ? | ?
@@ -4866,20 +4430,11 @@ com.apple.mdmclient | mdmclient | UseLegacyLocationsOnly | ? | ?
 com.apple.mdmclient | mdmclient | UseOldPlugIns | ? | ?
 com.apple.mdmclient | mdmclient | UseSheetBasedAuthUI | ? | ?
 com.apple.mdmclient | mdmclient | UseShortAutoCertRenewalCheckInterval | ? | ?
-com.apple.mdmclient | mdmclient | UseShortCheckForExpiringProfiles | ? | ?
-com.apple.mdmclient | mdmclient | UseShortIntervalForRunningTooLong | ? | ?
 com.apple.mdmclient | mdmclient | UseShortNonMigratableUserNagInterval | ? | ?
 com.apple.mdmclient | mdmclient | UseShortPeriodicDEPStateUpdateInterval | ? | ?
-com.apple.mdmclient | mdmclient | UseShortPollInterval | ? | ?
-com.apple.mdmclient | mdmclient | UseShortProfilePurgatoryExpiration | ? | ?
-com.apple.mdmclient | mdmclient | UseShortRetryInterval | ? | ?
 com.apple.mdmclient | mdmclient | UseShortTokenUpdateReminderInterval | ? | ?
 com.apple.mdmclient | mdmclient | UseShortTokenUpdateRetryInterval | ? | ?
-com.apple.mdmclient | mdmclient | UseVeryShortCheckForExpiringProfiles | ? | ?
 com.apple.mdmclient | mdmclient | UseVeryShortPeriodicDEPStateUpdateInterval | ? | ?
-com.apple.mdmclient | mdmclient | UseVeryShortPollInterval | ? | ?
-com.apple.mdmclient | mdmclient | UseVeryShortProfilePurgatoryExpiration | ? | ?
-com.apple.mdmclient | mdmclient | UseVeryShortRetryInterval | ? | ?
 com.apple.mdmclient | MDMService | AssumeManagedAppleID | ? | ?
 com.apple.mdmclient | MDMService | FailUpdateMDMProfileEnd | ? | ?
 com.apple.mdmclient | MDMService | FailUpdateMDMProfileStart | ? | ?
@@ -4896,7 +4451,6 @@ com.apple.mdmclient | ProfilesSettingsExt | CertificateRenewalTimePercent | ? | 
 com.apple.mdmclient | ProfilesSettingsExt | CertsAlwaysExpireSoon | ? | ?
 com.apple.mdmclient | ProfilesSettingsExt | CheckViewAmbiguity | ? | ?
 com.apple.mdmclient | ProfilesSettingsExt | Debug_GetExpiringCertsIgnoresPayloadType | ? | ?
-com.apple.mdmclient | ProfilesSettingsExt | DelayInitialProfilesFetch | ? | ?
 com.apple.mdmclient | ProfilesSettingsExt | DisableRemoveFirstProfile | ? | ?
 com.apple.mdmclient | ProfilesSettingsExt | DontFilterUEPayloads | ? | ?
 com.apple.mdmclient | ProfilesSettingsExt | ExportDetailsViewModel | ? | ?
@@ -4921,7 +4475,6 @@ com.apple.mdmclient | ProfilesSettingsExt | SimulateInProvDEPPeriod | ? | ?
 com.apple.mdmclient | ProfilesSettingsExt | SimulateLDM | ? | ?
 com.apple.mdmclient | ProfilesSettingsExt | SkipKeyPathFilterChecks | ? | ?
 com.apple.mdmclient | ProfilesSettingsExt | TestInjectRMUIDetails | ? | ?
-com.apple.mdmclient | ProfilesSettingsExt | UseOldProfileRowLayout | ? | ?
 com.apple.mdmclient | ProfilesSettingsExt | UseSheetBasedAuthUI | ? | ?
 com.apple.mdmclient | ProfilesSettingsExt | UseTestRMUIInterface | ? | ?
 com.apple.mdmclient | SingleSignOnService | DontValidatePSSOGlowAdditions | ? | ?
@@ -5557,41 +5110,18 @@ com.apple.universalaccess | SecurityPrivacyExtension | voiceOverOnOffKey | bool 
 com.apple.usb.managed | AppleCredentialManagerDaemon | allowUSBRestrictedMode | bool | ?
 com.apple.Users-Groups-Settings.extension | UsersGroups | e yourself from administrators. | bool | ?
 com.apple.vfx | VFX | internalSettings | ? | ?
-com.apple.VideoConference | AVConference | abTestingState | ? | ?
-com.apple.VideoConference | AVConference | audioPlayerOvershootResiliencyObservationWindow | ? | ?
-com.apple.VideoConference | AVConference | audioPlayerSpeechOnsetOffsetProtectionTime | ? | ?
-com.apple.VideoConference | AVConference | enableDeferredNetworkUplinkClockUpdate | bool | ?
-com.apple.VideoConference | AVConference | enableDiscreteSwitchSettingsForTesting | bool | ?
 com.apple.VideoConference | AVConference | enableTransmitterTestVerification | bool | ?
-com.apple.VideoConference | AVConference | EVSSIDDuration | ? | ?
-com.apple.VideoConference | AVConference | forceASANMode | bool | ?
 com.apple.VideoConference | AVConference | forceDTLS | int | ?
 com.apple.VideoConference | AVConference | forceEnabledOneToOnePQC | bool | ?
 com.apple.VideoConference | AVConference | forceEnabledP2PEncryption | bool | ?
 com.apple.VideoConference | AVConference | forceEnableOneToOneAuthenticationTag | bool | ?
-com.apple.VideoConference | AVConference | forceIDSLocalLinkFlags | ? | ?
-com.apple.VideoConference | AVConference | forceProbabilisticGuardMallocMode | bool | ?
-com.apple.VideoConference | AVConference | linkFlagsOverride | ? | ?
 com.apple.VideoConference | AVConference | localRATTypeOverride | ? | ?
-com.apple.VideoConference | AVConference | localWRMAlert | ? | ?
 com.apple.VideoConference | AVConference | localWRMLinkType | int | ?
-com.apple.VideoConference | AVConference | mockDatagramChannelIPPorts | ? | ?
-com.apple.VideoConference | AVConference | numberOfBinsPerFrameJitterBufferCdf | ? | ?
-com.apple.VideoConference | AVConference | pflRateControlDataGeneration | bool | ?
-com.apple.VideoConference | AVConference | psolaAdaptationGap | ? | ?
-com.apple.VideoConference | AVConference | redundancyControllerDecreaseToLevel1PLR | ? | ?
-com.apple.VideoConference | AVConference | redundancyControllerDecreaseToLevel2PLR | ? | ?
-com.apple.VideoConference | AVConference | screenVirtualDisplayLabelName | ? | ?
-com.apple.VideoConference | AVConference | SendAACELDSBRHeaderWithEveryFrame | bool | ?
-com.apple.VideoConference | AVConference | shouldApplyRedAsBoolean | bool | ?
 com.apple.VideoConference | AVConference | SignalHandlerCodes | ? | ?
 com.apple.VideoConference | AVConference | specialAllocForHeapInspection | ? | ?
-com.apple.VideoConference | AVConference | suppressNackFulfillmentByMockIDSDatagramChannel | ? | ?
 com.apple.VideoConference | AVConference | Throttling | int | ?
 com.apple.VideoConference | AVConference | useFakeLF | ? | ?
 com.apple.VideoConference | AVConference | V1BWE | int | ?
-com.apple.VideoConference | AVConference | vcrcExperimentConfig | ? | ?
-com.apple.VideoConference | AVConference | wsolaCompressionHysteresis | ? | ?
 com.apple.VideoConference | GameKitServices | focusCallbacks | bool | ?
 com.apple.VideoConference | GameKitServices | V1BWE | int | ?
 com.apple.VideoConference | ViceroyTrace | forceDisableABC | ? | ?
@@ -5604,54 +5134,12 @@ com.apple.VideoProcessing | VideoProcessing | TempSVCER | ? | ?
 com.apple.VoiceMemos | VoiceMemos | kRCDeleteInformationAlertAlreadyShownKey | bool | ?
 com.apple.VoiceMemos | VoiceMemos | NS Implementation | ? | ?
 com.apple.VoiceMemos | VoiceMemos | RCResetAnalyticsIdentifierKey | bool | ?
-com.apple.voicetrigger | CoreSpeechFoundation | Audio Injection Enabled | ? | ?
-com.apple.voicetrigger | CoreSpeechFoundation | Bundle Audio Injection Enabled | ? | ?
-com.apple.voicetrigger | CoreSpeechFoundation | Bypass SpeakerId based Mitigation | ? | ?
-com.apple.voicetrigger | CoreSpeechFoundation | Deferred ASR Delivery | ? | ?
-com.apple.voicetrigger | CoreSpeechFoundation | Enable AdBlocker Audio Logging | ? | ?
-com.apple.voicetrigger | CoreSpeechFoundation | Enable OpportuneSpeakListener Bypass | ? | ?
-com.apple.voicetrigger | CoreSpeechFoundation | Enable P2P Transfer | ? | ?
-com.apple.voicetrigger | CoreSpeechFoundation | Enable Self Trigger Near-Miss Audio Logging | ? | ?
-com.apple.voicetrigger | CoreSpeechFoundation | Enable SiriActivation HomePod | ? | ?
-com.apple.voicetrigger | CoreSpeechFoundation | Enable SiriActivation watchOS | ? | ?
-com.apple.voicetrigger | CoreSpeechFoundation | Enable SoS Audio Logging | ? | ?
-com.apple.voicetrigger | CoreSpeechFoundation | Endpoint Asset Bypass Trial Enabled | ? | ?
-com.apple.voicetrigger | CoreSpeechFoundation | Endpoint Asset Overriding Enabled | ? | ?
-com.apple.voicetrigger | CoreSpeechFoundation | Endpoint Asset Overriding File Path | ? | ?
-com.apple.voicetrigger | CoreSpeechFoundation | Exclave Siri Fast Start | ? | ?
-com.apple.voicetrigger | CoreSpeechFoundation | Force Hearst Hijack Eligibility | ? | ?
-com.apple.voicetrigger | CoreSpeechFoundation | Force Re-Prompt VoiceTrigger Buddy | ? | ?
-com.apple.voicetrigger | CoreSpeechFoundation | Gaze Mandatory | ? | ?
-com.apple.voicetrigger | CoreSpeechFoundation | Gaze Signal Needed | ? | ?
-com.apple.voicetrigger | CoreSpeechFoundation | Gaze SIML Model Enabled | ? | ?
-com.apple.voicetrigger | CoreSpeechFoundation | Mitigation Asset Overriding File Path | ? | ?
-com.apple.voicetrigger | CoreSpeechFoundation | Overwrite Remote VAD Score | ? | ?
-com.apple.voicetrigger | CoreSpeechFoundation | Programmable Audio Injection Enabled | ? | ?
-com.apple.voicetrigger | CoreSpeechFoundation | SpeakerID Score Override Map | ? | ?
-com.apple.voicetrigger | CoreSpeechFoundation | SpeakerId Score Type | ? | ?
-com.apple.voicetrigger | CoreSpeechFoundation | SpeakerRecognition Asset Overriding File Path | ? | ?
-com.apple.voicetrigger | CoreSpeechFoundation | SpeechStudy Logging Enabled | ? | ?
-com.apple.voicetrigger | CoreSpeechFoundation | Speex Audio Injection Enabled | ? | ?
-com.apple.voicetrigger | CoreSpeechFoundation | VoiceTriggerReprompt Asset Overriding File Path | ? | ?
 com.apple.voicetrigger | CoreSpeechFoundation | WER Threshold | ? | ?
 com.apple.voicetrigger | VoiceTrigger | CoreSpeech Daemon Enabled | ? | ?
 com.apple.voicetrigger | VoiceTrigger | Enable SiriActivation iOS | ? | ?
-com.apple.voicetrigger | VoiceTrigger | Enable SiriActivation watchOS | ? | ?
 com.apple.voicetrigger | VoiceTrigger | VoiceTrigger Audio Injection | ? | ?
 com.apple.voicetrigger | VoiceTrigger | VoiceTrigger CoreSpeech Enabled | ? | ?
-com.apple.voicetrigger.notbackedup | CoreSpeechFoundation | Bypass Personalized HeySiri | ? | ?
 com.apple.voicetrigger.notbackedup | CoreSpeechFoundation | Bypass SpeakerId based Mitigation | ? | ?
-com.apple.voicetrigger.notbackedup | CoreSpeechFoundation | Disable Implicit Enrollment | ? | ?
-com.apple.voicetrigger.notbackedup | CoreSpeechFoundation | Enable VoiceTrigger Mlock | ? | ?
-com.apple.voicetrigger.notbackedup | CoreSpeechFoundation | Exclave Audio Injection Enabled | ? | ?
-com.apple.voicetrigger.notbackedup | CoreSpeechFoundation | First Pass Debug | ? | ?
-com.apple.voicetrigger.notbackedup | CoreSpeechFoundation | Force Mitigate For HybridSDSD | ? | ?
-com.apple.voicetrigger.notbackedup | CoreSpeechFoundation | Max Number TTR Audio Logging Files | ? | ?
-com.apple.voicetrigger.notbackedup | CoreSpeechFoundation | Nearly Muted Playback Volume | ? | ?
-com.apple.voicetrigger.notbackedup | CoreSpeechFoundation | NearMissAudioLoggingLevel | ? | ?
-com.apple.voicetrigger.notbackedup | CoreSpeechFoundation | Overriding Fingerproint Frame Skip Rate | ? | ?
-com.apple.voicetrigger.notbackedup | CoreSpeechFoundation | Personalized Siri Enrollment Audio Logging Enabled | ? | ?
-com.apple.voicetrigger.notbackedup | VoiceTrigger | Enable VoiceTrigger Mlock | ? | ?
 com.apple.Wallet | PassKitCore | PKDocumentDeliveryEnabled | bool | ?
 com.apple.Wallet | PassKitCore | PKEnableExistingCardAuthorizationKey | bool | ?
 com.apple.Wallet | PassKitCore | PKEnableGroupVerificationMethodsKey | bool | ?
@@ -5889,176 +5377,20 @@ MobileMeAccounts | AOSUI | MediaServiceLibraryExitInterval | ? | ?
 MobileMeAccounts | AOSUI | MediaServiceLibraryExitType | ? | ?
 MobileMeAccounts | AOSUI | MediaServiceLibraryHasReferencedFiles | ? | ?
 MobileMeAccounts | AOSUI | MediaServiceLibrarySizeExceeded | ? | ?
-nearbyd | nearbyd | AccessoryCoordinateScheduling | ? | ?
-nearbyd | nearbyd | AccessoryResponderUncertaintySecondsOverride | float | ?
-nearbyd | nearbyd | AccessoryUse32BitUwbSessionId | bool | ?
-nearbyd | nearbyd | ACWGDisableMacModeVariant | bool | ?
-nearbyd | nearbyd | AcwgMaxTimeoutRefiresOverride | ? | ?
-nearbyd | nearbyd | AcwgMinRanMultiplierOverride | ? | ?
-nearbyd | nearbyd | AcwgStartTimeOffsetSeconds | ? | ?
-nearbyd | nearbyd | AcwgTimeoutAExceptionOverrideSeconds | ? | ?
-nearbyd | nearbyd | AcwgTimeoutAOverrideSeconds | ? | ?
-nearbyd | nearbyd | AcwgTimeoutBExceptionOverrideSeconds | ? | ?
-nearbyd | nearbyd | AcwgTimeoutBOverrideSeconds | ? | ?
-nearbyd | nearbyd | AcwgTimeoutRefirePeriodOverrideSeconds | ? | ?
-nearbyd | nearbyd | AdvertisementCachePreloadValue | ? | ?
-nearbyd | nearbyd | AlishaGetKeyTimeoutMillisecondsOverride | int | ?
-nearbyd | nearbyd | AlishaMaxTimeoutRefiresOverride | ? | ?
-nearbyd | nearbyd | AlishaMinRanMultiplierOverride | ? | ?
-nearbyd | nearbyd | AlishaRangingBudgetSeconds | ? | ?
-nearbyd | nearbyd | AlishaStartTimeOffsetSeconds | ? | ?
-nearbyd | nearbyd | AlishaTimeoutAOverrideSeconds | ? | ?
-nearbyd | nearbyd | AlishaTimeoutBOverrideSeconds | ? | ?
-nearbyd | nearbyd | AlishaTimeoutRefirePeriodOverrideSeconds | ? | ?
-nearbyd | nearbyd | AlishaTriggerCrashOnURSKRetrievalFailure | bool | ?
-nearbyd | nearbyd | AOPSensorFusionDataForwarding | bool | ?
-nearbyd | nearbyd | AopSFBubbleDeltadB | ? | ?
-nearbyd | nearbyd | AopSFBubbleMaxThresholddBm | ? | ?
-nearbyd | nearbyd | AopSFDisableDynamicBubbles | bool | ?
-nearbyd | nearbyd | AopSFIOReportIntervalIn10msUnits | ? | ?
-nearbyd | nearbyd | AopSFSimulateDisplacement | ? | ?
-nearbyd | nearbyd | AopSFStaticIOClassifierEpsilonInMM | ? | ?
-nearbyd | nearbyd | AopSFStationaryTimeoutIn100msUnits | ? | ?
 nearbyd | nearbyd | AopSFTxPowerdBm | ? | ?
-nearbyd | nearbyd | AopSFUseHEPHandling | bool | ?
-nearbyd | nearbyd | AopSFUseStaticIOClassifier | ? | ?
-nearbyd | nearbyd | appConsideredVisibleWithActiveLiveActivity | bool | ?
-nearbyd | nearbyd | BlockEnhancedMms | bool | ?
-nearbyd | nearbyd | BtThresholdAdvertiserModel | ? | ?
-nearbyd | nearbyd | BtThresholdScannerClassAdvertiserModel | ? | ?
-nearbyd | nearbyd | BtThresholdScannerModel | ? | ?
-nearbyd | nearbyd | BtThresholdScannerModelAdvertiserClass | ? | ?
-nearbyd | nearbyd | BtThresholdScannerModelAdvertiserModel | ? | ?
-nearbyd | nearbyd | CheckAoaCirDataEvent | bool | ?
-nearbyd | nearbyd | CheckFPIndices | bool | ?
-nearbyd | nearbyd | CheckFPSNRs | bool | ?
-nearbyd | nearbyd | CheckFPSNRsOkForSensorFusion | bool | ?
-nearbyd | nearbyd | CheckPDOA | bool | ?
-nearbyd | nearbyd | CheckRSSIs | bool | ?
-nearbyd | nearbyd | CheckTimestamps | bool | ?
-nearbyd | nearbyd | CheckToaCirDataEvent | bool | ?
-nearbyd | nearbyd | com.apple.CarKeysTests.enableCertificationLogging | bool | ?
 nearbyd | nearbyd | com.apple.NearbyInteraction.ConnectionAllowList | ? | ?
-nearbyd | nearbyd | CompanionFeature1Disable | bool | ?
-nearbyd | nearbyd | DeviceDiscoveryBurstLength | float | ?
-nearbyd | nearbyd | DeviceFindingFindableDeviceKeepAliveOOBTimeoutSecondsOverride | ? | ?
-nearbyd | nearbyd | DeviceFindingOOBRefreshPeriodSecondsOverride | ? | ?
-nearbyd | nearbyd | DigitalKeyCombinedRangingBudgetEnabled | bool | ?
-nearbyd | nearbyd | DigitalKeyRangingBudgetSeconds | ? | ?
-nearbyd | nearbyd | DigitalKeyRangingDurationResetPeriodSeconds | ? | ?
-nearbyd | nearbyd | DigitalKeyRangingDurationResetPeriodToleranceSeconds | ? | ?
-nearbyd | nearbyd | Disable32FragmentMMS | ? | ?
-nearbyd | nearbyd | disableDoubleBoostOnDevicePresenceActivation | bool | ?
 nearbyd | nearbyd | DisablePowerTable | bool | ?
-nearbyd | nearbyd | DisableUseOfRangesWithStatus7 | bool | ?
-nearbyd | nearbyd | DisableUwbBasebandCoexMessaging | bool | ?
-nearbyd | nearbyd | dontTeeProtobuf | ? | ?
-nearbyd | nearbyd | EnableFindingLocationInputProtobufLogging | bool | ?
-nearbyd | nearbyd | EnableMarconiBypass | bool | ?
-nearbyd | nearbyd | enableRemoteProtobuf | ? | ?
 nearbyd | nearbyd | EnableStateDump | bool | ?
 nearbyd | nearbyd | enforceNBBandChannel | ? | ?
-nearbyd | nearbyd | FindableDeviceFilterSingleTokenHash | string | ?
-nearbyd | nearbyd | FindeeMinGnssSatelliteElevationDeg | float | ?
-nearbyd | nearbyd | FindeeMinSvTrackedToAvailableRatioForFavorableGnssConditions | float | ?
-nearbyd | nearbyd | FindingBypassDiscovery | bool | ?
-nearbyd | nearbyd | FindingDisableClientDiscoveryEvents | bool | ?
 nearbyd | nearbyd | FindingDisableCrypto | bool | ?
 nearbyd | nearbyd | FindingDisableMutualAuth | bool | ?
-nearbyd | nearbyd | FindingDiscoveryFlowOverride | string | ?
-nearbyd | nearbyd | FindingDitherConst | ? | ?
-nearbyd | nearbyd | FindingDutyCycle | ? | ?
-nearbyd | nearbyd | FindingEnableHPXODuringSleep | bool | ?
-nearbyd | nearbyd | FindingEnableSBR | bool | ?
-nearbyd | nearbyd | FindingGateObjectUpdatesOnDiscovery | bool | ?
-nearbyd | nearbyd | FindingMMSPacketTypeConfigIndex | ? | ?
-nearbyd | nearbyd | FindingNapChannel | ? | ?
-nearbyd | nearbyd | FindingPublishSystemStatus | bool | ?
-nearbyd | nearbyd | FindingSecondaryDutyCycle | ? | ?
-nearbyd | nearbyd | FindingSessionDisableLocationManagerWorkaround_r108262579 | bool | ?
 nearbyd | nearbyd | FindingTestModeStaticAuthTag | bool | ?
-nearbyd | nearbyd | FindingUseFC3 | bool | ?
-nearbyd | nearbyd | ForceCrash_SessionActivate | bool | ?
-nearbyd | nearbyd | ForceCrash_Startup | bool | ?
-nearbyd | nearbyd | ForcePeerFindingAlgorithms | bool | ?
-nearbyd | nearbyd | ForwardUnsuccessfulRangingEvents | ? | ?
-nearbyd | nearbyd | GattRanging | bool | ?
-nearbyd | nearbyd | GeofenceLoggingIntervalOverride | ? | ?
-nearbyd | nearbyd | GeofencePlistPath | string | ?
-nearbyd | nearbyd | GeofenceUwbOffDelay | float | ?
-nearbyd | nearbyd | GeofenceUwbOnDelay | float | ?
-nearbyd | nearbyd | HaltPRRoseOnFatalError | bool | ?
-nearbyd | nearbyd | HaltPRRoseOnFatalErrorReason | string | ?
-nearbyd | nearbyd | HandoffIntentPredictorType | int | ?
-nearbyd | nearbyd | HomeDeviceSessionBTLeechingEnabled | bool | ?
-nearbyd | nearbyd | HomeDeviceWantsChannelDiversity | bool | ?
-nearbyd | nearbyd | HomePassiveSensingInitialScanBurstDurationSecondsOverride | float | ?
-nearbyd | nearbyd | HomePassiveSensingWantsChannelDiversity | bool | ?
-nearbyd | nearbyd | ItemSupportsEDM | bool | ?
-nearbyd | nearbyd | KMOutputLogs | bool | ?
 nearbyd | nearbyd | KMUnitTestOverride | bool | ?
-nearbyd | nearbyd | LPEMModeOverride | ? | ?
-nearbyd | nearbyd | LyonRangingBudgetSeconds | ? | ?
-nearbyd | nearbyd | MmsValStatus | int | ?
 nearbyd | nearbyd | NBePAeLNA | ? | ?
-nearbyd | nearbyd | NBPreambleRandomizationForItemFinding | bool | ?
-nearbyd | nearbyd | NBTimeDitheringForItemFinding | bool | ?
 nearbyd | nearbyd | NBUWBTxPowerTablesMaxOverride | bool | ?
-nearbyd | nearbyd | NI_SimulateUnsupportedPlatform | bool | ?
-nearbyd | nearbyd | NIAccessoryMaxDetachedPeersOverride | ? | ?
-nearbyd | nearbyd | NIAccessoryMaxDetachedSessionsOverride | ? | ?
-nearbyd | nearbyd | NIAccessorySubratingOverrides_DistanceThreshold | ? | ?
-nearbyd | nearbyd | NIAccessorySubratingOverrides_Hysteresis | ? | ?
-nearbyd | nearbyd | NIAccessorySubratingOverrides_Subrate | ? | ?
-nearbyd | nearbyd | NIAccessoryUseDedicatedAntennasOverride | ? | ?
-nearbyd | nearbyd | NIDevicePresenceDisableDupeFilterForHeadset | bool | ?
-nearbyd | nearbyd | NIDevicePresenceSampleTimeoutOverrideSeconds | float | ?
-nearbyd | nearbyd | NIDLTDoAAprioriZ | float | ?
-nearbyd | nearbyd | NIDLTDOADebugBypassNetworkIdentifierCheck | bool | ?
-nearbyd | nearbyd | NIDLTDOADebugInitiatorMacAddress | int | ?
-nearbyd | nearbyd | NIDLTDOAWIFIOOBTest | bool | ?
-nearbyd | nearbyd | NIFindingOnlySendKinematicPeerData | bool | ?
-nearbyd | nearbyd | NIHomeAnchorForceAntennaDiversity | bool | ?
-nearbyd | nearbyd | NIHomeBypassResponderBiasEstimation | bool | ?
-nearbyd | nearbyd | NIHomeDeviceSessionForceScreenOffOperation | bool | ?
 nearbyd | nearbyd | NIHomeDisableAllowListPolicy | bool | ?
 nearbyd | nearbyd | NIHomeDisableDeviceSpecificSTS | bool | ?
-nearbyd | nearbyd | NIHomeLocalRegionSizeRecommendationOverride | string | ?
-nearbyd | nearbyd | NIObservationSessionPrototyping | bool | ?
-nearbyd | nearbyd | NIPeerEDM_MaxInactivityAfterTrackingBeganSeconds | float | ?
-nearbyd | nearbyd | NIPeerEDM_MaxInactivityBeforeTrackingBeganSeconds | float | ?
-nearbyd | nearbyd | NIPeerGR_MaxInactivityAfterTrackingBeganSeconds | float | ?
-nearbyd | nearbyd | NIPeerGR_MaxInactivityBeforeTrackingBeganSeconds | float | ?
 nearbyd | nearbyd | NIPrototypingBypassEntitlements | bool | ?
-nearbyd | nearbyd | NISessionEnableInternalObserver | bool | ?
-nearbyd | nearbyd | P2SConfigPlistPath | url | ?
-nearbyd | nearbyd | PeopleFinderAlgorithmsDisableRelaxedYieldCriteria | bool | ?
-nearbyd | nearbyd | PeopleFinderAlgorithmsDisableSAWithFindeeVIO | bool | ?
-nearbyd | nearbyd | PeopleFinderAlgorithmsDisableStrictSABoxSpanRequirement | bool | ?
-nearbyd | nearbyd | PeopleFinderAlgorithmsParticleFilterConservativeNLOSTimeoutSec | int | ?
-nearbyd | nearbyd | PeopleFinderAlgorithmsParticleFilterDisableSeedWithSA | bool | ?
-nearbyd | nearbyd | PeopleFinderAlgorithmsParticleFilterMultipathMeasurementStd | float | ?
-nearbyd | nearbyd | PeopleFinderAlgorithmsParticleFilterMultipathProcessVarianceScaling | float | ?
-nearbyd | nearbyd | PeopleFinderAlgorithmsParticleFilterNumParticles | int | ?
-nearbyd | nearbyd | PeopleFinderAlgorithmsParticleFilterPDRFrameRotationNoiseRads | float | ?
-nearbyd | nearbyd | PeopleFinderAlgorithmsParticleFilterPDRScaleNoiseMuLognormal | float | ?
-nearbyd | nearbyd | PeopleFinderAlgorithmsParticleFilterPDRScaleNoiseSigmaLognormal | float | ?
-nearbyd | nearbyd | PeopleFinderAlgorithmsParticleFilterSeedWithCL | bool | ?
-nearbyd | nearbyd | PeopleFinderAlgorithmsParticleFilterTrailingMeasurementStdThreshold | float | ?
-nearbyd | nearbyd | PeopleFinderAlgorithmsYieldGroupFindingRangeRateWindow | float | ?
-nearbyd | nearbyd | PeopleFinderLowPassFilterTimeConstant | float | ?
-nearbyd | nearbyd | PeopleFinderMinSvTrackedToAvailableRatioForFavorableGnssConditions | float | ?
-nearbyd | nearbyd | PeopleFindingOOBRefreshPeriodSecondsOverride | ? | ?
-nearbyd | nearbyd | RegionMonitorRequiresLargeRegionsOverride | bool | ?
-nearbyd | nearbyd | RegMonBoundedRegionRangeEstimatorType | int | ?
-nearbyd | nearbyd | RegMonFilterAlphaOverride | float | ?
-nearbyd | nearbyd | RegMonHystEnterDistMOverride | float | ?
-nearbyd | nearbyd | RegMonHystExitDistMOverride | float | ?
-nearbyd | nearbyd | RegMonKalmanFilterHystLowerOverride | float | ?
-nearbyd | nearbyd | RegMonKalmanFilterHystUpperOverride | float | ?
-nearbyd | nearbyd | RegMonKalmanFilterNStartupMeasurementsOverride | int | ?
-nearbyd | nearbyd | RegMonKalmanFilterProcessStdOverride | float | ?
-nearbyd | nearbyd | RegMonThresholdDetectorBufferSize | int | ?
 nearbyd | nearbyd | RegulatoryBackoffDurationTestValue | int | ?
 nearbyd | nearbyd | RegulatoryChannel5CountryTestMccValue | string | ?
 nearbyd | nearbyd | RegulatoryChannel5EnabledTestValue | bool/int | ?
@@ -6081,25 +5413,10 @@ nearbyd | nearbyd | RegulatoryTestLocationTimeoutsConfigValue | bool/int | ?
 nearbyd | nearbyd | RegulatoryTestLocationTimeoutValue | int | ?
 nearbyd | nearbyd | RegulatoryTestMccAgeValue | int | ?
 nearbyd | nearbyd | RegulatoryTestMccAllowedValue | int | ?
-nearbyd | nearbyd | TestResetChipAbort | bool | ?
-nearbyd | nearbyd | TestResetChipAbortReason | int | ?
-nearbyd | nearbyd | TimeSyncPathListeningWindowMSec | ? | ?
 nearbyd | nearbyd | TxPowerTablesMaxOverride | bool | ?
 nearbyd | nearbyd | UNII3RegulatoryGroup | string | ?
 nearbyd | nearbyd | UNII3SARGroup | string | ?
-nearbyd | nearbyd | UsageAnalyticsThreshold_DeviceFinding_FirstDistance_LongRange | float | ?
-nearbyd | nearbyd | UsageAnalyticsThreshold_DeviceFinding_FirstDistance_ShortRange | float | ?
-nearbyd | nearbyd | UsageAnalyticsThreshold_DeviceFinding_SessionDuration | float | ?
-nearbyd | nearbyd | UsageAnalyticsThreshold_ItemFinding_FirstRange | float | ?
-nearbyd | nearbyd | UsageAnalyticsThreshold_ItemFinding_SessionDuration | float | ?
-nearbyd | nearbyd | UsageAnalyticsThreshold_PeopleFinding_DistanceAtPressFind | float | ?
-nearbyd | nearbyd | UsageAnalyticsThreshold_PeopleFinding_SessionDuration | float | ?
-nearbyd | nearbyd | UseNIPathForSuspendOnStationary | bool | ?
-nearbyd | nearbyd | UseTestNbammsMode | bool | ?
 nearbyd | nearbyd | UWBePAeLNA | ? | ?
-nearbyd | nearbyd | UwbRangeBiasOffsetMeters | float | ?
-nearbyd | nearbyd | UWBRssiExecuteLowerValue | float | ?
-nearbyd | nearbyd | WiFiServiceNumMeas | int | ?
 nehelper | nehelper | NSLocalNetworkUsageDescription | string | ?
 networkserviceproxy | networkserviceproxy | NSPDisableProxiedContentDoHBootstrap | ? | ?
 networkserviceproxy | networkserviceproxy | NSPOverrideEnabledMaps | ? | ?

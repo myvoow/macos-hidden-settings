@@ -11,9 +11,9 @@ Everything an AI assistant needs to help someone with the hidden settings of mac
 
 | File | Content |
 |---|---|
-| `list.txt` | The explained settings, one per line, in English. About 1490 KB, so search it with `grep` before reading it whole. |
-| `keys.txt` | 5,466 other settings, only with their program, type and default. About 410 KB: always use `grep`. |
-| `names.txt` | 1,586 other names: environment variables, kernel values, JavaScript options and start options. |
+| `list.txt` | The explained settings, one per line, in English. About 1870 KB, so search it with `grep` before reading it whole. |
+| `keys.txt` | 4,883 other settings, only with their program, type and default. About 360 KB: always use `grep`. |
+| `names.txt` | 1,583 other names: environment variables, kernel values, JavaScript options and start options. |
 | `data.json` | The same settings with all translations, categories and the programs that read them. |
 | `tools/flags.py` | Prints the feature flags of the current Mac and their state. |
 | `tools/music.py` | Finds the hidden settings in any Intel copy of Music, without fixed addresses. |
@@ -64,7 +64,7 @@ Everything except Music and the feature flags (the numbers count the lines of `l
 | `known` | Used and documented publicly for years, and this version still reads it. Not tried again here (623). |
 | `apple` | Apple's own title, help text, manual page or kernel description, inside macOS, says what it is. Not tried here (1,074). |
 | `read` | The default was read in the code. The effect is guessed from the name (1,393). |
-| `name` | Only the name was found. The effect is guessed from it (8,356). |
+| `name` | Only the name was found. The effect is guessed from it (11,689). |
 
 Music settings:
 
@@ -104,6 +104,9 @@ defaults delete DOMAIN KEY                 # back to the default
 - A type with a question mark, for example `int?`, was deduced from the name. If the value does nothing, try another type.
 - `default` is the value when nothing is set. `computed` means that a function decides, often from the age or the name of the app. `?` means unknown. For a `bool`, unknown is usually false.
 - Some apps live in a sandbox (Safari, Mail, Messages, Notes, Books...). If `defaults` fails or cannot find the domain, the terminal needs Full Disk Access. The user has to turn that on.
+- Background services (`com.apple.nearbyd`, `com.apple.locationd`, `com.apple.homed`, `com.apple.Sharing`, `com.apple.ids`, `com.apple.voicetrigger`, `com.apple.mdmclient`...) are not apps you can quit: restart the Mac after a change. Some run as another user, so a setting saved in the user's account may never reach them. Try `sudo defaults write /Library/Preferences/DOMAIN KEY ...` then, and say that this was not tested.
+- For `com.apple.coreaudio.phase`, `com.apple.homed`, `com.apple.locationd` and `com.apple.AppleShareClient`, the domain itself was deduced from the code.
+- Some services only exist to serve a chip or a device: `com.apple.nearbyd` does nothing on a Mac without a UWB chip, and the HomePod or iPhone settings only matter there.
 - AppKit writes a line in the log when a program starts with an unusual value, for example `NSPopUpButtonUseAquaduck=NO`. It proves that the setting was read.
 
 ### Safari and web pages
@@ -146,6 +149,7 @@ The 21 `tested` settings of apps were passed as launch arguments to small test p
 
 - The Dock still reads the Launchpad settings (`springboard-*`), but Tahoe has no Launchpad.
 - The defaults of Stage Manager and tiling are exact: Apple's own functions were called with empty preferences.
+- Some names found in the code are not in the list on purpose: Photos and the iPad interface library have about 1,500 internal settings that only Apple's own test systems read, and Maps keeps its settings in its own database.
 - `keys.txt` leaves out the settings that some program writes, because those are normal settings or things the app remembers. It still has mistakes: a dictionary that is read like preferences looks the same in the code.
 
 ## Environment variables
@@ -192,12 +196,21 @@ The first column of this section says where the option goes:
 
 - `sudo pmset -a NAME VALUE` changes the energy settings for good. `pmset -g custom` shows the current values: note them first. `sudo pmset restoredefaults` puts all of them back.
 - `/etc/nsmb.conf`, `/etc/nfs.conf` and `/etc/autofs.conf` are text files with one `name=value` per line. In `nsmb.conf` the lines go under `[default]`. The first two may not exist: create them, and delete them to undo. Keep a copy of a file that exists.
+- `/Library/Preferences/com.apple.MobileBluetooth.debug` holds the settings of the Bluetooth service, grouped in sections. In the list, the name is `SECTION KEY`, for example `LE LeCsPhyLogsHdrFlags`. None was tried. Look at the file first, write one key, then restart the Mac:
+
+  ```bash
+  sudo defaults read /Library/Preferences/com.apple.MobileBluetooth.debug                                # note what is there
+  sudo defaults write /Library/Preferences/com.apple.MobileBluetooth.debug SECTION -dict-add KEY -bool true   # or -int 5, -string text
+  sudo defaults delete /Library/Preferences/com.apple.MobileBluetooth.debug SECTION                      # undo: removes the whole section
+  ```
+
+  A wrong value can cut the Bluetooth keyboard and mouse, so have a wired one or the built-in one ready.
 - `/etc/resolver/DOMAIN` is a file named after a domain, for example `/etc/resolver/home.lan`. It uses `name value` lines.
 - `/Library/Preferences/Logging/Subsystems/SUBSYSTEM.plist` sets what the system log keeps. `man 5 os_log` shows the format. `sudo log config --subsystem NAME --mode level:debug` does the same thing without a file, and `--reset` undoes it.
 - `sudo nvram NAME=VALUE` writes in the firmware and `sudo nvram -d NAME` deletes.
 - `boot-args` are given to the kernel at startup, all in one text: `sudo nvram boot-args="keepsyms=1"`. System Integrity Protection refuses most of them. Do not advise turning it off for that. A wrong option can stop the Mac from starting, so note the old text and have a way to reset the firmware values. Names that start with `-` are written alone. On a Hackintosh or a Mac with OpenCore, the text is in `config.plist`, and it must stay complete: removing an existing option can break the start.
 
-The first five kinds are described in Apple's manuals (`man pmset`, `man 5 nsmb.conf`, `man 5 nfs.conf`, `man 5 autofs.conf`, `man 5 resolver`). The names of the start options come from a table in the kernel and from the drivers in `/System/Library/Extensions`, and most of their effects are guessed. An option of a driver does nothing if the Mac does not use that driver.
+The energy settings and the text files are described in Apple's manuals (`man pmset`, `man 5 nsmb.conf`, `man 5 nfs.conf`, `man 5 autofs.conf`, `man 5 resolver`). The names of the start options come from a table in the kernel and from the drivers in `/System/Library/Extensions`, and most of their effects are guessed. An option of a driver does nothing if the Mac does not use that driver.
 
 ## Music settings
 
