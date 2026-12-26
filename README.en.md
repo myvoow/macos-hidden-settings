@@ -9,7 +9,7 @@ The hidden settings of macOS 26, its apps and Apple Music in a raw list, with a 
 - [AGENTS.md](AGENTS.md): the manual for an AI, including what these settings have already unlocked
 - [data.json](data.json): the same settings, with explanations in other languages
 
-It explains 11,674 settings: 8,449 for macOS and its apps (Finder, Dock, Stage Manager, Safari, Photos, FaceTime, Mail...), 117 for Music, 1,021 variables for the Terminal, 647 kernel values, 466 JavaScript options and 974 options of commands and system files (energy, network sharing, startup, drivers). It also gives the state of 3,323 macOS switches and what 2,392 of them do, going by their names.
+It explains 11,674 settings: 8,449 for macOS and its apps (Finder, Dock, Stage Manager, Safari, Photos, FaceTime, Mail...), 117 for Music, 1,021 variables for the Terminal, 647 kernel values, 466 JavaScript options and 974 options of commands and system files (energy, network sharing, startup, drivers). It also gives the state of 3,323 macOS switches and what 3,099 of them do, going by their names and the code. The role of the other 224 is unknown, and the list says so.
 
 For example, six settings bring back the switches, pop-up menus and sliders from before Tahoe, and another one removes the icons from the menus. The commands are in [AGENTS.md](AGENTS.md#bring-back-the-controls-from-before-tahoe).
 

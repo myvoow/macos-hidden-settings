@@ -9,7 +9,7 @@ Les réglages cachés de macOS 26, de ses apps et d'Apple Music dans une liste b
 - [AGENTS.md](AGENTS.md) : le mode d'emploi pour une IA, avec ce que ces réglages ont déjà permis de débloquer
 - [data.json](data.json) : les mêmes réglages, avec les explications en français
 
-11 674 réglages y sont expliqués : 8 449 pour macOS et ses apps (Finder, Dock, Stage Manager, Safari, Photos, FaceTime, Mail...), 117 pour Musique, 1 021 variables pour le Terminal, 647 valeurs du noyau, 466 options de JavaScript et 974 options de commandes et de fichiers système (énergie, partage réseau, démarrage, pilotes). La liste donne aussi l'état de 3 323 interrupteurs de macOS et ce que font 2 392 d'entre eux, d'après leur nom.
+11 674 réglages y sont expliqués : 8 449 pour macOS et ses apps (Finder, Dock, Stage Manager, Safari, Photos, FaceTime, Mail...), 117 pour Musique, 1 021 variables pour le Terminal, 647 valeurs du noyau, 466 options de JavaScript et 974 options de commandes et de fichiers système (énergie, partage réseau, démarrage, pilotes). La liste donne aussi l'état de 3 323 interrupteurs de macOS et ce que font 3 099 d'entre eux, d'après leur nom et le code. Pour les 224 autres, le rôle est inconnu et la liste le dit.
 
 Par exemple, six réglages remettent les interrupteurs, les menus déroulants et les curseurs d'avant Tahoe, et un autre enlève les icônes des menus. Les commandes sont dans [AGENTS.md](AGENTS.md#bring-back-the-controls-from-before-tahoe).
 
