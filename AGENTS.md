@@ -11,9 +11,9 @@ Everything an AI assistant needs to help someone with the hidden settings of mac
 
 | File | Content |
 |---|---|
-| `list.txt` | The explained settings, one per line, in English. About 1260 KB, so search it with `grep` before reading it whole. |
-| `keys.txt` | 6,386 other settings, only with their program, type and default. About 470 KB: always use `grep`. |
-| `names.txt` | 2,025 other names: environment variables, kernel values, JavaScript options and start options. |
+| `list.txt` | The explained settings, one per line, in English. About 1450 KB, so search it with `grep` before reading it whole. |
+| `keys.txt` | 5,466 other settings, only with their program, type and default. About 410 KB: always use `grep`. |
+| `names.txt` | 1,586 other names: environment variables, kernel values, JavaScript options and start options. |
 | `data.json` | The same settings with all translations, categories and the programs that read them. |
 | `tools/flags.py` | Prints the feature flags of the current Mac and their state. |
 | `tools/music.py` | Finds the hidden settings in any Intel copy of Music, without fixed addresses. |
@@ -61,10 +61,10 @@ Everything except Music and the feature flags (the numbers count the lines of `l
 | Word | Meaning |
 |---|---|
 | `tested` | Tried in a small test program or with a Terminal command on macOS 26.7.5, effect seen (111). |
-| `known` | Used and documented publicly for years, and this version still reads it. Not tried again here (568). |
+| `known` | Used and documented publicly for years, and this version still reads it. Not tried again here (623). |
 | `apple` | Apple's own title, help text, manual page or kernel description, inside macOS, says what it is. Not tried here (1,074). |
-| `read` | The default was read in the code. The effect is guessed from the name (1,205). |
-| `name` | Only the name was found. The effect is guessed from it (7,220). |
+| `read` | The default was read in the code. The effect is guessed from the name (1,393). |
+| `name` | Only the name was found. The effect is guessed from it (8,356). |
 
 Music settings:
 
@@ -83,7 +83,7 @@ macOS feature flag domains:
 | `deduced` | Reasonable guess (77 domains). |
 | `unclear` | The role is still vague (13 domains). |
 
-1,205 flags also have a short text after their state. It is guessed from the name and the group, like `name` above. The others are codenames or too vague.
+2,392 flags also have a short text after their state. It is guessed from the name and the group, like `name` above. The others are codenames or too vague.
 
 Nobody at Apple documents these files. No macOS feature flag of the list was switched to see what happens.
 

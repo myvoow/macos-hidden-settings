@@ -12,7 +12,6 @@ __APPLICATIONISDAEMON | HIServices
 __AUTHORIZATION | Security
 __BY_LOG_TO_STDERR | Bootability, BootabilityBrain, BootabilityService
 __CF_DEBUG_EXPANDED_SET | CoreFoundation
-__CFPREFERENCES_AVOID_DAEMON | CoreFoundation
 __CFPreferencesTestDaemon | CoreFoundation
 __check_mach_ports_lookup | atos, heap, leaks, malloc_history and 3 more
 __DEBUG_AUTOPAUSE | OSInstaller
@@ -31,7 +30,6 @@ __GL_SW_TCL | AppleIntelICLGraphicsGLDriver, AppleIntelKBLGraphicsGLDriver
 __GLK_PURGE_SHADING_HASH | GLKit
 __LSAPPLICATIONISBETA | LaunchServices
 __LSDONTCONNECTTOLAUNCHSERVICESD | LaunchServices
-__LSFORCELAUNCHTHRUCSUI | LaunchServices
 __LSXPCSERVICENAME | LaunchServices, launchservicesd
 __NETBEANS_CONINFO | vim
 __NETBEANS_HOST | vim
@@ -40,7 +38,6 @@ __NETBEANS_VIM_PASSWORD | vim
 __OSINSTALL_ENVIRONMENT | AppAttestInternal, AuthKit, AuthKitUI, BinaryAssetTagService and 88 more
 __OSINSTALL_GUEST_MODE | FindMyMacd, Language Chooser, LocalAuthenticationCore, PassKitCore and 1 more
 __RUNNING_INSIDE_ATF_RUN | uniq
-__setObject_throw_on_warning | CoreFoundation
 __SHDR_LINEARIZER_OFF | AppleIntelICLGraphicsGLDriver, AppleIntelKBLGraphicsGLDriver
 __SKIP_FSCK | OSInstaller
 __SKIP_OSINSTALL | OSInstaller
@@ -60,13 +57,6 @@ _AEDTRACENAME | AE
 _ALWAYS_ALLOW_UTILITIES_ | Installer
 _ASKDebuggerOptions | AppleScriptKit
 _com_apple_kextd_skiplocks | brtool, kextcache, storagekitd
-_DISABLE_BLITLIB | AppleIntelICLGraphicsGLDriver
-_DISABLE_FASTCLEAR_SS | AppleIntelKBLGraphicsGLDriver
-_DISABLE_HI_Z | AppleIntelICLGraphicsGLDriver, AppleIntelKBLGraphicsGLDriver
-_DISABLE_MCS | AppleIntelICLGraphicsGLDriver, AppleIntelKBLGraphicsGLDriver
-_ENABLE_CCS | AppleIntelICLGraphicsGLDriver, AppleIntelKBLGraphicsGLDriver
-_ENABLE_FASTCLEAR_MS | AppleIntelICLGraphicsGLDriver, AppleIntelKBLGraphicsGLDriver
-_ENABLE_FASTCLEAR_SS | AppleIntelICLGraphicsGLDriver
 _INTERSILO_UNIT_TEST | CoreMotion, locationd
 _MallocMaxMagazines | libsystem_malloc.dylib
 _MallocMaxMediumMagazines | libsystem_malloc.dylib
@@ -80,7 +70,6 @@ ACCELERATE_B4EB444453EC | libBNNS.dylib
 ACCELERATE_D09A5D8765AF | libBNNS.dylib
 ACCELERATE_DB267B4233C11 | libBNNS.dylib
 ACCELERATE_DF5AD80B280E | libBNNS.dylib
-ACTIVITY_LOG_STDERR | libsystem_trace.dylib
 AEConvertBookmarksToAliasesHack | AE
 AG_UNMAP_REUSABLE | AttributeGraph
 AGC_LBRT | AGXMetal13_3, AGXMetalG13X, AGXMetalG14G, AGXMetalG14X and 10 more
@@ -92,7 +81,6 @@ AGC_MIN_PRID_STRATEGY_OVERRIDE | AGXMetal13_3, AGXMetalG13X, AGXMetalG14G, AGXMe
 AGC_MIN_STATELESS_PSO_OVERRIDE | AGXMetal13_3, AGXMetalG13X, AGXMetalG14G, AGXMetalG14X and 10 more
 AGC_RTV | AGXMetal13_3, AGXMetalG13X, AGXMetalG14G, AGXMetalG14X and 10 more
 AGC_STATELESS_PSO_PROTOTYPE | AGXMetal13_3, AGXMetalG13X, AGXMetalG14G, AGXMetalG14X and 10 more
-AGX_LOG_SHADER_COMPILER_REQUEST | Metal
 AGX_SPILL_TO_LM_THREADGROUP_SIZE | libLLVM.dylib
 AIR_DISABLE_ARRAY_REF_WORKAROUND | libGPUCompilerImpl.dylib
 AIR_DISABLE_SAMPLER_STATE_VARIABLE_LENGTH_ENCODING | libGPUCompilerImpl.dylib
@@ -104,7 +92,6 @@ AIR_LOADER_ENABLE_VERIFIER | libGPUCompilerImpl.dylib
 AIR_OVERRIDE_NATIVE_TARGET_INFO_DYLIB | libGPUCompilerImpl.dylib
 AIR_VERIFIER_TYPE_NAMES | libGPUCompilerImpl.dylib
 AL_STABILIZE_NO_METAL | InertiaCam
-ALLOWED_GPU_IDS | Metal
 AlwaysShowTapStreams | com.apple.cmio.videodriverkithostextension
 AMD_ALLOW_RES_INDIRECTION_TABLE_IN_VRAM | AMDRadeonX5000MTLDriver, AMDRadeonX6000MTLDriver
 AMD_DISABLE_BUFFER_HEURISTICS | AMDRadeonX4000GLDriver, AMDRadeonX5000GLDriver, AMDRadeonX6000GLDriver
@@ -114,25 +101,12 @@ AMD_ENABLE_PRIM_BATCH_BINNING | AMDRadeonX5000GLDriver, AMDRadeonX5000MTLDriver,
 AMD_FORCE_REQUIRES_RAYTRACING_EMULATION_SETTING | AMDRadeonX5000MTLDriver, AMDRadeonX6000MTLDriver
 AMD_GL_DISABLE_FMA_FOR_COMPUTE | AMDRadeonX6000GLDriver
 AMD_GL_DISABLE_FMA_FOR_GFX | AMDRadeonX6000GLDriver
-AMD_MTL_ALLOW_DCC_SHADER_WRITE | AMDRadeonX6000MTLDriver
 AMD_MTL_ALLOW_SCML_PS | AMDRadeonX6000MTLDriver
 AMD_MTL_ALLOW_VAR_SWIZZLE_MODES | AMDRadeonX6000MTLDriver
-AMD_MTL_API_LAYERS | AMDMTLBronzeDriver, AMDRadeonX5000MTLDriver, AMDRadeonX6000MTLDriver
-AMD_MTL_BUF_MALL_NOALLOC | AMDRadeonX6000MTLDriver
 AMD_MTL_CMD_BUF_MALL_NOALLOC | AMDRadeonX6000MTLDriver
 AMD_MTL_CMDBUF_ISAHASH_COUNT_LIMIT | AMDMTLBronzeDriver, AMDRadeonX5000MTLDriver, AMDRadeonX6000MTLDriver
-AMD_MTL_DEPTH_STENCIL_MALL_NOALLOC | AMDRadeonX6000MTLDriver
-AMD_MTL_DEVELOPER_MODE | AMDMTLBronzeDriver, AMDRadeonX5000MTLDriver, AMDRadeonX6000MTLDriver
-AMD_MTL_DEVELOPER_MODE_BUNDLE_IDS | AMDMTLBronzeDriver, AMDRadeonX5000MTLDriver, AMDRadeonX6000MTLDriver
 AMD_MTL_DISABLE_4X_PRIM_RATE | AMDMTLBronzeDriver, AMDRadeonX5000MTLDriver, AMDRadeonX6000MTLDriver
-AMD_MTL_DISABLE_FMA_FOR_COMPUTE | AMDRadeonX6000MTLDriver
-AMD_MTL_DISABLE_FMA_FOR_PS | AMDRadeonX6000MTLDriver
-AMD_MTL_DISABLE_FMA_FOR_VS | AMDRadeonX6000MTLDriver
-AMD_MTL_ENABLE_GUARDBAND | AMDMTLBronzeDriver, AMDRadeonX5000MTLDriver, AMDRadeonX6000MTLDriver
 AMD_MTL_LIB_GPU_PERF_API_COUNTERS_PATH | AMDRadeonX6000MTLDriver
-AMD_MTL_LOG_RES_NOALLOC | AMDRadeonX6000MTLDriver
-AMD_MTL_MALL_NOALLOC_BUF_SIZE_THRESHOLD | AMDRadeonX6000MTLDriver
-AMD_MTL_MALL_NOALLOC_TEX_SIZE_THRESHOLD | AMDRadeonX6000MTLDriver
 AMD_MTL_RGP_TRACE_DUMP_PSO_MAP | AMDMTLBronzeDriver, AMDRadeonX5000MTLDriver, AMDRadeonX6000MTLDriver
 AMD_MTL_RT_MALL_NOALLOC | AMDRadeonX6000MTLDriver
 AMD_MTL_RT_SHADERWRITE_MALL_NOALLOC | AMDRadeonX6000MTLDriver
@@ -152,40 +126,28 @@ AMD_USE_3D_ENGINE_PAGING_FOR_RI_TABLE | AMDRadeonX5000MTLDriver, AMDRadeonX6000M
 AMD_USE_BULK_CODE_MOTION | AMDRadeonX5000Shared, AMDRadeonX6000Shared, AMDShared
 AMD_USE_LATENCY1 | AMDRadeonX5000Shared, AMDRadeonX6000Shared, AMDShared
 AMD_USE_LATENCY2 | AMDRadeonX5000Shared, AMDRadeonX6000Shared, AMDShared
-AMD_USE_LATENCY_CODE_MOTION | AMDRadeonX5000Shared, AMDRadeonX6000Shared, AMDShared
-AMD_USE_MIN_VGPR | AMDRadeonX5000Shared, AMDRadeonX6000Shared, AMDShared
 AMDCL_3600 | AMDRadeonX4000GLDriver, AMDRadeonX5000GLDriver, AMDRadeonX6000GLDriver
 AMDCL_64BIT | AMDRadeonX4000GLDriver, AMDRadeonX5000GLDriver, AMDRadeonX6000GLDriver
 AMDCL_CVMS_FLAGS | AMDRadeonX4000GLDriver, AMDRadeonX5000GLDriver, AMDRadeonX6000GLDriver
 AMDCL_CVMS_TIMEOUT | AMDRadeonX4000GLDriver, AMDRadeonX5000GLDriver, AMDRadeonX6000GLDriver
-AMDCL_DUMP_ALL | libCLVMAMDilPlugin.dylib
-AMDCL_DUMP_CL | libCLVMAMDilPlugin.dylib
-AMDCL_DUMP_IL | libCLVMAMDilPlugin.dylib
 AMDCL_DUMP_IR | libCLVMAMDilPlugin.dylib
-AMDCL_DUMP_ISA | libCLVMAMDilPlugin.dylib
 AMDCL_DUMP_LIR | libCLVMAMDilPlugin.dylib
 AMDCL_DUMP_LOptIR | libCLVMAMDilPlugin.dylib
 AMDCL_DUMP_OptIR | libCLVMAMDilPlugin.dylib
-AMDCL_DUMP_PREFIX | libCLVMAMDilPlugin.dylib
 AMDCL_DUMP_UIR | libCLVMAMDilPlugin.dylib
 AMDCL_DUMP_UOptIR | libCLVMAMDilPlugin.dylib
 AMDCL_FORCE_SCMLMODEL_ON | AMDRadeonX6000GLDriver
-AMDCL_FORCEWAVESIZE | AMDRadeonX6000GLDriver
 AMDCL_OLD_PRINTF | libCLVMAMDilPlugin.dylib
 AMDCL_REPLACE | libCLVMAMDilPlugin.dylib
 AMDCL_SCMLMODEL_CSTHRESHOLD | AMDRadeonX6000GLDriver
 AMDMTL_COMPUTESHADER_FORCE_SCMLMODEL_ON | AMDRadeonX5000MTLDriver, AMDRadeonX6000MTLDriver
 AMDMTL_COMPUTESHADER_SCMLMODEL_CSTHRESHOLD | AMDRadeonX5000MTLDriver, AMDRadeonX6000MTLDriver
-AMDMTL_DUMP_AIR | libAMDIL902.dylib
 AMDMTL_DUMP_BIL | libAMDIL902.dylib
 AMDMTL_DUMP_BIR | libAMDIL902.dylib
-AMDMTL_DUMP_ELF | libAMDIL902.dylib
 AMDMTL_DUMP_HASH | AMDMTLBronzeDriver, AMDRadeonX5000MTLDriver, AMDRadeonX6000MTLDriver, libAMDNTPlugin.dylib
-AMDMTL_DUMP_ISA_BIN | libAMDIL902.dylib
 AMDMTL_DUMP_LIR | libAMDIL902.dylib
 AMDMTL_DUMP_PB | libAMDIL902.dylib
 AMDMTL_GEN_ISA_HASH | AMDRadeonX5000Shared, AMDRadeonX6000Shared, AMDShared
-AMDMTL_GREEDY_REG | libAMDIL902.dylib
 AMDMTL_LINEAR_PITCH_DEBUG | AMDRadeonX6000MTLDriver
 AMDMTL_REPLACE | libAMDIL902.dylib
 AMDMTL_SKIP_MODULE_ID | libAMDIL902.dylib
@@ -202,8 +164,6 @@ APV_DISABLE_COMPUTE_COALESCING | AppleParavirtGPUMetalIOGPUFamily
 ARCH | automountd
 ARCH_DEBUGGER | libusd_ms.dylib
 AS_SECURE_LOG_FILE | AppleIntelICLGraphicsGLDriver, AppleIntelKBLGraphicsGLDriver, libAMDIL902.dylib, libCoreSymbolicationLTO.dylib and 4 more
-ASDebugDumpLibraryTerminology | AppleScript
-ASDebugDumpSystemTerminology | AppleScript
 ATF_RESULTSDIRECTORY | GPUToolsReplay
 ATFMTL_TEST_MODE | mpsgraphtool
 ATS | FontValidator, fontworker, libATSServer.dylib, libFontRegistry.dylib and 1 more
@@ -225,10 +185,7 @@ bar | libGCNASM.dylib, libLLVMContainer.dylib, openclc
 BIND_ACK_FRAG | DCERPC
 BIND_FRAG | DCERPC
 BL_PRIMARY_BOOTER_INDEX | DiskManagement, IASUtilities, backupd, bless and 5 more
-BLDebugCatalogSearch | bless
 bmalloc_TZoneHeap | JavaScriptCore
-BOM_CRC32_TYPE | Bom
-BOMBomNewFromDirectory_parallel | Bom
 BOMFREELISTIMPLEMENTATION | Bom
 BT_BAUDRATE | BlueTool
 BT_CHIP | BlueTool, bluetoothd
@@ -237,63 +194,35 @@ BT_HCI_TRANSPORT | bluetoothd
 BT_UART | BlueTool
 BUILT_PRODUCTS_DIR | Lexicon
 BXDIFF_MATCHES_PROFILE | libAppleArchive.dylib, libParallelCompression.dylib
-BYPASS_GLOBAL_PROXY | scutil
-CA_ACCEL_BACKING | QuartzCore
 CA_AllowUnsafeMainThreadServicing | AudioToolboxCore
 CA_BENCHMARK | PhotosUIPrivate, QuartzCore, UIKitCore
-CA_CGL_RENDERER_ID | QuartzCore
 CA_DISABLED_EXTENSIONS | DVDPlayback, QuartzCore
 CA_ENABLE_CATALYST_DISPLAY | QuartzCore
 CA_ENABLE_LOCAL_DISPLAY | QuartzCore
-CA_FORCE_LOCAL_SERVER | QuartzCore
-CA_IGNORE_MACH_SEND_ERRORS | QuartzCore
-CA_LOG_CLASS_DESCRIPTIONS | QuartzCore
-CA_MAX_VIEWPORT_SIZE | QuartzCore
 CA_USE_CGTEXTUREDATA | QuartzCore
 CACHE_TEST | AssetCacheManagerUtil
 CAPretendToBeSandboxed | AudioToolboxCore
-CaulkAudioBufferResourceUseMalloc | caulk
-CC_LOG_DIAGNOSTICS | openclc
-CC_LOG_DIAGNOSTICS_FILE | openclc
-CC_PRINT_HEADERS | openclc
-CC_PRINT_HEADERS_FILE | openclc
-CC_PRINT_OPTIONS | openclc
-CC_PRINT_OPTIONS_FILE | openclc
 CC_STDERR | Security
 CCC_ADD_ARGS | openclc
-CCC_OVERRIDE_OPTIONS | openclc
 CERTTOOL_EXPIRATION_DAYS | certtool
 CFCharacterSetCheckForExpandedSet | CoreFoundation
-CFN_VARY_HEADER_SUPPORT | CFNetwork
 CFNETWORK_HOST_QUEUE_KIND | CFNetwork
 CFNETWORKAGENT_SERVICE_NAME | CFNetwork, CFNetworkAgent
 CFNETWORKAGENT_TIMEOUT | CFNetworkAgent
 CFProcessPath | CoreFoundation, osaapplet, osascript
 CFPropertyListAllowImmutableCollections | CoreFoundation
-CFStringDisableLocalizedNumberFormatting | CoreFoundation
 CFUUIDVersionNumber | CoreFoundation, uuidgen
 CG_TRANSFORM_SHOW_REF_COUNT_BACKTRACE | CoreGraphics
 CGAllowDebuggingDefaults | CoreGraphics
 CGCOLORCONVERSIONINFO_PLIST_PATH | CoreGraphics
 CHARSETALIASDIR | libcharset.1.dylib
-CHECK_REACHABILITY_BEFORE_SCHEDULING | scutil
 CHUNK_BUFFER_LENGTH | ChunkingLibrary
 CHUNK_STORE_UNIT_TESTS | ChunkingLibrary
 CI_ASSEMBLE_INPUT_TILES | CoreImage
 CI_CCPORTRAIT_PATH | CoreImage
-CI_DISABLE_SEGMENTATION_FUSION | CoreImage
 CI_DONT_ZERO_FILL_VEC3 | CoreImage
-CI_ENABLE_FILTER_INTERPOSING | CoreImage
-CI_ENABLE_NEW_PORTRAIT | CoreImage
 CI_EXTENDED_PCS | CoreImage
-CI_METAL_SDOF | CoreImage
 CI_NATIVE_FOCAL_PLANE | CoreImage
-CI_SAFE_DIVIDE | CoreImage
-CI_SHOULD_INLINE | CoreImage
-CI_SMART_COLOR_USE_CUBE | CoreImage
-CI_SMART_TONE_USE_CUBE | CoreImage
-CI_SUBDIVIDE_QUADS | CoreImage
-CI_TRASH_SURFACES_ON_SETVOLATILE | CoreImage
 CI_XCODE_CLOUD | DataDetectorsCore
 CINDEXTEST_PREAMBLE_FILE | libcl2module.dylib, libsrc2module.dylib, openclc
 CIRRUSEXPORTERTEMPDIR | OfficeImport, TSUtility, iWorkFileFormat
@@ -310,17 +239,10 @@ CK_SIZE_STATS | ChunkingLibrary
 CK_STORED_CHUNK_COUNT | ChunkingLibrary
 CK_STORED_SIZE | ChunkingLibrary
 CK_TIME_CHUNKING | ChunkingLibrary
-CL_CONFIG_VECTORIZER_HEURISTICS | Vectorizer.dylib
 CL_DEBUG_MEM_ANNOTATIONS | OpenCL
-CL_DISABLE_AUTOVEC | OpenCL
 CL_DISABLE_MEM_ANNOTATIONS | OpenCL
 CL_DISABLE_OPT | libCLVMAMDilPlugin.dylib
-CL_DUMP_IR | libCLVMCPUPlugin.dylib
-CL_DUMP_KERNEL | libCLVMCPUPlugin.dylib
-CL_FORCE_DEBUG | OpenCL
 CL_LOG_ERRORS | OpenCL
-CL_SKIP_FSCACHE | libcldcpuengine.dylib
-CL_VWIDTH_8 | libCLVMCPUPlugin.dylib, libcl2module.dylib, libsrc2module.dylib, openclc
 CLASS | ipp, riousbprint, socket, usb
 CLASSIC_SUFFIX | CoreFoundation, LaunchServices
 CLASSIFICATION | cgbannertopdf, cgtexttopdf, pstops
@@ -333,7 +255,6 @@ com.apple.siri.tts | sirittsd
 com.apple.siri.tts.trainer | SiriTTSTrainingAgent
 com_apple_DI_UIagent_pause | DiskImages UI Agent
 com_apple_diskimages_pause | copy-helper, diskimages-helper
-COMPILER_PATH | libcl2module.dylib, libsrc2module.dylib, openclc
 CONFIGURE_FOR_UNIT_TESTING | PhotoLibraryServicesCore
 CONTENT_LENGTH | admin.cgi, classes.cgi, help.cgi, jobs.cgi and 1 more
 CONTENT_TYPE | admin.cgi, cgpdftopdf, cgtexttopdf, classes.cgi and 7 more
@@ -342,7 +263,6 @@ CoreAudio_AUHostingServiceProcessesPolicy | AudioToolboxCore
 COREENTITLEMENTS_LOG_FILE | libCoreEntitlements_V2.dylib
 CoreMIDI_ServerVersion | CoreMIDI
 CORESERVICESD_SERVICE_NAME | CarbonCore
-CORETEXT_CHECK_EMOJI_FLAG_FOR_UNREGISTERED | CoreText
 CoreThemeLoggingEnabled | CoreThemeDefinition
 CoreUI_PACKING | CoreThemeDefinition
 CoreUI_RADIOSITY_BLUR_METHOD | CoreUI, assetutil, layerutil
@@ -352,12 +272,9 @@ CPROFILE_ENABLE | LocationSupport
 CPSQLEXPLAIN_TABLES | AppSupport
 CPU | automountd
 CR_FORCE_APPLE_INTERNAL | CrashReporterSupport
-CR_TUNABLE_PARAMETER_FILE | TextRecognition
 CRDebugPathSanitizer | CrashReporterSupport
 CS_DISABLE_CL_CACHE | ChunkingLibrary
 CS_DISABLE_FS_CACHE | ChunkingLibrary
-CS_DO_NOT_DEMANGLE_SWIFT | CoreSymbolication
-CS_ENABLE_IO_LOGGING | CoreServicesStore
 CS_INDEX_PATH | corespotlightd, managedcorespotlightd
 CS_LOG_PATH | ChunkingLibrary
 CS_LOG_STDOUT | ChunkingLibrary
@@ -369,43 +286,27 @@ CS_TEST_EXCLAVEKIT_DIR | CoreSymbolication
 CS_TEST_KC_FILESET_ONLY | CoreSymbolication
 CS_TEST_SKIP_KC_FILESET | CoreSymbolication
 CS_VISUALIZATION_ARCHIVE_IGNORE_METADATA | CoreServicesStore
-CS_VISUALIZATION_COMPRESSION_LEVEL | CoreServicesStore
-CS_VISUALIZATION_OUTPUT_XML | CoreServicesStore
-CSCHECKLEAKSATEXIT | lsappinfo
 CSLogDir | MetadataUtilities
 CT_PRESET_FALLBACKS_AND_COMBO_CHARSETS_GENERATION | CoreText
-CT_SKIP_MORX_CONVERSION | CoreText
 CTR_OVERRIDE_BUNDLE | GPURawCounter
 CTR_OVERRIDE_CLASS | GPURawCounter
 CUPS_ANYROOT | libcups.2.dylib
-CUPS_CACHEDIR | cups-driverd, help.cgi, ipp, rss and 1 more
-CUPS_DOCROOT | cgbannertopdf, help.cgi
 CUPS_EXPIREDCERTS | libcups.2.dylib
-CUPS_FONTPATH | cupsfilter
-CUPS_SERVERBIN | cups-deviced, cups-driverd, cupsfilter, cupstestppd and 1 more
 CUPS_SERVERROOT | admin.cgi, cups-lpd, cupsfilter, libcups.2.dylib and 2 more
-CUPS_SNMP_VALUE | ipp, socket
-CUPS_STATEDIR | libcups.2.dylib
 CUPS_TRUSTFIRST | libcups.2.dylib
 CUPS_VALIDATECERTS | libcups.2.dylib
 CV_TEXTURE_CACHE_CHROMA_MODE | CoreVideo
 CX_LOG_LEVEL | SearchKit
-DarwinNotificationLogging | libsystem_notify.dylib
 DCE_DISABLE_HEADER_SIGN | DCERPC
 DCERPCCHARTRANS | DCERPC
-DCETHREAD_DEBUG | DCERPC
 DEBUG_PRINT_BEST_BACKTRACE | libChineseTokenizer.dylib
-DEBUG_PRINT_DETECTION_MAPS | TextRecognition
 DEBUG_PRINT_DETECTION_NMS | TextRecognition
 DEBUG_PRINT_HYPOTHESES | libChineseTokenizer.dylib
-DEBUG_PRINT_RECOGNIZER_INPUT_BATCH | TextRecognition
-DEBUG_PRINT_RECOGNIZER_RECTIFIED_INPUT | TextRecognition
 DEBUG_PRINT_WORD | libChineseTokenizer.dylib
 DEBUGSCOPE | KeychainCircle
 DEFAULT_NETWORK_PRIVACY_LEVEL | Network
 DEFERREDINSTALLROOT | smb-migrate-preferences, undoServerAppDNSPrefs
 DERIVED_SOURCES_DIR | Lexicon
-DEVELOPER_DIR | libxcselect.dylib, open
 DEVICE_URI | libcups.2.dylib, rastertoepson
 DIALOGENGINE_TEMPLATE_DIR | DialogEngine
 DIALOGENGINE_UNENTITLED_APP | DialogEngine
@@ -414,10 +315,6 @@ DIFF_OPTIONS | vim
 DIRHELPER_USER_DIR_SUFFIX | WebKit, libsystem_coreservices.dylib
 DISABLE_FDR | libsystemstats.dylib
 DISABLE_GESTALT_DLOPEN | libMobileGestalt.dylib
-DISABLE_NV_VP_FP | AppleMetalOpenGLRenderer
-DISKIMAGEOBJECTTRACKING | DiskImages
-DISPATCH_DEBUG_MISSING_POOLS | libdispatch.dylib
-DITTO2 | Bom
 DITTO_TEST_OPTIONS | ditto
 DMGPTISBOOTABLE | DiskManagement
 DMLC_LOG_STACK_TRACE_DEPTH | XGBoostFramework
@@ -427,14 +324,10 @@ DOWG | Espresso
 DRRemoteLogging | DiscRecording
 DSTKEYPATH | libresolv.9.dylib
 DSTROOT | smb-migrate-preferences
-DT_FORCE_RESPAWN | atos, filtercalltree, heap, leaks and 4 more
-DT_NO_RESPAWN | atos, filtercalltree, heap, leaks and 4 more
 DT_NO_RESPAWN_TO_DT | atos, filtercalltree, heap, leaks and 4 more
 DT_PRINT_FIG_SUBCLASSES | Symbolication
-DT_PRINT_NAME_SIMPLIFICATION | Symbolication
 DT_RESPAWN_FOR_NONNATIVE | heap, leaks, stringdups, vmmap
 DT_SKIP_PRECISE_SCANNING_SWIFT_ASYNC_ALLOCATIONS | Symbolication
-DTRACE_DEBUG_REGSET | libdtrace.dylib
 DYLD_ROOT_PATH | atos, filtercalltree, heap, leaks and 4 more
 DYMTL_TOOLS_DYLIB_PATH | Metal
 ECIINI | eci.dylib
@@ -442,7 +335,6 @@ EDLINES_DEBUG | CoreImage
 EMACS | csh
 ENABLE_BUFFERED_LOCAL_PLAYBACK | MediaToolbox
 ENABLE_BUFFERED_LOCAL_PLAYBACK_BUT_TAP_AT_FAQRP | MediaToolbox
-ENABLE_EXPERIMENTAL_SCUTIL_COMMANDS | scutil
 ENABLE_INDEXED_RSRC | AMDRadeonX5000MTLDriver, AMDRadeonX6000MTLDriver
 ENABLE_OPAQUE_POINTERS_BY_DEFAULT | libGPUCompilerImpl.dylib, libGPUCompilerImplLazy.dylib, libLLVM.dylib
 ENABLE_SCHELPER_BACKTRACES | SystemConfiguration
@@ -451,44 +343,27 @@ ENABLE_WRITE_FOR_XGMI | AMDRadeonX5000MTLDriver, AMDRadeonX6000MTLDriver
 enableIndexedRsrc | AMDMTLBronzeDriver
 ENGINE_ROOT | CoreRE
 ERROR | riousbprint
-ESPRESSO_ANEC_COMPRESS_SPARSE | Espresso
 ESPRESSO_ANEC_COMPRESS_SPARSE_LUT_OVERRIDE | Espresso
 ESPRESSO_ANEC_IGNORE_ZERO_FRACTION_FOR_TERNARY_LUT_KERNELS | Espresso
-ESPRESSO_ANEC_NO_SPARSE_FOR_DILATED | Espresso
-ESPRESSO_ANEC_REQUIRED_SPARSITY_FOR_COMPRESSION | Espresso
 ESPRESSO_ANEC_REQUIRED_SPARSITY_FOR_COMPRESSION_LUT_OVERRIDE | Espresso
 ESPRESSO_ANEC_USE_FUSE_CONV_VERTICAL | Espresso
 ESPRESSO_ANEC_USE_LISTS | Espresso
-ESPRESSO_CHIP_ID | Espresso
-ESPRESSO_COLOR_FILE | Espresso
-ESPRESSO_CPU_FORCE_CHUNK_SIZE | Espresso
 ESPRESSO_DATAFRAME_USE_CVPIXELBUFFERS | Espresso
 ESPRESSO_DISPATCH_VERSION | Espresso
-ESPRESSO_ENABLE_VALUE_INFERENCE | Espresso
 ESPRESSO_LITE_TEST_VECTORS | Espresso
-ESPRESSO_MPSGRAPH_SYNC | Espresso
-ESPRESSO_MPSGRAPH_VERBOSE | Espresso
 ESPRESSO_N_CLUSTERS_KEEP | Espresso
 ESPRESSO_N_ITERS | Espresso
 ESPRESSO_N_MIN_ROWS_FACTOR | Espresso
-ESPRESSO_PASS_DEBUG_MODE_LAYERS | Espresso
 ESPRESSO_PASS_WAVERNN_NORANDOM | Espresso
 ESPRESSO_PERF_SERVER | Espresso
-ESPRESSO_PRIVATE_ANE_ALWAYS_COMPRESSED | Espresso
-ESPRESSO_PRIVATE_ANE_DUMP_IN_MEMORY_IR | Espresso
-ESPRESSO_PRIVATE_IGNORE_ANE_PRECOMPILED | Espresso
-ESPRESSO_QUANTIZER_SYMMETRIC | Espresso
 ESPRESSO_RESHAPE_TWO_NETS | Espresso
 ESPRESSO_ROOT | Espresso
 ESPRESSO_SHIFTS | Espresso
 ESPRESSO_SKIP_REPORT_BENCHMARK_RESULT | Espresso
-ESPRESSO_TUNELOG | Espresso
 ESPRESSO_TWO_NETS_LARGE_RES | Espresso
 ESPRESSO_TWO_NETS_SMALL_RES | Espresso
 ESPRESSO_USE_I32_OUTPUT | Espresso
 ESPRESSO_USE_UNIQUE_BUNDLE_PATH | Espresso
-ESPRESSO_VALUE_INFERENCE_DUMP_PATH | Espresso
-ESPRESSO_VERBOSE_ANE_ANALYTICS_PRINTING | Espresso
 EXTENSION_ID | System Settings
 EXTENSION_KIT_EXTENSION_TYPE | ExtensionFoundation
 FAIL_HW_GL | AppleIntelICLGraphicsGLDriver
@@ -498,7 +373,6 @@ figvideooutputformat | MediaToolbox
 file.encoding | ContextService
 file_encoding | ContextService
 FILEDSNPATH | libiodbc.2.dylib, libiodbcinst.2.dylib
-FILEMGRSHOWPARAMS | CarbonCore
 FINAL_CONTENT_TYPE | cgpdftopdf, cgpdftoraster, gziptoany, ipp and 2 more
 FONT_VALIDATION_USE_LANGUAGE_NAME | libFontValidation.dylib
 FORCE_API_CRASH | libGPUCompilerImpl.dylib
@@ -530,10 +404,6 @@ GEO_RR_Log_Formatter_PBText | liblog_geo.dylib
 GESTURES_FRAMEWORK_ENABLED | UIKitCore
 GETARGMANDOC | digest-service, gsstool, hod-admin, hxtool and 12 more
 GGL_DISABLE_FBF | VectorKit
-GIGACAGE_ENABLED | JavaScriptCore
-GL_ENABLE_DEBUG_ATTACH | OpenGL
-GL_FORCE_LINKED_OS_VERSION | libGFXShared.dylib
-GL_FORCE_LLVM_IR_OUTPUT | GLEngine
 GL_LLVM_IR_DISABLE_NORETURN_ON_DISCARD | GLEngine
 GL_PROFILER_FPRINTF | OpenGL
 GL_PROFILER_LAUNCHED | OpenGL
@@ -542,18 +412,7 @@ GL_RESOURCES | OpenGL, libGFXShared.dylib
 GL_SHADER_STYLE_GUIDE | libGLProgrammability.dylib
 GLD_ENABLE_BUFFER_NOCOPY_FALLBACK | AppleMetalOpenGLRenderer
 GLD_ENABLE_TEXTURE_BARRIER_ON_FRAMEBUFFER_BINDINGS | AppleMetalOpenGLRenderer
-GLD_FORCE_FP16 | AppleMetalOpenGLRenderer
-GLD_FORCE_SEAMLESS_CUBEMAP | AppleMetalOpenGLRenderer
 GLDPLUGIN_OPT | libGLDPlugin32023.dylib
-GLE_FORCE_ALL_CODEGEN | GLEngine
-GLLLVM_NO_JIT | libCVMSPluginSupport.dylib
-GLLLVM_SYNC_JIT | libCVMSPluginSupport.dylib
-GLMTL_FORCE_GPU_MIPMAP_GEN | AppleMetalOpenGLRenderer
-GLMTL_SET_MAX_DATA_BUFFER_SIZE | AppleMetalOpenGLRenderer
-GLR_ABORT_ON_UNSUPPORTED | AppleMetalOpenGLRenderer, libGLDPlugin32023.dylib
-GLR_BREAK_ON_UNSUPPORTED | AppleMetalOpenGLRenderer, libGLDPlugin32023.dylib
-GLR_GPU_PIXEL_CONVERTER | AppleMetalOpenGLRenderer
-GLR_NOOP_PRESENT_FRAMEBUFFER | AppleMetalOpenGLRenderer
 GLR_OVERRIDE_MTL_INDEX | AppleMetalOpenGLRenderer
 GROUP | csh
 GSSAPI_SPNEGO_NAME | GSS
@@ -561,7 +420,6 @@ GT_DEVELOPMENT_BUILD | gputoolsserviced
 HL_NUMTHREADS | GraphComputeRT
 HOME | ARDAgent, AVConference, AVFAudio, AccountsUISupportService and 133 more
 HOST | csh
-HPATH | csh
 HTTP_COOKIE | admin.cgi, classes.cgi, help.cgi, jobs.cgi and 1 more
 HTTP_REFERER | jobs.cgi
 HTTP_SERVERMANAGERSESSIONID | acfsSupport
@@ -569,44 +427,15 @@ HTTPS | admin.cgi, classes.cgi, help.cgi, jobs.cgi and 1 more
 IC_APPLICATION_SUPPORT_PATH | ICADevices
 ICALAPPNAME | Calendar
 ICONCOMPILER_GENERATE_BASE_SYSTEM_ICNS | iconutil
-ICONCOMPILER_SEPARATE_HIDPI | iconutil
-ICONV_MAX_REUSE | libiconv.2.dylib
-ICU_DATA | libicucore.A.dylib
-ICU_ENABLE_TENTATIVE_ERA | libicucore.A.dylib
 IDLE_TIMEOUT_SECS | dirhelper
 IGNORE_HWTRACE_EXPERIMENTAL_DEFAULTS | libhwtrace.dylib
 IIO_Animation | ImageIO
-IIO_CreateHash | ImageIO
-IIO_DebugBlockSet | ImageIO
 IIO_DebugCreateImageConforming | ImageIO
-IIO_DebugDataHandling | ImageIO
 IIO_useV3 | ImageIO
-IKDebugCameraConstraints | ImageKit
 IKDebugCameraInterfaceBuilderMode | ImageKit
-IKDebugCameraResourceLoading | ImageKit
-IKDebugCollectionView | ImageKit
-IKDebugDeviceBrowserViewConstraints | ImageKit
 IKDebugDeviceBrowserViewInterfaceBuilderMode | ImageKit
-IKDebugImageViewFrameLayers | ImageKit
 IKDebugMessageTracer | ImageKit
-IKDebugNImageViewGeometry | ImageKit
-IKDebugNImageViewLayers | ImageKit
-IKDebugNImageViewSelections | ImageKit
-IKDebugPathControl | ImageKit
-IKDebugSaveOptionsConstraints | ImageKit
-IKDebugScannerConstraintsAdvanced | ImageKit
-IKDebugScannerConstraintsSimple | ImageKit
-IKDebugScannerICDevice | ImageKit
 IKDebugScannerInterfaceBuilderMode | ImageKit
-IKDebugScannerObjects | ImageKit
-IKDebugScannerPrefs | ImageKit
-IKDebugScanViewAPI | ImageKit
-IKDebugScanViewFlow | ImageKit
-IKDebugSlideshowExporting | ImageKit
-IKDebugSlideshowUserScaling | ImageKit
-IKDebugStatusMessages | ImageKit
-IMAGEIO_ENABLE_CACHE | ImageIO
-INDEX_SIGNPOSTS | LoggingSupport
 INNER_PRODUCT_BPT | Espresso
 INNER_PRODUCT_LS | Espresso
 INNER_PRODUCT_RPT | Espresso
@@ -614,58 +443,37 @@ INSTALL_PKG_SESSION_ID | pkgutil
 INSTALL_TARGET_VOLUME | pkgutil
 INSTALLER_DEBUG_READONLY_ROOT | Install
 IOS_SIMULATOR_DEPLOYMENT_TARGET | libcl2module.dylib, libsrc2module.dylib, openclc
-IPERF_NWCONNECTION_EXIT_SLEEP | iperf3-darwin
 IPHONE_SHARED_RESOURCES_DIRECTORY | IMFoundation, MusicLibrary, libAccessibility.dylib
 IPHONE_SIMULATOR_ROOT | Foundation
-IPHONEOS_DEPLOYMENT_TARGET | libsrc2module.dylib, openclc
-IPP_FINISHINGS_DEFAULT | ippeveps
 IPP_MEDIA_COL | ippeveps
 IPP_MEDIA_COL_DEFAULT | ippeveps
-IPP_MEDIA_DEFAULT | ippeveps
-IPP_OUTPUT_BIN_DEFAULT | ippeveps
-IPP_PRINT_COLOR_MODE_DEFAULT | ippeveps
-IPP_PRINT_QUALITY_DEFAULT | ippeveps
-IPP_SIDES_DEFAULT | ippeveps
 JAVA_DETECTION_VERBOSE | JavaVM
 JAVA_JVM_LIBRARY | JavaVM
 JAVA_LAUNCHER_VERBOSE | JavaVM, java_home
-JavaScriptCoreUseJIT | JavaScriptCore, JetEngine
-JPEGMEM | TuriCore, libTIFF.dylib
 JSC_allocationProfilingMode | JavaScriptCore
 JSC_PROFILER_PATH | JavaScriptCore
 JSC_SIGNAL_FOR_GC | JavaScriptCore
 JSC_useAllocationProfiling | JavaScriptCore
 JSC_useJIT | JetEngine
-KEXTD_SPAWNED | kextcache
-KPEP_DB_PATH | kperfdata
 KRB5_CHECK_RD_REQ_SERVER | Heimdal
 KRB5_USE_BROKEN_ARCFOUR_STRING2KEY | Heimdal
 KRB5CCPRINCIPAL | Heimdal
 KRBTKFILE | newgrp
-KTRACE_PASSIVE_DATA_SOURCE_PATH | ktrace
-LANG | Tcl, admin.cgi, classes.cgi, help.cgi and 13 more
 LASSERVERNAME | lsappinfo
 LAUNCH_DID_REEXEC | launchd
 LAUNCHCTL_ENV_REEXEC | launchctl
 LaunchInstanceID | BoardServices, Foundation, GPUToolsReplay, GSSCred and 3 more
 LaunchUI | TSKit
-LC_ALL | Tcl, libicucore.A.dylib, libstdc++.6.dylib, libxo.dylib and 3 more
-LC_CTYPE | Tcl, libxo.dylib, makewhatis, vim
-LC_MESSAGES | libicucore.A.dylib
 LD_LIBRARY_PATH | libLLVMContainer.dylib
 leAudioRole | bluetoothaudiod
-LIBCCID_ifdLogLevel | libccid.dylib
 LIBCHARSET_CODESET | libcharset.1.dylib
 LIBCLANG_DISABLE_PCH_VALIDATION | libGPUCompilerImplLazy.dylib, libcl2module.dylib, libsrc2module.dylib, openclc
 LIBCLANG_OBJTRACKING | libGPUCompilerImplLazy.dylib, libcl2module.dylib, libsrc2module.dylib, openclc
 LIBCLANG_TIMING | libGPUCompilerImplLazy.dylib, libcl2module.dylib, libsrc2module.dylib, openclc
 LIBELF_SANITY_CHECKS | AMDRadeonX5000MTLDriver, AMDRadeonX6000MTLDriver
-LibpasMallocReportConfig | JavaScriptCore
 LIBRARY_PATH_DIAGNOSTICS_BUNDLES | JavaScriptCore
 LIBRARY_PATH_DIAGNOSTICS_LIBRARIES | JavaScriptCore
 LIBRESSL_REDIRECT_STUB_ABORT | libcrypto.dylib, libssl.dylib
-LIBTIFF_ALLOW_LARGE_LIBJPEG_MEM_ALLOC | libTIFF.dylib
-LIBTIFF_STRILE_ARRAY_MAX_RESIZE_COUNT | libTIFF.dylib
 LIBTRACE_DRIVERKIT | libsystem_trace.dylib
 LIBUSB_DEBUG | libccid.dylib
 LIBXO_OPTIONS | libxo.dylib
@@ -674,13 +482,9 @@ LINGUISTIC_DATA | LanguageModeling
 LK_BENCHMARK | QuartzCore
 LLBUILD_TASK_ID | libGPUCompilerImplLazy.dylib
 LLVM_DEBUG_METADATA_VERSION_OFFSET | cl-llvm-as, cl-llvm-link, libLLVMContainer.dylib, openclc
-LLVM_DISABLE_CRASH_REPORT | MLIR_ML, libAMDIL902.dylib, libLLVM.dylib, libLLVMContainer.dylib
-LLVM_DISABLE_SYMBOLIZATION | ANECompiler, CoreMLSegmenter, CostModelSegmenter, E5MLCompiler and 6 more
 LLVM_ENABLE_SYMBOLIZER_MARKUP | ANECompiler, CoreMLSegmenter, CostModelSegmenter, E5MLCompiler and 4 more
 LLVM_LIB_SEARCH_PATH | libLLVMContainer.dylib
 LLVM_OVERRIDE_PRODUCER | XOJIT, libGCNASM.dylib, libLLVM.dylib, libigc.dylib
-LLVM_PROFILE_FILE | CoreMedia, ProactiveSupport
-LLVM_SYMBOLIZER_PATH | ANECompiler, CoreMLSegmenter, CostModelSegmenter, E5MLCompiler and 6 more
 LLVM_VERIFY_MACHINEINSTRS | libLLVMContainer.dylib, openclc
 LOADER_ENABLE_LOGGING | AMDRadeonX5000MTLDriver, AMDRadeonX6000MTLDriver
 LOADER_OPTIONS_APPEND | AMDRadeonX5000MTLDriver, AMDRadeonX6000MTLDriver
@@ -688,23 +492,14 @@ LOCAL_BUILD_DIR | certtool
 LOCALBASE | calendar
 LOCALEDIR | libcups.2.dylib
 LOCALTIME | SearchPersonalization
-LOG_USE_CATALOGFILTER | LoggingSupport
-LOG_USE_ESCAPECNTRLCHARS | LoggingSupport
-LOG_USE_STREAMFILTER | LoggingSupport
 LOG_USE_XATTRTIMESPAN | LoggingSupport
 LOGD_NO_SANDBOX | logd
 LOGD_PRELOGIN_PATH | LoggingSupport, OSLog, logd, logd_helper
-LOGD_SHUTDOWN_GRACE_CLIENT_COUNT | logd
-LOGD_SHUTDOWN_GRACE_TIME | logd
 LOGDIR | libruby.2.6.dylib
 LOGNAME | Heimdal, LDAP, atq, atrm and 24 more
 LOGRC | log
 LOOPKIT_DEBUG_SIGNPOSTS | GraphComputeRT
-LS_COLORS | csh
-LS_ENABLE_APP_NOT_FOUND_ALERT_IN_FINDER | LaunchServices
-LS_IN_PROCESS_DATABASE_BUILD_OK | LaunchServices
 LS_NAME_PREFIX | LaunchServices
-LS_NO_SERVER | LaunchServices
 LS_PROCESS_WILL_BE_SANDBOXED | LaunchServices
 LS_SUFFIX_FOR_REMOTE_XCTESTS | LaunchServices
 LSD_SERVICE_BASE | LaunchServices
@@ -713,20 +508,13 @@ LSSESSIONID | lsappinfo
 LSTM_ANE | Espresso
 LSTM_GPU | Espresso
 MACHINE | mandoc
-MACOSX_DEPLOYMENT_TARGET | libcl2module.dylib, openclc
 MAGIC | Archive Utility, ContentKit, file, mdbulkimport and 6 more
 MAIL | login, mail, pico
 MAIL_CONFIG | anvil, bounce, cleanup, discard and 37 more
 MAIL_DEBUG | anvil, cleanup, discard, error and 22 more
 MAIL_VERBOSE | anvil, bounce, cleanup, discard and 27 more
 Malloc | JavaScriptCore
-MallocEnableMSLAtLimitWarning | libsystem_malloc.dylib
 MallocHelp | JavaScriptCore, libsystem_malloc.dylib
-MallocLargeDisableASLR | libsystem_malloc.dylib
-MallocMediumActivationThreshold | libsystem_malloc.dylib
-MallocNanoMaxMagazines | libsystem_malloc.dylib
-MallocRecircRetainedRegions | libsystem_malloc.dylib
-MallocSimpleStackLogging | libsystem_malloc.dylib
 mapred_map_tasks | XGBoostFramework
 mapred_task_id | XGBoostFramework
 mapred_tip_id | XGBoostFramework
@@ -745,103 +533,46 @@ METRICS_DISCOVERY_VERBOSE | libigdmd.dylib
 MFI_KEY_PATH | CoreUtils
 MIR_PSEUDO_SRC_HACK | libLLVM.dylib
 MJIT_SEARCH_BUILD_DIR | libruby.2.6.dylib
-MLX_DISABLE_COMPILE | Morpheus
-MLX_HOSTFILE | Morpheus
-MLX_RANK | Morpheus
-MLX_RING_VERBOSE | Morpheus
-MOD_PERL_TRACE | mod_perl.so
-MPS_ALLOW_ALL_PLUGINS | MPSCore
 MPS_AUTO_TUNING_GRADIENT_PARAMETERS | MPSNDArray
 MPS_AUTO_TUNING_PARAMETERS | MPSNDArray
 MPS_DEVICE_SET | MPSCore
 MPS_DIRECT_CONV_A18_PARAM_TABLE_PATH | MPSNDArray
-MPS_DIRECT_CONVOLUTION | MPSNDArray, MPSNeuralNetwork
 MPS_DIRECTCONV_NODMA | MPSNeuralNetwork
-MPS_DISABLE_ALL_PLUGINS | MPSCore
-MPS_DISABLE_CBJ | MPSCore
-MPS_DISABLE_SIMDMATMUL | MPSNeuralNetwork
 MPS_ENABLE_GEMM_PLUGIN | MPSCore
-MPS_ENABLE_TEXTURE_WRITE_COMPRESSION | MPSCore
 MPS_GRAPH_ENABLE_ANE_AGGRESSIVE_NET_TRANSPOSE_FUSION | MetalPerformanceShadersGraph
-MPS_GRAPH_ENABLE_ANE_ERRORS_AS_FAILURES | MetalPerformanceShadersGraph
 MPS_GRAPH_ENABLE_ANE_OPT_KERNEL_COALESCING | MetalPerformanceShadersGraph
-MPS_GRAPH_ENABLE_ANE_OVERFLOW_AS_FAILURES | MetalPerformanceShadersGraph
 MPS_GRAPH_SET_ANE_BSS_LIMIT | MetalPerformanceShadersGraph
 MPS_INNER_ITERATIONS | mpsgraphtool
 MPS_MATMUL_A18_PARAM_TABLE_PATH | MPSNDArray
 MPS_MATMUL_BARRIER_INSIDE | MPSNDArray
 MPS_MATMUL_BARRIER_ITERATIONS | MPSNDArray
 MPS_MATMUL_ELASTIC_BARRIER | MPSNDArray
-MPS_MATMUL_KSPLITS | MPSNDArray
 MPS_MATMUL_LINEARIZE | MPSNDArray
-MPS_MATMUL_MORTON | MPSNDArray
 MPS_MATMUL_RASTER_MBIAS | MPSNDArray
 MPS_MATMUL_SIMDM | MPSNDArray
 MPS_MATMUL_SIMDN | MPSNDArray
 MPS_MATMUL_SIMDSX | MPSNDArray
 MPS_MATMUL_SIMDSY | MPSNDArray
-MPS_MATMUL_TGMEM_SIZE | MPSNDArray
 MPS_MATMUL_TGMEMA | MPSNDArray
 MPS_MATMUL_TGMEMB | MPSNDArray
-MPS_MATMUL_TGSIZE | MPSMatrix
-MPS_MATMUL_TILEK | MPSMatrix, MPSNDArray
-MPS_MATMUL_TILEM | MPSMatrix, MPSNDArray
-MPS_MATMUL_TILEN | MPSMatrix, MPSNDArray
 MPS_MATMUL_UBERM | MPSNDArray
 MPS_MATMUL_UBERN | MPSNDArray
-MPS_MATMUL_UNROLLK | MPSNDArray
 MPS_MATMUL_UNROLLM | MPSNDArray
 MPS_MATMUL_UNROLLN | MPSNDArray
 MPS_OUTER_ITERATIONS | mpsgraphtool
 MPS_SINGLE_PASS_SPINLOCK_SCAN | MPSCore
 MPS_WINOGRAD_CONV_A18_PARAM_TABLE_PATH | MPSNDArray
-MPSGRAPH_ANE_LIVEIO_LIMIT | MetalPerformanceShadersGraph
-MPSGRAPH_ANE_REGION_OP_LIMIT | MetalPerformanceShadersGraph
-MPSGRAPH_ANE_SPATIAL_SPLITTING | MetalPerformanceShadersGraph
 MPSGRAPH_COMPILER_STITCHING | MetalPerformanceShadersGraph
 MPSGRAPH_CPU_CODEGEN_CLANG | MetalPerformanceShadersGraph
-MPSGRAPH_DISABLE_ANE_FW_TO_FW_SIGNAL | MetalPerformanceShadersGraph
-MPSGRAPH_DISABLE_ANE_INTERMEDIATE_BUFFER | MetalPerformanceShadersGraph
-MPSGRAPH_DISABLE_ANE_LATE_LATCH | MetalPerformanceShadersGraph
-MPSGRAPH_DISABLE_ANE_SHARED_EVENTS | MetalPerformanceShadersGraph
-MPSGRAPH_DISABLE_CC | MetalPerformanceShadersGraph
-MPSGRAPH_DISABLE_GPU_QUANT_OPS | MetalPerformanceShadersGraph
-MPSGRAPH_DISABLE_PARALLEL_TI | MetalPerformanceShadersGraph
-MPSGRAPH_DISABLE_PRE_ENCODE_TI | MetalPerformanceShadersGraph
-MPSGRAPH_DISABLE_REDUCE_GREEDY_ANE_PLACEMENT | MetalPerformanceShadersGraph
-MPSGRAPH_DUMP_SEGMENTED_COREML_MODULE_TO_FILE | MetalPerformanceShadersGraph
-MPSGRAPH_EMIT_OBJC_DUMP | MetalPerformanceShadersGraph
-MPSGRAPH_EMIT_OBJC_TEST_PATH | MetalPerformanceShadersGraph
-MPSGRAPH_ENABLE_1X1CONV_MATMUL_FUSION | MetalPerformanceShadersGraph
-MPSGRAPH_ENABLE_ANE_FW_TO_FW_SIGNAL | MetalPerformanceShadersGraph
-MPSGRAPH_ENABLE_ANE_LATE_LATCH | MetalPerformanceShadersGraph
-MPSGRAPH_ENABLE_ANE_SHARED_EVENTS | MetalPerformanceShadersGraph
-MPSGRAPH_ENABLE_ANE_SYNC_RUN | MetalPerformanceShadersGraph
-MPSGRAPH_ENABLE_ANEC_MODULE_VALIDATION | MetalPerformanceShadersGraph
 MPSGRAPH_ENABLE_CHW_RANK_PROMOTION | MetalPerformanceShadersGraph
 MPSGRAPH_ENABLE_COMPILE_RESOURCES_FOR_PACKAGE | MetalPerformanceShadersGraph
-MPSGRAPH_ENABLE_ENCODER_BREAKUP | MetalPerformanceShadersGraph
-MPSGRAPH_ENABLE_GPU_REGIONS | MetalPerformanceShadersGraph
-MPSGRAPH_ENABLE_LAYOUT_CONVERSION | MetalPerformanceShadersGraph
 MPSGRAPH_ENABLE_MEMREF_BUFFERIZATION | MetalPerformanceShadersGraph
-MPSGRAPH_ENABLE_MLIR_DIAGNOSTICS | MetalPerformanceShadersGraph
 MPSGRAPH_ENABLE_PRE_ENCODE_TI_READ_INPUTS | MetalPerformanceShadersGraph
-MPSGRAPH_ENABLE_QUANTIZED_CONV_FUSION | MetalPerformanceShadersGraph
-MPSGRAPH_ENABLE_RUNTIME_TI_VERIFIERS | MetalPerformanceShadersGraph
-MPSGRAPH_ENABLE_SHAPE_EQUIVALENCE | MetalPerformanceShadersGraph
 MPSGRAPH_ENABLE_SHAPE_SHIFTING | MetalPerformanceShadersGraph
 MPSGRAPH_INTERLEAVED_TENSORDATA | MetalPerformanceShadersGraph
-MPSGRAPH_INTERMEDIATES_ARE_TEMPORARY | MetalPerformanceShadersGraph
 MPSGRAPH_KEEP_ANEC_UNIT_NAME_ATTRS | MetalPerformanceShadersGraph
-MPSGRAPH_LEGACY_ANE_QUANTIZATION | MetalPerformanceShadersGraph
-MPSGRAPH_MIN_NUM_OPS_PER_PARALLEL_REGION | MetalPerformanceShadersGraph
-MPSGRAPH_PLACEMENT_PASS | MetalPerformanceShadersGraph
 MPSGRAPH_SHAPE_SHIFTING_CACHE_THREADS | MetalPerformanceShadersGraph
 MPSGRAPH_SHAPE_TI_MODE | MetalPerformanceShadersGraph
-MPSGRAPH_USE_COMMON_CANONICALIZATION_PASS | MetalPerformanceShadersGraph
-MPSGRAPH_USE_OLD_COST_MODEL_PASS | MetalPerformanceShadersGraph
-MPSNDARRAY_AUTO_TUNE_FILE_PATH | MPSNDArray
-MPSNDARRAY_DIRECT_CONVOLUTION | MPSNDArray
 MPSNDARRAY_DIRECTCONV_BARRIER_ITERATIONS | MPSNDArray
 MPSNDARRAY_DIRECTCONV_LICMPTRS | MPSNDArray
 MPSNDARRAY_DIRECTCONV_LINEARIZETGS | MPSNDArray
@@ -851,28 +582,17 @@ MPSNDARRAY_DIRECTCONV_TG_SWIZZLE | MPSNDArray
 MPSNDARRAY_DIRECTCONV_TILEK | MPSNDArray
 MPSNDARRAY_DIRECTCONV_TILEM | MPSNDArray
 MPSNDARRAY_DIRECTCONV_TILEN | MPSNDArray
-MPSNDARRAY_DISABLE_MXU | MPSCore
-MPSNDARRAY_FORCE_MXU | MPSCore
-MPSNDARRAY_SDPA_ALLOW_REDUCED_PRECISION | MPSNDArray
 MPSNDARRAY_SDPA_ElasticBarrier | MPSNDArray
-MPSNDARRAY_SDPA_FORCE_FALLBACK | MPSNDArray
 MPSNDARRAY_SDPA_SIMD_TILE_H | MPSNDArray
 MPSNDARRAY_SDPA_SIMD_TILE_W | MPSNDArray
 MPSNDARRAY_SDPA_TG_TILE_H | MPSNDArray
-MPSNDARRAY_UNROLL_FACTOR | MPSNDArray
 MPSNDARRAY_USE_REFERENCE_DEQUANTIZE_DAG | MPSCore
-MPSNDARRAY_WINOGRAD_FP16_INTERMEDIATE | MPSNDArray
 MPSNDARRAY_WINOGRAD_FP19_INTERMEDIATE | MPSNDArray
-MPSRAYINTERSECTOR_LOG_COMMAND_BUFFER_EVENTS | MPSRayIntersector
 MR_WAIT_FOR_DEBUGGER | mediaremoted
 MS_AMT | RawCamera
 MSC_SVC_DROPDIR | PCSC
 MTE_crashIfNotEnabled | JavaScriptCore
-MTL_COMPAT_DEVICE_NAME | AGXMetal13_3, AGXMetalG13X, AGXMetalG14G, AGXMetalG14X and 10 more
-MTL_COMPILER_SCHEDULER_VERSION | Metal
-MTL_DEBUG_LOG_FUNCTIONID_KEYS | Metal
 MTL_ENABLE_TEXTURE_USAGE_UNKNOWN_DEFAULT | Metal
-MTL_LEGACY_COMPILER_PROCESS_COUNT | Metal
 MTL_MONOLITHIC_COMPILER | Metal
 MTL_MONOLITHIC_COMPILER_LLVM_VERSION | Metal
 MTL_PRIVATE_ALLOW_CPU_ACCESS | IOGPU
@@ -881,7 +601,6 @@ MTL_TELEMETRY_EMIT_ON_COMMIT | MetalTools
 MTL_TENSOROPS_RTLIB_PATH | MTLCompiler
 MTL_USE_AIRNT_BA | Metal
 MTL_USE_OFFLINE_COMPILE | AMDMTLBronzeDriver, AMDRadeonX5000MTLDriver, AMDRadeonX6000MTLDriver
-MTL_VERIFY_REFLECTION | Metal
 MTL_XML_COUNTER_NAMES | MetalTools
 MTL_XML_SYNC_BEFORE_SAMPLE | MetalTools
 MTLFX_USE_REF_TENSORS | MetalFX
@@ -898,30 +617,20 @@ NETHACKOPTIONS | screen
 NetworkExtension | pppd
 NEW_IR | AMDRadeonX5000Shared, AMDRadeonX6000Shared
 NEXT_ROOT | Foundation, libsystem_coreservices.dylib
-NLSPATH | csh
 NLUseCRFSuiteMaxEnt | NaturalLanguage
 NOINLINE_SUPPORT | libAMDIL902.dylib
-NOREBIND | csh
-NOUNROLL | libAMDIL902.dylib
 NSAutoreleaseFreedObjectCheckEnabled | backupd
-NSStringEnableTagged | Foundation
 NSSwiftFormatStringValidation | Foundation
 NSSwiftProcessInfo | Foundation
 NSSwiftURL | CoreFoundation, Foundation
-NSURLUseSwift | CoreFoundation
-NSValueTransformerDisableDeprecationWarnings | Foundation
-NSWarnAboutOldStyleArchiverMethods | Foundation
 NSZombiesEnabled | libobjc.A.dylib
 OATS_CONFIG_ID | MetalPerformanceShadersGraph
 OD_DEBUG_MODE | CFOpenDirectory, libsystem_info.dylib, odproxyd, odutil
 OD_DEBUG_MODULE_DIR | opendirectoryd
-ODBCINI | libiodbc.2.dylib, libiodbcinst.2.dylib
 OPENSSL_ALLOW_PROXY_CERTS | libcrypto.0.9.7.dylib, libcrypto.0.9.8.dylib
 OPENSSL_ia32cap | CryptexServer, libwebrtc.dylib
 OPENSSL_X509_TEA_DISABLE | libcrypto.0.9.8.dylib, libcrypto.35.dylib, libcrypto.41.dylib, libcrypto.42.dylib and 4 more
 OS_ACTIVITY_ENABLE_DYNAMIC | DiagnosticExtensionsDaemon
-OS_ACTIVITY_FORMATTER | LoggingSupport, libsystem_trace.dylib
-OS_ACTIVITY_PROPAGATE_MODE | libsystem_trace.dylib
 OS_ACTIVITY_TOOLS_OVERSIZE | libsystem_trace.dylib
 OS_INSTALL | Install
 OSLogClientType | libsystem_trace.dylib
@@ -935,7 +644,6 @@ P4PORT | patch
 PATCH_VERBOSE | patch
 PATH | ANECompiler, AppleIntelICLGraphicsGLDriver, AppleIntelKBLGraphicsGLDriver, CoreMLSegmenter and 48 more
 PATH_HELPER_ROOT | path_helper
-PATH_I18NMODULE | libiconv.2.dylib
 PATH_INFO | classes.cgi, help.cgi, printers.cgi
 PC_APFS_DISKIMAGE_MAP | libAppleArchive.dylib, libParallelCompression.dylib
 PERFC_AGGRESSIVE_DETERMINISTIC_FLAGGING | libRPAC.dylib
@@ -969,13 +677,9 @@ PERFC_RPAC_DEBUG | libRPAC.dylib
 PERFCHECK_COMPARE_PATH | libperfcheck.dylib
 PERFCHECK_TESTING | libperfcheck.dylib
 PERFDATA_NOTES | perfdata
-PERL_DESTRUCT_LEVEL | mod_perl.so
 PH_ENABLE_IMAGE_MANAGER_EVENTS | Photos
 PHOTOSCTL_LIBRARY | PhotoLibraryServices
-PKPACKAGE_CREATE_PATCHES | PackageKit
 PKPACKAGE_CREATE_PATCHES_DESC_PLIST | PackageKit
-PKPACKAGE_CREATE_REQ_FILES | PackageKit
-PKPACKAGE_CREATE_UNCOMPRESSED | PackageKit
 PLATFORM_DIR | BootabilityBrain, accessoryupdaterd, libauthinstall.dylib
 PLT_RESOURCE_SIGNPOSTS_ENABLED | Safari
 PodLogLevel | iPodUpdater
@@ -1020,17 +724,12 @@ REQUEST_METHOD | admin.cgi, classes.cgi, help.cgi, jobs.cgi and 1 more
 RES_DEBUG | libsystem_info.dylib
 ROCLOADER_DB | AMDRadeonX5000MTLDriver, AMDRadeonX6000MTLDriver
 RPC_CLIENT_DISC_TIME | DCERPC
-RPC_DEBUG | DCERPC
 RPC_RESTRICTED_PORTS | DCERPC
 RPC_SERVER_DISC_TIME | DCERPC
-RPC_SUPPORTED_PROTSEQS | DCERPC
 RSATRACEDEST | EAP-RSA
 RSATRACELEVEL | EAP-RSA
 RSYNC_FMAP_TYPE | rsync
 RUBY_GLOBAL_METHOD_CACHE_SIZE | libruby.2.6.dylib
-RUBYLIB | libruby.2.6.dylib
-RUBYOPT | libruby.2.6.dylib
-RUBYPATH | libruby.2.6.dylib
 RUNNING_IN_UNIT_TEST | PosterFoundation
 SA_COMPARE_DYLD_TO_CS | SampleAnalysis
 SA_DEAD_RECKONING | SampleAnalysis
@@ -1057,7 +756,6 @@ SCPREFERENCES_USE_ENTITLEMENTS | scutil
 SCREENCAP | screen
 SCTAnalyzeApp | Shortcut
 SDKDIR | codesign
-SDKROOT | libcl2module.dylib, libsrc2module.dylib, openclc
 SECURITY_CSP_PAGE_ISOLATE_ALLOCATIONS | Security
 SERVER_ADMIN | mailto
 SERVER_NAME | admin.cgi, classes.cgi, help.cgi, jobs.cgi and 2 more
@@ -1065,18 +763,14 @@ SERVER_PORT | admin.cgi, classes.cgi, libcups.2.dylib, printers.cgi and 1 more
 SHELL | ArgumentParserInternal, Terminal, apply, chroot and 18 more
 SHLVL | csh
 SHOW_HOOKS | httpd
-SI_DISABLE_AGPREF | AMDRadeonX4000GLDriver
 SI_ENABLE_SURFACECOPY | AMDRadeonX4000GLDriver
 SI_ENABLE_SURFACECOPYDMA | AMDRadeonX4000GLDriver
-SIMDUTF_FORCE_IMPLEMENTATION | JavaScriptCore
 SIMULATOR_PRODUCT_CLASS | GPUToolsCapture
 SIMULATOR_ROOT | AppSupport, DMCUtilities, GraphicsServices, LaunchServices and 9 more
 SIMULATOR_RUNTIME_BUILD_VERSION | GPUToolsCapture, LaunchServices
 SIMULATOR_RUNTIME_VERSION | LaunchServices
 SIMULATOR_SHARED_RESOURCES_DIRECTORY | HumanUnderstandingFoundation
 SK_MACH_SERVICE | SpotlightKnowledge
-SK_SHOW_OSSTATUS | SearchKit
-SKIP_PROCESS_ENUMERATION | heap, leaks, sample, stringdups and 1 more
 SLMANDOC | gsstool, hod-admin, hxtool, kadmin and 2 more
 SM_CURRENT_USER_GID | DesktopServicesHelper, DesktopServicesPriv
 SM_CURRENT_USER_UID | DesktopServicesHelper, DesktopServicesPriv, Metadata
@@ -1102,23 +796,18 @@ SUDO_USER | SafariShared, brctl, libcoreroutine.dylib
 SWC_MOCK_THE_PUBLIC | SharedWebCredentials
 SWIFTUI_GESTURE_CONTAINER | SwiftUICore
 SYM64_THRESHOLD | libLLVM.dylib
-SYMBOLICATION_DEBUG_SWIFT_ASYNC | Symbolication
 SYMBOLICATION_DEBUG_SWIFT_REMOTE_MIRROR | Symbolication
 SYMBOLICATION_DISABLE_FALSE_TASK_LEAKS_WORKAROUND | Symbolication
 SYMBOLICATION_DISABLE_WEBKIT_POINTER_PACKING_WORKAROUND | Symbolication
 SYMBOLICATION_EXCLAVES_INTROSPECTOR_FRAMEWORK_PATH | Symbolication
-SYMBOLICATION_LABELS_FOR_ALL_OSXPCOBJECTS | Symbolication
 SYMBOLICATION_LOG_SWIFT_REMOTE_MIRROR_MEMORY_READS | Symbolication
-SYMBOLICATION_LOG_ZONE_INTROSPECTION_LOOKUP | Symbolication
 SYSINFO_CONF_ENABLE | libsystem_info.dylib
-SYSODBCINI | libiodbc.2.dylib, libiodbcinst.2.dylib
 SYSPOLICYDATABASE | Security
 SYSPOLICYNAME | Security
 SYSTEM_EXTENSIONS_SKIP_CLIENT_AUTH | SystemExtensions
 SYSTEM_HEAP_USE_DEFAULT_ZONE | JavaScriptCore
 SYSTEM_VERSION_COMPAT | libSystem.B.dylib
 TBB_VERSION | libusd_ms.dylib
-TCL_LIBRARY | Tcl
 TCL_PKG_PREFER_LATEST | Tcl
 TEMPDIR | ANECompiler, AppleIntelICLGraphicsGLDriver, AppleIntelKBLGraphicsGLDriver, CoreAppleCVA and 10 more
 TENNESSEE_ARRAY_CHECK_SORTED | EmbeddedAcousticRecognition
@@ -1127,18 +816,14 @@ TENSILE_DB2 | AMDRadeonX5000MTLDriver, AMDRadeonX6000MTLDriver
 TENSILE_NAIVE_SEARCH | AMDRadeonX5000MTLDriver, AMDRadeonX6000MTLDriver
 TENSILE_SOLUTION_INDEX | AMDRadeonX5000MTLDriver, AMDRadeonX6000MTLDriver
 TENSILE_TAM_SELECTION_ENABLE | AMDRadeonX5000MTLDriver, AMDRadeonX6000MTLDriver
-TERM | ANECompiler, AppleIntelICLGraphicsGLDriver, AppleIntelKBLGraphicsGLDriver, CloudDocs and 51 more
-TERMCAP | csh, libncurses.5.4.dylib, tic, tset
 TERMINFO | libncurses.5.4.dylib, tic
 TERMPATH | libncurses.5.4.dylib
 TEXTINPUT_LANGUAGE | Lexicon
 THAI_TOK_ROOT | libThaiTokenizer.dylib
-THREADMGRVERBOSE | CarbonCore, csnameddatad
 TK_CONSOLE | Tk
 TK_SILENCE_DEPRECATION | Tk
 TMPDIR | AMPDesktopUI, ANECompiler, AppSupport, AppleIntelICLGraphicsGLDriver and 72 more
 TOOL_RESPAWN_REASON | Symbolication
-TRACE_NO_ANALYTICS | ktrace
 TTS_DEBUG | WardaSynthesizer, com.apple.speech.speechsynthesisd
 TTS_FILELOG_MODULES | SiriTTS
 TZDIR | CloudKitDistributedSync, SearchPersonalization
@@ -1151,20 +836,17 @@ USE_DMA0_FOR_XGMI | AMDRadeonX5000MTLDriver, AMDRadeonX6000MTLDriver
 USE_DMA1_FOR_XGMI | AMDRadeonX5000MTLDriver, AMDRadeonX6000MTLDriver
 USE_DMA2_FOR_XGMI | AMDRadeonX5000MTLDriver, AMDRadeonX6000MTLDriver
 USE_DMA3_FOR_XGMI | AMDRadeonX5000MTLDriver, AMDRadeonX6000MTLDriver
-USE_DMA_FOR_XGMI_ALL | AMDRadeonX5000MTLDriver, AMDRadeonX6000MTLDriver
 USE_DMA_FOR_XGMI_B2B | AMDRadeonX5000MTLDriver, AMDRadeonX6000MTLDriver
 USE_DMA_FOR_XGMI_B2T | AMDRadeonX5000MTLDriver, AMDRadeonX6000MTLDriver
 USE_DMA_FOR_XGMI_T2B | AMDRadeonX5000MTLDriver, AMDRadeonX6000MTLDriver
 USE_DMA_FOR_XGMI_T2T | AMDRadeonX5000MTLDriver, AMDRadeonX6000MTLDriver
 USE_MONOLITHIC_COMPILER | Metal
 USER | ARDAgent, CarbonCore, CoreGraphics, EmailCore and 39 more
-USERBREAK | CarbonCore, CoreMedia, CoreUtils, ViceroyTrace
 USERNAME | EmailCore, Heimdal, LDAP, kadmin and 12 more
 VALIDATORNAMESUFFIX | FontValidator
 VAR_ACE | EAP-RSA
 VERSION_INFO_STRING | distill, layerutil
 VFX_ENABLE_COLLECTION | VFX
-VMUEnumeratorValidation | Symbolication
 VPX_SIMD_CAPS | libwebrtc.dylib
 VPX_SIMD_CAPS_MASK | libwebrtc.dylib
 VTE_VERSION | curl
@@ -1173,7 +855,6 @@ WAYLAND_DISPLAY | ssh, ssh-add, ssh-agent, ssh-apple-pkcs11 and 4 more
 WB_ALLOW_METAL_COMPILATION | CompositorServices
 WEBKIT_DISABLE_MEMORY_ATTRIBUTION | WebCore
 WebKitMallocForceEnabled | JavaScriptCore
-WebKitPasStatusReporter | JavaScriptCore
 WebKitPerformanceSignpostEnabled | WebCore
 WebKitSystemHeapOverrideEnablement | JavaScriptCore
 WGWIN | Espresso
@@ -1181,7 +862,6 @@ WIRELESSDISPLAY_DISABLE_ENCRYPTION | MediaToolbox
 WRAPPER_NAME | Lexicon
 WSDebug | OSServices
 WSDebugVerbose | OSServices
-WTF_numberOfProcessorCores | JavaScriptCore
 XBS_DISABLE_LIBINFO | libsystem_info.dylib
 XBS_IS_CHROOTED | ImageIO
 XCC_C_INCLUDE_PATH | libsrc2module.dylib, openclc
@@ -1193,8 +873,6 @@ XCTestSessionIdentifier | nfsd
 XDG_CACHE_HOME | libAMDIL902.dylib
 XDG_CONFIG_HOME | sqlite3, vim
 XGBOOST_TEST_NPART | XGBoostFramework
-XML_MEM_BREAKPOINT | libxml2.2.dylib
-XML_MEM_TRACE | libxml2.2.dylib
 XOJIT_DEBUGGER_SUPPORT | XOJIT
 XPC_FLAGS | libxpc.dylib
 XPC_NULL_BOOTSTRAP | libxpc.dylib, spindump
@@ -1208,7 +886,6 @@ XTYPE_IGNORE_STATICREGISTRY | fontworker, libFontRegistry.dylib
 XYZZY | krbservicesetup, sso_util
 ZDOTDIR | ContentKit
 ZEPHYR_FUSE_SIGMOID_LRELU | Espresso
-ZERO_REGS | libAMDIL902.dylib
 
 == KERNEL ==
 # name | value on the test Mac
@@ -1594,32 +1271,24 @@ JSC_verboseVisitRace | false
 -arv_allow_fv | apfs
 -enforce_strict_reply | kernel
 -engineering_sample_hide_status | kernel
--forcecam1 | AppleIntelCFLGraphicsFramebuffer, AppleIntelKBLGraphicsFramebuffer
--forcecam2 | AppleIntelCFLGraphicsFramebuffer, AppleIntelKBLGraphicsFramebuffer
 -IgnoreXCPMRTNotifications | AppleIntelICLLPGraphicsFramebuffer
 -ipcpv_telemetry_enabled | kernel
 -kt-shared | kernel
 -l | kernel
 -no-sep-exclaves | ExclaveSEPManagerProxy
--noasfu | AppleIntelICLLPGraphicsFramebuffer
--nocam | AppleIntelCFLGraphicsFramebuffer, AppleIntelICLLPGraphicsFramebuffer, AppleIntelKBLGraphicsFramebuffer
--noCustomAux | AppleIntelICLLPGraphicsFramebuffer
 -panic_ioppf_error | X86PlatformPlugin
 -qos-policy-allow | kernel
 -restore | AppleCentauriManager, AppleLockdownMode, AppleMobileFileIntegrity and 2 more
 -run-sep-exclaves-test | ExclaveSEPManagerProxy
 -sep_panic_mbox_to | AppleSEPManager
 -sfu | AppleIntelCFLGraphicsFramebuffer, AppleIntelICLLPGraphicsFramebuffer, AppleIntelKBLGraphicsFramebuffer
--timesync_bringup | IOTimeSyncFamily
 -tpo2_enabled | AppleEthernetAquantiaAqtion
 acio_vsec_reg_write | IOThunderboltFamily
-acipc-dumplogs-wlflr | AppleConvergedPCI
 acipc-no-core-after-d3 | AppleConvergedPCI
 acipc-no-mmio-core | AppleConvergedIPCOLYBTControl
 acipc-pcie-disableMSIAddrRewriteWA | AppleConvergedPCI
 agdc_entitle | AppleGraphicsDeviceControl
 AGP | ApplePolicyControl
-ahcibatcht1throttlecount | IOAHCIBlockStorage
 aks-bfu | AppleKeyStore
 aks-endpoint | AppleKeyStore
 aks-log-filter | AppleKeyStore
@@ -1661,7 +1330,6 @@ apfs_swcrypto_lbufsize | apfs
 apfs_swcrypto_sbufcount | apfs
 apfs_swcrypto_sbufsize | apfs
 apple-sunrise-hal | AppleSunrise
-AppleUSBiBridge-debug | AppleUSBiBridge
 AppleUSBUserHCI-isoch | AppleUSBUserHCI
 AppleUSBVHCIFirmwarePort-test | AppleUSBVHCI
 aqc113-dbg-pcierx | AppleEthernetAquantiaAqtion
@@ -1672,13 +1340,10 @@ asp_disable_bastion | AppleSystemPolicy
 asp_logging | AppleSystemPolicy
 awdl_disable_dp_umi | IO80211Family
 BATS_TESTPLAN_ID | AppleMobileFileIntegrity
-bcm5701-fakeaddr | AppleBCM5701Ethernet
 bcom.feature.d11seq | AppleBCMWLANCoreMac
 bcom.feature.flags | AppleBCMWLANCoreMac
 bcom.feature.pmmcast | AppleBCMWLANCoreMac
 boot-args | IOPlatformPluginFamily
-bootprofile_stackshot_flags | kernel
-c_debug_events | kernel
 c_ripe_age_s | kernel
 cc.internal | corecapture
 cc.internal.client | corecapture
@@ -1690,31 +1355,22 @@ centauri-panic-link-training-timeout | AppleCentauriManager
 centauri-reenum-waittime | AppleCentauriManager
 centauri-termination-timeout | AppleCentauriManager
 cflip | ACPI_SMC_PlatformPlugin
-corpse_for_fatal_memkill | kernel
 cs_enforcement_disable | AppleMobileFileIntegrity
 cv_notif_port_required_enforced | kernel
 debug_disable | watchdog
-dext_panic_coredump | kernel
 dis_assist_disc_timer | IO80211Family
 disable_persona_propagate_check | kernel
-dk.scsicontroller_bundledio | IOSCSIParallelFamily
-dk_panic_on_setpowerstate_hang | kernel
-dk_panic_on_shutdown_hang | kernel
 dyld_flags | kernel
 effaceable-enable-full-scan | AppleEffaceableStorage
 effaceable-enable-wipe | AppleEffaceableStorage
 effaceablebce | AppleEffaceableNOR
 enable_p2p_dfsp | IO80211Family
 enable_pac_exception | kernel
-EnableGPUSubSamplingForHDR | AppleIntelICLLPGraphicsFramebuffer
 enforce-power-entitlement | kernel
 entitled_dev_max_task_pmem | kernel
-entitled_max_task_pmem | kernel
 exc_via_corpse_forking | kernel
 exdisplaypipe_rack_debug | EXDisplayPipeH17P, EXDisplayPipeT605X
 exe_boothash_salt | kernel
-execfailurecrashes | kernel
-fill | kernel
 forcecountry | IO80211Family
 gl9755-ctrl-max-freq-dev | AppleSDXC
 gl9755-dir-count-recv-swthd | AppleSDXC
@@ -1722,14 +1378,8 @@ gl9755-dir-count-trans | AppleSDXC
 gl9755-enable-transition | AppleSDXC
 gl9755-layer-ver-sel | AppleSDXC
 gpu-pmem-selector | kernel
-hv_migs | AppleHV
 hwa | AppleHWAccess
 hwaccess_no_disarm | AppleHWAccess
-if_management_verbose | kernel
-ifa_debug | kernel
-ifma_debug | kernel
-IGMFG | AppleIntelCFLGraphicsFramebuffer, AppleIntelKBLGraphicsFramebuffer
-imp_interactive_receiver | kernel
 intcoproc_unrestricted | kernel
 io80211.dps.symp.cca | IO80211Family
 io80211.DPSminEnqueued | IO80211Family
@@ -1741,78 +1391,44 @@ io80211.postCA-unentitled | IO80211Family
 io80211.skw.ff.on-demand-if-enable | IO80211Family
 ioimageloader.debug.bootbase | IOImageLoader
 ioimageloader.debug.csr-access | AppleBCMWLANCoreMac, IOImageLoader
-ioimageloader.debug.netbooting | IOImageLoader
 ioimageloader.debug.shastore-forced | IOImageLoader
 iokit_iomd_setownership_enabled | kernel
 iosk_abfs_hysteresis_time | IOSkywalkFamily
 iosk_bt_fix_enable | IOSkywalkFamily
 iosk_tx_sub_pkt_threshold | IOSkywalkFamily
-IOUSBHostFamily-debug-assert | IOUSBHostFamily
 ipc_control_port_options | kernel
 ipc_portbt | kernel
 kt | kernel
-kt_fixed_zones | kernel
-kt_var_heaps | kernel
-kt_var_ptr_heaps | kernel
 lcks | kernel
-Limit2OneMega | PromiseSTEX
 lowlatency_awd_metric_time_lim | IO80211Family
 lpss_dmac_chan | AppleIntelLpssDmac
 lpss_i2c_dev | AppleIntelLpssI2CController
 lpss_i2c_user | AppleIntelLpssI2CController
 lq_nslots | kernel
 lq_size_order | kernel
-lw_corpses | kernel
-malloc_no_cow | kernel
-malloc_no_cow_except_fork | kernel
 management_control_unrestricted | kernel
 management_data_unrestricted | kernel
-max_unsafe_fixed_quanta | kernel
-max_unsafe_rt_quanta | kernel
 meibootarg | AppleIntelCFLGraphicsFramebuffer, AppleIntelICLLPGraphicsFramebuffer, AppleIntelKBLGraphicsFramebuffer
-memorystatus_aging_stuck_time_s | kernel
-memorystatus_cache_purge_backoff_ns | kernel
 memorystatus_pressure_config | kernel
-memorystatus_reaper_threshold_mb | kernel
-memstat_ballast_offset_mb | kernel
-memstat_fg_sort_order | kernel
-memstat_sustained_pressure_max_pri | kernel
-mlx5_disable_pcif | AppleEthernetMLX5
-ncsmr | kernel
-nested_panic_max | kernel
-no_paging_space_throttle_delay_ns | kernel
 noidle | AppleCentauriManager
-nonurgent_preemption_timer | kernel
 num_verify_threads | kernel
 olyhal-enable-property-cache | AppleOLYHALMac
 olyhal.internal | AppleOLYHALMac
 ool_port_array_enforced | kernel
-oslog_stream_csize | kernel
 ostt | X86PlatformPlugin
 override_awdl_platform_type | IO80211Family
 override_nan_platform_type | IO80211Family
 pac_replace_ptrs_user | kernel
 panic_on_cs_killed | kernel
-panic_on_dyld_issue | kernel
 pci-uncached-link-status | IOPCIFamily
 pcie_cr_adap | AppleThunderboltPCIUpAdapter
 pcie_cr_null | AppleThunderboltPCIUpAdapter
-phys_carveout_core | kernel
-phys_carveout_mb | kernel
-pmap_ledgers_panic | kernel
-pmap_ledgers_panic_leeway | kernel
-pmcallouttimer | kernel
-poll | kernel
 processor_exit | kernel
 proxima-platform | AppleCentauriManager
-qos_override_mode | kernel
 restricted_data_mode | kernel
 rl.fakeaddr | AppleEthernetRL
 rl.fi0 | AppleEthernetRL
 rl.pop | AppleEthernetRL
-rootdev | apfs
-safe_fixed_multiplier | kernel
-safe_rt_multiplier | kernel
 sandcat_epochs | AppleEpochManager
 sb_role_account_protections | Sandbox
 sb_serial_reporting | Sandbox
@@ -1834,13 +1450,6 @@ sdxc-uhsiiterm | AppleSDXC
 serial | AppleOnboardSerial
 sigrestrict | kernel
 skipFWValidation | AppleFirmwareUpdateKext
-smr_call_cnt_cap | kernel
-smr_call_size_cap | kernel
-smr_wait_spin_us | kernel
-stackshot_single_thread | kernel
-support_bootcpu_shutdown | kernel
-tb_cp_bps | IOThunderboltFamily
-tb_cp_burst | IOThunderboltFamily
 tb_cp_timer | IOThunderboltFamily
 tbdp_ar_d | AppleThunderboltDPAdapterFamily
 tbdp_ar_i | AppleThunderboltDPAdapterFamily
@@ -1848,7 +1457,6 @@ tbdp_ar_s | AppleThunderboltDPAdapterFamily
 tbdp_at_d | AppleThunderboltDPAdapterFamily
 tbdp_at_i | AppleThunderboltDPAdapterFamily
 tbdp_at_s | AppleThunderboltDPAdapterFamily
-tbdp_dpouttmuconvergenceto | AppleThunderboltDPOutAdapter
 tbdp_v_d | AppleThunderboltDPAdapterFamily
 tbdp_v_i | AppleThunderboltDPAdapterFamily
 tbdp_v_s | AppleThunderboltDPAdapterFamily
@@ -1856,25 +1464,11 @@ tbips | AppleThunderboltNHI
 tbrtpctime | AppleThunderboltNHI
 tbsc | AppleThunderboltDPAdapterFamily, AppleThunderboltDPOutAdapter, IOThunderboltFamily
 tcncontrol | AppleIntelCFLGraphicsFramebuffer, AppleIntelICLLPGraphicsFramebuffer, AppleIntelKBLGraphicsFramebuffer
-telemetry_kernel_buffer_size_pow_2 | kernel
 thid_should_crash | kernel
-timer_scan_interval_us | kernel
-timer_scan_limit_us | kernel
-timesync_linkstate_delay1 | IOTimeSyncFamily
-timesync_linkstate_delay2 | IOTimeSyncFamily
-timesync_log_lucky_filter_ete | IOgPTPPlugin
 timesync_lucky_filter_ceiling_method | IOgPTPPlugin
 timesync_lucky_filter_random_parameters | IOgPTPPlugin
-timesync_pdelay_denom | IOgPTPPlugin
-timesync_pdelay_numer | IOgPTPPlugin
-timesync_rand_pdelay_base_ms | IOTimeSyncFamily
-timesync_rand_pdelay_range_ms | IOTimeSyncFamily
 timesync_softdma | IOgPTPPlugin
 timesync_support_copresence_domain | IOgPTPPlugin
-timesync_sync_denom | IOgPTPPlugin
-timesync_sync_numer | IOgPTPPlugin
-timesync_tod_filter | IOgPTPPlugin
-timesync_ts_mode | IOTimeSyncFamily
 timesync_tsnotifytest | IOTimeSyncFamily
 TransDebugConfig | AppleIntelICLLPGraphicsFramebuffer
 trap_telemetry_disable_all | kernel
@@ -1882,40 +1476,15 @@ trap_telemetry_disable_ca | kernel
 trap_telemetry_dump_code | kernel
 trap_telemetry_dump_type | kernel
 tss_should_crash | kernel
-turnstile_max_hop | kernel
 uart.debug.trap | AppleOnboardSerial
 uart.skywalk | AppleOnboardSerial
 ugo | kernel
 unifiedcountry | IO80211Family
 upl_transpose_access_override | kernel
-upl_validation | kernel
 usb-testmode-force | AppleUSBEHCI
-usbaudio_deviceModePanicOnWriteError | AppleUSBAudio
-usepayloadchain | PromiseSTEX
 v3.internal | AppleBCMWLANCoreMac
 validation_disables | kernel
-verbose_panic_flow_logging | kernel
-vfs_purge_vm_pagers | kernel
-vm_cf_max_buf_size | kernel
-vm_compressor_minor_frag_threshold_pct | kernel
-vm_lock_contention_debug | kernel
-vm_log_to_serial | kernel
-vm_map_range_overflows_log | kernel
-vm_object_pagein_throttle | kernel
-vm_object_upl_throttle_delay_us | kernel
 vm_panic_ws_crash | kernel
-vm_reclaim_abandonment_threshold | kernel
-vm_reclaim_autotrim_pct_critical | kernel
-vm_reclaim_autotrim_pct_normal | kernel
-vm_reclaim_autotrim_pct_pressure | kernel
-vm_reclaim_panic_on_kill | kernel
-vm_reclaim_sampling_period_critical_ns | kernel
-vm_reclaim_sampling_period_normal_ns | kernel
-vm_reclaim_sampling_period_pressure_ns | kernel
-vm_reclaim_wma_denom | kernel
-vm_reclaim_wma_weight_base | kernel
-vm_reclaim_wma_weight_cur | kernel
-vm_rtfault_records | kernel
 vm_sanitize_telemeter_to_serial | kernel
 vn_dealloc_level | kernel
 waitq_set_unlink_batch | kernel
@@ -2025,15 +1594,7 @@ wlan.wsec.disassoc | AppleBCMWLANCoreMac
 wlan.wsec.reassoc | AppleBCMWLANCoreMac
 workaround_41447923 | kernel
 WTE | AppleBCMWLANCoreMac
-zc_autotrim_buckets | kernel
-zc_enable_level | kernel
-zc_free_batch_size | kernel
-zc_free_batch_timeout | kernel
-zc_grow_level | kernel
-zc_pcpu_max | kernel
-zc_shrink_level | kernel
 zet | kernel
 zlfreq | kernel
 zone_early_thres_mul | kernel
-zrecs | kernel
 zzc_rate | kernel
