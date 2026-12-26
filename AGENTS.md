@@ -4,16 +4,16 @@ Everything an AI assistant needs to help someone with the hidden settings of mac
 
 - List: https://raw.githubusercontent.com/myvoow/macos-hidden-settings/main/list.txt
 - Every other setting found, without explanations: https://raw.githubusercontent.com/myvoow/macos-hidden-settings/main/keys.txt
-- Every other environment variable, kernel value and JavaScript option: https://raw.githubusercontent.com/myvoow/macos-hidden-settings/main/names.txt
+- Every other environment variable, kernel value, JavaScript option and start option: https://raw.githubusercontent.com/myvoow/macos-hidden-settings/main/names.txt
 - Data, with French, Chinese and Russian: https://raw.githubusercontent.com/myvoow/macos-hidden-settings/main/data.json
 
 ## Files
 
 | File | Content |
 |---|---|
-| `list.txt` | The explained settings, one per line, in English. About 530 KB, so search it with `grep` before reading it whole. |
-| `keys.txt` | 11,293 other settings, only with their program, type and default. About 830 KB: always use `grep`. |
-| `names.txt` | 2,761 other names: environment variables, kernel values and JavaScript options. |
+| `list.txt` | The explained settings, one per line, in English. About 650 KB, so search it with `grep` before reading it whole. |
+| `keys.txt` | 10,268 other settings, only with their program, type and default. About 750 KB: always use `grep`. |
+| `names.txt` | 2,897 other names: environment variables, kernel values, JavaScript options and start options. |
 | `data.json` | The same settings with all translations, categories and the programs that read them. |
 | `tools/flags.py` | Prints the feature flags of the current Mac and their state. |
 | `tools/music.py` | Finds the hidden settings in any Intel copy of Music, without fixed addresses. |
@@ -60,11 +60,11 @@ Everything except Music and the feature flags (the numbers count the lines of `l
 
 | Word | Meaning |
 |---|---|
-| `tested` | Tried in a small test program on macOS 26.7.5, effect seen (52). |
-| `known` | Used and documented publicly for years, and this version still reads it. Not tried again here (243). |
-| `apple` | Apple's own title, help text, manual page or kernel description, inside macOS, says what it is. Not tried here (702). |
-| `read` | The default was read in the code. The effect is guessed from the name (682). |
-| `name` | Only the name was found. The effect is guessed from it (1,423). |
+| `tested` | Tried in a small test program on macOS 26.7.5, effect seen (79). |
+| `known` | Used and documented publicly for years, and this version still reads it. Not tried again here (315). |
+| `apple` | Apple's own title, help text, manual page or kernel description, inside macOS, says what it is. Not tried here (798). |
+| `read` | The default was read in the code. The effect is guessed from the name (916). |
+| `name` | Only the name was found. The effect is guessed from it (2,262). |
 
 Music settings:
 
@@ -140,7 +140,7 @@ There is no opposite setting. `com.apple.SwiftUI.DisableSolarium`, often given o
 
 ### What was tested and how
 
-The 21 `tested` settings of apps were passed as launch arguments to small test programs that draw controls, menus and alerts, on the Mac above. The 0 `tested` variables were set for small programs from the terminal, and the 31 `tested` JavaScript options were compared on and off with `jsc`. They were not saved for the whole system, and no Apple app was changed. Settings of the Dock, Finder, Stage Manager and the apps come from their code only.
+The 21 `tested` settings of apps were passed as launch arguments to small test programs that draw controls, menus and alerts, on the Mac above. The 27 `tested` variables were set for small programs from the terminal, and the 31 `tested` JavaScript options were compared on and off with `jsc`. They were not saved for the whole system, and no Apple app was changed. Settings of the Dock, Finder, Stage Manager and the apps come from their code only.
 
 - The Dock still reads the Launchpad settings (`springboard-*`), but Tahoe has no Launchpad.
 - The defaults of Stage Manager and tiling are exact: Apple's own functions were called with empty preferences.
@@ -183,6 +183,19 @@ JSC=/System/Library/Frameworks/JavaScriptCore.framework/Versions/A/Helpers/jsc
 JSC_useJIT=false $JSC script.js      # one option for one launch
 $JSC --options                       # all the options with Apple's descriptions
 ```
+
+## Commands and system files
+
+The first column of this section says where the option goes:
+
+- `sudo pmset -a NAME VALUE` changes the energy settings for good. `pmset -g custom` shows the current values: note them first. `sudo pmset restoredefaults` puts all of them back.
+- `/etc/nsmb.conf`, `/etc/nfs.conf` and `/etc/autofs.conf` are text files with one `name=value` per line. In `nsmb.conf` the lines go under `[default]`. The first two may not exist: create them, and delete them to undo. Keep a copy of a file that exists.
+- `/etc/resolver/DOMAIN` is a file named after a domain, for example `/etc/resolver/home.lan`. It uses `name value` lines.
+- `/Library/Preferences/Logging/Subsystems/SUBSYSTEM.plist` sets what the system log keeps. `man 5 os_log` shows the format. `sudo log config --subsystem NAME --mode level:debug` does the same thing without a file, and `--reset` undoes it.
+- `sudo nvram NAME=VALUE` writes in the firmware and `sudo nvram -d NAME` deletes.
+- `boot-args` are given to the kernel at startup, all in one text: `sudo nvram boot-args="keepsyms=1"`. System Integrity Protection refuses most of them. Do not advise turning it off for that. A wrong option can stop the Mac from starting, so note the old text and have a way to reset the firmware values. Names that start with `-` are written alone. On a Hackintosh or a Mac with OpenCore, the text is in `config.plist`, and it must stay complete: removing an existing option can break the start.
+
+The first five kinds are described in Apple's manuals (`man pmset`, `man 5 nsmb.conf`, `man 5 nfs.conf`, `man 5 autofs.conf`, `man 5 resolver`). The names of the start options come from a table in the kernel, and most of their effects are guessed.
 
 ## Music settings
 
@@ -294,7 +307,7 @@ Sing and AutoMix are not simple settings: they load a library with `open -a Musi
    - Liquid Glass: the names start with `Solarium` in `DesignLibrary.framework`, and are read in the `com.apple.DesignLibrary` domain.
 4. To know which programs read a flag, search the `__cstring` sections of the dyld shared cache (`/System/Volumes/Preboot/Cryptexes/OS/System/Library/dyld/`) and of the programs on disk. The `readers` field in `data.json` comes from there: the names appear in those programs, which is a strong hint but not proof.
 5. To read a private method, load its framework with `dlopen` in a small program of your own and use `disassemble -n` in lldb. Attaching to Apple apps is usually refused, and your own process has the same frameworks.
-6. `getenv` calls give the names of the environment variables. `sysctl -aW` lists the kernel values that can be changed and `sysctl -ad` prints Apple's descriptions.
+6. `getenv` calls give the names of the environment variables. `sysctl -aW` lists the kernel values that can be changed and `sysctl -ad` prints Apple's descriptions. The start options are in the `__const` section of the `__KLDDATA` segment of `/System/Library/Kernels/kernel`: name, address, size, and 1 when it is a yes or no option.
 7. `log stream --info` tells a lot. Music writes why it refuses Sing for a song, for example `Not attaching tap [hls playback]`.
 
 ## data.json
@@ -304,6 +317,7 @@ Sing and AutoMix are not simple settings: they load a library with `open -a Musi
 - `env[]`: `name`, `program`, `app` (group, `en` and `fr`), `evidence`, `en`, `fr`.
 - `kernel[]`: `name`, `value` on the test Mac, `app`, `evidence`, `en`, `fr`.
 - `jsc[]`: `name`, `default`, `app`, `evidence`, `en`, `fr`.
+- `config[]`: `where`, `name`, `value` (default or possible values), `app`, `evidence`, `en`, `fr`.
 - `music[]`: `key`, `type` (`bool` or `int`), `default`, `category`, `evidence`, `en`, `fr`.
 - `related[]`: settings used by the projects above: `where`, `key`, `value`, `en`, `fr`.
 - `macos[]`: `domain`, `category`, `certainty`, `name` and `description` (`en`, `fr`, `zh`, `ru`), `flags` (name and `on` or `off`), and sometimes `readers`.

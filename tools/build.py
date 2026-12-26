@@ -5,14 +5,15 @@ import json, os
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 data = json.load(open(os.path.join(root, "data.json"), encoding="utf-8"))
 s, macos, music, apps = data["source"], data["macos"], data["music"], data["apps"]
-env, kernel, jsc = data["env"], data["kernel"], data["jsc"]
+env, kernel, jsc, config = data["env"], data["kernel"], data["jsc"], data["config"]
 flags = sum(len(d["flags"]) for d in macos)
-total = len(apps) + len(env) + len(kernel) + len(jsc) + len(music)
+total = len(apps) + len(env) + len(kernel) + len(jsc) + len(config) + len(music)
 out = [
     "# macOS and Apple Music hidden settings",
     f"# macOS {s['macos']} ({s['build']}), Music {s['music']}, {s['mac']}, {s['date']}",
     f"# {total} explained settings: {len(apps)} of macOS and its apps, {len(env)} environment variables, "
-    f"{len(kernel)} kernel values, {len(jsc)} JavaScript options, {len(music)} Music settings",
+    f"{len(kernel)} kernel values, {len(jsc)} JavaScript options, {len(config)} options of commands and system files, "
+    f"{len(music)} Music settings",
     f"# {len(macos)} macOS feature flag domains, {flags} flags",
     "# How to use them, what each word means, how to undo: AGENTS.md",
 ]
@@ -38,6 +39,8 @@ table("KERNEL", "name | value on the test Mac | evidence | effect", kernel,
       lambda k: f"{k['name']} | {k['value']} | {k['evidence']} | {k['en']}", lambda k: k["app"]["en"])
 table("JAVASCRIPT", "name | default | evidence | effect", jsc,
       lambda j: f"{j['name']} | {j['default']} | {j['evidence']} | {j['en']}", lambda j: j["app"]["en"])
+table("COMMANDS AND FILES", "command or file | name | value | evidence | effect", config,
+      lambda c: f"{c['where']} | {c['name']} | {c['value']} | {c['evidence']} | {c['en']}", lambda c: c["where"])
 out += [
     "",
     "== MUSIC ==",

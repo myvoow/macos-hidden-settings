@@ -1,6 +1,6 @@
 # macOS and Apple Music hidden settings
 # macOS 26.7.5 (25G450), Music 1.6.6, 2017 13-inch MacBook Pro (Intel) with OpenCore Legacy Patcher, 2026-12-26
-# 3219 explained settings: 2484 of macOS and its apps, 232 environment variables, 119 kernel values, 267 JavaScript options, 117 Music settings
+# 4487 explained settings: 3559 of macOS and its apps, 232 environment variables, 119 kernel values, 267 JavaScript options, 193 options of commands and system files, 117 Music settings
 # 500 macOS feature flag domains, 3323 flags
 # How to use them, what each word means, how to undo: AGENTS.md
 
@@ -710,6 +710,860 @@ com.apple.Stickies | DefaultWindowFloating | bool | ? | known | New notes stay i
 -g | NSShowControlDebugInfo | bool | ? | name | Test: shows information on controls.
 -g | NSTestLiveResizeWithSynthesizedEvents | bool | false | read | Test: resizes windows by itself to measure speed.
 -g | AppleTestLiveResize | bool | false | read | Test: another automatic resize.
+
+# Music, parental and network limits
+com.apple.Music | disableMusicStore | bool? | ? | known | Hides the iTunes Store.
+com.apple.Music | disableAppleMusic | bool? | ? | known | Hides Apple Music.
+com.apple.Music | disablePlugins | bool? | ? | known | Does not load the plug-ins of the visualizer.
+com.apple.Music | disableOpenStream | bool? | ? | known | Turns off "Open Stream URL".
+com.apple.Music | disableCheckForUpdates | bool? | ? | known | Does not look for updates.
+com.apple.Music | disableDeviceRegistration | bool? | ? | known | Does not offer to register devices.
+com.apple.Music | restrictExplicit | bool? | ? | known | Hides explicit music.
+com.apple.Music | restrictMusicVideos | bool? | ? | name | Limits the music videos by age.
+
+# TV app
+com.apple.TV | disableMusicStore | bool? | ? | name | Hides the store.
+com.apple.TV | restrictUSMovies | bool? | ? | known | Limits movies by age.
+com.apple.TV | restrictUSTVShows | bool? | ? | known | Limits TV shows by age.
+com.apple.TV | moviesLimit | int? | ? | known | Highest age rating for movies.
+com.apple.TV | tvShowsLimit | int? | ? | known | Highest age rating for TV shows.
+com.apple.TV | ratingSystemID | int? | ? | known | Country of the age ratings.
+com.apple.TV | AutoPlayBgVideoSound | bool? | ? | name | Sound of the background videos.
+com.apple.TV | autoPlayTimerDuration | float? | ? | name | Delay before the next episode starts, in seconds.
+com.apple.TV | backgroundMediaShowPauseButton | bool? | ? | name | Pause button on background videos.
+com.apple.TV | stageDisableVideo | bool? | ? | name | No video at the top of the pages.
+com.apple.TV | toolbarItemUseGlass | bool? | ? | name | Glass buttons in the toolbar.
+com.apple.TV | RepeatMovieForever | bool | ? | name | Plays the movie in a loop.
+com.apple.TV | RepeatOneForAllMedia | bool | ? | name | Allows repeat for all videos.
+com.apple.TV | DisableSharePlayQuickStart | bool | ? | name | SharePlay does not start by itself.
+com.apple.TV | CoWatchStartsInPlayingStateInsteadOfPaused_v4 | bool | ? | name | SharePlay starts playing at once.
+com.apple.TV | AllowCoWatchingOfDownload | bool | ? | name | SharePlay with downloaded videos.
+com.apple.TV | EnableDebugUI | bool | ? | name | Test: shows the test menus.
+com.apple.TV | perfLoggingEnabled | bool | ? | name | Measures the app.
+com.apple.TV | AssumeSportingEvent | bool | ? | name | Test: treats every video as a sports event.
+com.apple.TV | iTunesStoreDemoMode | bool | ? | name | Store demo mode.
+
+# Podcasts
+com.apple.podcasts | MTContinuousPlaybackEnabled | bool | ? | name | Plays the next episode by itself. Also in the settings.
+com.apple.podcasts | MTHidePlayedEpisodes | bool | ? | name | Hides the played episodes.
+com.apple.podcasts | MTPodcastDeletePlayedEpisodesDefaultKey | int | ? | name | Deletes played downloads. Also in the settings.
+com.apple.podcasts | MTPodcastAutoDownloadStateDefaultKey | int | ? | name | Automatic downloads. Also in the settings.
+com.apple.podcasts | MTAutoDownloadVideo | bool | ? | name | Also downloads videos by itself.
+com.apple.podcasts | SuppressStartupSheets | bool | ? | name | No welcome screens.
+
+# Suggestions of Siri
+com.apple.duetexpertd | ForceHeuristicHighConfidence | bool | ? | name | Test: shows even the unsure suggestions.
+com.apple.duetexpertd | ATXDisableCacheUpdates | bool | ? | name | Test: suggestions no longer change.
+com.apple.duetexpertd | zkwHideOftenPlayed | bool | ? | name | Hides the music often played in Spotlight.
+com.apple.duetexpertd | SpotlightZKWExpanded | bool | ? | name | Shows more suggestions in the empty Spotlight.
+com.apple.duetexpertd | widgetKitDeveloperModeEnabled | bool | ? | known | Developer mode for widgets: no update limit.
+
+# Suggestions of Siri
+com.apple.suggestions | SuggestionsSpotlightZKWEnabled | bool? | ? | name | Suggestions when Spotlight is empty.
+com.apple.suggestions | SuggestionsSpotlightZKWRecentsEnabled | bool? | ? | name | Recent searches when Spotlight is empty.
+com.apple.suggestions | SuggestionsSuggestAppClips | bool? | ? | name | Suggests App Clips.
+
+# Translation
+com.apple.translationd | DisambiguationEnabled | bool | ? | name | Proposes several meanings of a word.
+com.apple.translationd | TextLIDUseLSTM | bool | ? | name | Other method to find the language.
+com.apple.translationd | LanguageDetectorConfidenceThreshold | float? | ? | name | Certainty needed to choose the language.
+com.apple.translationd | ASRWordLevelConfidenceThreshold | float? | ? | name | Certainty needed for a spoken word.
+com.apple.translationd | ConfigurationCacheTimeout | float? | ? | name | Time before the configuration is downloaded again.
+com.apple.translationd | BatchingMaxParagraphs | int? | ? | name | Number of paragraphs translated together.
+com.apple.translationd | BatchingMaxParagraphBufferTimeout | float? | ? | name | Longest wait before they are sent.
+com.apple.translationd | ServerSpeechSessionOnlineTimeout | float? | ? | name | Longest wait for Apple's server.
+com.apple.translationd | EnableHybridEndpointer | bool? | ? | name | Better detection of the end of a sentence.
+
+# Grapher
+com.apple.grapher | CPExportViewResolution | float | ? | name | Resolution of exported pictures.
+com.apple.grapher | CPExportViewCompression | float | ? | name | Compression of exported pictures.
+com.apple.grapher | ResolutionForTIFFRepresentation | float | ? | name | Resolution of copied pictures.
+com.apple.grapher | EquationExponentSize | float | ? | name | Size of exponents.
+com.apple.grapher | EquationFractionSize | float | ? | name | Size of fractions.
+com.apple.grapher | EquationLimitSize | float | ? | name | Size of limits.
+com.apple.grapher | EquationSymbolSize | float | ? | name | Size of symbols.
+com.apple.grapher | EquationFont | string? | ? | name | Font of the equations.
+com.apple.grapher | BackgroundType | int | ? | name | Kind of background.
+com.apple.grapher | BackgroundGradientAngle | float | ? | name | Angle of the background gradient.
+com.apple.grapher | Projection | int | ? | name | 3D projection: perspective or flat.
+com.apple.grapher | DefaultIntegrator | int | ? | name | Method used for differential equations.
+com.apple.grapher | Shininess | float | ? | name | Shine of the 3D surfaces.
+com.apple.grapher | AdjustMargin | float | ? | name | Margin around the graph.
+
+# Quartz Composer (old developer tool)
+com.apple.QuartzComposer.editor | QCShowPrivatePatches | bool | ? | known | Shows the hidden patches.
+com.apple.QuartzComposer.editor | QCShowPrivatePatchSettings | bool | ? | name | Shows the hidden settings of patches.
+com.apple.QuartzComposer.editor | QCShowExtensiveTooltips | bool | ? | name | Longer help bubbles.
+com.apple.QuartzComposer.editor | QCEditCompositions | bool | ? | name | Allows editing the compositions of the system.
+com.apple.QuartzComposer.editor | QCSourceFontSize | float | ? | name | Font size of the code.
+com.apple.QuartzComposer.editor | QCDisableCaching | bool | ? | name | Computes everything each time.
+com.apple.QuartzComposer.editor | QCPerformanceDebuggingShowDirtyRect | bool | ? | name | Test: shows what is redrawn.
+com.apple.QuartzComposer.editor | QCAsynchronousQCView | bool | ? | name | Draws in a second thread.
+
+# Freeform
+com.apple.freeform | CRLScenesDebugView | bool | ? | name | Test: details on the scenes.
+com.apple.freeform | CRLQAMenuSubscriptionEnabled | bool | ? | name | Test menu.
+com.apple.freeform | CRL3DObjectCompression | bool | ? | name | Compresses the 3D objects.
+com.apple.freeform | CRLWPCollaborativeRangeCursorOpacity | float | ? | name | Opacity of the text selected by others.
+com.apple.freeform | CRLContextMenuClickShouldNotUpdateSelection | bool | ? | name | A right click does not change the selection.
+com.apple.freeform | CRLAVPlayerControllerDisableGaplessLooping | bool | ? | name | Video loops with a small gap.
+com.apple.freeform | CRLSubscriberAutomaticTimestampUpdateInterval | float | ? | name | Time between two updates of the date of a board.
+com.apple.freeform | TSDCreateBezierNodesByDefault | bool | ? | name | New points of a curve are smooth.
+com.apple.freeform | TSDTargetPointSize | float | ? | name | Size of the zone to grab points.
+com.apple.freeform | enableOSSignpost | bool | ? | name | Marks for Instruments.
+
+# iPhone and iPad in the Finder
+com.apple.AMPDevicesAgent | requireEncryptedBackups | bool? | ? | known | Only encrypted backups are allowed.
+com.apple.AMPDevicesAgent | disableDeviceFileSharing | bool? | ? | name | Hides the file sharing with apps.
+com.apple.AMPDevicesAgent | disableCheckForApplicationUpdates | bool? | ? | name | Does not look for app updates.
+com.apple.AMPDevicesAgent | MobileDeviceSoftwareUpdateQueue | array? | ? | name | List of waiting iPhone updates.
+
+# Handoff and shared clipboard
+com.apple.coreservices.useractivityd | HandoffRequestTimeout | float | ? | name | Longest wait to get an activity, in seconds.
+com.apple.coreservices.useractivityd | PasteRequestTimeout | float | ? | name | Longest wait to paste from another device.
+com.apple.coreservices.useractivityd | UASharedPboardShowUIDelayInSec | float | ? | name | Delay before the "Pasting from" window.
+com.apple.coreservices.useractivityd | UASharedPboardUIMinimumDurrationInSec | float | ? | name | Shortest time this window stays.
+com.apple.coreservices.useractivityd | UASharedPboardHideUIDelayInSec | float | ? | name | Delay before this window hides.
+com.apple.coreservices.useractivityd | UASharedPboardLocalAdvertisementTime | int | ? | name | How long a copy stays available for other devices, in seconds.
+com.apple.coreservices.useractivityd | UASharedPboardRemoteAvailableTimeout | int | ? | name | How long a copy from another device stays available.
+com.apple.coreservices.useractivityd | UASharedPboardEmbeddedPayloadSizeLimitInBytes | int | ? | name | Largest copy sent directly.
+com.apple.coreservices.useractivityd | MaximumActivityPayloadSizeInBytes | int | ? | name | Largest activity sent.
+com.apple.coreservices.useractivityd | IgnoreBluetoothDisabled | bool | ? | name | Test: goes on without Bluetooth.
+com.apple.coreservices.useractivityd | DEBUGIgnoreAppsUsedForDevelopment | bool | ? | name | Test: ignores developer apps.
+com.apple.coreservices.useractivityd | DEBUGCrossoverAllActivities | bool | ? | name | Test: sends all activities.
+
+# Shortcuts
+com.apple.shortcuts | WFScriptingActionEnabledKey | bool | ? | name | Allows scripts. Also in the settings.
+com.apple.shortcuts | WFShortcutsDrawerVisibilityLevelKey | string | ? | name | What the list of actions shows.
+com.apple.shortcuts | WFParameterSummaryDebugOverlayKey | bool | ? | name | Test: frames around the fields of actions.
+com.apple.shortcuts | WFShowInternalAppsInOpenApp | bool | ? | name | Shows hidden apps in "Open App".
+com.apple.shortcuts | WFHideInternalAppShortcutsEnabled | bool | ? | name | Hides the internal shortcuts.
+com.apple.shortcuts | AppKitEditor | bool | ? | name | Other version of the editor.
+com.apple.shortcuts | ShowOutputVariablesToggle | bool | ? | name | Button to show the results of actions.
+com.apple.shortcuts | WFDisableGallerySearchEdgeCaching | bool | ? | name | Gallery search always up to date.
+com.apple.shortcuts | WFToolKitIndexingEnabled | bool | ? | name | Index of the actions.
+com.apple.shortcuts | llmActionContinuousChat | bool | ? | name | The "Use Model" action keeps the conversation.
+
+# Notes
+com.apple.Notes | EnableLinkConversion | bool | ? | name | Turns pasted links into titles.
+com.apple.Notes | EnableNewNoteAccelerator | bool | ? | name | Faster creation of notes.
+com.apple.Notes | EnableMacPaperKitMarkup | bool | ? | name | New drawing tools on Mac.
+com.apple.Notes | DefaultToPaperKitAttachments | bool | ? | name | New drawing format by default.
+com.apple.Notes | DefaultToPaperKitPDFsAndScans | bool | ? | name | New format for PDF files and scans.
+com.apple.Notes | SpotlightSearchSuggestions | bool | ? | name | Suggestions in the search of Notes.
+com.apple.Notes | EnableSpotlightInstantAnswers | bool | ? | name | Direct answers in the search.
+com.apple.Notes | allowNotesTranscription | bool | ? | name | Allows the text of recordings.
+com.apple.Notes | DisableTranscriptPostProcessing | bool | ? | name | Raw text of the recordings.
+com.apple.Notes | DisableDoneButtonHiding | bool | ? | name | Always shows the Done button.
+com.apple.Notes | internalSettings.search.verboseSearchLogging | bool | ? | name | Detailed log of the search.
+com.apple.Notes | internalSettings.disableMentionNotifications | bool | ? | name | No notification when someone mentions you.
+com.apple.Notes | internalSettings.smartFoldersCanIncludeRecentlyDeletedNotes | bool | ? | name | Smart folders also show deleted notes.
+com.apple.Notes | internalSettings.traceEnabled | bool | ? | name | Detailed log.
+com.apple.Notes | SuppressDebugUI | bool | ? | name | Hides the test menus.
+com.apple.Notes | DebugModeEnabled | bool | ? | name | Test mode.
+com.apple.Notes | bypassICloudAlert | bool | ? | name | Does not show the iCloud message.
+com.apple.Notes | DontSynchronizeOnActivation | bool | ? | name | Does not sync when the app comes to the front.
+
+# Writing Tools
+-g | TCUseServer | bool? | ? | name | Uses Apple's servers.
+-g | TCPreferANE | bool? | ? | name | Prefers the neural chip.
+-g | TCRequireANE | bool? | ? | name | Uses only the neural chip.
+-g | TCUseCache | bool? | ? | name | Keeps the answers ready.
+-g | TCUseServerModelForFriendlyTone | bool? | ? | name | "Friendly" on the servers.
+-g | TCUseServerModelForProfessionalTone | bool? | ? | name | "Professional" on the servers.
+-g | TCUseServerModelForConciseTone | bool? | ? | name | "Concise" on the servers.
+-g | TCUseServerModelForMagicRewrite | bool? | ? | name | "Rewrite" on the servers.
+-g | TCUseServerModelForProofreadingReview | bool? | ? | name | "Proofread" on the servers.
+-g | TCEnableSmartActions | bool? | ? | name | Smart actions.
+-g | TCEnableAllGroupMessageReplies | bool? | ? | name | Suggested replies in all group chats.
+-g | TCSuppressTelemetry | bool? | ? | name | Does not send measures.
+-g | TCIdleTimeoutInterval | float | ? | name | Time without use before the service stops.
+
+# Search suggestions in Mail and Finder
+-g | SGTRecentsMaxCount | int | ? | name | Number of recent searches.
+-g | SGTRecentSearchMenu | bool | ? | name | Menu of the recent searches.
+-g | SGTAutoselectFirstSuggestion | bool | ? | name | Selects the first suggestion.
+-g | SGTAutocloseMenu | bool | ? | name | The menu closes by itself.
+-g | SGTMenuAutocloseTimeout | int | ? | name | Time before it closes.
+-g | SGTEnableDateSuggestions | bool | ? | name | Suggests dates.
+-g | SGTEnableFolderSuggestions | bool? | ? | name | Suggests folders.
+-g | SGTEnableFilenameSuggestions | bool? | ? | name | Suggests file names.
+-g | SGTShowDidYouMeanSuggestion | bool | ? | name | Suggests a corrected spelling.
+-g | SGTShowCompletion | bool | ? | name | Completes the text while you type.
+-g | SGTSubjectSuggestionOnTop | bool | ? | name | Subjects come first.
+-g | SGTSeparateCategories | bool | ? | name | Groups the suggestions by kind.
+-g | SGTAllowNickName | bool | ? | name | Finds people by nickname.
+-g | SGTSuggestionsMinMenuWidth | float | ? | name | Smallest width of the menu.
+-g | SGTEnableSearchFieldDebug | bool | ? | name | Test: details in the search field.
+
+# Web views, processes and memory
+-g | WebProcessCacheCapacity | int | ? | name | Number of finished pages kept ready.
+-g | WebProcessCacheCachedProcessLifetimeInSeconds | float | ? | name | How long they are kept, in seconds.
+-g | WebProcessCacheClearingDelayAfterApplicationResignsActiveInSeconds | float | ? | name | Delay before they are closed when the app goes behind.
+-g | WebKitSuppressMemoryPressureHandler | bool | ? | name | Does not free memory when the Mac lacks some.
+-g | WebKit2GPUProcessForDOMRendering | bool? | ? | name | Draws the pages in a separate process.
+-g | WebKitEnableHTTPPipelining | bool | ? | name | Sends several web requests in a row.
+-g | WebKitDebugGeneratePageLoadTimingLogs | bool | ? | name | Logs the loading time of pages.
+-g | WebKitDebugLogFrameTreesWithPageLoadTiming | bool | ? | name | Adds the frames of the page to this log.
+-g | WebKitDebugDragLiftDelay | int | ? | name | Delay before a drag starts, in milliseconds.
+-g | DebugWebProcessSuspensionDelay | int | ? | name | Delay before hidden tabs are paused.
+-g | DebugWebProcessFastSuspensionDelay | int | ? | name | The same when memory is short.
+-g | DebugWebProcessPoolPrewarmedProcessCountLimit | int | ? | name | Number of empty pages kept ready.
+-g | ForceDefaultAccessibilitySettings | bool? | ? | name | Ignores the accessibility settings of the Mac.
+
+# Safari, test settings
+com.apple.Safari | WBSTabCyclerSlowedDown | bool | ? | name | Slows this test.
+com.apple.Safari | WBSBookmarkCyclerEnabled | bool | ? | name | Test: moves bookmarks around.
+com.apple.Safari | WBSExtensionCyclerEnabled | bool | ? | name | Test: turns extensions on and off.
+com.apple.Safari | WBSDebugIgnoreCardsFromWallet | bool | ? | name | Does not suggest the cards of Wallet.
+com.apple.Safari | WBSDebugIgnoreCardsFromKeychain | bool | ? | name | Does not suggest the saved cards.
+com.apple.Safari | WBSDebugAutoFillConsoleLoggingEnabled | bool | ? | name | Logs the filling of forms.
+com.apple.Safari | WBSDisableTrial | bool | ? | name | Ignores the tests done by Apple on some users.
+
+# Core Animation, more
+-g | CADisableBackdrops | bool | ? | name | Turns off the blur behind windows.
+-g | CADisableShadingDither | bool | ? | name | No fine grain in the gradients.
+-g | CADisableColorMatching | bool | ? | name | No color management.
+-g | CADisableRemoteEffects | bool | ? | name | No effects in the views of other apps.
+-g | CADisableChameleon | bool | ? | name | Turns off the "chameleon" tint.
+-g | CAEnableIOSurfaceCompression | bool | ? | name | Compressed images in memory.
+-g | CADynamicBackendSwitching | bool | ? | name | Changes the drawing method by itself.
+
+# Core Animation, more
+com.apple.coreanimation | MuxSwitchPolicy | int | ? | name | Choice between the two graphics chips.
+com.apple.coreanimation | CASynchronizeHangReport | int | ? | name | Reports the images that block.
+
+# Zoom and speech
+com.apple.universalaccess | closeViewZoomFactor | float | ? | known | Current zoom.
+com.apple.universalaccess | closeViewDesiredZoomFactor | float | ? | name | Zoom wanted.
+com.apple.universalaccess | closeViewNearPoint | float | ? | known | Largest zoom.
+com.apple.universalaccess | closeViewFarPoint | float | ? | known | Smallest zoom.
+com.apple.universalaccess | closeViewSplitScreenRatio | float | ? | name | Share of the screen used in split view.
+com.apple.universalaccess | closeViewZoomFocusMovementDelay | float | ? | name | Delay before the zoom follows the keyboard, in seconds.
+com.apple.universalaccess | closeViewZoomFocusFollowModeKey | int | ? | name | How the zoom follows the keyboard.
+com.apple.universalaccess | speakItemUnderMouseAfterDelayTime | float | ? | name | Delay before the item under the pointer is read, in seconds.
+com.apple.universalaccess | speakSelectionsSpeakingRate | float | ? | name | Speed of the voice.
+com.apple.universalaccess | pronunciationsListKey | array | ? | name | List of your pronunciations.
+
+# Dictation
+com.apple.inputmethod.ironwood | DisplayEffectUseTypewriterAnimation | bool | ? | name | Words appear like on a typewriter.
+com.apple.inputmethod.ironwood | DisplayEffectIdealLagTime | float | ? | name | Wanted delay of this effect.
+com.apple.inputmethod.ironwood | DisplayEffectTimeIntervalDefault | float | ? | name | Time between two words.
+com.apple.inputmethod.ironwood | DisplayEffectTimeIntervalMax | float | ? | name | Longest time between two words.
+com.apple.inputmethod.ironwood | TurnOffStickyDictationAutomaticCancellation | bool | ? | name | Dictation does not stop by itself.
+com.apple.inputmethod.ironwood | PreventDictationAndCommandsWithShiftKey | bool | ? | name | Shift blocks dictation.
+com.apple.inputmethod.ironwood | TapAndHoldKeyUpDelayInterval | float | ? | name | Delay to tell a tap from a long press.
+com.apple.inputmethod.ironwood | HotKeyDelay | float? | ? | name | Delay of the dictation key.
+com.apple.inputmethod.ironwood | DictationUtteranceTimeoutForIndicator | float | ? | name | Silence before the indicator changes.
+com.apple.inputmethod.ironwood | DictationAlternativesGenerationMode | int | ? | name | How other words are proposed.
+com.apple.inputmethod.ironwood | DelaySecondsUntilTerminatationOffline | float | ? | name | Time without use before the service stops.
+
+# Text engine
+-g | AppleMenuFontSize | float | ? | name | Font size of menus.
+-g | AppleMenuBarFontSize | string | ? | name | Font size of the menu bar.
+-g | AppleSystemUIFontDefaultTrack | float? | ? | name | Space between letters of the system font.
+-g | NSFontCollectionLogging | bool | ? | name | Logs the font collections.
+-g | CTDisableNewCJKComposition | bool | ? | name | Older layout of Chinese and Japanese text.
+-g | NSLanguageAwareLineSpacingAdjustmentsON | bool? | ? | name | More space between lines for tall alphabets.
+-g | NSLanguageAwareAdjustmentRatio | float? | ? | name | Amount of this space.
+
+# Drawing of buttons (CoreUI)
+-g | AppleReduceDesktopTinting | bool | ? | known | Windows do not take the color of the desktop. Also in the settings.
+-g | CUIAllowDebugPrefs | bool | ? | name | Turns on the test settings below.
+-g | CUIShowDebugLogs | bool | ? | name | Logs the drawing.
+-g | CUIShowInputBounds | bool | ? | name | Test: frames around the parts.
+-g | CUIShowWashColor | bool | ? | name | Test: colors the parts.
+-g | CUIShowGraphicVariantMetrics | bool | ? | name | Test: sizes of the icons.
+-g | CUIAllowHardwareRendering | bool? | ? | name | Uses the graphics chip.
+-g | CUIUseStandardRendering | bool | ? | name | Simple drawing.
+-g | CUIUseSimplifiedTextEffects | bool? | ? | name | Simpler effects on text.
+-g | CUIUseSimplifiedTextAntialiasing | bool | ? | name | Simpler smoothing of text.
+
+# Pictures (ImageIO)
+com.apple.ImageIO | IIOEnableOOP | bool? | ? | name | Opens pictures in a separate process.
+com.apple.ImageIO | IIO_use_hw_decoder | bool? | ? | name | Opens pictures with the video chip.
+com.apple.ImageIO | IIO_use_hw_encoder | bool? | ? | name | Saves pictures with the video chip.
+com.apple.ImageIO | ImageIO_Tint_AppleJPEG | bool? | ? | name | Test: colors the pictures opened by Apple's JPEG code.
+com.apple.ImageIO | ImageIO_CopyInputData | bool? | ? | name | Copies the file in memory first.
+
+# Disk Utility
+com.apple.DiskUtility | ShouldNotPerformDestroyVolumeOperations | bool | ? | name | Test: the erase buttons do nothing.
+com.apple.DiskUtility | ShouldPerformTestOnlyFirstAidOnStartupVolume | bool | ? | name | Test: First Aid of the startup disk does not repair.
+com.apple.DiskUtility | ShouldPerformTestOnlyPartitionOnStartupVolume | bool | ? | name | Test: only simulates the partitioning of the startup disk.
+
+# Screen Sharing
+com.apple.ScreenSharing | AlwaysShowCursor | bool | ? | name | Always shows the pointer.
+com.apple.ScreenSharing | shouldScaleScreen | bool | ? | known | Fits the screen to the window.
+com.apple.ScreenSharing | screenQualityMode | int | ? | known | Adaptive or full quality.
+com.apple.ScreenSharing | controlType | int | ? | known | Control or only watch.
+com.apple.ScreenSharing | panningMode | int | ? | name | How the view moves when the screen is larger.
+com.apple.ScreenSharing | shouldSharePasteboard | bool | ? | name | Shares the clipboard.
+com.apple.ScreenSharing | shouldCurtainScreen | bool | ? | name | Hides the other screen during control.
+com.apple.ScreenSharing | shouldFallbackToObserve | bool | ? | name | Watches only when control is refused.
+com.apple.ScreenSharing | MaxSimultaneousFileTransfers | int | ? | name | Number of files copied together.
+com.apple.ScreenSharing | DynamicResolutionMaxWidthInPixels | float | ? | name | Largest width of the dynamic resolution.
+com.apple.ScreenSharing | DynamicResolutionMaxHeightInPixels | float | ? | name | Largest height of the dynamic resolution.
+com.apple.ScreenSharing | useColorMatching | bool | ? | name | Exact colors.
+com.apple.ScreenSharing | DisableChromeHiding | bool | ? | name | Always shows the toolbar.
+com.apple.ScreenSharing | AnimationDuration | float | ? | name | Length of the animations.
+com.apple.ScreenSharing | FaceTimeAlwaysShowCursor | bool | ? | name | Always shows the pointer of screens shared by FaceTime.
+com.apple.ScreenSharing | commandKeyKeysym | int? | ? | name | Key sent for Command.
+com.apple.ScreenSharing | optionKeyKeysym | int? | ? | name | Key sent for Option.
+com.apple.ScreenSharing | CollectLogs | bool | ? | name | Collects logs.
+
+# Preview
+com.apple.Preview | PVPDFDisplayBox | int | ? | name | Part of the PDF page shown: whole or cropped.
+com.apple.Preview | PVImagePrintingAutoRotate | bool | ? | name | Turns pictures to fit the paper.
+com.apple.Preview | PVImagePrintingScaleMode | int | ? | name | Size of printed pictures.
+com.apple.Preview | PVImagePrintingNUpNumPerPage | int | ? | name | Pictures per printed page.
+com.apple.Preview | PVImagePrintingShowNotes | bool | ? | name | Prints the notes.
+com.apple.Preview | PVSupressPDFCroppingAlert | bool | ? | name | No warning when a PDF is cropped.
+com.apple.Preview | PVFluidSwipeTransitionSlide | bool? | ? | name | Pages slide when you swipe.
+com.apple.Preview | PVPerfLogging | bool | ? | name | Measures the app.
+
+# Activity Monitor
+com.apple.ActivityMonitor | DisplayFloatingOnStartup | int | ? | name | Opens the floating processor window at launch.
+com.apple.ActivityMonitor | since_hours_ago | int | ? | name | Hours shown in the energy tab.
+
+# Dictionary
+com.apple.Dictionary | DCSDisableProxyForWikipediaAccess | bool? | ? | name | Opens Wikipedia without the network proxy.
+com.apple.Dictionary | DisableDictionaryResumeCache | bool | ? | name | Does not reopen the last word.
+com.apple.Dictionary | pronunciation | int | ? | name | Kind of pronunciation shown.
+com.apple.Dictionary | text size multiplier | float | ? | name | Text size.
+
+# Chess
+com.apple.Chess | MBCShowGameLog | bool | ? | name | Shows the list of moves.
+com.apple.Chess | MBCNewGameVariant | int | ? | name | Variant of a new game.
+com.apple.Chess | MBCNewGameSides | int | ? | name | Who plays: person or computer.
+com.apple.Chess | MBCHumanName | string | ? | name | Name of the player.
+com.apple.Chess | MBCGameEvent | string | ? | name | Name of the event in saved games.
+com.apple.Chess | MBCGameCity | string | ? | name | City in saved games.
+
+# Audio MIDI Setup
+com.apple.audio.AudioMIDISetup | audioTestToneVolumePref | float | ? | name | Volume of the test sound.
+com.apple.audio.AudioMIDISetup | showAudioWindowPref | bool | ? | name | Opens the audio window at launch.
+com.apple.audio.AudioMIDISetup | showMIDIWindowPref | bool | ? | name | Opens the MIDI window at launch.
+com.apple.audio.AudioMIDISetup | showNetworkWindowPref | bool | ? | name | Opens the network window at launch.
+com.apple.audio.AudioMIDISetup | midiIcon.size | float | ? | name | Size of the MIDI icons.
+
+# Calculator
+com.apple.calculator | CalculatorMode | string | ? | name | Basic, scientific, programmer.
+
+# Setup Assistant, tests
+com.apple.SetupAssistant | MBDebugWelcome | int | ? | name | Test: shows the welcome.
+com.apple.SetupAssistant | MBDebugFirstPaneIdentifier | string | ? | name | Test: opens this page first.
+com.apple.SetupAssistant | MBDebugPostLoginDelay | int | ? | name | Test: wait after login.
+com.apple.SetupAssistant | MBLogDelegateResponses | bool | ? | name | Logs the answers of the pages.
+com.apple.SetupAssistant | MBNetworkingManagerDebug | bool | ? | name | Logs the network.
+
+# App Store, downloads
+com.apple.appstored | ParallelDecoderCount | int? | ? | name | Number of unpackings at a time.
+com.apple.appstored | ParallelLoaderCount | int? | ? | name | Number of download parts at a time.
+com.apple.appstored | ParallelEnabled | bool | ? | name | Several parts at a time.
+com.apple.appstored | KeepTemporaryFiles | bool | ? | name | Keeps the downloaded files.
+
+# App Store, downloads
+com.apple.appstore | DisableSoftwareUpdateNotifications | bool | ? | known | No notification for updates.
+
+# App Store, downloads
+com.apple.appstored | UpdateNotificationInterval | float? | ? | name | Time between two of these notifications.
+com.apple.appstored | ExternalVolumeOfferSize | int | ? | name | Size from which another disk is offered.
+com.apple.appstored | MarketingDemoMode | bool | ? | name | Store demo mode.
+com.apple.appstored | DoForceDeltaUpdateFailure | bool | ? | name | Test: small updates fail, the full app is downloaded.
+
+# Remote Management
+com.apple.RemoteDesktopAgent | LoadRemoteManagementMenuExtra | bool? | ? | name | Icon in the menu bar. Also in the settings.
+com.apple.RemoteDesktopAgent | AgentLogLevel | int? | ? | name | Amount of detail in the log.
+com.apple.RemoteDesktopAgent | VNCUseClassicScaling | bool? | ? | name | Older way to resize the screen.
+com.apple.RemoteDesktopAgent | DisableOpenCL | bool? | ? | name | Does not use the graphics chip.
+com.apple.RemoteDesktopAgent | StatusThrottleMilliseconds | int? | ? | name | Slows the status messages.
+
+# Animations and scrolling, more
+-g | NSAnimationNeedsFallbackTimer | bool | true | read | Uses a timer when the screen gives no signal.
+-g | NSAnimationUsesBrokenEaseOut | bool | computed | read | Old wrong curve at the end of animations.
+-g | NSScrollerLiveScrollMin | float | 0.2 | read | Test: start of the automatic scrolling, from 0 to 1.
+-g | NSScrollerLiveScrollMax | float | 0.8 | read | Test: end of the automatic scrolling, from 0 to 1.
+-g | NSScrollerLiveScrollLegs | int | computed | read | Test: number of trips.
+-g | NSScrollerLiveScrollStepsPerLeg | int | computed | read | Test: number of steps per trip.
+-g | NSTestLiveScrollingViaScroller | bool | false | read | Test: scrolls by itself with the scroll bar.
+-g | NSScrollViewLiveScrollMinValue | float | 0 | read | Test: first position of the test scrolling.
+-g | NSScrollViewLiveScrollMaxValue | float | 0 | read | Test: last position of the test scrolling.
+-g | NSScrollViewLiveScrollStepSize | float | ? | name | Test: size of each step.
+-g | NSScrollViewAutomatedScrollTestForceLegacyMode | bool | false | read | Test: uses the old scrolling during the test.
+-g | NSScrollViewScrollingPerformanceAnalysisLogToPAPerf | bool | ? | name | Test: measures the scrolling.
+-g | NSScrollViewMirrorViewDebug | bool | false | read | Test: colors the content copied under the toolbar.
+-g | NSScrollBehaviorSwipeBasAnimation | bool | false | read | Other animation for swipes.
+-g | NSScrollingBehaviorMinAcceleratedStoppableVelocity | float | 0 | read | Speed under which a finger stops the scrolling.
+-g | NSScrollingBehaviorMinimizeConcurrentSyncs | bool | true | read | Fewer waits between the threads while scrolling.
+-g | NSScrollingBehaviorDebugStateChanges | bool | false | read | Logs the steps of the scrolling.
+-g | NSScrollingBehaviorPanDebugEnabled | bool | false | read | Logs the scrolling with a finger or pen.
+-g | NSScrollVelocityFilterDebugEnabled | bool | false | read | Logs the speed of the scrolling.
+-g | NSScrollToSwipeThreshold | float | ? | name | Movement needed to go from scroll to swipe.
+-g | NSScrollToSwipeTimeout | float | ? | name | Time allowed for this movement.
+-g | NSEnableScrollToSwipeTuning | bool | ? | name | Uses the two values above.
+-g | NSClipViewUseAcceleratedScrolling | bool | false | read | Accelerated scrolling in simple views.
+-g | NSOverlayScrollerRolloverLogicDebug | bool | ? | name | Logs how the thin scroll bars widen.
+-g | NSOverlayScrollersFallBackForAccessoryViews | bool | computed | read | Classic scroll bars when a button sits next to them.
+-g | NSLegacyScrollerRolloverFadeOutDuration | float | ? | name | Fade of the classic scroll bars.
+-g | NSScrollerKnobCount | int | computed | read | Number of knobs in a scroll bar.
+-g | NSScrollerClampValues | bool | true | read | Keeps the knob inside the bar.
+-g | NSPageControllerFilterDistance | float | 120 | read | Movement needed to change page, in points.
+-g | NSPageControllerAlwaysUseIageCache | bool | false | read | Keeps pictures of the pages.
+-g | NSPageControllerDebugLogic | bool | ? | name | Logs the page changes.
+-g | NSPageControllerContentDrawEdgeShadowByDefault | bool | ? | name | Shadow on the edge of pages.
+-g | NSScrollViewShouldFlipScrollerForRTL | bool | computed | read | Scroll bar on the left in right-to-left languages.
+-g | NSScrollViewShouldFlipRulerForRTL | bool | computed | read | Ruler on the right in these languages.
+
+# Windows, more
+-g | NSConstrainSqueegeeWindows | bool | true | read | Keeps the tall narrow windows inside the screen.
+-g | NSKeepExcessBackingStore | bool | true | read | Keeps spare window memory to resize faster.
+-g | NSAvoidDisplayInSetFrame | bool | false | read | Does not redraw at once when a window changes size.
+-g | NSLiveLiveTileResize | bool | ? | name | Resizes both windows of a split at the same time.
+-g | NSWindowResizeTotalTime | float | ? | name | Test: length of the automatic resize.
+-g | NSWindowResizeSteps | int | ? | name | Test: number of steps of this resize.
+-g | NSWindowResizeCount | int | ? | name | Test: number of times.
+-g | NSWindowResizeMinWidth | float | ? | name | Test: smallest width.
+-g | NSWindowResizeMaxWidth | float | ? | name | Test: largest width.
+-g | NSWindowResizeMinHeight | float | ? | name | Test: smallest height.
+-g | NSWindowResizeMaxHeight | float | ? | name | Test: largest height.
+-g | NSWindowAllowDeferredWake | bool | true | read | Hidden windows wake up later.
+-g | NSWindowExcessiveWindowWarningCount | int | computed | read | Number of windows that starts a warning.
+-g | NSWindowShouldSaveCreationBacktraces | bool | false | read | Notes which code created each window.
+-g | NSWindowShouldCheckNestedVibrantBlending | bool | false | read | Looks for blurred views inside other blurred views.
+-g | NSWindowShouldCheckDisplayCycleLimit | bool | ? | name | Detects windows that redraw forever.
+-g | NSWindowAssertWhenDisplayCycleLimitReached | bool | ? | name | Stops the app in this case.
+-g | NSWindowIntelligenceSkipSnapshot | bool | computed | read | No picture of the window for Apple Intelligence.
+-g | NSWindowRaiseOnNonNilSetParent | bool | false | read | Error when a window gets a parent in the wrong way.
+-g | NSWindowAlwaysResetStyleMaskOnFullScreenClose | bool | computed | read | Restores the window style after full screen.
+-g | NSWindowLiveResizeOnFullscreenTransition | bool | computed | read | Live resize while entering full screen.
+-g | NSWindowResizeNonResizableWindowsOnFullScreenExit | bool | computed | read | Gives fixed windows their size back after full screen.
+-g | NSFullScreenAllowEnterDuringExit | bool | computed | read | Allows a new full screen during the exit of another.
+-g | NSFullScreenTileOnWindowLayout | bool | computed | read | Places again the content of full screen windows.
+-g | NSAllowToolbarTransparencyInFullScreen | bool | computed | read | Transparent toolbar in full screen.
+-g | NSApplicationActivateRecentKeyWindow | bool | false | read | Brings back the last window used in the app.
+-g | NSAllowNonactivatingSheetWindow | bool | true | read | Sheets may open without taking the focus.
+-g | NSShowWMInfo | bool | ? | name | Test: shows window server details.
+-g | NSTrackSuppressedWindowOrdering | bool | false | read | Logs windows that could not come to the front.
+-g | NSZoomButtonTrackOutside | bool | false | read | The green button still reacts when the pointer leaves it.
+-g | NSPermitsLateSplashScreens | bool | computed | read | Allows welcome windows after the launch.
+-g | NSDrawerTime | int | computed | read | Length of the drawer animation.
+-g | NSScreenBacktraceLoggingEnabled | bool | false | read | Logs the code that asks for the screens.
+-g | NSDisableContentPreservationForAnimatedResize | bool | computed | read | Redraws everything during an animated resize.
+-g | NSShouldInitializeCornerRadius | bool | false | read | Sets the rounding of windows at once.
+-g | NSCGSShouldDisableUpdates | bool | true | read | Holds the screen during large changes.
+-g | NSCGSSynchronizeWithWindowManager | bool | true | read | Waits for the window manager.
+-g | NSAppDeferWindowWillMove | bool | computed | read | Tells later that a window is about to move.
+
+# Text, more
+-g | __NSTextInputContextUsesStubCharacterPicker | bool | false | read | Test: empty character picker.
+-g | __NSTextInputContextActivatesTSMDocumentIfNecessary | bool | true | read | Wakes the text input when needed.
+-g | NSAutomaticTextCompletionCollapsed | bool? | ? | name | Suggestions start folded.
+-g | __NSTokenFieldDefaultCompletionDelay | float | ? | name | Delay before a field suggests names.
+-g | NSTokenAttachmentDefaultIsSquared | bool | false | read | Square labels in address fields.
+-g | NSTokenAttachmentUsesDynamicPulldownIcon | bool | ? | name | Arrow of these labels only under the pointer.
+-g | _NSTextViewXcodeFindShouldUseTextKit2 | bool | false | read | New text engine for the search in Xcode.
+-g | NSTextViewUsesNSWritingToolsCoordinator | bool | false | read | New link with Writing Tools.
+-g | NSTextViewAvoidLayoutWhileDrawing | bool | false | read | Does not place text while drawing.
+-g | NSTextViewMapsDocumentColorForColorPickers | bool | true | read | Shows the real color of text in dark mode.
+-g | NSTextFieldCachesLayoutDuringLiveResize | bool | true | read | Keeps the text layout during a resize.
+-g | NSTextFieldUsesBoundsOutsets | bool | true | read | Lets tall letters go over the field.
+-g | NSTextLayoutOrientationDisabled | bool? | ? | name | No vertical text.
+-g | NSUseInsertionPointCache | bool | false | read | Keeps the place of the cursor ready.
+-g | NSUpdateDictationItemImmediately | bool | computed | read | Updates the dictation menu at once.
+-g | NSSpellCheckerUseXPC | bool? | ? | name | Spelling in a separate process.
+-g | NSSpellCheckerXPCTimeout | float? | ? | name | Longest wait for this process.
+-g | NSMarkedTextAttribute | string? | ? | name | Look of the text being typed in Asian languages: underline or background.
+-g | __NSFCacheCompatibleFontWeight | bool | ? | name | Keeps the font weights ready.
+-g | NSSwapInNewSystemFont | bool | true | read | Replaces the old system fonts by the new one.
+-g | NSEnableCarbonATSUIStyledText | bool | false | read | Accepts styled text from very old apps.
+-g | NSDatePickerMinMonthFontSize | int | computed | read | Smallest font of the month in calendars.
+-g | NSIncreaseSizesToFit | bool | ? | name | Makes buttons larger for long words.
+-g | NSButtonCellInflateTitleHeightForLocalization | bool | false | read | Makes buttons higher for tall alphabets.
+
+# Menus, more
+-g | NSMenuUseDisplayList | bool | true | read | New drawing of menus.
+-g | NSMenuSupportsAsynchronousAnimationBehavior | bool | true | read | Menu animations in a separate thread.
+-g | NSMenuBarWindowHiddenInWindowList | bool | true | read | Hides the menu bar from the list of windows.
+-g | NSMenuShowEventsAfterTracking | bool | false | read | Logs the events received during a menu.
+-g | NSMenuSidebandLoggingEnabled | bool | false | read | Logs the menus updated from outside.
+-g | NSMenuTableViewRepDebug | bool | false | read | Test: checks the rows of menus.
+-g | NSMenuDrawSubimages | bool | false | read | Test: draws the parts of the menus.
+-g | NSMenuDisableOutOfProcessMenusDueToIncompatibility | bool | computed | read | Menus stay inside the app.
+-g | NSMenuCalloutUsePreferredEdgeOnly | bool | computed | read | Menus open only on the wanted side.
+-g | NSTrackMenuUpdatingVerbose | bool | false | read | Detailed log of the menu updates.
+-g | NSStatusBarWindowVerboseDescription | bool | false | read | More details on the menu bar icons in logs.
+-g | NSStatusItemSceneLogSettings | bool | false | read | Logs the settings of the menu bar icons.
+-g | NSStatusItemHostLocalScene | bool | false | read | Menu bar icons drawn by the app itself.
+-g | NSApplicationDebugMenuInterestingBundleIDs | array | ? | name | Apps that get a debug menu.
+-g | NSPopupCorrectMenuHidingBehavior | bool | false | read | Hides hidden items also in pop-up menus.
+
+# Touch Bar and controls, more
+-g | NSFunctionRowPreferSimDevice | bool | false | read | Uses the simulated Touch Bar.
+-g | NSTouchBarInsetMitigationMinWidth | float | 128 | read | Smallest width of an item near the edge.
+-g | NSTouchBarInsetMitigationMaxWidth | float | 144 | read | Largest width of an item near the edge.
+-g | NSTouchBarInsetMitigationMaxGuardInset | float | 22 | read | Empty margin against wrong touches.
+-g | NSTouchBarCustomizationAutomaticallyAddCustomizeControlStripAlternate | bool | true | read | Offers to customize the Control Strip too.
+-g | NSDirectTouchAdditivePlacement | bool | true | read | Touch on the bar moves the item from its place.
+-g | NSDirectTouchAllowDuringTracking | bool | true | read | Touch Bar stays active during a mouse drag.
+-g | NSQuickActionTouchBarAutovalidationEnabled | bool | true | read | Updates the quick actions of the Touch Bar by itself.
+-g | NSQuickActionTouchBarAutovalidationDelay | float | 0.05 | read | Delay of this update, in seconds.
+-g | NSQuickActionsAreActiveByDefault | bool | false | read | New quick actions are on by default.
+-g | NSServicesTouchBarUnresponsiveApplicationTimeout | float | 1 | read | Longest wait for an app that does not answer.
+-g | NSServicesTouchBarRequiresWorkflow | bool | true | read | Only Automator services in the Touch Bar.
+-g | NSScrubberAutoscrollEdgeWidth | float | ? | name | Width of the edges that scroll a Touch Bar list.
+-g | NSScrubberAnimatePanChanges | bool | false | read | Animates these lists.
+-g | NSScrubberLensBoundToViewport | bool | false | read | The selection stays inside the visible part.
+-g | NSScrubberReuseHighWater | int | computed | read | Number of items kept ready.
+-g | NSScrubberDebug | bool | false | read | Test: logs these lists.
+-g | NSScrubberContentViewDebug | bool | false | read | Test: colors these lists.
+-g | NSScrubberShowScrollOverlay | bool | false | read | Test: shows the scrolling.
+-g | NSCandidateBarTransitionDurationCoefficient | float? | ? | name | Speed of the typing suggestions.
+-g | NSPencilPickerSelectedPencilStaysUp | bool | true | read | Crayons of the color window: the chosen one stays up.
+-g | NSPencilPickerLowerHoveredPencil | bool | true | read | The crayon under the pointer goes down.
+-g | NSPencilPickerStrictAspectRatio | bool | false | read | Crayons keep their proportions.
+-g | NSPencilPickerPrerenderScaledPencilRepresentations | bool | false | read | Prepares the pictures of the crayons.
+-g | NSColorPanelUseModernColorListFormat | bool | true | read | New format for color lists.
+-g | NSColorPanelColorPickerLoadingScheme | int | computed | read | When the parts of the color window are loaded.
+-g | NSSliderGravityConstrainsThumb | bool | true | read | Keeps the knob inside the slider.
+-g | NSPathControlUseBlueHighlightText | bool | false | read | Blue text in path bars.
+-g | NSCellDimLabelTextWhenDisabled | bool | false | read | Gray labels when a control is off.
+-g | NSControlForceToolbarBackings | bool | false | read | Always draws a background behind toolbar buttons.
+-g | NSControlLogCellStatistics | bool | false | read | Logs the old kind of controls.
+-g | NSToolbarSynchronizeConfiguration | bool | false | read | Keeps toolbars the same in all windows.
+-g | NSToolbarAutomaticSidebarTracking | bool | true | read | Toolbar buttons follow the sidebar.
+-g | NSToolbarItemWarnOnAdjustedControlSizes | bool | false | read | Logs the buttons whose size was corrected.
+-g | NSSimplePreferencesAllowHorizontalSizing | bool | true | read | Settings windows may change width.
+-g | NSAlertConstraintBasedLayout | bool | true | read | New layout of messages.
+-g | NSAlertControllerDoesBasicHIGValidation | bool | false | read | Test: checks that messages follow Apple's rules.
+-g | NSAlertNarrowLayoutLeadingAlignSingleLineCheckbox | bool | true | read | Aligns the checkbox of narrow messages to the left.
+-g | NSAllowsEmptyShareMenuItem | bool | true | read | Shows an empty Share menu.
+-g | NSSharingFadeBorder | bool | false | read | Fades the border while sharing.
+
+# Lists and split views, more
+-g | NSTableViewCacheAutomaticRowHeights | bool | true | read | Keeps the height of rows ready.
+-g | NSTableViewSwipeShouldNormalizeVelocity | bool | true | read | Same speed for all swipes on rows.
+-g | NSTableViewManuallyDrawSourceListHighlight | bool | false | read | Old drawing of the selection in sidebars.
+-g | NSTableViewKeepViewsInTable | bool | true | read | Reuses the views of rows.
+-g | NSTableViewAllViewBased | bool | false | read | Treats all lists as modern ones.
+-g | NSOutlineViewLazilyLoadItemInfoDisabled | bool | false | read | Loads the whole tree at once.
+-g | NSOutlineViewPostSingleSelectionChangeAfterCollapse | bool | true | read | One selection message when a group closes.
+-g | NSCollectionViewUseModalTrackingLoop | bool | false | read | Old way to follow the mouse in grids.
+-g | NSCollectionViewDisableResponsiveScrollingWithPinnedViews | bool | true | read | No scrolling in advance with fixed headers.
+-g | NSLogCollectionViewLayout | bool | false | read | Logs the layout of grids.
+-g | NSDebugCollectionViewScrolling | bool | false | read | Logs the scrolling of grids.
+-g | NSDebugCollectionViewChanges | bool | ? | name | Logs the changes in grids.
+-g | NSDebugCollectionViewPrefetching | bool? | ? | name | Logs what grids load in advance.
+-g | NSBrowserFinderPreviewColumnInsetsWorkaround | bool | true | read | Fix for the margins of the preview column.
+-g | NSBrowserDebugColumnResizingType | int? | ? | name | Forces how columns are resized.
+-g | NSSplitViewLiveCollapseIsCanned | bool | true | read | Fixed animation when a sidebar closes.
+-g | NSSplitViewItemUseImplicitAnimationsForNonWindowResizes | bool | false | read | Other animation for sidebars.
+-g | NSSplitViewItemFullscreenEdgeOffWindowPadding | float | 0 | read | Margin that shows a hidden sidebar in full screen.
+-g | NSSplitViewItemTileEdgeOffWindowPadding | float | -1 | read | The same in split view.
+
+# Pictures and drawing, more
+-g | NSImageAllowsCoreUIProcessing | bool | true | read | System effects on pictures.
+-g | NSImageSymbolsAreRBLayerBacked | bool | false | read | New drawing engine for symbols.
+-g | NSImageViewSymbolsAreRBLayerBacked | bool | false | read | The same in image views.
+-g | NSDebugImageRepSelection | bool | false | read | Logs which version of a picture is chosen.
+-g | NSImageDimensionMatchBias | float | -1 | read | Prefers larger or smaller versions of a picture.
+-g | NSBitmapImageRepAllowCaching | bool | false | read | Keeps pictures ready to draw.
+-g | NSBitmapImageRepDisableHDRHeadroomCalculations | bool | false | read | Does not measure the HDR of pictures.
+-g | NSUseBoxFilter | bool | true | read | Faster reduction of pictures.
+-g | NSCompositeScaled | bool | false | read | Scales while mixing pictures.
+-g | NSExtendedDefaultWorkingColorSpace | bool | false | read | Wide colors in windows.
+-g | NSLinearDefaultWorkingColorSpace | bool | false | read | Windows compute colors in linear light.
+-g | NSSingleWorkingColorSpace | bool | false | read | One color space for all windows.
+-g | NSLayerBackedViewsCanDrawConcurrently | bool | false | read | Views may draw in several threads.
+-g | NSUseDrawingOnlyForNonEventHandlingViews | bool | false | read | Lighter layers for views without actions.
+-g | NSUsePortalLayer | bool | true | read | Shares a layer between two places.
+-g | NSCGLSurfaceNumberOfBuffers | int | computed | read | Number of images prepared in OpenGL views.
+-g | NSCGLSurfaceCheckFramebufferStatus | bool | false | read | Checks the OpenGL views.
+-g | NSAutomaticFlatteningDelay | float | 1.05 | read | Delay before layers are merged, in seconds.
+-g | NSViewShouldSetDrawsAsynchronously | bool | false | read | Draws the views in the background.
+-g | NSDebugAutomaticFocusRing | bool | false | read | Test: logs the focus ring.
+-g | NSColorLightTextEngravedOffsetAlpha | float | 0.4 | read | Strength of the engraved text effect.
+
+# Input and events, more
+-g | NSEventPressureDrawMapping | int | computed | read | Pressure curve for drawing with Force Touch.
+-g | NSEventPressureDrawMax | float | ? | name | Pressure that gives the full strength.
+-g | NSEventPressureGasPedalMapping | int | computed | read | Pressure curve of the buttons that go faster when pressed.
+-g | NSEventLogTouchDurationTrace | bool | false | read | Logs the length of touches.
+-g | NSEventConcurrentProcessingDebug | bool | false | read | Logs the events handled in parallel.
+-g | NSDragCancelLimit | float | 100000 | read | Distance after which a drag is cancelled.
+-g | NSFilePromiseReceiverDebug | bool | false | read | Logs the files created by a drag.
+-g | NSResponderDebugResponderLoops | bool | false | read | Finds the loops in the handling of keys.
+-g | NSFocusItemCachingEnabled | bool | true | read | Remembers the focus of each part.
+-g | NSFocusNavigationLoopValidationEnabled | bool | false | read | Checks the Tab key order.
+-g | NSCursorDisableCGImageReuse | bool | computed | read | Creates the pointer picture each time.
+-g | NSInitialGameControllerSystemStatus | int | ? | name | Starting state of the game controller in apps.
+
+# Accessibility in apps
+-g | NSAccessibilityDisabled | bool | ? | name | Apps give no information to accessibility tools.
+-g | NSCacheAccessibilityChildren | bool | true | read | Keeps the list of elements for these tools.
+-g | NSDelayFlushingAccessibilityChildCache | bool | false | read | Updates this list later.
+-g | NSLogAccessibilityChildCacheFlushing | bool | false | read | Logs these updates.
+-g | NSDisableAutomaticTerminationAfterAccessibilityRequest | bool | true | read | An app used by these tools is not closed by itself.
+
+# Files and services, more
+-g | NSDocumentCheckpointComments | bool | false | read | Adds comments to the saved versions.
+-g | NSDocumentDebugSerialization | bool | false | read | Logs the order of saves.
+-g | NSDocumentRevisionsAllowRestoringNonDownloadedVersions | bool | false | read | Restores versions that are still in iCloud.
+-g | NSTrackPersistentURLs | bool | false | read | Logs the files remembered by apps.
+-g | NSPersistentUIThrowOnDecodeFailure | bool | false | read | Test: error when windows cannot be restored.
+-g | NSServicesUseProxy | bool | false | read | Runs services through another process.
+-g | NSServicesDebugImportFromDeviceMenuItem | bool | false | read | Test: logs "Import from iPhone".
+-g | NSDebugServices | string? | ? | known | Logs why a service is shown or hidden.
+-g | NSServicesWithUIEnabled | array? | ? | name | Services that may show a window.
+-g | NSWorkspaceReportsBackgroundApps | bool | false | read | Also reports the apps without icon.
+-g | NSWorkspaceSetIconGeneratesAppearanceVariants | bool | true | read | Creates dark and tinted versions of custom icons.
+-g | NSPasteboardConvertsFileReferenceURLsToFilePathURLs | bool | false | read | Copies the path of files, not their number.
+-g | NSPasteboardReportsLeaks | bool | true | read | Logs clipboards that are never closed.
+-g | NSSavePanelPAPerfLoggingOutputResultsToConsole | bool | false | read | Measures the open and save windows.
+-g | NSShowAppCentricOpenPanelInsteadOfUntitledFile | bool | computed | read | Open window with the app's files at launch.
+-g | NSAVPlayerTextAttachmentCachingTesting | bool | false | read | Test: videos inside text.
+-g | NSOSPDebounceInterval | float | 0.3 | read | Time between two updates of a file list, in seconds.
+-g | NSSoundAllowRecreatingOutputDeviceWhilePlaying | bool | false | read | Sounds follow a change of output.
+-g | NSFakeHideFinder | bool | false | read | Test: acts as if the Finder was hidden.
+-g | _NSInsertMenuShouldUsePasteboard | bool | computed | read | "Insert from iPhone" goes through the clipboard.
+
+# Fixes made for one app
+-g | NSAppIsAcrobatPro | bool | computed | read | Treats the app as Adobe Acrobat Pro.
+-g | NSMightNeedToWorkAroundBadAdobeReleaseBug | bool | computed | read | Fix for Adobe apps.
+-g | NSWindowOrderOutApplyAdobeMuseWorkaround | bool | computed | read | Fix for Adobe Muse.
+-g | NSMenuMenuBarHeightShouldApplyInDesignWorkaround | bool | computed | read | Fix for InDesign.
+-g | NSSurfaceSyncToViewShouldApplyPhotoshopWorkaround | bool | computed | read | Fix for Photoshop.
+-g | NSCellShouldUseStyledTextInViewShouldApplyPhotoshopWorkaround | bool | computed | read | Fix for text in Photoshop.
+-g | NSApplicationEnterExitEventsShouldApplySketchUp2014Workaround | bool | computed | read | Fix for SketchUp 2014.
+-g | NSApplicationEventsShouldApplyAutodesk123DMakeWorkaround | bool | computed | read | Fix for Autodesk 123D Make.
+-g | NSApplicationStartRunMethodShouldDoModoWorkaround | bool | computed | read | Fix for Modo.
+-g | NSButtonCellCopyShouldApplyOneDriveWorkaround | bool | computed | read | Fix for OneDrive.
+-g | NSDragManagerShouldApplyOmniPlan2Workaround | bool | computed | read | Fix for OmniPlan 2.
+-g | NSSavePanelFixOmnigraffleAccessoryViewLayouts | bool | computed | read | Fix for OmniGraffle.
+-g | NSIsPreLoboOmniGraffle | bool | computed | read | Treats the app as an old OmniGraffle.
+-g | NSTextFieldCellFocusRingMaskBoundsShouldApplyOmniWeb5Workaround | bool | computed | read | Fix for OmniWeb 5.
+-g | NSEventLocalMonitorShouldApplyKeynoteWorkaround | bool | computed | read | Fix for Keynote.
+-g | NSScrollViewAccessoryViewDetectionApplyWorkaroundForFileMaker11 | bool | computed | read | Fix for FileMaker 11.
+-g | NSScrollViewShouldDoEclipseWorkaround | bool | computed | read | Fix for Eclipse.
+-g | NSScrollViewShouldInstalliBooksAuthorHack | bool | computed | read | Fix for iBooks Author.
+-g | NSScrollerComicLife2Workaround | bool | computed | read | Fix for Comic Life 2.
+-g | NSSavePanelFixMicrosoftShortAccessoryViewHeights | bool | computed | read | Fix for the save window of Microsoft apps.
+-g | NSSavePanelForceMicrosoftAccessoryViewCentering | bool | computed | read | Centers the options of this window.
+-g | NSMicrosoftToolbarRTLDisabled | bool | computed | read | Toolbar of Microsoft apps in right-to-left languages.
+-g | NSThemeWidgetEnableOutlookConstraintFix | bool | computed | read | Fix for Outlook.
+-g | NSSavePanelLogAPIViolationForProTools | bool | computed | read | Fix for Pro Tools.
+-g | NSTableViewDrawContentsAtRowColumnShouldApplySparrowWorkaround | bool | computed | read | Fix for Sparrow.
+-g | NSThemeFrameContentFillShouldApplyiMovieWorkaround | bool | computed | read | Fix for iMovie.
+-g | NSViewFocusIntoWithClipShouldApplySkitchWorkaround | bool | computed | read | Fix for Skitch.
+-g | NSViewShouldSetLayerMasksToBoundsShouldApplyDipticWorkaround | bool | computed | read | Fix for Diptic.
+-g | NSViewShouldSetLayerMasksToBoundsShouldApplyLogicWorkaround | bool | computed | read | Fix for Logic Pro.
+-g | NSViewShouldSwizzleODRForFirefox | bool | computed | read | Fix for Firefox.
+-g | NSWindowIsChromeBefore60_1 | bool | computed | read | Treats the app as an old Chrome.
+-g | NSWindowScrollWheelEventShouldApplyTwitterWorkaround | bool | computed | read | Fix for Twitter.
+-g | NSWindowTransformAnimationShouldDisableAnimationsForQuarkXPress | bool | computed | read | Fix for QuarkXPress.
+-g | NSWindowControllerShowWindowCheckDocumentClassForMemoir | bool | computed | read | Fix for Memoir.
+-g | NSWorkspaceLaunchApplicationShouldApplyReaperWorkaround | bool | computed | read | Fix for Reaper.
+-g | NSPersistentUIInvalidateRestorableStateShouldApplyCodaWorkaround | bool | computed | read | Fix for Coda.
+-g | NSFixAcornOpenDialogWindowLevel | bool | computed | read | Fix for the open window of Acorn.
+-g | NSCursorProlongCursorLifetimesForCider | bool | computed | read | Fix for the pointer in Cider.
+-g | NSToolbarConfigurationShouldApplyAppleDirectoryWorkaround | bool | computed | read | Fix for Apple's internal directory.
+-g | NSImageDoExtraRetainOfNamedImagesForNibiruTechTranslator | bool | computed | read | Fix for the translator of NibiruTech.
+-g | _NSAutoFillIsChromiumBasedApp | bool | computed | read | Treats the app as a browser made with Chromium for password filling.
+-g | NSButtonAdjustAlignmentRectInsetsForGladeArtwork | bool | computed | read | Fix for the round buttons of older apps.
+
+# Finder, windows and views
+com.apple.finder | NewWindowTargetIsHome | bool | true | known | New windows open your home folder.
+com.apple.finder | PreviewPaneInfoExpanded | bool | false | read | Details of the preview pane are open.
+com.apple.finder | PreviewPaneGalleryWidth | float? | ? | name | Width of the preview pane in gallery view.
+com.apple.finder | SidebarWidth2 | float? | ? | name | Width of the sidebar.
+com.apple.finder | SidebarDevicesSectionDisclosedState | bool | true | known | Locations are unfolded in the sidebar.
+com.apple.finder | SidebariCloudDriveSectionDisclosedState | bool | true | known | iCloud is unfolded in the sidebar.
+com.apple.finder | SidebarPlacesSectionDisclosedState | bool | true | known | Favorites are unfolded in the sidebar.
+com.apple.finder | SidebarSharedSectionDisclosedState | bool | true | known | Shared computers are unfolded in the sidebar.
+com.apple.finder | SidebarTagsSctionDisclosedState | bool | true | known | Tags are unfolded in the sidebar. The name has a typo by Apple.
+com.apple.finder | SidebarMediaBrowserSectionDisclosedState | bool | true | read | Media are unfolded in the sidebar.
+com.apple.finder | FavoriteTagNames | array? | ? | known | List of the tags shown in the menus.
+com.apple.finder | StandardViewSettings | dict? | ? | known | Default view options for all folders.
+com.apple.finder | DesktopViewSettings | dict? | ? | known | View options of the desktop: icon size, grid, labels.
+com.apple.finder | ComputerViewSettings | dict? | ? | name | View options of the Computer window.
+com.apple.finder | ICloudViewSettings | dict? | ? | name | View options of iCloud Drive.
+com.apple.finder | NetworkViewSettings | dict? | ? | name | View options of the network.
+com.apple.finder | SearchViewSettings | dict? | ? | known | View options of searches.
+com.apple.finder | TrashViewSettings | dict? | ? | known | View options of the Trash.
+com.apple.finder | TagsViewSettings | dict? | ? | name | View options of tags.
+com.apple.finder | SearchRecentsSavedViewStyle | string? | ? | known | View used for Recents.
+com.apple.finder | FXInfoPanesExpanded | dict? | ? | known | Sections open in the information windows.
+com.apple.finder | FXRecentFolders | array? | ? | name | List of recent folders.
+com.apple.finder | GoToFieldHistory | array? | ? | name | Paths typed in "Go to Folder".
+com.apple.finder | RecentMoveAndCopyDestinations | array? | ? | name | Folders used for the last moves and copies.
+com.apple.finder | FXDesktopVolumePositions | dict? | ? | name | Places of the disks on the desktop.
+com.apple.finder | FXSavePBFAfterTrash | bool | false | read | Writes a file with the history of the Trash.
+com.apple.finder | BulkRenameFindReplacePart | string? | ? | name | Last choice in the rename window.
+com.apple.finder | FK_AppCentricShowSidebar | bool | false | read | Sidebar in the file window shown by apps at launch.
+
+# Menus and keyboard (HIToolbox), more
+-g | HIMenuDisableMenuItemCommandKeySymbols | bool | ? | name | Hides the shortcuts in menus.
+-g | HIMenuEnable1xModifierSymbols | bool | ? | name | Small symbols for Command, Option and Shift.
+-g | HIMenuModifiersMediumScale | bool | ? | name | Medium symbols for these keys.
+-g | HIMenuShowMenuBarTitles | bool | ? | name | Shows the menu titles.
+-g | HIMenuEnableAlternateImageDrawing | bool | ? | name | Other drawing of the menu pictures.
+-g | HIMenuSubtractVibrantAreas | bool | ? | name | No blur under some menu parts.
+-g | HIMenuDisableMenuKeyCache | bool | ? | name | Searches the shortcuts each time.
+-g | HIMenuEnableMenuKeyLogging | bool | ? | name | Logs the search for shortcuts.
+-g | HIMenuDisplayStatusBarRequiredSpace | bool | ? | name | Test: shows the width needed by the menu bar icons.
+-g | HIMenuShowPressedImageBounds | bool | ? | name | Test: frame around the pressed picture.
+-g | HIMenuDisableMenuBarFlushOnActivate | bool? | ? | name | Does not redraw the menu bar when an app comes to the front.
+-g | HIAllowMixedRightToLeftMenuBar | bool? | ? | name | Menu bar with languages in both directions.
+-g | HIMenuBarEnableExtraSpaceReallocation | bool | ? | name | Gives unused space to the menu bar icons.
+-g | HIKeepMenuExtraAlignedToTitle | bool? | ? | name | The menu of an icon stays aligned with it.
+-g | ShowUnmatchedMenuBounds | bool | ? | name | Test: shows menus with a wrong size.
+-g | HIThemeTextCondenseByFont | bool | ? | name | Uses a narrow font when text is too long.
+-g | HIThemeTextCondenseByJust | bool | ? | name | Tightens the letters when text is too long.
+-g | ApplePopupMenubarFontSize | float? | ? | name | Font size of the menus of the menu bar.
+-g | AppleCapsLockDelayOverrideDurationForLanguageSwitch | float? | ? | name | Length of a Caps Lock press that no longer changes the language.
+-g | AppleTapUpRangePercent | float? | ? | name | Size of the zone that counts as a tap in the input menu.
+-g | AppleWindowDragLock | bool? | ? | name | Drag lock for windows.
+-g | AppleDefaultInputMode | string? | ? | name | Default typing mode.
+-g | AppleEmojiFunctionRowIMEnabled | bool? | ? | name | Emoji in the Touch Bar.
+-g | CDMaxNumberOfDragImages | int | ? | name | Largest number of pictures in a drag.
+-g | CDDebugLayerFrames | bool | ? | name | Test: frames around the dragged items.
+-g | AppleTISTraceCacheRebuild | bool? | ? | name | Logs the rebuild of the keyboard list.
+-g | TSMEventTracing | bool? | ? | name | Logs the key events.
+-g | TSMTraceCapsLockPressAndHold | bool? | ? | name | Logs the Caps Lock key.
+-g | TSMTraceCursorUI | bool? | ? | name | Logs the bubble next to the cursor.
+-g | TSMTraceInputSourceNotifications | bool? | ? | name | Logs the changes of keyboard.
+-g | TSMTraceTrackpadIM | bool? | ? | name | Logs the writing with the trackpad.
+-g | TSMTraceDocumentProperties | bool? | ? | name | Logs the text fields used by the keyboard.
+-g | com.apple.hltb.traceeventlatency | bool | ? | name | Measures the delay of the keys.
+-g | IMKUseDistributedObjects | bool? | ? | name | Old link with the input methods.
+
+# iPad apps on the Mac (UIKit), more
+-g | UIKitOnMacUseOpaqueSelectionHighlightColor | bool? | ? | name | Full color for the selection.
+-g | UIBarsApplyChromelessEverywhere | bool? | ? | name | Bars without background everywhere.
+-g | UISplitViewControllerAllowAutoHidesColumns | bool? | ? | name | Columns hide by themselves.
+-g | UISplitViewControllerForceAutoHidesColumns | bool? | ? | name | Always hides the columns.
+-g | UISplitViewControllerAllowAutoRevealsFullSidebar | bool? | ? | name | The sidebar opens when the pointer comes near.
+-g | UIForceSearchHostedInNavigationBar | bool? | ? | name | Search field always at the top.
+-g | UseTabBarLegacyTVStyle | bool | ? | name | Old style of the tab bar.
+-g | OverrideUserInterfaceStyle | int | ? | name | Forces light or dark.
+-g | UIContinuousPathGuideTimer | float? | ? | name | Time the trace of swipe typing stays visible.
+
+# iPad apps on the Mac (UIKit), more
+com.apple.preferences.sounds | keyboard-audio | bool | ? | name | Sound of the keys.
+
+# iPad apps on the Mac (UIKit), more
+-g | StatusBarHidesDate | bool | ? | name | Hides the date.
+-g | MPBackgroundEnabled | bool | ? | name | Background behind the glass of the bars.
+-g | MPBackgroundScale | float | ? | name | Resolution of this background.
+-g | MPDimmingTopAlpha | float | ? | name | Darkening at the top.
+-g | MPDimmingBottomAlpha | float | ? | name | Darkening at the bottom.
+-g | MPLumaTrackingAnimationDuration | float | ? | name | Speed of the change between light and dark glass.
+-g | UIScrollPocketDebugMask | bool | ? | name | Test: colors the blurred edges of lists.
+-g | UIScreenEdgePanRecognizerShouldLog | bool | ? | name | Logs the swipes from the edge.
+-g | UIStateTrackingLoggingEnabled | bool | ? | name | Logs the state of the interface.
+-g | UITraitUsageTrackingLoggingEnabled | bool | ? | name | Logs which style settings are used.
+-g | UIConstraintBasedLayoutThrowExceptionOnUnsatisfiableConstraints | bool? | ? | name | Test: error on impossible layouts.
+-g | _UIConstraintBasedLayoutLogUnsatisfiable | bool? | ? | name | Logs impossible layouts.
+-g | UIStateRestorationDeveloperMode | bool | ? | name | Test: always restores the last state.
+-g | DebugLeakSize | int | ? | name | Test: loses memory on purpose, size in bytes.
+-g | DebugLeakRate | float | ? | name | Test: speed of this loss.
+
+# Safari, general
+com.apple.Safari | AlwaysRestoreSessionAtLaunch | bool | ? | known | Opens the windows of the last session. Also in the settings.
+com.apple.Safari | ExcludePrivateWindowWhenRestoringSessionAtLaunch | bool | ? | known | Does not reopen private windows.
+com.apple.Safari | AutoFillFromAddressBook | bool | ? | known | Fills forms with your contact card. Also in the settings.
+com.apple.Safari | AutoFillCreditCardData | bool | ? | known | Fills credit cards. Also in the settings.
+com.apple.Safari | AutoFillMiscellaneousForms | bool | ? | known | Fills the other forms. Also in the settings.
+com.apple.Safari | CanPromptForPushNotifications | bool | ? | known | Sites may ask to send notifications. Also in the settings.
+com.apple.Safari | DownloadsPath | string | ? | known | Folder of the downloads. Also in the settings.
+com.apple.Safari | DownloadsClearingPolicy | int | ? | known | When the list of downloads is emptied. Also in the settings.
+com.apple.Safari | IncludeDevelopMenu | bool | ? | known | Shows the Develop menu. Also in the settings.
+com.apple.Safari | ShowFavoritesUnderSmartSearchField | bool | ? | known | Shows favorites when you click the address. Also in the settings.
+com.apple.Safari | AutoShowToolbarInFullScreen | bool | ? | name | Keeps the toolbar visible in full screen.
+com.apple.Safari | SidebarBookmarksCompactViewModePreference | bool | ? | name | Compact bookmarks in the sidebar.
+com.apple.Safari | SidebarBookmarksSortByPreference | int | ? | name | Sort order of the bookmarks.
+com.apple.Safari | DefaultDatabaseQuota | int | ? | name | Space allowed for each site, in bytes.
+com.apple.Safari | DebugStressTestLoadInterval | float | ? | name | Test: time between two pages of the stress test.
+com.apple.Safari | DebugWatchdogInterval | float | ? | name | Test: delay before Safari is considered blocked.
+com.apple.Safari | DebugSuppressAlertUnfinishedDownloadsKey | bool | ? | name | No warning about unfinished downloads at quit.
+com.apple.Safari | DebugDisableVisualEffectViewInRoundedWindows | bool | ? | name | No blur in the rounded windows.
+com.apple.Safari | DebugTabLoss | bool | ? | name | Logs lost tabs.
+com.apple.Safari | ShowSaveWebpageWithMetadataUI | bool | ? | name | Test: saves a page with its details.
+
+# Photos, memories made by AI
+com.apple.Photos | CLSAssetScoreIgnoreViewPlayCount | bool | ? | name | Does not count how often you look at a photo.
+com.apple.Photos | PNPersonPromoterDisabled | bool | ? | name | Does not propose new people.
+com.apple.Photos | PNEnableMediaAnalysisEmbeddingSearch | bool | ? | name | Search by meaning.
+com.apple.Photos | PNTargetNumberOfEventSuggestions | int | ? | name | Number of events suggested.
+com.apple.Photos | PNMaximumNumberOfMomentsForStoryGeneration | int | ? | name | Largest number of moments in a memory movie.
+com.apple.Photos | PNEnablePromptSuggestionPlistCache | bool | ? | name | Keeps the suggested phrases ready.
+com.apple.Photos | kPNShufflePromptParameters | bool | ? | name | Changes the order of the suggested phrases.
+com.apple.Photos | kPNEnableChapterValidator | bool | ? | name | Checks the chapters of memory movies.
+com.apple.Photos | kPNDontSplitMomentsAcrossChaptersForImplicitMontage | bool | ? | name | Keeps a moment in one chapter.
+com.apple.Photos | PNStorytellerLocale | string | ? | name | Language of the story.
+com.apple.Photos | PNTitleLocale | string | ? | name | Language of the titles.
+com.apple.Photos | PNUseStillAssetsOnlyInBackground | bool | ? | name | Only photos, no videos, in the background work.
+com.apple.Photos | PNEnableMockRateLimitingError | bool | ? | name | Test: acts as if the limit was reached.
+com.apple.Photos | PNForceSequentialAssetCurationCalls | bool | ? | name | One request at a time.
+com.apple.Photos | PNSpatial3DMinimumGenerationTime | float | ? | name | Shortest time shown for the creation of a spatial photo.
+com.apple.Photos | PNEnableSpatial3DBackgroundPersistence | bool | ? | name | Saves the spatial photos in the background.
+com.apple.Photos | PNWallpaperDemoModeEnabled | bool | ? | name | Demo mode for wallpapers.
+
+# Photos library, more
+com.apple.photolibraryd | com.apple.Photos.SuppressFileSystemImport | bool | ? | name | Does not import again the files found in the library.
+com.apple.photolibraryd | PLRecoveryManagerResourceDownloadLimitMB | int | ? | name | Largest download to repair photos, in MB.
+com.apple.photolibraryd | PLForceVideoQualityLevel | int? | ? | name | Forces the video quality.
+
+# Photos library, more
+com.apple.photos.shareddefaults | PLOnlyShowAvalanchePicks | bool | ? | name | Shows only the picked photos of a burst.
+
+# Photos library, more
+com.apple.photolibraryd | PLDuplicateDisablePostProcessing | bool | ? | name | Simpler search for duplicates.
+com.apple.photolibraryd | PLLibraryScopeAssetTrashNotificationThreshold | int | ? | name | Number of deleted shared photos that starts a notification.
+com.apple.photolibraryd | PLLibraryScopeAssetTrashNotificationPostingHour | int | ? | name | Hour of this notification.
+com.apple.photolibraryd | PLLibraryScopeAssetTrashNotificationPostingMinute | int | ? | name | Minute of this notification.
+com.apple.photolibraryd | PLAggregationProcessorNumberOfRecentDaysToIgnore | int | ? | name | Recent days left out of the groups.
+com.apple.photolibraryd | PLAggregationProcessorMaximumNumberOfAssetsPerMoment | int | ? | name | Largest number of photos per moment.
+com.apple.photolibraryd | PLSearchIndexLiveStickerSuggestionConfidenceThreshold | float? | ? | name | Certainty needed to suggest a sticker.
+com.apple.photolibraryd | PLSearchThumbnailMapVerboseLoggingEnabled | bool | ? | name | Logs the search thumbnails.
+
+# Photos library, more
+com.apple.photos.shareddefaults | PLMomentGenerationReplayLoggingEnabled | bool | ? | name | Logs how moments are made.
+
+# Photos library, more
+com.apple.photolibraryd | ALAssetsLibraryLoggingEnabled | bool | ? | name | Logs the old access to photos.
+com.apple.photolibraryd | PLCloudPhotoLibraryMultiLibrarySyncingEnabled | bool | ? | name | Syncs several libraries.
+com.apple.photolibraryd | DisableBackgroundUploadJobDelay | bool | ? | name | Background uploads start at once.
+
+# Photos library, more
+com.apple.photos.shareddefaults | PSSpaceManagementDebuggingEnabled | bool | ? | name | Logs how space is freed.
+
+# Books, sizes of the interface
+com.apple.iBooksX | background-corner-radius | float | ? | name | Rounding of the backgrounds.
+com.apple.iBooksX | cell-spacing | float | ? | name | Space between books.
+com.apple.iBooksX | gutter | float | ? | name | Space between columns.
+com.apple.iBooksX | margins | float | ? | name | Margins of the pages.
+com.apple.iBooksX | top-margin | float | ? | name | Margin at the top.
+com.apple.iBooksX | bottom-margin | float | ? | name | Margin at the bottom.
+com.apple.iBooksX | max-width | float | ? | name | Largest width of the content.
+com.apple.iBooksX | font-scale | float | ? | name | Size of the text.
+com.apple.iBooksX | drag-alpha | float | ? | name | Opacity of a dragged book.
+com.apple.iBooksX | drag-shadow-radius | float | ? | name | Size of its shadow.
+com.apple.iBooksX | drag-shadow-opacity | float | ? | name | Strength of its shadow.
+com.apple.iBooksX | description-visible-rows | int | ? | name | Lines shown in a description.
+com.apple.iBooksX | title-max-lines | float | ? | name | Lines allowed for a title.
+com.apple.iBooksX | author-max-lines | float | ? | name | Lines allowed for an author.
+com.apple.iBooksX | now-playing-number-of-levels | float | ? | name | Bars in the "playing" symbol.
+com.apple.iBooksX | now-playing-level-width | float | ? | name | Width of these bars.
+com.apple.iBooksX | now-playing-maximum-level-height | float | ? | name | Largest height of these bars.
+com.apple.iBooksX | audiobook-control-diameter | float | ? | name | Size of the button on audiobooks.
+com.apple.iBooksX | section-row-limit | float | ? | name | Rows shown per section.
+com.apple.iBooksX | rating-width | float | ? | name | Width of the stars.
+com.apple.iBooksX | reading-list-chevron-name | string | ? | name | Symbol at the end of the reading list.
+com.apple.iBooksX | icon-name-finished | string | ? | name | Symbol of the finished books.
+com.apple.iBooksX | icon-name-want-to-read | string | ? | name | Symbol of the books to read.
+com.apple.iBooksX | icon-name-audiobooks | string | ? | name | Symbol of the audiobooks.
+com.apple.iBooksX | icon-name-pdfs | string | ? | name | Symbol of the PDF files.
+com.apple.iBooksX | BKTestEPubLayout | bool | ? | name | Test: measures the layout of books.
 
 # Safari, more
 com.apple.Safari | allowSafariSummary | bool | ? | name | Page summaries in the reader.
@@ -2151,7 +3005,7 @@ com.apple.Sharing | DisableAirDrop | bool? | ? | name | Turns AirDrop off comple
 com.apple.Sharing | BrowseAllInterfaces | bool? | ? | name | AirDrop also over Ethernet and on older Macs.
 
 # AirDrop, Handoff and unlock with Apple Watch
-sharingd | EveryoneModeExpiryTimeInterval | float? | ? | name | How long "Everyone" stays on, in seconds. Normally 10 minutes.
+com.apple.sharingd | EveryoneModeExpiryTimeInterval | float? | ? | name | How long "Everyone" stays on, in seconds. Normally 10 minutes.
 
 # AirDrop, Handoff and unlock with Apple Watch
 com.apple.Sharing | EnableAirDropReceiving | bool? | ? | name | Receives files by AirDrop.
@@ -2378,11 +3232,7 @@ com.apple.replayd | SCKCQFOverride | int | ? | name | Forces the quality of scre
 com.apple.replayd | SCKPrivacyIndicatorTime | float? | ? | name | How long the recording sign stays.
 com.apple.replayd | SCKPOVideoMirrored | bool | ? | name | Your picture as in a mirror.
 com.apple.replayd | SCKDumpScreenshot | bool | ? | name | Test: saves the captured images.
-
-# Screen recording and Presenter Overlay
-replayd | RPBitRateOverride | int? | ? | name | Forces the rate of app recordings.
-
-# Screen recording and Presenter Overlay
+com.apple.replayd | RPBitRateOverride | int? | ? | name | Forces the rate of app recordings.
 com.apple.replayd | RPFullResCapture | bool? | ? | name | Records apps in full size.
 
 # Screen Sharing server
@@ -2401,6 +3251,399 @@ com.apple.replayd | RPFullResCapture | bool? | ? | name | Records apps in full s
 /Library/Preferences/com.apple.RemoteManagement | LogAllConnections | bool? | ? | name | Logs all connections.
 /Library/Preferences/com.apple.RemoteManagement | CoalesceMouseEvents | bool? | ? | name | Groups the movements of the mouse.
 /Library/Preferences/com.apple.RemoteManagement | minFailedAuthTime | float? | ? | name | Wait after a wrong password.
+
+# 3D scenes (RealityKit), inside any app that uses them
+-g | animation.log.enabled | bool? | ? | name | Logs the animations.
+-g | audio.log.enabled | bool? | ? | name | Logs the sound.
+-g | media.log.enabled | bool? | ? | name | Logs the videos.
+-g | media.log.level | int? | ? | name | Amount of detail for videos.
+-g | ca.hdr.override.headroom | float? | ? | name | Forces the HDR brightness margin.
+-g | ca.hdr.override.display.nits.max_brightness | float? | ? | name | Forces the maximum brightness of the screen.
+-g | ca.hdr.override.display.nits.min_brightness | float? | ? | name | Forces the minimum brightness.
+-g | ca.hdr.override.display.contrast_ratio | float? | ? | name | Forces the contrast.
+-g | CAREEnableAniso | bool? | ? | name | Sharper textures seen from the side.
+-g | CAREEnableEdgeAnalyticAA | bool? | ? | name | Smoother edges.
+-g | CAREEnableLossyCompression | bool? | ? | name | Compressed textures.
+-g | CAREEnableTextureAtlas | bool? | ? | name | Groups the small textures.
+-g | CAREEnableTextureMemoryCap | bool? | ? | name | Limits the memory of textures.
+-g | CARETextureMemoryCapAmount | int? | ? | name | Value of this limit.
+-g | CAREEnableDirtyRegions | bool? | ? | name | Redraws only what changed.
+-g | CAREHighlightDirtyRegions | bool? | ? | name | Test: colors what is redrawn.
+-g | CAREVisualizeOverdraw | bool? | ? | name | Test: shows what is drawn several times.
+-g | CAREVisualizeTransparency | bool? | ? | name | Test: shows the transparent parts.
+-g | CAREVisualizeOpaqueLayers | bool? | ? | name | Test: shows the opaque layers.
+-g | CAREVisualizeMeshAsWireframe | bool? | ? | name | Test: draws the shapes as wires.
+-g | CAREVisualizeMips | bool? | ? | name | Test: shows the size of the textures used.
+-g | CAREEnableVisualizeLights | bool? | ? | name | Test: shows the lights.
+-g | CAREEnableVisualizeMemoryPressure | bool? | ? | name | Test: shows the memory use.
+-g | CAREEnableUpdateStatsVisualization | bool? | ? | name | Test: shows the number of updates.
+-g | CAREEnableTrueToneAdaptation | bool? | ? | name | True Tone in 3D scenes.
+-g | CAREFrustumCulling | bool? | ? | name | Does not draw what is outside the view.
+-g | CAREVisibilityCulling | bool? | ? | name | Does not draw what is hidden.
+-g | CAREPlatterMeshCacheSize | int? | ? | name | Number of shapes kept ready.
+-g | EnableDefaultShadows | bool? | ? | name | Shadows by default.
+-g | enableUIShadow | bool? | ? | name | Shadows of the interface.
+-g | enableShadowOcclusion | bool? | ? | name | Shadows hidden by objects.
+-g | MeshShadow.IntensityScale | float? | ? | name | Strength of the shadows.
+-g | MeshShadow.BlurSizeScale | float? | ? | name | Blur of the shadows.
+-g | MeshShadow.FadeRangeMultiplier | float? | ? | name | Distance at which shadows disappear.
+-g | materialSamplerMaxAnisotropy | int? | ? | name | Sharpness of textures seen from the side.
+-g | disableColorPipeline | bool? | ? | name | Turns off the color management.
+-g | disableTextureColorManagement | bool? | ? | name | The same for textures only.
+-g | disableSceneColorManagement | bool? | ? | name | The same for the scene.
+-g | disableLossy | bool? | ? | name | No compression with loss.
+-g | disableDepthPrepassForFade | bool? | ? | name | Simpler fades.
+-g | disableRenderGraphCaching | bool? | ? | name | Computes the drawing plan each time.
+-g | enableRenderGraphResourceCaching | bool? | ? | name | Keeps the resources of this plan.
+-g | enableAutomaticInstancing | bool? | ? | name | Draws the same objects together.
+-g | compilePipelinesSynchronously | bool? | ? | name | Waits until the effects are ready.
+-g | compilationQueueWidth | int? | ? | name | Number of effects prepared together.
+-g | EnablePipelineCompilationDebugVisual | bool? | ? | name | Test: marks the objects whose effect is not ready.
+-g | failIfNotPrecompiled | bool? | ? | name | Test: error when an effect was not prepared.
+-g | fallbackRenderingMode | int? | ? | name | What is drawn while an effect is prepared.
+-g | drawFrameSkipWarningIcon | bool? | ? | name | Test: sign when an image is skipped.
+-g | DrawDebugOcclusionBoundingBox | bool? | ? | name | Test: draws the boxes of the hidden objects.
+-g | graphics.enableDebugSettingsManager | bool? | ? | name | Turns on the test settings of the graphics.
+-g | enableShaderDebugLogs | bool? | ? | name | Logs the effects.
+-g | enableSchedulerLogging | bool? | ? | name | Logs the order of the work.
+-g | enableSignposts | bool? | ? | name | Marks for Instruments.
+-g | enableHighFrequencyTracing | bool? | ? | name | Very detailed measures.
+-g | enableAssetsHFLogs | bool? | ? | name | Detailed log of the files.
+-g | disableNonAuthoritativePhysics | bool? | ? | name | Physics computed only by the owner of the object.
+-g | DebugComponentPools | bool? | ? | name | Test: follows the parts of the objects.
+-g | com.apple.re.voiceGain_PHASE_dB | float? | ? | name | Volume of the 3D sounds, in decibels.
+-g | enableBreakthrough | bool? | ? | name | People and objects can appear in front of the scene. Vision Pro.
+-g | showAllStatistics | bool? | ? | name | Test: shows all the measures over the scene.
+-g | statisticsOverlayEnabled | bool? | ? | name | Turns this display on.
+-g | showFrameTimeStatistics | bool? | ? | name | Test: time of each image.
+-g | showMemoryStatistics | bool? | ? | name | Test: memory use.
+-g | showRenderingStatistics | bool? | ? | name | Test: numbers of the drawing.
+-g | showAnimationStatistics | bool? | ? | name | Test: numbers of the animations.
+-g | showMeshStatistics | bool? | ? | name | Test: numbers of the shapes.
+-g | showPhysicsStatistics | bool? | ? | name | Test: numbers of the physics.
+-g | showAudioStatistics | bool? | ? | name | Test: numbers of the sound.
+-g | showNetworkStatistics | bool? | ? | name | Test: numbers of the network.
+-g | showVFXStatistics | bool? | ? | name | Test: numbers of the particles.
+-g | showThermalStatistics | bool? | ? | name | Test: heat of the machine.
+-g | showECSStatistics | bool? | ? | name | Test: numbers of the objects.
+-g | profiler.minihudprocessor.enable | bool? | ? | name | Small display with the main measures.
+-g | profiler.detailedhudprocessor.enable | bool? | ? | name | Larger display with details.
+-g | profiler.logprocessor.enable | bool? | ? | name | Writes the measures in the log.
+-g | profiler.csvprocessor.enable | bool? | ? | name | Writes the measures in a table file.
+-g | profiler.flamechartprocessor.enable | bool? | ? | name | Shows the time of each part as a chart.
+-g | threading.threads | int? | ? | name | Number of threads.
+-g | video.log.enabled | bool? | ? | name | Logs the video in 3D scenes.
+-g | video.log.frametime.enabled | bool? | ? | name | Logs the time of each video image.
+-g | video.compression.allowed | bool? | ? | name | Compressed video textures.
+-g | video.vrr.allowed | bool? | ? | name | Variable refresh rate for video.
+-g | video.inverse_tone_mapping.allowed | bool? | ? | name | Brighter normal videos on HDR screens.
+-g | video.sdr.gamma_boost.allowed | bool? | ? | name | Stronger contrast for normal videos.
+
+# Hardware video (Intel and AMD)
+com.apple.AppleGVA | hardwareVideoDecoder | string? | ? | name | Asks for the video chip when apps read videos, for example "force".
+com.apple.AppleGVA | gvaForceAMDAVCDecode | bool | ? | known | Reads H.264 with the AMD card.
+com.apple.AppleGVA | gvaForceAMDAVCEncode | bool | ? | known | Creates H.264 with the AMD card.
+com.apple.AppleGVA | gvaForceAMDHEVCDecode | bool | ? | known | Reads HEVC with the AMD card.
+com.apple.AppleGVA | gvaForceAMDKE | bool | ? | known | Uses the copy protection of the AMD card.
+com.apple.AppleGVA | disableGVAEncryption | bool? | ? | name | Turns off the encryption between the video chip and the screen.
+com.apple.AppleGVA | gvaDebug | bool | ? | name | Logs the video chip.
+com.apple.AppleGVA | enableSyslog | bool | ? | name | Writes this log in the system log.
+
+# Hardware video (Intel and AMD)
+com.apple.GVAEncoder | gvaEncoderPSNR | bool | ? | name | Measures the quality of the created videos.
+com.apple.GVAEncoder | gvaEncoderPerf | bool | ? | name | Measures the speed of the video chip.
+com.apple.GVAEncoder | gvaEncoderDumpOutput | bool | ? | name | Test: saves the created video.
+
+# Hardware video (Intel and AMD)
+com.apple.AppleGVA | disableFaceTimeDecoderUpscaling | bool? | ? | name | FaceTime does not enlarge the picture by hardware.
+com.apple.AppleGVA | FaceTimeDecoderOutputUpscaling | bool? | ? | name | FaceTime enlarges the picture by hardware.
+com.apple.AppleGVA | disableFaceTimeDecoderDithering | bool? | ? | name | No fine grain on FaceTime pictures.
+com.apple.AppleGVA | disableVDENC | bool? | ? | name | Turns off the fast encoder of Intel chips.
+com.apple.AppleGVA | allowBurstForNonRealTime | bool | ? | name | Uses the full speed for exports.
+com.apple.AppleGVA | DisableSideCarLTRP | bool | ? | name | Sidecar: turns off the long-term reference images.
+com.apple.AppleGVA | fixedLowQP | bool | ? | name | Test: always the best quality.
+
+# Automatic correction and suggestions
+com.apple.AppleSpell | NSSpellCheckerAutocorrectMultilingual | bool | ? | name | Corrects in several languages at once.
+com.apple.AppleSpell | NSSpellCheckerMinAutocorrectionLength | int | ? | name | Shortest word that is corrected.
+com.apple.AppleSpell | NSSpellCheckerUseMultiWordCompletions | bool | ? | name | Suggests several words at a time.
+com.apple.AppleSpell | NSSpellCheckerUseShorterCompletions | bool | ? | name | Suggests shorter endings.
+com.apple.AppleSpell | NSSpellCheckerSingleCompletionsEverywhere | bool | ? | name | One suggestion only, in all apps.
+com.apple.AppleSpell | NSSpellCheckerUseTransformerCorrections | bool | ? | name | Uses the language model to correct.
+com.apple.AppleSpell | NSSpellCheckerSuppressLanguageModels | bool | ? | name | Works without language models.
+com.apple.AppleSpell | NSSpellCheckerSuppressAdaptation | bool | ? | name | Does not learn from what you type.
+com.apple.AppleSpell | NSSpellCheckerSuppressPersonalization | bool | ? | name | Suggestions that are not personal.
+com.apple.AppleSpell | NSSpellCheckerPromoteCorrectionsToCompletions | bool | ? | name | Shows corrections as suggestions.
+com.apple.AppleSpell | NSSpellCheckerSentenceCorrectionDisabled | bool | ? | name | Turns off the grammar correction.
+com.apple.AppleSpell | NSSpellCheckerSentenceCorrectionDisableAutocorrections | bool | ? | name | Grammar mistakes are shown but not corrected.
+com.apple.AppleSpell | NSSpellCheckerSentenceCorrectionSubjectVerbEnabled | bool | ? | name | Agreement between subject and verb.
+com.apple.AppleSpell | NSSpellCheckerSentenceCorrectionMissingArticleEnabled | bool | ? | name | Missing articles.
+com.apple.AppleSpell | NSSpellCheckerEnableThaiCompletion | bool | ? | name | Suggestions in Thai.
+com.apple.AppleSpell | NSSpellCheckerMaxCompletionsToAdd | int | ? | name | Number of endings suggested.
+com.apple.AppleSpell | NSSpellCheckerMaxPredictionsToAdd | int | ? | name | Number of next words suggested.
+com.apple.AppleSpell | NSSpellCheckerMaxTokensPerPrediction | int | ? | name | Length of the text suggested.
+com.apple.AppleSpell | NSSpellCheckerMaxContextLength | int | ? | name | Amount of text read before the cursor.
+com.apple.AppleSpell | NSSpellCheckerProbationaryInterval | float | ? | name | Time before a new word is learned.
+com.apple.AppleSpell | NSSpellCheckerIdleTimeoutInterval | float | ? | name | Time without use before the service stops, in seconds.
+
+# Automatic correction and suggestions
+com.apple.applespell | PRLogCorrection | bool | ? | name | Logs the corrections.
+com.apple.applespell | PRLogCompletion | bool | ? | name | Logs the suggestions.
+com.apple.applespell | PRLogSentenceCorrection | bool | ? | name | Logs the grammar.
+com.apple.applespell | PRLogLanguageModel | bool | ? | name | Logs the language model.
+com.apple.applespell | PRLogReplacements | bool | ? | name | Logs the text replacements.
+com.apple.applespell | PRLogTimes | bool | ? | name | Measures the correction.
+com.apple.applespell | PRLogToFile | bool | ? | name | Writes these logs in a file.
+
+# SwiftUI logs
+-g | com.apple.SwiftUI.EnableDragAndDropLogging | bool | ? | name | Logs drag and drop.
+-g | com.apple.SwiftUI.EnableFocusLogging | bool | ? | name | Logs the focus.
+-g | com.apple.SwiftUI.EnableListPerfLogging | bool | ? | name | Measures the lists.
+-g | com.apple.SwiftUI.EnableListDiffingLogging | bool | ? | name | Logs the changes in lists.
+-g | com.apple.SwiftUI.EnableListSelectionLogging | bool | ? | name | Logs the selection in lists.
+-g | com.apple.SwiftUI.EnableTableLogging | bool | ? | name | Logs the tables.
+-g | com.apple.SwiftUI.EnableNavigationLogging | bool | ? | name | Logs the changes of page.
+-g | com.apple.SwiftUI.EnablePresentationLogging | bool | ? | name | Logs sheets, menus and bubbles.
+-g | com.apple.SwiftUI.EnableResizeLogging | bool | ? | name | Logs the changes of size.
+-g | com.apple.SwiftUI.EnableSceneLogging | bool | ? | name | Logs the windows.
+-g | com.apple.SwiftUI.OpenSceneLogging | bool | ? | name | Logs the opening of windows.
+-g | com.apple.SwiftUI.EnableToolbarLogging | bool | ? | name | Logs the toolbars.
+-g | com.apple.SwiftUI.EnableTabViewLogging | bool | ? | name | Logs the tabs.
+-g | com.apple.SwiftUI.EnableSplitViewVisibilityLogging | bool | ? | name | Logs the sidebars that show or hide.
+-g | com.apple.SwiftUI.EnableURLHandlingLogging | bool | ? | name | Logs the opened links.
+-g | com.apple.SwiftUI.EnableDocumentsLogging | bool | ? | name | Logs the documents.
+-g | com.apple.SwiftUI.EnableFileExportImportLogging | bool | ? | name | Logs the import and export of files.
+-g | com.apple.SwiftUI.GlassContainerLogging | bool | ? | name | Logs the groups of glass.
+-g | com.apple.SwiftUI.ScrollLogging | bool | ? | name | Logs the scrolling.
+-g | com.apple.SwiftUI.LazyStackLogging | bool | ? | name | Logs the lists loaded little by little.
+-g | com.apple.SwiftUI.LazyLayoutPrefetchLogging | bool | ? | name | Logs what is loaded in advance.
+-g | com.apple.SwiftUI.LazyLayoutReuseLogging | bool | ? | name | Logs the reused rows.
+-g | com.apple.SwiftUI.GraphReuseLogging | bool | ? | name | Logs the reused parts of the interface.
+-g | com.apple.SwiftUI.TextFieldLogging | bool | ? | name | Logs the text fields.
+-g | com.apple.SwiftUI.TextEditorLogging | bool | ? | name | Logs the text areas.
+-g | com.apple.SwiftUI.PrintingLogging | bool | ? | name | Logs the printing.
+-g | com.apple.SwiftUI.RemoteScenesLogging | bool | ? | name | Logs the windows shown on another device.
+-g | LogGesture | bool | ? | name | Logs the gestures.
+-g | CCImageScale_MaximumScale | float? | ? | name | Largest symbol of the Control Center controls.
+-g | CCImageScale_MinimumScale | float? | ? | name | Smallest symbol of these controls.
+
+# Spotlight, more
+com.apple.Spotlight | SPGoToFilesQueryOnlyShowIndexedFiles | bool? | ? | name | File search: only the files of the index.
+com.apple.Spotlight | SPGoToFilesQueryIsFinderLike | bool? | ? | name | File search with the rules of the Finder.
+com.apple.Spotlight | SPUIBullseyeEnableLocalSuggestions | bool? | ? | name | Suggestions from the Mac while you type.
+com.apple.Spotlight | SPUIBullseyeShowDebugLocalSuggestions | bool | ? | name | Test: details on these suggestions.
+com.apple.Spotlight | spotlightSuggestionsDisabled | bool | ? | name | No suggestions from the internet.
+com.apple.Spotlight | DateSortingL2 | bool | ? | name | Sorts more by date.
+com.apple.Spotlight | RecencyDisabled | bool | ? | name | Recent files do not come first.
+com.apple.Spotlight | SpotlightLogRankingQueries | bool | ? | name | Logs how results are ranked.
+com.apple.Spotlight | SUIWiderFilesBrowseViewEnabled | bool | ? | name | Wider file view.
+com.apple.Spotlight | SPRankingSpamDemotionDisabled | bool? | ? | name | Does not push down the results that look like spam.
+com.apple.Spotlight | SPBullseyeMinFileTopHitScore | float? | ? | name | Score needed for a file to be the first result.
+com.apple.Spotlight | SPBullseyeMinContactsTopHitScore | float? | ? | name | The same for a contact.
+com.apple.Spotlight | SPBullseyeMinNotesTopHitScore | float? | ? | name | The same for a note.
+com.apple.Spotlight | SPBullseyeMinRemindersTopHitScore | float? | ? | name | The same for a reminder.
+com.apple.Spotlight | SPBullseyeMinSMSTopHitScore | float? | ? | name | The same for a message.
+com.apple.Spotlight | SpotlightDisableIndexRebuild | bool | ? | name | Does not rebuild the index by itself.
+com.apple.Spotlight | IVFMinVectorsUseANN | int | ? | name | Number of items needed for the fast search by meaning.
+com.apple.Spotlight | xSnap | float | ? | name | Horizontal place that attracts the window.
+com.apple.Spotlight | ySnap | float | ? | name | Vertical place that attracts the window.
+
+# Bluetooth, more
+com.apple.Bluetooth | DisableUIServerSSPConfirmation | bool? | ? | name | No confirmation window when pairing.
+com.apple.Bluetooth | RemoteWakeEnabled | bool? | ? | name | Bluetooth devices may wake the Mac.
+com.apple.Bluetooth | DiscoverableState | bool? | ? | name | The Mac can be found by other devices.
+com.apple.Bluetooth | AttemptConnectsToMultipleAudioDevices | bool? | ? | name | Connects several audio devices.
+com.apple.Bluetooth | FileTransferAllowsDeletion | bool? | ? | name | Others may delete files in the shared folder.
+com.apple.Bluetooth | OBEXFTPRootFolderLocation | string? | ? | name | Folder shown to other devices.
+com.apple.Bluetooth | OBEXOtherDataDisposition | int? | ? | name | What to do with the received files.
+com.apple.Bluetooth | OBEXFTPRequiresPairing | bool? | ? | name | Only paired devices see this folder.
+com.apple.Bluetooth | OBEXOPPRequiresPairing | bool? | ? | name | Only paired devices can send files.
+com.apple.Bluetooth | OBEXPIMDataSaveToLocation | string? | ? | name | Folder of the received contacts.
+
+# Bluetooth, more
+com.apple.bluetooth | moveAllAppleHIDsTo15 | bool? | ? | name | Changes the timing of Apple keyboards, mice and trackpads.
+com.apple.bluetooth | enableHIDLogging | bool | ? | name | Logs keyboards and mice.
+com.apple.bluetooth | enableHRMLogging | bool | ? | name | Logs the heart rate sensors.
+
+# Bluetooth, more
+com.apple.Bluetooth | disableCentralSkipSniff | bool? | ? | name | Does not skip the energy saving pauses.
+
+# Core Video, pictures of videos
+com.apple.corevideo | disable-buffer-compression | bool | ? | name | Pictures without compression in memory.
+com.apple.corevideo | force_colorsync_off | bool | ? | name | No color management.
+com.apple.corevideo | cvdisplaylink_vbl_offset | int | ? | name | Shift of the refresh signal.
+com.apple.corevideo | corevideo_minimum_alignment | int | ? | name | Alignment of the pictures in memory.
+com.apple.corevideo | pools_trace | bool | ? | name | Logs the reserves of pictures.
+com.apple.corevideo | backings_trace | bool | ? | name | Logs the memory of pictures.
+com.apple.corevideo | verbose_compatible | bool | ? | name | Explains why a picture cannot be used.
+com.apple.corevideo | disable_420 | bool | ? | name | Avoids the 4:2:0 format.
+
+# Clock
+/Library/Preferences/com.apple.timed | NtpTimeServer | string | ? | name | Time server. Also in the settings.
+/Library/Preferences/com.apple.timed | NtpTimeServerPort | string | ? | name | Port of this server.
+/Library/Preferences/com.apple.timed | NtpSchedulingInterval | float | ? | name | Time between two checks, in seconds.
+/Library/Preferences/com.apple.timed | NtpTimeWantedThreshold | float | ? | name | Doubt on the time that starts a check.
+/Library/Preferences/com.apple.timed | NtpBurstRetryAttempts | int | ? | name | Number of tries.
+/Library/Preferences/com.apple.timed | NtpBurstRetryInterval | float | ? | name | Time between two tries.
+/Library/Preferences/com.apple.timed | SettimeofdayThreshold | float | ? | name | Smallest error that is corrected.
+/Library/Preferences/com.apple.timed | FetchTimeOnWake | bool | ? | name | Checks the time when the Mac wakes.
+/Library/Preferences/com.apple.timed | CorrectTimeOnWake | bool | ? | name | Corrects the time when the Mac wakes.
+/Library/Preferences/com.apple.timed | DisableAutomaticTime | bool | ? | name | Turns off the automatic time. Also in the settings.
+/Library/Preferences/com.apple.timed | TimeZonePopups | bool | ? | name | Messages when the time zone changes.
+
+# Video player and Touch Bar
+com.apple.avkit | allowsPIPDefaultValue | bool | ? | name | Allows picture in picture.
+com.apple.avkit | AVTouchBarPlaybackControlsDisabled | bool | ? | name | No player controls in the Touch Bar.
+com.apple.avkit | AVTouchBarScrubberMiniScrubberDisabled | bool | ? | name | No thumbnails in the Touch Bar.
+com.apple.avkit | AVTouchBarScrubberMiniScrubberUpdateDivider | int? | ? | name | Slows the update of these thumbnails.
+com.apple.avkit | AVDelayBeforeScrub | float | ? | name | Delay before the timeline moves the video, in seconds.
+com.apple.avkit | AVScrubMultiplier | float | ? | name | Speed of the move in the timeline.
+com.apple.avkit | AVDeltaToJump | float | ? | name | Movement that jumps instead of scrolling.
+com.apple.avkit | AVScrubberShowsWaveformDefaultsKey | bool | ? | name | Sound wave in the timeline.
+com.apple.avkit | AVWaveformHeightDefaultsKey | float | ? | name | Height of the wave.
+com.apple.avkit | AVWaveformIsSmoothDefaultsKey | bool | ? | name | Smooth wave.
+com.apple.avkit | AVWaveformStyleDefaultsKey | int | ? | name | Style of the wave.
+com.apple.avkit | AVWaveformSampleWidthDefaultsKey | float | ? | name | Width of the bars of the wave.
+com.apple.avkit | AVWaveformSampleGapWidthDefaultsKey | float | ? | name | Space between these bars.
+com.apple.avkit | enableSecondScreenHUD | bool | ? | name | Test: measures on the TV during AirPlay.
+
+# Font Book
+com.apple.FontBook | showSystemFonts | bool | ? | name | Shows the system fonts.
+com.apple.FontBook | showComputerFonts | bool | ? | name | Shows the fonts of all users.
+com.apple.FontBook | showProviderManagedFontsInSidebar | bool | ? | name | Shows the fonts installed by apps.
+com.apple.FontBook | showLatnScript | bool | ? | name | Shows the Latin alphabet in the filters.
+com.apple.FontBook | showCyrlScript | bool | ? | name | Shows Cyrillic in the filters.
+com.apple.FontBook | showArabScript | bool | ? | name | Shows Arabic in the filters.
+com.apple.FontBook | showHansScript | bool | ? | name | Shows Simplified Chinese in the filters.
+com.apple.FontBook | showJpanScript | bool | ? | name | Shows Japanese in the filters.
+com.apple.FontBook | resolveByMovingToTrashKey | bool | ? | name | Duplicate fonts go to the Trash.
+com.apple.FontBook | tileFaceSize | float | ? | name | Size of the sample of a style.
+com.apple.FontBook | tileFamilySize | float | ? | name | Size of the sample of a family.
+com.apple.FontBook | waterfallSizes | string | ? | name | Sizes shown in the list of sizes.
+com.apple.FontBook | sidebarMinWidth | float | ? | name | Smallest width of the sidebar.
+
+# Automator
+com.apple.Automator | AMDisableTemplateChooser | bool? | ? | name | Opens an empty workflow without the choice window.
+com.apple.Automator | AMDisplayProgressInMenuBar | bool? | ? | name | Shows the progress in the menu bar.
+com.apple.Automator | AMSkipOpenUntitledFile | bool? | ? | name | Opens nothing at launch.
+com.apple.Automator | AMAllowDeprecatedActions | bool? | ? | name | Shows the old actions.
+com.apple.Automator | AMIgnoreSystemActions | bool? | ? | name | Hides Apple's actions.
+com.apple.Automator | AMIgnoreApplicationActions | bool? | ? | name | Hides the actions of apps.
+com.apple.Automator | AMActionBlacklist | array? | ? | name | List of hidden actions.
+com.apple.Automator | AMLogConversionPaths | bool? | ? | name | Logs how data is converted between actions.
+
+# Terminal, more
+com.apple.Terminal | NewTabSettingsBehavior | int | ? | name | Profile of new tabs: the default or the same. Also in the settings.
+com.apple.Terminal | NewWindowSettingsBehavior | int | ? | name | The same for new windows.
+com.apple.Terminal | NewWindowWorkingDirectoryBehavior | int | ? | name | Folder of new windows: the default or the same.
+com.apple.Terminal | PasswordInputOnlyAllowsRomanLocale | bool | ? | name | Latin keyboard only when a password is typed.
+com.apple.Terminal | ProcessTableShowSmartNamesAndArguments | bool | ? | name | Shows readable program names.
+com.apple.Terminal | ScrollbarAlwaysShowWhenRTL | bool | ? | name | Always shows the scroll bar in right-to-left languages.
+com.apple.Terminal | ShowLineEnd | bool | ? | name | Marks the ends of lines.
+com.apple.Terminal | ShowLineWrap | bool | ? | name | Marks the lines that are cut.
+com.apple.Terminal | ShowTabBar | bool | ? | name | Tab bar even with a single tab.
+com.apple.Terminal | InterpreterCommandNames | array | ? | name | Programs treated as script interpreters.
+com.apple.Terminal | WindowBorderMinBrightness | float | ? | name | Smallest brightness of the window border.
+com.apple.Terminal | IBeamMRCursorHue | float | ? | name | Color of the text pointer.
+com.apple.Terminal | WarnAboutQuarantinedTelnetURLs | bool | ? | name | Warns about downloaded telnet links.
+
+# TextEdit, more
+com.apple.TextEdit | IgnoreHTML | bool | ? | known | Shows the code of web files. Also in the settings.
+com.apple.TextEdit | IgnoreRichText | bool | ? | known | Shows the code of RTF files. Also in the settings.
+com.apple.TextEdit | AddExtensionToNewPlainTextFiles | bool | ? | known | Adds .txt to new text files. Also in the settings.
+com.apple.TextEdit | CheckSpellingAsYouTypeEnabledInRichTextOnly | bool | ? | name | Spelling check only in rich text.
+com.apple.TextEdit | SmartSubstitutionsEnabledInRichTextOnly | bool | ? | name | Automatic replacements only in rich text.
+com.apple.TextEdit | NumberPagesWhenPrinting | bool | ? | name | Prints page numbers. Also in the settings.
+com.apple.TextEdit | ShowPageBreaks | bool | ? | known | Shows pages. Also in the Format menu.
+com.apple.TextEdit | ShowRuler | bool | ? | known | Shows the ruler. Also in the settings.
+com.apple.TextEdit | WidthInChars | int | ? | known | Width of new windows, in characters. Also in the settings.
+com.apple.TextEdit | HeightInChars | int | ? | known | Height of new windows, in lines. Also in the settings.
+com.apple.TextEdit | UseXHTMLDocType | bool | ? | name | Saves web pages in XHTML.
+com.apple.TextEdit | UseTransitionalDocType | bool | ? | name | Saves web pages with the less strict rules.
+com.apple.TextEdit | UseInlineCSS | bool | ? | name | Puts the styles inside the page elements.
+com.apple.TextEdit | PreserveWhitespace | bool | ? | name | Keeps the spaces in web pages.
+com.apple.TextEdit | UsesTextLayoutManagerForMultiplePageDocuments | bool | ? | name | New text engine for documents with pages.
+com.apple.TextEdit | PlainTextEncoding | int? | ? | known | Encoding used to open text files.
+com.apple.TextEdit | PlainTextEncodingForWrite | int? | ? | known | Encoding used to save text files.
+
+# Voice Memos
+com.apple.VoiceMemos | RCDebugShowWelcome | bool | ? | name | Test: shows the welcome screen.
+com.apple.VoiceMemos | RCSlowComposeDelay | float? | ? | name | Test: slows the export of recordings.
+com.apple.VoiceMemos | RCDebugAnalyticsUserID | string | ? | name | Test: false user number in the measures sent to Apple.
+com.apple.VoiceMemos | RCBypassAnalyticsSampling | bool | ? | name | Test: sends all the measures.
+
+# Journal
+com.apple.journal | LOCK_JOURNAL | bool | ? | name | Locks the app. Also in the settings.
+com.apple.journal | tipsShowImmediatelyKey | bool | ? | name | Shows the tips at once.
+com.apple.journal | tipsResetDatastoreKey | bool | ? | name | Test: shows the tips already seen.
+com.apple.journal | Profanity Allowed | bool | ? | name | Writes swear words in full when you dictate.
+com.apple.journal | SiriSpeechRecognitionAssetManagerCustomLocale | string | ? | name | Test: other language for the text of recordings.
+
+# SceneKit, 3D in apps
+-g | com.apple.sceneKit.showsStatistics | bool | ? | name | Shows images per second under 3D views.
+-g | com.apple.sceneKit.enableCameraControl | bool | ? | name | Lets you turn around any 3D view with the mouse.
+-g | com.apple.sceneKit.forceNoAA | bool | ? | name | No smoothing of the edges.
+-g | com.apple.sceneKit.forceMetal | bool | ? | name | Always uses Metal.
+-g | com.apple.sceneKit.forceGL | bool | ? | name | Always uses OpenGL.
+-g | com.apple.sceneKit.preferLowPowerDevice | bool | ? | name | Uses the graphics chip that saves energy.
+-g | com.apple.sceneKit.preferRemovableDevice | bool | ? | name | Uses the external graphics card.
+-g | com.apple.sceneKit.enableWideGamut | bool | ? | name | Wide colors.
+-g | com.apple.sceneKit.disableWideGamut | bool | ? | name | No wide colors.
+-g | com.apple.sceneKit.disableLinearSpaceRendering | bool | ? | name | Older computation of light.
+-g | com.apple.sceneKit.forceOS2016Behavior | bool | ? | name | Acts like the 2016 version.
+-g | com.apple.sceneKit.forceOS2017Behavior | bool | ? | name | Acts like the 2017 version.
+-g | com.apple.sceneKit.forceOS2018Behavior | bool | ? | name | Acts like the 2018 version.
+-g | com.apple.sceneKit.forceOS2019Behavior | bool | ? | name | Acts like the 2019 version.
+-g | com.apple.sceneKit.verbose | bool | ? | name | Detailed log.
+-g | com.apple.sceneKit.traceResources | bool | ? | name | Follows the pictures and shapes in memory.
+-g | SCNMultisamplingDefaultSampleCount | int? | ? | name | Quality of the smoothing of edges.
+
+# OpenGL, settings of old test tools
+com.apple.opengl | VBLSyncKey | int | ? | name | Waits for the screen before each image.
+com.apple.opengl | MaxSwapsInFlightKey | int | ? | name | Number of images prepared in advance.
+com.apple.opengl | MultisampleEnableKey | bool | ? | name | Forces the smoothing of edges.
+com.apple.opengl | MultisampleKey | int | ? | name | Quality of this smoothing.
+com.apple.opengl | ThreadedEngineKey | int | ? | name | Uses a second thread.
+com.apple.opengl | GPUVertexProcessing | bool | ? | name | Computes the shapes with the graphics chip.
+com.apple.opengl | GPUFragmentProcessing | bool | ? | name | Computes the pixels with the graphics chip.
+com.apple.opengl | RendererIDEnableKey | bool | ? | name | Forces a graphics chip.
+com.apple.opengl | RendererIDKey | int | ? | name | Number of this chip.
+com.apple.opengl | AllowOfflineKey | bool | ? | name | Allows chips without a screen.
+com.apple.opengl | EnforceMuxAware | bool | ? | name | Treats all apps as ready for two graphics chips.
+com.apple.opengl | ColorBufferSizeKey | int | ? | name | Bits per color.
+com.apple.opengl | DepthBufferSizeKey | int | ? | name | Bits for the depth.
+
+# Image browser (ImageKit)
+-g | IKImageFlowShowFrameRate | bool | ? | name | Test: images per second in the cover view.
+-g | IKImageFlowDebugLayout | bool | ? | name | Test: draws the frames of this view.
+-g | IKImageFlowBackgroundColor | float | ? | name | Gray level of its background.
+-g | IKGroupItemReflectionOpacity | float | ? | name | Strength of the reflections.
+-g | IKGroupItemReflectionLength | float | ? | name | Length of the reflections.
+-g | ImageKitRamCacheSize | float | ? | name | Memory for pictures.
+-g | ImageKitVRamCacheSize | float | ? | name | Graphics memory for pictures.
+-g | ImageKitDisableMulticore | bool | ? | name | Uses one core only.
+-g | ImageKitMaxConcurrentOperation | int? | ? | name | Number of pictures loaded together.
+-g | ImageKitDisableScrollPrefetch | bool | ? | name | Does not load in advance while scrolling.
+-g | IKDropsToSDRWhenBackgrounded | bool | ? | name | HDR pictures become normal in the background.
+-g | IK_DeviceBrowserExpandAll | bool | ? | name | Opens all the groups of cameras and scanners.
+-g | com.apple.imagekit.cameraitemiconsize | int | ? | name | Size of the thumbnails in Image Capture.
+-g | com.apple.imagekit.cameraviewmode | int? | ? | name | List or grid in Image Capture.
+
+# Drawing and handwriting (PencilKit)
+-g | PKInkRadiusOverride | float | ? | name | Forces the width of the pen.
+-g | PKDisableShapeRecognition | bool | ? | name | Does not turn drawings into perfect shapes.
+-g | internalSettings.shapeRecognition.enableEverywhere | bool | ? | name | Perfect shapes in all apps.
+-g | PKForceShowHandwritingTool | bool | ? | name | Shows the handwriting tool.
+-g | PKDrawingRecognitionDisableUpdates | bool | ? | name | Does not read the handwriting.
+-g | PKAlwaysUseRollAngleForFountainPen | bool | ? | name | The fountain pen always follows the angle of the pencil.
+-g | PKLogTouchEventsInPencilKit | bool | ? | name | Logs the strokes.
+-g | PKDebugViews | bool | ? | name | Test: marks the parts of the drawing.
+-g | PKImageWandOnboardingDisabled | bool | ? | name | No introduction for the Image Wand.
+-g | internalSettings.mathUpdateDelay | float | ? | name | Delay before a written calculation is solved, in seconds.
+-g | internalSettings.pathSmoothing.timeInterval | float? | ? | name | Smoothing of the strokes.
+-g | internalSettings.datadetectors.showBounds | bool | ? | name | Test: frames around dates and links found.
+-g | internalSettings.drawing.enableLassolessSelectionDebugColors | bool | ? | name | Test: colors for the selection.
+-g | internalSettings.drawing.disableHDRMetalRenderer | bool | ? | name | No HDR in drawings.
 
 # Safari, web feature flags
 com.apple.Safari | WebKitExperimentalAccentColorEnabled | bool | true | apple | Sites can recolor checkboxes and radio buttons (accent-color).
@@ -2795,25 +4038,25 @@ com.apple.Safari | WebKitInternalXSLTEnabled | bool | true | apple | Old XSLT pa
 # name | program | evidence | effect
 
 # Objective-C runtime
-OBJC_HELP | libobjc | apple | Prints the list of these variables.
-OBJC_PRINT_OPTIONS | libobjc | apple | Lists the variables that are set.
-OBJC_PRINT_IMAGES | libobjc | apple | Prints each program and library when it is loaded.
-OBJC_PRINT_LOAD_METHODS | libobjc | apple | Prints the code run when a class is loaded.
-OBJC_PRINT_INITIALIZE_METHODS | libobjc | apple | Prints the first use of each class.
-OBJC_PRINT_RESOLVED_METHODS | libobjc | apple | Prints the methods created while the app runs.
-OBJC_PRINT_CLASS_SETUP | libobjc | apple | Prints how each class is prepared.
-OBJC_PRINT_PROTOCOL_SETUP | libobjc | apple | Prints how protocols are prepared.
-OBJC_PRINT_IVAR_SETUP | libobjc | apple | Prints how the variables of objects are placed.
+OBJC_HELP | libobjc | tested | Prints the list of these variables.
+OBJC_PRINT_OPTIONS | libobjc | tested | Lists the variables that are set.
+OBJC_PRINT_IMAGES | libobjc | tested | Prints each program and library when it is loaded.
+OBJC_PRINT_LOAD_METHODS | libobjc | tested | Prints the code run when a class is loaded.
+OBJC_PRINT_INITIALIZE_METHODS | libobjc | tested | Prints the first use of each class.
+OBJC_PRINT_RESOLVED_METHODS | libobjc | tested | Prints the methods created while the app runs.
+OBJC_PRINT_CLASS_SETUP | libobjc | tested | Prints how each class is prepared.
+OBJC_PRINT_PROTOCOL_SETUP | libobjc | tested | Prints how protocols are prepared.
+OBJC_PRINT_IVAR_SETUP | libobjc | tested | Prints how the variables of objects are placed.
 OBJC_PRINT_CACHE_SETUP | libobjc | apple | Prints the work of the method caches.
-OBJC_PRINT_PREOPTIMIZATION | libobjc | apple | Prints what was prepared in advance by the system cache.
+OBJC_PRINT_PREOPTIMIZATION | libobjc | tested | Prints what was prepared in advance by the system cache.
 OBJC_PRINT_CXX_CTORS | libobjc | apple | Prints the C++ objects created inside Objective-C objects.
-OBJC_PRINT_EXCEPTIONS | libobjc | apple | Prints how exceptions are handled.
-OBJC_PRINT_EXCEPTION_THROW | libobjc | apple | Prints where each exception was thrown.
+OBJC_PRINT_EXCEPTIONS | libobjc | tested | Prints how exceptions are handled.
+OBJC_PRINT_EXCEPTION_THROW | libobjc | tested | Prints where each exception was thrown.
 OBJC_PRINT_REPLACED_METHODS | libobjc | apple | Prints the methods replaced by a category. Useful to find conflicts.
 OBJC_PRINT_DEPRECATION_WARNINGS | libobjc | apple | Warns about old functions.
 OBJC_PRINT_POOL_HIGHWATER | libobjc | apple | Prints the largest size reached by autorelease pools.
-OBJC_PRINT_CUSTOM_RR | libobjc | apple | Prints the classes with their own memory counting.
-OBJC_PRINT_CUSTOM_AWZ | libobjc | apple | Prints the classes with their own allocation.
+OBJC_PRINT_CUSTOM_RR | libobjc | tested | Prints the classes with their own memory counting.
+OBJC_PRINT_CUSTOM_AWZ | libobjc | tested | Prints the classes with their own allocation.
 OBJC_DEBUG_UNLOAD | libobjc | apple | Warns when a plugin leaves badly.
 OBJC_DEBUG_FRAGILE_SUPERCLASSES | libobjc | apple | Warns about classes that a system update may have broken.
 OBJC_DEBUG_NIL_SYNC | libobjc | apple | Warns about locks made on nothing.
@@ -2837,9 +4080,9 @@ OBJC_DISABLE_FAULTS | libobjc | apple | Stops the fault reports of the runtime.
 OBJC_DISABLE_AUTORELEASE_COALESCING | libobjc | apple | Keeps one entry for each object in the pools.
 
 # Swift runtime
-SWIFT_DEBUG_HELP | libswiftCore | apple | Prints the list of these variables.
+SWIFT_DEBUG_HELP | libswiftCore | tested | Prints the list of these variables.
 SWIFT_BACKTRACE | libswiftCore | apple | Controls the crash report of Swift programs, for example enable=yes,color=yes.
-SWIFT_DETERMINISTIC_HASHING | libswiftCore | apple | Dictionaries and sets keep the same order at each launch.
+SWIFT_DETERMINISTIC_HASHING | libswiftCore | tested | Dictionaries and sets keep the same order at each launch.
 SWIFT_DEBUG_ENABLE_MALLOC_SCRIBBLE | libswiftCore | apple | Fills new memory of the runtime with a known value.
 SWIFT_DEBUG_ENABLE_COW_CHECKS | libswiftCore | apple | Checks the copies made on write.
 SWIFT_DEBUG_VALIDATE_UNCHECKED_CONTINUATIONS | libswiftCore | apple | Finds continuations resumed twice.
@@ -2856,7 +4099,7 @@ SWIFT_BINARY_COMPATIBILITY_VERSION | libswiftCore | apple | Behaves like an olde
 
 # Memory (malloc)
 MallocGuardEdges | libsystem_malloc | apple | Protected page before and after large blocks.
-MallocScribble | libsystem_malloc | apple | Fills new and freed memory with known values, to find the use of freed memory.
+MallocScribble | libsystem_malloc | tested | Fills new and freed memory with known values, to find the use of freed memory.
 MallocStackLogging | libsystem_malloc | apple | Remembers where each block was reserved. For leaks and malloc_history.
 MallocStackLoggingDirectory | libsystem_malloc | apple | Folder for these records.
 MallocDoNotProtectPrelude | libsystem_malloc | apple | No protected page before the blocks.
@@ -2869,7 +4112,7 @@ MallocErrorAbort | libsystem_malloc | apple | Stops the program at the first mem
 MallocCorruptionAbort | libsystem_malloc | apple | Stops only when memory is damaged.
 MallocZeroOnFree | libsystem_malloc | apple | Erases memory as soon as it is freed.
 MallocCheckZeroOnFreeCorruption | libsystem_malloc | apple | Checks that freed memory stayed empty.
-MallocDebugReport | libsystem_malloc | apple | Where messages go: stderr, none or crash.
+MallocDebugReport | libsystem_malloc | tested | Where messages go: stderr, none or crash.
 
 # Memory (malloc), not documented
 MallocNanoZone | libsystem_malloc | known | Turns off the special zone for very small blocks with 0. Xcode uses it with Address Sanitizer.
@@ -2885,14 +4128,14 @@ MallocZeroOnAlloc | libsystem_malloc | name | Erases memory when it is given.
 MallocErrorStop | libsystem_malloc | name | Pauses the program at an error.
 
 # Program loader (dyld)
-DYLD_PRINT_LIBRARIES | dyld | apple | Prints each library a program loads.
-DYLD_PRINT_SEARCHING | dyld | apple | Prints each place where a library is searched.
-DYLD_PRINT_LOADERS | dyld | apple | Prints how each library is loaded.
-DYLD_PRINT_APIS | dyld | apple | Prints the calls to dlopen, dlsym and others.
-DYLD_PRINT_BINDINGS | dyld | apple | Prints each link made between libraries.
-DYLD_PRINT_INITIALIZERS | dyld | apple | Prints the code run before the program starts.
-DYLD_PRINT_SEGMENTS | dyld | apple | Prints the memory zones of each library.
-DYLD_PRINT_ENV | dyld | apple | Prints all the variables of the program.
+DYLD_PRINT_LIBRARIES | dyld | tested | Prints each library a program loads.
+DYLD_PRINT_SEARCHING | dyld | tested | Prints each place where a library is searched.
+DYLD_PRINT_LOADERS | dyld | tested | Prints how each library is loaded.
+DYLD_PRINT_APIS | dyld | tested | Prints the calls to dlopen, dlsym and others.
+DYLD_PRINT_BINDINGS | dyld | tested | Prints each link made between libraries.
+DYLD_PRINT_INITIALIZERS | dyld | tested | Prints the code run before the program starts.
+DYLD_PRINT_SEGMENTS | dyld | tested | Prints the memory zones of each library.
+DYLD_PRINT_ENV | dyld | tested | Prints all the variables of the program.
 DYLD_PRINT_TO_FILE | dyld | apple | File for all these messages.
 DYLD_INSERT_LIBRARIES | dyld | apple | Loads a library into a program. Ignored by protected programs.
 DYLD_LIBRARY_PATH | dyld | apple | Folders searched first for libraries.
@@ -2986,7 +4229,7 @@ NSObjCMessageLoggingEnabled | Foundation | known | Writes every message between 
 NSQuitAfterLaunch | Foundation | known | Quits as soon as the app is open. To measure launches.
 NSDOLoggingEnabled | Foundation | name | Logs the old distributed objects.
 NSDisableFileCoordination | Foundation | name | Reads and writes files without coordination between apps.
-CFFIXED_USER_HOME | Foundation | known | Another home folder for an app. Handy for a clean test.
+CFFIXED_USER_HOME | Foundation | tested | Another home folder for an app. Handy for a clean test.
 CFLOG_FORCE_STDERR | Foundation | known | Sends the log messages to the terminal.
 CFLOG_FORCE_DISABLE_STDERR | Foundation | name | Stops these messages in the terminal.
 CFPasteboardTimeout | Foundation | name | Waiting time for the clipboard.
@@ -3477,6 +4720,218 @@ JSC_bytecodeRangeToJITCompile | <null> | apple | Compiles only functions of this
 JSC_bytecodeRangeToDFGCompile | <null> | apple | The same for the second compiler.
 JSC_bytecodeRangeToFTLCompile | <null> | apple | The same for the third compiler.
 JSC_useSuperSampler | false | name | Measures marked parts of the engine.
+
+== COMMANDS AND FILES ==
+# command or file | name | value | evidence | effect
+
+# Energy
+sudo pmset -a | displaysleep | minutes | apple | Time before the screen turns off, 0 for never.
+sudo pmset -a | disksleep | minutes | apple | Time before hard disks stop.
+sudo pmset -a | sleep | minutes | apple | Time before the Mac sleeps, 0 for never.
+sudo pmset -a | womp | 0 or 1 | apple | Another computer can wake the Mac through the network.
+sudo pmset -a | powernap | 0 or 1 | apple | Checks mail and updates during sleep.
+sudo pmset -a | proximitywake | 0 or 1 | apple | Your iPhone or Apple Watch wakes the Mac when it comes near.
+sudo pmset -a | autorestart | 0 or 1 | apple | Starts again after a power cut.
+sudo pmset -a | autorestartatconnect | 0 or 1 | apple | Starts when the power is plugged in.
+sudo pmset -a | lidwake | 0 or 1 | apple | Opening the lid wakes the Mac.
+sudo pmset -a | acwake | 0 or 1 | apple | Plugging or unplugging the charger wakes the Mac.
+sudo pmset -a | lessbright | 0 or 1 | apple | Screen a little darker on battery.
+sudo pmset -a | halfdim | 0 or 1 | apple | The screen dims before it turns off.
+sudo pmset -a | sms | 0 or 1 | apple | Protects the hard disk when the Mac falls.
+sudo pmset -a | hibernatemode | 0, 3 or 25 | apple | What sleep saves: 0 in memory, 3 also on disk, 25 only on disk.
+sudo pmset -a | hibernatefile | path | apple | File that holds the memory during deep sleep. Must stay on the startup disk.
+sudo pmset -a | ttyskeepawake | 0 or 1 | apple | An active remote session keeps the Mac awake.
+sudo pmset -a | networkoversleep | number | apple | How shared services act during sleep. Not supported by Apple.
+sudo pmset -a | destroyfvkeyonstandby | 0 or 1 | apple | Forgets the FileVault key in deep sleep: safer, asks the password on waking.
+
+# Windows file sharing (SMB)
+/etc/nsmb.conf | addr | address | apple | Address of a server.
+/etc/nsmb.conf | nbtimeout | 1s | apple | Longest wait for a NetBIOS name.
+/etc/nsmb.conf | minauth | NTLMv2 | apple | Weakest login accepted: kerberos is the strictest.
+/etc/nsmb.conf | port445 | both | apple | Ports used. no_netbios skips the old ones.
+/etc/nsmb.conf | streams | yes | apple | Keeps extra file data in NTFS streams. With no, macOS writes "._" files.
+/etc/nsmb.conf | soft | no | apple | Gives up instead of blocking when the server is gone.
+/etc/nsmb.conf | notify_off | no | apple | Turns off the change messages from the server.
+/etc/nsmb.conf | kloglevel | 0 | apple | Amount of detail in the kernel log.
+/etc/nsmb.conf | protocol_vers_map | 7 | apple | SMB versions: 7 for all, 6 for SMB 2 and 3, 4 for SMB 3 only.
+/etc/nsmb.conf | signing_required | no | apple | Always signs the exchanges: safer, slower.
+/etc/nsmb.conf | signing_alg_map | 3 | apple | Signing methods allowed.
+/etc/nsmb.conf | signing_req_vers | 6 | apple | Versions that must sign.
+/etc/nsmb.conf | max_resp_timeout | 30s | apple | Longest wait for an answer from the server.
+/etc/nsmb.conf | submounts_off | no | apple | Does not follow the shares inside a share.
+/etc/nsmb.conf | dir_cache_max | 60s | apple | Longest time a folder list is kept.
+/etc/nsmb.conf | dir_cache_min | 30s | apple | Shortest time a folder list is kept.
+/etc/nsmb.conf | dir_cache_async_cnt | 10 | apple | Requests sent in advance to read a folder.
+/etc/nsmb.conf | max_dirs_cached | 200 to 300 | apple | Number of folders kept.
+/etc/nsmb.conf | max_cached_per_dir | 2000 to 10000 | apple | Files kept per folder.
+/etc/nsmb.conf | netBIOS_before_DNS | no | apple | Tries the old Windows names first.
+/etc/nsmb.conf | mc_on | yes | apple | Uses several network links at once.
+/etc/nsmb.conf | mc_max_channels | 9 | apple | Largest number of links.
+/etc/nsmb.conf | mc_srvr_rss_channels | 4 | apple | Links per network card of the server.
+/etc/nsmb.conf | mc_clnt_rss_channels | 4 | apple | Links per network card of the Mac.
+/etc/nsmb.conf | mc_prefer_wired | no | apple | Prefers the cable to Wi-Fi.
+/etc/nsmb.conf | encrypt_cipher_map | 15 | apple | Encryption methods allowed.
+/etc/nsmb.conf | force_sess_encrypt | no | apple | Always encrypts the session.
+/etc/nsmb.conf | force_share_encrypt | no | apple | Always encrypts the shares.
+/etc/nsmb.conf | comp_algorithms_map | 0 | apple | Compression methods, 0 for none.
+/etc/nsmb.conf | comp_chaining_disable | no | apple | Turns off the chained compression.
+/etc/nsmb.conf | comp_io_threshold | 4096 | apple | Smallest exchange that is compressed.
+/etc/nsmb.conf | comp_chunk_len | 256KB | apple | Size of the compressed pieces.
+/etc/nsmb.conf | comp_max_fail_cnt | 5 | apple | Failures before a file is no longer compressed.
+/etc/nsmb.conf | comp_exclude_list | list | apple | File types that are not compressed.
+/etc/nsmb.conf | comp_include_list | list | apple | File types that are always compressed.
+/etc/nsmb.conf | srv_lookup_enabled | yes | apple | Looks for the Active Directory servers in DNS.
+
+# NFS sharing
+/etc/nfs.conf | nfs.client.access_cache_timeout | 60 | apple | How long rights are remembered, in seconds.
+/etc/nfs.conf | nfs.client.access_for_getattr | 0 | apple | Asks for rights and details together.
+/etc/nfs.conf | nfs.client.allow_async | 0 | apple | Allows writes that do not wait. Risk of loss if the server stops.
+/etc/nfs.conf | nfs.client.callback_port | any | apple | Port for the calls from the server.
+/etc/nfs.conf | nfs.client.default_nfs4domain | none | apple | Default NFSv4 domain.
+/etc/nfs.conf | nfs.client.initialdowndelay | 12 | apple | Seconds before "server not responding".
+/etc/nfs.conf | nfs.client.nextdowndelay | 30 | apple | Seconds between two of these messages.
+/etc/nfs.conf | nfs.client.iosize | 1048576 | apple | Size of the exchanges, in bytes.
+/etc/nfs.conf | nfs.client.mount.options | none | apple | Options added to all NFS mounts.
+/etc/nfs.conf | nfs.client.mount_timeout | 30 | apple | Longest wait to connect.
+/etc/nfs.conf | nfs.client.mount_quick_timeout | 8 | apple | Longest wait for automatic mounts.
+/etc/nfs.conf | nfs.client.nfsiod_thread_max | 16 | apple | Number of background threads.
+/etc/nfs.conf | nfs.client.statfs_rate_limit | 10 | apple | Questions per second about free space.
+/etc/nfs.conf | nfs.client.is_mobile | automatic | apple | Treats the Mac as a laptop: a lost server is unmounted.
+/etc/nfs.conf | nfs.client.uninterruptible_pagein | 0 | apple | Some reads can no longer be stopped.
+/etc/nfs.conf | nfs.server.async | 0 | apple | Answers before the data is on disk. Faster, risk of loss.
+/etc/nfs.conf | nfs.server.bonjour | 1 | apple | Shows the server on the local network.
+/etc/nfs.conf | nfs.server.bonjour.local_domain_only | 0 | apple | Only on the local network.
+/etc/nfs.conf | nfs.server.nfsd_threads | 8 | apple | Number of threads of the server.
+/etc/nfs.conf | nfs.server.port | 2049 | apple | Port of the server.
+/etc/nfs.conf | nfs.server.mount.port | any | apple | Port of the mount service.
+/etc/nfs.conf | nfs.server.mount.regular_files | 0 | apple | Allows sharing a single file.
+/etc/nfs.conf | nfs.server.materialize_dataless_files | 0 | apple | Downloads iCloud files when they are asked for.
+/etc/nfs.conf | nfs.server.reqcache_size | 64 | apple | Size of the request memory.
+/etc/nfs.conf | nfs.server.request_queue_length | 128 | apple | Waiting requests. Too many can block the network.
+/etc/nfs.conf | nfs.server.export_hash_size | 64 | apple | Size of the table of shares.
+/etc/nfs.conf | nfs.server.fsevents | 1 | apple | Tells macOS about changed files.
+/etc/nfs.conf | nfs.server.tcp | 1 | apple | Accepts TCP.
+/etc/nfs.conf | nfs.server.udp | 1 | apple | Accepts UDP.
+/etc/nfs.conf | nfs.server.user_stats | 1 | apple | Keeps figures per user.
+/etc/nfs.conf | nfs.server.verbose | 0 | apple | Amount of detail in the log.
+/etc/nfs.conf | nfs.server.wg_delay | 1000 | apple | Groups the NFSv2 writes, in microseconds.
+/etc/nfs.conf | nfs.server.wg_delay_v3 | 0 | apple | The same for NFSv3.
+/etc/nfs.conf | nfs.lockd.grace_period | 45 | apple | Seconds to get locks back after a restart.
+/etc/nfs.conf | nfs.lockd.port | any | apple | Port of the lock service.
+/etc/nfs.conf | nfs.lockd.host_monitor_cache_timeout | 60 | apple | How long computers are remembered, in seconds.
+/etc/nfs.conf | nfs.lockd.send_using_tcp | 0 | apple | Sends the locks with TCP.
+/etc/nfs.conf | nfs.lockd.send_using_mnt_transport | 0 | apple | Uses the same way as the mount.
+/etc/nfs.conf | nfs.lockd.shutdown_delay_client | 180 | apple | Seconds before the service stops after the last unmount.
+/etc/nfs.conf | nfs.lockd.shutdown_delay_server | 180 | apple | The same after the server stops.
+/etc/nfs.conf | nfs.lockd.verbose | 0 | apple | Detail of the lock log.
+/etc/nfs.conf | nfs.statd.port | any | apple | Port of the status service.
+/etc/nfs.conf | nfs.statd.send_using_tcp | 0 | apple | Sends the status with TCP.
+/etc/nfs.conf | nfs.statd.verbose | 0 | apple | Detail of the status log.
+
+# Automatic mounts
+/etc/autofs.conf | AUTOMOUNT_TIMEOUT | 3600 | apple | Seconds without use before a share is unmounted.
+/etc/autofs.conf | AUTOMOUNT_VERBOSE | FALSE | apple | Prints more details.
+/etc/autofs.conf | AUTOMOUNTD_VERBOSE | FALSE | apple | Logs more details.
+/etc/autofs.conf | AUTOMOUNTD_NOBROWSE | FALSE | apple | Hides the shares that are not mounted yet.
+/etc/autofs.conf | AUTOMOUNTD_TRACE | 0 | apple | Level of the trace of requests.
+/etc/autofs.conf | AUTOMOUNTD_MNTOPTS | nosuid,nodev | apple | Options added to all automatic mounts.
+/etc/autofs.conf | AUTOMOUNTD_NOSUID | TRUE | apple | Blocks the programs that raise their rights on these disks. Keep it on.
+/etc/autofs.conf | AUTOMOUNTD_ENV | none | apple | Sets a variable for the mount maps.
+
+# DNS for one domain
+/etc/resolver/DOMAIN | nameserver | address | apple | DNS server for this domain. Up to 3 lines.
+/etc/resolver/DOMAIN | port | 53 | apple | Port of this server.
+/etc/resolver/DOMAIN | domain | file name | apple | Domain concerned.
+/etc/resolver/DOMAIN | search | list | apple | Endings tried after a short name.
+/etc/resolver/DOMAIN | search_order | number | apple | Order when several files are for the same domain.
+/etc/resolver/DOMAIN | timeout | seconds | apple | Longest wait for an answer.
+/etc/resolver/DOMAIN | sortlist | addresses | apple | Order of the addresses found.
+
+# System log, by subsystem
+/Library/Preferences/Logging/Subsystems/SUBSYSTEM.plist | Enable | Inherit | apple | Level written: Off, Default, Info or Debug.
+/Library/Preferences/Logging/Subsystems/SUBSYSTEM.plist | Persist | Inherit | apple | Level saved on disk.
+/Library/Preferences/Logging/Subsystems/SUBSYSTEM.plist | Enable-Oversize-Messages | false | apple | Messages up to 32 KB in place of 1 KB.
+/Library/Preferences/Logging/Subsystems/SUBSYSTEM.plist | Signpost-Enabled | true | apple | Marks for Instruments.
+/Library/Preferences/Logging/Subsystems/SUBSYSTEM.plist | Signpost-Persisted | false | apple | Saves these marks on disk.
+/Library/Preferences/Logging/Subsystems/SUBSYSTEM.plist | Signpost-Scope | Process | apple | Marks for a thread, a program or the whole system.
+/Library/Preferences/Logging/Subsystems/SUBSYSTEM.plist | Signpost-Backtraces-Enabled | false | apple | Adds the calls that led to each mark.
+
+# Values kept by the firmware
+sudo nvram | StartupMute | %00 or %01 | known | %01 mutes the startup sound. Also in the settings.
+sudo nvram | SystemAudioVolume | a byte | known | Volume of the startup sound on older Macs.
+sudo nvram | prev-lang:kbd | en-US:0 | known | Language and keyboard of the recovery and the startup screen.
+sudo nvram | auto-boot | true or false | known | Starts by itself when the Mac is turned on.
+sudo nvram | boot-args | text | known | Start options of the kernel, listed below.
+
+# Start options of the kernel
+boot-args | debug | number | known | Bit mask of the kernel debugger. 0x100 shows the text of a crash.
+boot-args | keepsyms | 0 or 1 | known | Keeps the function names in crash reports.
+boot-args | serverperfmode | 0 or 1 | known | Server mode: more processes and connections.
+boot-args | io | bit mask | known | Logs of IOKit, the driver system.
+boot-args | dk | bit mask | known | Logs of DriverKit.
+boot-args | trace | number | known | Size of the kernel trace.
+boot-args | trace_wake | 0 or 1 | name | Traces the wake up.
+boot-args | trace_wrap | 0 or 1 | name | Overwrites the oldest events of the trace.
+boot-args | trace_panic | 0 or 1 | name | Saves the trace when the kernel crashes.
+boot-args | startup_debug | 0 or 1 | name | Logs the steps of the start.
+boot-args | -minimalboot | alone | name | Starts the minimum of services.
+boot-args | -novfscache | alone | name | Turns off the memory of file names.
+boot-args | -no_corpses | alone | name | Does not keep crashed programs for reports.
+boot-args | -no_vnode_drain | alone | name | Does not free the unused files in advance.
+boot-args | -vnode_cache_defeat | alone | name | Test: opens files as if they were never opened.
+boot-args | disable_exc_resource | 0 or 1 | apple | No report when a program uses too much memory or processor.
+boot-args | disable_exc_resource_during_audio | 0 or 1 | name | The same only while sound plays.
+boot-args | panic_on_crash_disabled | 0 or 1 | apple | Turns off "stop the Mac when this program crashes".
+boot-args | max_task_pmem | MB | name | Memory limit of each program.
+boot-args | low_power_wake | 0 or 1 | name | Slow start of the processor on waking to save energy.
+boot-args | enable_wakeup_reports | 0 or 1 | name | Reports the programs that wake the processor too often.
+boot-args | telemetry_buffer_size | bytes | name | Size of the measures memory.
+boot-args | telemetry_notification_leeway | bytes | name | Space left before the measures are read.
+boot-args | bootprofile_buffer_size | bytes | name | Memory for the profile of the start.
+boot-args | bootprofile_interval_ms | milliseconds | name | Time between two samples of this profile.
+boot-args | oslog_stream_size | bytes | name | Memory for the live log of the kernel.
+boot-args | nvram-log | 0 or 1 | name | Logs the reads and writes of the firmware values.
+boot-args | iokit_print_verbose_match_logs | 0 or 1 | name | Logs how drivers are chosen.
+boot-args | iotrace | number | name | Size of the trace of hardware accesses.
+boot-args | dk_shutdown_timeout_ms | milliseconds | name | Longest wait for drivers at shutdown.
+boot-args | dk_power_state_timeout_ms | milliseconds | name | Longest wait for drivers on sleep and wake.
+boot-args | daily_max_dext_crashes | number | name | Crashes of a driver allowed per day.
+boot-args | pmtimeout | milliseconds | name | Longest wait for an energy change.
+boot-args | cpu_boot_timeout_secs | seconds | name | Longest wait for a core at start.
+boot-args | wdt | seconds | name | Delay of the guard that restarts a blocked Mac.
+boot-args | preempt | microseconds | name | Time given to each program before the next.
+boot-args | bg_preempt | microseconds | name | The same in the background.
+boot-args | yield_delay_us | microseconds | name | Pause when a program gives up its turn.
+boot-args | prioritize_launch | 0 or 1 | name | Gives priority to starting programs.
+boot-args | cpulimit_affects_quantum | 0 or 1 | name | Processor limits also shorten the turns.
+boot-args | aio_new_workq | 0 or 1 | name | New work queue for background file access.
+boot-args | vm_compressor | number | known | Memory mode: compression, disk or both.
+boot-args | vm_compression_limit | number | name | Largest amount of compressed memory.
+boot-args | vm_compressor_scavenger_enabled | 0 or 1 | name | Searches for free space in the compressed memory.
+boot-args | vm_swapfile_creation_delay_ns | nanoseconds | name | Wait before a new memory file is created.
+boot-args | kern.swap_min_capacity | bytes | name | Smallest free space needed to use the disk as memory.
+boot-args | vm_deactivate_behind | 0 or 1 | name | Frees what was already read in large files.
+boot-args | vm_deactivate_behind_min_resident_ratio | number | name | Share of memory above which this happens.
+boot-args | vm_page_max_speculative_age_q | number | name | How long memory read in advance is kept.
+boot-args | vm_shared_region_destroy_delay | seconds | name | How long an unused shared library area is kept.
+boot-args | vm_pressure_notify_min_footprint_mb | MB | name | Only larger programs are told that memory is short.
+boot-args | vm_reclaim_enabled | 0 or 1 | name | The kernel takes back memory that programs no longer use.
+boot-args | vm_log_debug | 0 or 1 | name | Detailed log of the memory.
+boot-args | memorystatus_log_level | number | name | Detail of the memory pressure log.
+boot-args | memorystatus_pressure_threshold_mb | MB | name | Free memory at which macOS starts to save.
+boot-args | memorystatus_critical_threshold_mb | MB | name | Free memory considered critical.
+boot-args | memorystatus_idle_threshold_mb | MB | name | Free memory at which idle programs are closed.
+boot-args | memorystatus_idle_deferral_time_s | seconds | name | How long a program is protected after its work.
+boot-args | memorystatus_reaper_enabled | 0 or 1 | name | Closes programs unused for a long time.
+boot-args | memorystatus_reaper_minimum_age_seconds | seconds | name | Age needed to be closed.
+boot-args | memorystatus_reaper_minimum_age_apps_seconds | seconds | name | The same for apps.
+boot-args | memorystatus_reaper_rescan_delay_seconds | seconds | name | Time between two searches.
+boot-args | zone_map_jetsam_limit | percent | name | Kernel memory use at which programs are closed.
+boot-args | zlsize | MB | name | Size of the kernel memory zones.
+boot-args | zc_mag_size | number | name | Size of the memory reserves of each core.
+boot-args | zc_autotrim_size | number | name | Size at which these reserves are reduced.
+boot-args | aot_linger_time_ms | milliseconds | name | Time before the "always on" state goes back to sleep.
+boot-args | no32exec | 0 or 1 | known | Refuses 32-bit programs.
 
 == MUSIC ==
 # key | type | default | evidence | effect
