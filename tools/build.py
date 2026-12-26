@@ -49,9 +49,10 @@ out += [
 out += [f"{m['key']} | {m['type']} | {m['default']} | {m['evidence']} | {m['en']}" for m in music]
 out += ["", "== RELATED ==", "# where | key | value | effect"]
 out += [f"{r['where']} | {r['key']} | {r['value']} | {r['en']}" for r in data["related"]]
-out += ["", "== MACOS ==", "# [domain] name | certainty | description, then one domain/flag and its state per line"]
+out += ["", "== MACOS ==", "# [domain] name | certainty | description, then one domain/flag and its state per line, with a guess of what it does when the name is clear"]
 for d in macos:
     out.append(f"\n[{d['domain']}] {d['name']['en']} | {d['certainty']} | {d['description']['en']}")
-    out += [f"{d['domain']}/{f} {state}" for f, state in d["flags"].items()] or ["(empty)"]
+    about = d.get("about", {})
+    out += [f"{d['domain']}/{f} {state}" + (f" | {about[f]['en']}" if f in about else "") for f, state in d["flags"].items()] or ["(empty)"]
 open(os.path.join(root, "list.txt"), "w", encoding="utf-8").write("\n".join(out) + "\n")
 print(total, "explained settings,", len(apps), "of apps and system,", len(macos), "domains,", flags, "flags")

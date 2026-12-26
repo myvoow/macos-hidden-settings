@@ -5,11 +5,11 @@
 Les réglages cachés de macOS 26, de ses apps et d'Apple Music dans une liste brute, avec un fichier qui explique tout à ton IA.
 
 - [list.txt](https://raw.githubusercontent.com/myvoow/macos-hidden-settings/main/list.txt) : la liste, un réglage par ligne, en anglais
-- [keys.txt](https://raw.githubusercontent.com/myvoow/macos-hidden-settings/main/keys.txt) et [names.txt](https://raw.githubusercontent.com/myvoow/macos-hidden-settings/main/names.txt) : 11 107 autres noms trouvés dans le code, sans explication
+- [keys.txt](https://raw.githubusercontent.com/myvoow/macos-hidden-settings/main/keys.txt) et [names.txt](https://raw.githubusercontent.com/myvoow/macos-hidden-settings/main/names.txt) : 10 799 autres noms trouvés dans le code, sans explication
 - [AGENTS.md](AGENTS.md) : le mode d'emploi pour une IA, avec ce que ces réglages ont déjà permis de débloquer
 - [data.json](data.json) : les mêmes réglages, avec les explications en français
 
-6 564 réglages y sont expliqués : 5 206 pour macOS et ses apps (Finder, Dock, Stage Manager, Safari, Photos, FaceTime, Mail...), 117 pour Musique, 352 variables pour le Terminal, 292 valeurs du noyau, 404 options de JavaScript et 193 options de commandes et de fichiers système (énergie, partage réseau, démarrage). La liste donne aussi l'état de 3 323 interrupteurs de macOS, rangés dans 500 fichiers.
+6 872 réglages y sont expliqués : 5 514 pour macOS et ses apps (Finder, Dock, Stage Manager, Safari, Photos, FaceTime, Mail...), 117 pour Musique, 352 variables pour le Terminal, 292 valeurs du noyau, 404 options de JavaScript et 193 options de commandes et de fichiers système (énergie, partage réseau, démarrage). La liste donne aussi l'état de 3 323 interrupteurs de macOS et ce que font 1 205 d'entre eux, d'après leur nom.
 
 Par exemple, six réglages remettent les interrupteurs, les menus déroulants et les curseurs d'avant Tahoe, et un autre enlève les icônes des menus. Les commandes sont dans [AGENTS.md](AGENTS.md#bring-back-the-controls-from-before-tahoe).
 
@@ -36,7 +36,7 @@ defaults delete com.apple.Music allow-half-stars            # annule
 
 ## À savoir
 
-79 réglages sont testés, dans de petits programmes d'essai, et un seul côté Musique. Pour les autres, la liste indique si Apple décrit le réglage dans macOS, s'il est connu depuis longtemps ou si l'effet est deviné d'après le nom et le code. 5 058 sont devinés, donc essaie-les un par un et garde la commande d'annulation sous la main. Presque tous les interrupteurs de macOS sont déjà allumés.
+79 réglages sont testés, dans de petits programmes d'essai, et un seul côté Musique. Pour les autres, la liste indique si Apple décrit le réglage dans macOS, s'il est connu depuis longtemps ou si l'effet est deviné d'après le nom et le code. 5 358 sont devinés, donc essaie-les un par un et garde la commande d'annulation sous la main. Presque tous les interrupteurs de macOS sont déjà allumés.
 
 Tout vient d'un MacBook Pro 13 pouces 2017 (Intel) avec macOS 26.7.5. Les scripts du dossier `tools` refont la liste sur un autre Mac.
 

@@ -11,8 +11,8 @@ Everything an AI assistant needs to help someone with the hidden settings of mac
 
 | File | Content |
 |---|---|
-| `list.txt` | The explained settings, one per line, in English. About 860 KB, so search it with `grep` before reading it whole. |
-| `keys.txt` | 8,640 other settings, only with their program, type and default. About 640 KB: always use `grep`. |
+| `list.txt` | The explained settings, one per line, in English. About 930 KB, so search it with `grep` before reading it whole. |
+| `keys.txt` | 8,332 other settings, only with their program, type and default. About 620 KB: always use `grep`. |
 | `names.txt` | 2,467 other names: environment variables, kernel values, JavaScript options and start options. |
 | `data.json` | The same settings with all translations, categories and the programs that read them. |
 | `tools/flags.py` | Prints the feature flags of the current Mac and their state. |
@@ -61,10 +61,10 @@ Everything except Music and the feature flags (the numbers count the lines of `l
 | Word | Meaning |
 |---|---|
 | `tested` | Tried in a small test program on macOS 26.7.5, effect seen (79). |
-| `known` | Used and documented publicly for years, and this version still reads it. Not tried again here (425). |
+| `known` | Used and documented publicly for years, and this version still reads it. Not tried again here (433). |
 | `apple` | Apple's own title, help text, manual page or kernel description, inside macOS, says what it is. Not tried here (885). |
-| `read` | The default was read in the code. The effect is guessed from the name (1,083). |
-| `name` | Only the name was found. The effect is guessed from it (3,975). |
+| `read` | The default was read in the code. The effect is guessed from the name (1,127). |
+| `name` | Only the name was found. The effect is guessed from it (4,231). |
 
 Music settings:
 
@@ -82,6 +82,8 @@ macOS feature flag domains:
 | `clear` | The flag names and the programs that read them leave little doubt (410 domains). |
 | `deduced` | Reasonable guess (77 domains). |
 | `unclear` | The role is still vague (13 domains). |
+
+1,205 flags also have a short text after their state. It is guessed from the name and the group, like `name` above. The others are codenames or too vague.
 
 Nobody at Apple documents these files. No macOS feature flag of the list was switched to see what happens.
 
@@ -298,7 +300,7 @@ Sing and AutoMix are not simple settings: they load a library with `open -a Musi
 
 ## How to find more
 
-1. Run `python3 tools/flags.py > flags.txt` and `python3 tools/music.py > music.txt` on another version of macOS, then compare them with `list.txt`.
+1. Run `python3 tools/flags.py > flags.txt` and `python3 tools/music.py > music.txt` on another version of macOS, then compare them with `list.txt` (remove what follows ` | ` in the flag lines first).
 2. In another Apple app, look for strings that look like keys, then find the function that receives them. In Music, one function reads on/off values and another one reads numbers. Finding the callers of both gives the whole list, and that is what `tools/music.py` does.
 3. For any other program, run `python3 tools/prefs.py PATH`, or `python3 tools/prefs.py --system AppKit` for a framework, on an Intel Mac. A key that is read and never written by any program is probably hidden. The script misses four kinds of settings, which were read another way:
    - AppKit: most of its keys go through three small functions that take the key, the default and a cache address. The defaults come from there.
@@ -320,7 +322,7 @@ Sing and AutoMix are not simple settings: they load a library with `open -a Musi
 - `config[]`: `where`, `name`, `value` (default or possible values), `app`, `evidence`, `en`, `fr`.
 - `music[]`: `key`, `type` (`bool` or `int`), `default`, `category`, `evidence`, `en`, `fr`.
 - `related[]`: settings used by the projects above: `where`, `key`, `value`, `en`, `fr`.
-- `macos[]`: `domain`, `category`, `certainty`, `name` and `description` (`en`, `fr`, `zh`, `ru`), `flags` (name and `on` or `off`), and sometimes `readers`.
+- `macos[]`: `domain`, `category`, `certainty`, `name` and `description` (`en`, `fr`, `zh`, `ru`), `flags` (name and `on` or `off`), `about` (`en` and `fr` for the flags with a clear name), and sometimes `readers`.
 
 ## Contributing
 
