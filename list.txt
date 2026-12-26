@@ -1,6 +1,6 @@
 # macOS and Apple Music hidden settings
 # macOS 26.7.5 (25G450), Music 1.6.6, 2017 13-inch MacBook Pro (Intel) with OpenCore Legacy Patcher, 2026-12-26
-# 6872 explained settings: 5514 of macOS and its apps, 352 environment variables, 292 kernel values, 404 JavaScript options, 193 options of commands and system files, 117 Music settings
+# 8682 explained settings: 7023 of macOS and its apps, 352 environment variables, 292 kernel values, 404 JavaScript options, 494 options of commands and system files, 117 Music settings
 # 500 macOS feature flag domains, 3323 flags
 # How to use them, what each word means, how to undo: AGENTS.md
 
@@ -4133,6 +4133,2071 @@ com.apple.coremedia | asyncpixeltransfer | bool? | ? | name | Converts the image
 # Metal
 com.apple.Metal | UseMetalTelemetry | bool | ? | name | Measures of use of Metal.
 
+# AppKit, compatibility with old apps
+-g | NSAllowApplicationDisableScreenUpdates | bool | computed | read | Lets an app freeze the display while it redraws.
+-g | NSAppDoStopModalOnEndSheetHack | bool | computed | read | Closes a blocking window together with its sheet.
+-g | NSApplicationAllowsTerminateReplyBeforeAsking | bool | computed | read | Lets an app answer "I can quit" before it is asked.
+-g | NSApplicationNeedsTigerBehaviorForSelectors | bool | computed | read | Commands sent as in Mac OS X 10.4.
+-g | NSApplicationPresentationOptionsFallBackToMainScreenInstance | bool | computed | read | Hidden menu bar: uses the main screen when the right one is unknown.
+-g | NSApplicationShouldMakeCALayerInvokeAnimationCallbacksTheOldWay | bool | computed | read | Old way of announcing the end of an animation.
+-g | NSBannerViewBlendInSidebar | bool | computed | read | Banners take the color of the sidebar.
+-g | NSButtonDrawMultilineTitleWithLayoutManager | bool | computed | read | Other text engine for buttons with several lines.
+-g | NSButtonMayNeedLegacyAutomaticBezelStyleBehavior | bool | computed | read | Old choice of the button shape.
+-g | NSCGSTransactionIsSynchronous | bool | computed | read | Waits for the screen after each window change.
+-g | NSClipViewCheckOriginAlignment | bool | ? | name | Checks that a scrolled area is aligned with the pixels.
+-g | NSCollectionViewItemRepresentedObjectShouldApplyDeliciousLibraryWorkaround | bool | computed | read | Fix made for the app Delicious Library.
+-g | NSCollectionViewDeferPixelAlignment | bool | ? | name | Aligns the grids with the pixels later.
+-g | NSColorLightTextEngravedDisabledForegroundGray | float | 1 | read | Gray of the disabled text with a light edge.
+-g | NSControlWithoutCellEnabled | bool | computed | read | New controls without the old "cell" object.
+-g | NSControlsUseWeakTargets | bool | computed | read | A button does not keep its target in memory.
+-g | NSDisabledInputManagers | array? | ? | name | Old input plug-ins that are turned off.
+-g | NSDisallowUnknownColorSpaces | bool? | ? | name | Refuses the unknown color spaces.
+-g | NSDocumentControllerParsesLSItemContentTypes | bool | true | read | Reads the newer kind of file types of an app.
+-g | NSDocumentRevisionsControllerShouldInstallMouseMovedEventTap | bool | computed | read | Follows the mouse in the browser of versions.
+-g | NSDeviceDependentModifierFlags | bool | true | read | Tells left and right modifier keys apart.
+-g | NSEventDelayDiscardTrackingAreaEvents | bool | true | read | Ignores later the old mouse zones.
+-g | NSExplicitCharacterEncodingTakesPrecedence | bool | ? | name | The text encoding you choose wins over the one found in the file.
+-g | NSFullScreenDetachedToolbarMenuBarCompanionControllerIsChromeBefore60_1 | bool | computed | read | Fix made for Chrome before version 60.1 in full screen.
+-g | NSFullScreenSynchronizeCGWindowsOnExit | bool | computed | read | Waits for all windows when leaving full screen.
+-g | NSGestureRecognizerCancelOnDetectedTrackingLoop | bool | computed | read | Cancels a gesture when the app follows the mouse itself.
+-g | NSGestureRecognizerGatherOverlappingSiblings | bool | computed | read | Gestures also reach the views placed on top of each other.
+-g | NSImageAllSystemImagesAreBuiltIn | bool | false | read | Treats all the system images as built in.
+-g | NSImageLockFocusShouldThrowOnFailure | bool | true | read | Error when an image cannot be drawn on.
+-g | NSImagePreferAlignedRowBytes | bool | computed | read | Aligned image rows, faster for the graphics card.
+-g | NSImageViewUsesSubview | bool | computed | read | Image areas draw in an inner view.
+-g | NSInferBackgroundStyleFromBackgroundColor | bool | computed | read | Chooses white or black text from the background color.
+-g | NSInputServerLaunchTimeout | int | computed | read | Longest wait for an old input method.
+-g | NSLifeguardOnDuty | int | computed | read | Protects against objects already destroyed.
+-g | NSMargins | string? | ? | name | Margins.
+-g | NSMenuEnable161108984Workaround | bool | computed | read | Menu fix with Apple's bug number 161108984.
+-g | NSMenuEnable163856825Workaround | bool | computed | read | Menu fix with Apple's bug number 163856825.
+-g | NSMenuPermitSecondaryThreadMenuModification | bool | computed | read | Lets a background task change a menu.
+-g | NSModalSessionExceptionHandlerEnabled | bool | true | read | An error in a blocking window does not quit the app.
+-g | NSModalWindowAllowApplicationTerminationHeuristics | bool | true | read | Lets an app quit even with some blocking windows.
+-g | NSPeriodicEventExceptionHandlerEnabled | bool | true | read | An error in a repeated event does not quit the app.
+-g | NSOpaqueDocumentViewRequired | bool | computed | read | Requires a document area without transparency.
+-g | NSOpenGLContextAllowLegacySurfaces | bool | computed | read | Old kind of OpenGL areas.
+-g | NSOpenGLContextSuppressThreadAssertions | bool? | ? | name | No warning when OpenGL is used from another thread.
+-g | NSOpenGLViewAllowNonGLDrawing | bool | computed | read | Normal drawing inside an OpenGL area.
+-g | NSPasteboardUsesUTIsOnly | bool | ? | name | The clipboard only uses the modern type names.
+-g | NSPersistentUIShouldDisableAsWorkaround | bool | computed | read | Turns off the reopening of windows for some old apps.
+-g | NSPreserveLionBehaviorForShareKey | bool | true | read | Share key as in OS X Lion.
+-g | NSPredicateEditorAutocommitEditing | bool | ? | name | Saves a search rule while you type.
+-g | NSReturnNilOnColorUnarchiveFailure | bool | false | read | No color instead of an error when a saved color is damaged.
+-g | NSRunningInBaseSystem | bool | computed | read | Thinks that the app runs in the recovery system.
+-g | NSSafeApertureCompatibilityFallbackEnabled | bool | computed | read | Puts old apps below the notch.
+-g | NSSaveColorSwatchesCompatibleFor10_3 | bool | false | read | Saves the color palette in the format of Mac OS X 10.3.
+-g | NSWriteCustomColorSpacesToOldArchives | bool | false | read | Writes the exact color spaces in old files.
+-g | NSScrollViewCanUseInclusiveLayerAutomatically | bool | true | read | Draws a scrolled area in a single layer.
+-g | NSScrollViewShouldTileFromViewWillDraw | bool | computed | read | Places the scroll bars just before drawing.
+-g | NSSearchNetworkForInputManagers | bool | ? | name | Also looks on the network for old input plug-ins.
+-g | NSSegmentedControlAlwaysBreakEqualWidthsIfNecessary | bool | computed | read | Allows segments of different widths when space is short.
+-g | NSSharingServicePickerUsesBuiltinServices | bool | ? | name | Share menu with the services built into macOS.
+-g | NSSliderCellAllowSubclasserVibrancy | bool | computed | read | Vibrant colors for the custom sliders of apps.
+-g | NSSoundValidateURLType | bool | true | read | Checks the address given for an alert sound.
+-g | NSStackViewDefaultDetachesHiddenViews | bool | computed | read | Hidden items free their place in stacks.
+-g | NSSynchronizeAppKitDefaults | bool | false | read | Reads the settings again when they change elsewhere.
+-g | NSTextViewShouldSuppressPerformPendingForFieldEditor | bool | computed | read | Delays less the text layout in fields.
+-g | NSThemeFrameAppliesSafeAreaInsetsForTransparentTitlebar | bool | computed | read | Keeps the content below a transparent title bar.
+-g | NSThemeFrameForceToolbarSyncOnLayoutChange | bool | computed | read | Updates the toolbar at each change of layout.
+-g | NSToolbarAssertOnMismatchedItemIdentifiers | bool | computed | read | Error when a toolbar button has the wrong name.
+-g | NSToolbarEnforceDuplicateItems | bool | computed | read | Refuses the same toolbar button twice.
+-g | NSToolbarItemAdjustControlSizesFor10_11Borders | bool | true | read | Sizes of OS X 10.11 for the toolbar buttons.
+-g | NSToolbarItemForceButtonSizesFor10_11Borders | bool | true | read | Forces these sizes for simple buttons.
+-g | NSToolbarItemForceSegmentedControlSizesFor10_11Borders | bool | true | read | Forces them for grouped buttons.
+-g | NSToolbarItemUsesCurrentFrameAsMinMax | bool | computed | read | A toolbar item keeps its current size.
+-g | NSTrackingAreaIgnoreInvalidObjectPointers | bool | computed | read | Ignores the mouse zones of destroyed objects.
+-g | NSTrackingAreaSearchNonClippedSpace | bool | computed | read | Mouse zones also outside the visible part.
+-g | NSUseCocoaInputServers | bool | true | read | Accepts the old input methods.
+-g | NSViewAllowsRootLayerBacking | bool | computed | read | The whole window can be drawn by the graphics card.
+-g | NSViewCanDrawIgnoresLayerBacking | bool | true | read | Draws a view whatever its kind of layer.
+-g | NSViewPreferUnitEngineScalingCoefficients | bool | true | read | Layout rules computed without a scale.
+-g | NSViewReplaceImages | bool | computed | read | Replaces the images of the views, to test.
+-g | NSViewConsistentLayoutIntegralization | bool | true | read | Rounds the positions the same way everywhere.
+-g | NSViewGeometryEnforcement | string | ? | name | What to do with impossible positions and sizes.
+-g | NSViewUseViewBackingStore | bool | computed | read | Older image memory for the views.
+-g | NSViewSuperviewIsWeak | bool | computed | read | A view does not keep the one that contains it in memory.
+-g | NSViewWindowIsWeak | bool | computed | read | A view does not keep its window in memory.
+-g | NSWorkaround104244117 | bool | computed | read | Fix with Apple's bug number 104244117.
+-g | NSWorkaround105148070 | bool | computed | read | Fix with Apple's bug number 105148070.
+-g | _NSAutoFillIsFinder | bool | computed | read | Behaves as in the Finder for automatic filling.
+-g | _NSEnableTextInputContextBasedAutoFill | bool | computed | read | Automatic filling based on the kind of field.
+-g | _CFForceASCIICompatibility | bool | ? | name | Keeps simple text compatible with ASCII.
+-g | __NSAsyncClientLogging | bool | ? | name | Logs of the windows drawn by another program.
+-g | com.apple.nlp.doLogAutoCorrection | bool? | ? | name | Logs the automatic correction.
+
+# FaceTime, tuning and tests
+com.apple.VideoConference | audioStreamEnableFixedJitterBufferInitialOvershootResiliency | bool | ? | name | Starts the sound with a safety margin.
+com.apple.VideoConference | audioREDDecayFactorABTesting | bool | ? | name | Compares two ways of protecting the sound against losses.
+com.apple.VideoConference | audioVPSetDevicePairEnabled | bool | ? | name | Chooses microphone and speaker together.
+com.apple.VideoConference | BWEstEnableNewEstRecvrSide | int | ? | name | New estimate of the speed, on the receiving side.
+com.apple.VideoConference | BWEstEnableNewEstSenderSide | int | ? | name | The same on the sending side.
+com.apple.VideoConference | BWEstDemoLogInterval | int | ? | name | Time between two logs of this estimate.
+com.apple.VideoConference | enableEncryptionDebug | bool | ? | name | Logs of the call encryption.
+com.apple.VideoConference | enableEnhancedJBAdaptationsForFTA | bool | ? | name | Better buffer for FaceTime audio.
+com.apple.VideoConference | enableEnhancedJBAdaptationsForFTV | bool | ? | name | The same for FaceTime video.
+com.apple.VideoConference | enableEVSWidebandDecodeForAMRWideband | bool | ? | name | Newer decoder for telephone sound.
+com.apple.VideoConference | enableGazeInfoInjection | bool? | ? | name | Adds false data about the eyes, to test.
+com.apple.VideoConference | enableNWConnectionMonitorCellular | bool | ? | name | Watches the mobile connection during a call.
+com.apple.VideoConference | enableRateControlUltraConstrainedFeature | bool | ? | name | Special mode for very slow networks, such as satellite.
+com.apple.VideoConference | enableVCMediaQueueDynamicPeakBitrate | bool | ? | name | Adapts the peaks of data to the network.
+com.apple.VideoConference | enableVideoJitterBufferWithExternalSourceSync | bool | ? | name | Matches the video with another source.
+com.apple.VideoConference | encodingScore | float? | ? | name | Speed score given to this Mac for video.
+com.apple.VideoConference | forceAudioPacketExpirationTime | float? | ? | name | Age after which a sound packet is thrown away.
+com.apple.VideoConference | forceAudioPriorityValue | int | ? | name | Forced priority of the sound.
+com.apple.VideoConference | forceEnableAudioMockInputPathForAppleTV | bool | ? | name | False microphone on Apple TV.
+com.apple.VideoConference | forceEnableWrongSpeakerIOBufferSize | bool | ? | name | Wrong sound buffer, to test an error.
+com.apple.VideoConference | forceExternalRenderLatency | float? | ? | name | Forced delay of an external screen.
+com.apple.VideoConference | forceUseInternalRTPThreading | bool | ? | name | FaceTime manages its network threads by itself.
+com.apple.VideoConference | ForceVCMediaQueueForOneToOne | bool | ? | name | Uses the queue of group calls for two people.
+com.apple.VideoConference | forcedPLRForAudioFEC100 | int | ? | name | Loss of packets that doubles the sound.
+com.apple.VideoConference | framesForDecodeQueueHighWatermarkSeconds | float? | ? | name | Most waiting video, in seconds.
+com.apple.VideoConference | jitterBufferHistoryUseShortTermWindowForTargetExpansion | bool | ? | name | Reacts to the last seconds only.
+com.apple.VideoConference | mediaNegotiatorV2CompressionEnabled | bool | ? | name | Compresses the first messages of a call.
+com.apple.VideoConference | mediaStreamRTCPTimeoutReportInterval | float? | ? | name | Time between two warnings of silence.
+com.apple.VideoConference | prominenceActiveProbabilityThreshold | bool | ? | name | Certainty needed to show who speaks.
+com.apple.VideoConference | qrExperimentsOverride | string? | ? | name | Experiments of the relay server.
+com.apple.VideoConference | SupportsOneToOneMode | bool | ? | name | Special mode for two people.
+com.apple.VideoConference | ThrottlingRecvLog | int | ? | name | Logs the speed limit in reception.
+com.apple.VideoConference | ThrottlingSendLog | int | ? | name | The same when sending.
+com.apple.VideoConference | useAdaptiveLearningForFaceTime | int | ? | name | FaceTime remembers the speed of your networks.
+com.apple.VideoConference | useErasureSensitiveMode | bool | ? | name | Reacts more to lost packets.
+com.apple.VideoConference | usePlistForAudioTierTableGFT | bool | ? | name | Reads the sound levels of group calls in a file.
+com.apple.VideoConference | useRTTForFIRThrottling | bool | ? | name | Spaces the requests for a full picture by the delay.
+com.apple.VideoConference | videoPlayerAverageDecodeTime | float? | ? | name | Average time to decode a picture.
+com.apple.VideoConference | shouldUseExitHysteresis | bool | ? | name | Waits a little before it leaves a mode.
+
+# Books, tests
+com.apple.iBooksX | BCShouldOverrideNightModeDelay | bool | ? | name | Changes to the night theme without waiting.
+com.apple.iBooksX | BKDisableNotificationWarmingSheet | bool | ? | name | Does not present the notifications of Books.
+com.apple.iBooksX | BKLibraryFinishedAssetForceEarlyThreshold | bool | ? | name | Marks a book as finished earlier.
+com.apple.iBooksX | BKLookAssetSimulateFamilyError | bool | ? | name | Imitates a family sharing error.
+com.apple.iBooksX | ReadingAnalytics | bool | ? | name | Statistics about reading.
+com.apple.iBooksX | sort-header-stacked | bool | ? | name | Sort bar on two lines.
+com.apple.iBooksX | stacked-layout | bool | ? | name | Items placed one below the other.
+
+# Finder, tests
+com.apple.finder | FileViewer.Statusbar | bool | false | read | Status bar of the Finder windows (older name).
+
+# Photos, memories and AI
+com.apple.Photos | CLSCurationContextMergeCandidateConfidenceUserDefaults | float? | ? | name | Certainty needed to treat two people as one.
+com.apple.Photos | PNDebugContextualPromptSuggestionsFromAllMemories | bool | ? | name | Memory ideas from all the memories.
+com.apple.Photos | PNEventElectionMode | string | ? | name | How the event of a memory is chosen.
+com.apple.Photos | PNGlobalTraitsUseMomentValidation | bool | ? | name | Checks each memory theme on real moments.
+com.apple.Photos | PNMinimumAssetOverlapForThresholdTitler | float | ? | name | Photos in common needed to give a title.
+com.apple.Photos | PNMockMomentDataFromFile | string | ? | name | Reads false moments in a file.
+com.apple.Photos | PNPlaceholderAssetFetchMultiplier | int | ? | name | Extra photos kept in reserve.
+com.apple.Photos | PNUseGMSStreaming | bool | ? | name | Shows the AI answer little by little.
+com.apple.Photos | PNUseGlobalTraitsV3 | bool | ? | name | Third version of the memory themes.
+com.apple.Photos | PNUseGlobalTraitsV3Captions | bool | ? | name | The same with descriptions of the photos.
+com.apple.Photos | PNUseOnDeviceAssetCurationOutlier | bool | ? | name | Removes on the device the photos that do not fit.
+com.apple.Photos | PNUseNormalDistributionForMoments | bool | ? | name | Other statistics to spread the moments.
+com.apple.Photos | PNUsePersonPromptAnnotations | bool | ? | name | Marks the people in a memory request.
+com.apple.Photos | PNUseShadowNamesInAssetCuration | bool | ? | name | Replaces the names before asking the AI.
+com.apple.Photos | PNUseStorytellerSelectedTraitsForTitler | bool | ? | name | Title based on the themes chosen for the story.
+com.apple.Photos | PNSpatial3DTextureCompressionPhase | int | ? | name | Compression of the 3D photos.
+com.apple.Photos | com.apple.photos.search.spotlight.indexAssetUUIDForDebugging | bool | ? | name | Adds the internal number of photos to the search.
+com.apple.Photos | com.apple.photos.TrackIndexUse | string | ? | name | Follows the use of the database indexes.
+com.apple.Photos | com.apple.Photos.forceXPCStore | bool | ? | name | Always opens the library through the service.
+com.apple.Photos | BackgroundResourceUploadDiscretionaryOverride | bool? | ? | name | Lets macOS choose when to send the photos.
+com.apple.Photos | BackgroundResourceUploadExpensiveNetworkAccessOverride | bool? | ? | name | Sends photos on mobile networks.
+com.apple.Photos | BackgroundResourceUploadConstrainedNetworkAccessOverride | bool? | ? | name | Sends photos in Low Data Mode.
+com.apple.Photos | BackgroundResourceUploadWaitsForConnectivityOverride | bool? | ? | name | Waits for the network instead of failing.
+com.apple.Photos | EnableFaceAssertions | bool | ? | name | Checks the face data and stops on an error.
+com.apple.Photos | enablePSIForSyndicationLibrary | bool | ? | name | Search in the photos shared with you.
+com.apple.Photos | indexLocalDateCreated | bool | ? | name | Search with the local date of the photo.
+com.apple.Photos | PLAggregationProcessorMaximumNumberOfAssetsPerShortMoment | int | ? | name | Most photos in a short moment.
+com.apple.Photos | PLComputeCachePolicyMinSnapshotTimeInMinutes | int | ? | name | Time between two copies of the analysis cache.
+com.apple.Photos | PLDisableBackgroundJobServiceActivityRegistration | bool | ? | name | No background work for Photos.
+com.apple.Photos | PLEnableUnintendedChangeChecks | bool | ? | name | Looks for unwanted changes in the library.
+com.apple.Photos | PLImageWriterStashCameraJob | bool | ? | name | Keeps a copy of the camera work.
+com.apple.Photos | PLPhotosDiagnosticsTapToRadarKitDisabled | bool | ? | name | No Apple report window in Photos.
+com.apple.Photos | PLVectorSearchKitScalingFactorForNumberOfProbes | float | ? | name | Precision of the search by meaning.
+com.apple.Photos | CLSGeoServiceSimulateAutoNaviProvider | bool | ? | name | Imitates the Chinese map provider.
+
+# iCloud Photos
+com.apple.cloudphotod | CPLAllowCancellingDerivativesGeneration | bool | ? | name | Can stop the creation of small versions.
+com.apple.cloudphotod | CPLAlwaysSendFeedback | bool | ? | name | Always sends the statistics to the server.
+com.apple.cloudphotod | CPLCrashOnInvalidFingerprintScheme | bool | ? | name | Stops on a wrong file fingerprint.
+com.apple.cloudphotod | CPLDisableInvalidFingerprintScheme | bool | ? | name | Does not check this fingerprint.
+com.apple.cloudphotod | CPLDontDelayChangeSessionUpdate | bool | ? | name | Sends the changes at once.
+com.apple.cloudphotod | CPLDontWarnAboutUnsupportedScopes | bool | ? | name | No warning for the unknown kinds of library.
+com.apple.cloudphotod | CPLEnableCollectionShares | bool? | ? | name | New shared albums.
+com.apple.cloudphotod | CPLFakeDynamicDerivatives | string | ? | name | Imitates the adapted versions of a photo.
+com.apple.cloudphotod | CPLForceEPPSupport | bool? | ? | name | Forces the shared albums of new kind.
+com.apple.cloudphotod | CPLForceForegroundAtLaunchForForcedTask | bool? | ? | name | Runs a forced task in the foreground.
+com.apple.cloudphotod | CPLLegacyBackgroundSchedulingStatus | bool | ? | name | Old planning of the background work.
+com.apple.cloudphotod | CPLProposeBrokenScopeRecovery | bool | ? | name | Offers to repair a damaged library.
+com.apple.cloudphotod | CPLUseRealBoundaryKey | bool? | ? | name | Uses the real encryption key of the files.
+com.apple.cloudphotod | CPLAlwaysFailBackgroundTask | bool | ? | name | Makes the background work fail, to test.
+com.apple.cloudphotod | CPLAlwaysReidentifyScopes | bool | ? | name | Checks each library again at each sync.
+com.apple.cloudphotod | CPLCheckEPPCapabilityAccessTimeInterval | float | ? | name | Time between two checks of the shared albums.
+com.apple.cloudphotod | CPLCleanupStagedScopeBatchSize | int | ? | name | Number of items cleaned at once.
+com.apple.cloudphotod | CPLDontAutoOpenAppLibraries | bool | ? | name | Does not open the libraries of apps by itself.
+com.apple.cloudphotod | CPLRejectOnUploadError | bool | ? | name | Gives up a photo after an upload error.
+com.apple.cloudphotod | CPLRewindForSparseRecordsInterval | float | ? | name | How far it goes back to fill the gaps.
+com.apple.cloudphotod | CPLSharedLibraryAllowMultipleRemoveParticipantCalls | bool | ? | name | Can remove someone from the shared library twice.
+com.apple.cloudphotod | CPLSkipRampingRequest | bool | ? | name | Does not wait for the server's green light.
+
+# AirDrop, Handoff and unlocking
+com.apple.Sharing | AUConnectionCacheAllowMutlipleMacs | bool? | ? | name | The Watch keeps several Macs in memory.
+com.apple.Sharing | B332BTAddressRotationDelayMsec | int? | ? | name | Pause before the Apple Pencil changes address.
+com.apple.Sharing | EnableOOBPCredentialLogging | bool? | ? | name | Logs the pairing without a code.
+com.apple.Sharing | NoMulticastAdvertisements | bool? | ? | name | Does not announce itself to the whole network.
+com.apple.Sharing | pdStrangers | bool? | ? | name | Finds unknown devices nearby.
+com.apple.Sharing | TetheringCredentialLog | bool? | ? | name | Logs the exchange of the hotspot password.
+com.apple.Sharing | EnableAnyCharger | bool? | ? | name | Accepts any charger in the pairing tests.
+com.apple.Sharing | EnableSimulator | bool? | ? | name | Sharing in the simulator.
+com.apple.Sharing | ForceOldMode | bool? | ? | name | AirDrop in its old mode.
+com.apple.Sharing | privateLoggingEnabled | bool? | ? | name | Private data in the sharing logs.
+
+# DVD sharing
+com.apple.ODSAgent | askFirst | bool | ? | name | Asks before another Mac uses your DVD drive.
+
+# iPad apps on the Mac
+com.apple.UIKit | _UIEnableLegacyRTL | bool | ? | name | Old display for languages written from the right.
+
+# iPad apps on the Mac
+-g | _UIConstraintBasedLayoutCanLogPII | bool? | ? | name | Private data in the layout logs.
+-g | ModernContentOverlayInsetsPropagation | bool? | ? | name | New computation of the margins under the bars.
+-g | NSGlassDiffusionSetting | float? | ? | name | Blur of the glass.
+-g | UIApplicationTestStartIsStrict | bool | ? | name | Strict start of the automatic tests.
+-g | UIHandleTestURLScheme | bool | ? | name | Accepts the links used for tests.
+-g | UIOverrideUISplitViewControllerInTabToCompact | bool? | ? | name | Single column inside tabs.
+-g | UIScrollViewForceConvertSafeAreaToContentInsetPreference | bool? | ? | name | Turns the safe margins into scroll margins.
+-g | UISearchBarForceReadableWidthPreference | bool? | ? | name | Search bar as wide as the text.
+-g | UISplitViewControllerAllowAutoRevealsProximateSidebar | bool? | ? | name | Shows the sidebar when the pointer comes near.
+-g | InferButtonIndicators | bool? | ? | name | Adds the small arrow to menu buttons.
+
+# Voice and sound processing
+com.apple.coreaudio | abtest_mode | bool | ? | name | Compares two sound settings.
+com.apple.coreaudio | ausm_all_features | bool? | ? | name | All the features of the spatial mixer.
+com.apple.coreaudio | ausm_capture_config | bool? | ? | name | Saves the setup of the spatial mixer.
+com.apple.coreaudio | ausm_enable_obhd | bool? | ? | name | Head shape made of simple objects in the spatial sound.
+com.apple.coreaudio | ausm_gui_version | int? | ? | name | Version of the window of the spatial mixer.
+com.apple.coreaudio | AUTweakIRInternalLogs | bool? | ? | name | Logs of the room echo files.
+com.apple.coreaudio | translation_remote_feedback | int | ? | name | Echo of the translated voice on the other side.
+
+# Voice and sound processing
+-g | aure_enable_debug_features | bool? | ? | name | Tests of the speech enhancer.
+-g | beam2_dump_diffr | bool? | ? | name | Saves the diffuse sound of the microphones.
+-g | beam2_random_input | bool? | ? | name | Random sound instead of the microphone.
+-g | clsp_caltemp | float? | ? | name | Temperature used to protect the left speaker.
+-g | clsp_caltemp_r | float? | ? | name | The same for the right one.
+-g | clsp_log_input_stream | bool? | ? | name | Saves the sound before the speaker protection.
+-g | clsp_log_output_stream | bool? | ? | name | Saves it after.
+-g | enable_spatial_capture_recording | bool? | ? | name | Saves the raw spatial recording.
+-g | log_spatial_capture_doa | bool? | ? | name | Logs where the sounds come from.
+-g | happ_file_saving | bool? | ? | name | Saves the sound of the hearing aid mode.
+
+# Shared screen viewer (Remote Desktop)
+com.apple.ARDForcedViewer | AlwaysShowCursor | bool | ? | name | Always shows the pointer.
+com.apple.ARDForcedViewer | AnimationDuration | float | ? | name | Length of the animations.
+com.apple.ARDForcedViewer | DisableChromeHiding | bool | ? | name | The bars do not hide in full screen.
+com.apple.ARDForcedViewer | DynamicResolutionMaxWidthInPixels | float | ? | name | Widest remote screen.
+com.apple.ARDForcedViewer | DynamicResolutionMaxHeightInPixels | float | ? | name | Tallest remote screen.
+com.apple.ARDForcedViewer | FaceTimeAlwaysShowCursor | bool | ? | name | Pointer always visible during a FaceTime share.
+com.apple.ARDForcedViewer | FaceTimeCallAlways | bool | ? | name | Always starts a FaceTime call with the share.
+com.apple.ARDForcedViewer | MaxSimultaneousFileTransfers | int | ? | name | Files copied at the same time.
+com.apple.ARDForcedViewer | panningMode | int | ? | name | How the view moves when the screen is too large.
+com.apple.ARDForcedViewer | SafeViewVideoRefreshRate | int | ? | name | Images per second in the safe mode.
+com.apple.ARDForcedViewer | screenQualityMode | int | ? | name | Quality of the picture.
+com.apple.ARDForcedViewer | shouldFallbackToObserve | bool | ? | name | Only watches when control is refused.
+com.apple.ARDForcedViewer | shouldScaleScreen | bool | ? | name | Fits the remote screen to the window.
+com.apple.ARDForcedViewer | shouldSharePasteboard | bool | ? | name | Shared clipboard.
+com.apple.ARDForcedViewer | useColorMatching | bool | ? | name | Corrects the colors between the two screens.
+com.apple.ARDForcedViewer | optionKeyKeysym | int? | ? | name | Key sent for Option.
+com.apple.ARDForcedViewer | commandKeyKeysym | int? | ? | name | Key sent for Command.
+
+# Remote control of the Mac
+com.apple.RemoteDesktopAgent | ARD_MulticastAllowed | bool? | ? | name | One video for several viewers.
+com.apple.RemoteDesktopAgent | LogExtra | bool? | ? | name | More details in the logs.
+com.apple.RemoteDesktopAgent | VNCHighQuality | bool? | ? | name | Better picture.
+com.apple.RemoteDesktopAgent | VNCScalingQuality | int? | ? | name | Quality when the picture is reduced.
+com.apple.RemoteDesktopAgent | VNCMaxSendBuffer | int? | ? | name | Most data waiting to be sent.
+com.apple.RemoteDesktopAgent | VNCOnlySendMainScreen | bool? | ? | name | Only shows the main screen.
+com.apple.RemoteDesktopAgent | VNCSendUserPicture | bool? | ? | name | Sends the picture of your account.
+com.apple.RemoteDesktopAgent | VNCTimeBetweenUpdates | float? | ? | name | Time between two pictures.
+com.apple.RemoteDesktopAgent | VNCAlwaysAskForPermission | bool? | ? | name | Always asks before someone watches the screen.
+com.apple.RemoteDesktopAgent | VNCOnlyLocalConnections | bool? | ? | name | Only accepts connections from the same Mac.
+com.apple.RemoteDesktopAgent | VNCNoRegister | bool? | ? | name | Does not announce the service on the network.
+
+# AirPlay
+com.apple.coremedia | allowOpenNANReceiver | bool? | ? | name | Receives AirPlay by Wi-Fi Aware.
+com.apple.coremedia | allowOpenNANSender | bool? | ? | name | Sends AirPlay by Wi-Fi Aware.
+com.apple.coremedia | protocolDriverAPATMaxPacketSize | int? | ? | name | Largest sound packet.
+com.apple.coremedia | protocolDriverAPATTickIntervalMS | int? | ? | name | Time between two sound packets.
+com.apple.coremedia | remoteConfigUpdateIntervalSecs | int? | ? | name | Time between two updates of the settings by Apple.
+com.apple.coremedia | RemoteHALPluginLoad | bool? | ? | name | Loads the remote sound output.
+com.apple.coremedia | simulateTightSyncGroupModel | string? | ? | name | Imitates a stereo pair of HomePods.
+com.apple.coremedia | TetheredDemoMode | bool? | ? | name | Demonstration by cable.
+
+# Home
+com.apple.Home | HFEnabledPerfUpgradesKey | int | ? | name | Speed improvements of the Home app.
+com.apple.Home | HFEnableForceBlockUserForRoarUpgrade | bool | ? | name | Asks for the update of the home before use.
+com.apple.Home | HFForceOwnerMustUpgradeOnboardingKey | bool | ? | name | Shows the page "the owner must update".
+com.apple.Home | HFForceRemoteAccessStateAvailable | bool | ? | name | Pretends that remote access works.
+com.apple.Home | HFForceNonInternalInstallBehavior | bool | ? | name | Behaves as on a normal Mac, outside Apple.
+com.apple.Home | showEnergyEducationTip | bool? | ? | name | Tip about electricity.
+
+# Spotlight, search by meaning
+com.apple.Spotlight | IVFLogClearVectorFields | int | ? | name | Logs the readable text of the vectors.
+com.apple.Spotlight | IVFANNLogQueryResult | int | ? | name | Logs the results of this search.
+com.apple.Spotlight | IVFMaxTrainingIteration | int | ? | name | Most training rounds of the index.
+com.apple.Spotlight | IVFNumberOfParitionsProbe | int | ? | name | Groups searched for each question.
+com.apple.Spotlight | IVFPartitionProbeMax | int | ? | name | Most groups searched.
+com.apple.Spotlight | IVFPartitionProbeMin | int | ? | name | Fewest groups searched.
+com.apple.Spotlight | IVFPartitionSizeFactor | int | ? | name | Size of the groups.
+com.apple.Spotlight | IVFSeedCentroidPerTraining | int | ? | name | Starting points of each training.
+com.apple.Spotlight | IVFTrainingTimeBudget | int | ? | name | Time given to the training.
+
+# Spotlight, search by meaning
+-g | disable_heartbeat_reporting | bool | ? | name | No regular statistics from Spotlight.
+-g | disable_index_drop_reporting | bool | ? | name | No report when the index is deleted.
+-g | EnableLegacyMessagesTree | bool | ? | name | Old ranking of the messages.
+-g | SpotlightPhotosAnnCutoff | float? | ? | name | Limit of the search by meaning in photos.
+
+# TV app
+com.apple.TV | extensionViewDisableFrameworkBlur | bool? | ? | name | No blur behind the added pages.
+com.apple.TV | IgnoreLocalHTTPCache | bool | ? | name | Does not use the pages in memory.
+com.apple.TV | maximumAutoPlayableItemsQAOverride | int? | ? | name | Most trailers played by themselves.
+com.apple.TV | minAutoPlayStopTimeQAOverride | float? | ? | name | Shortest time before they stop.
+com.apple.TV | sideBarTintConfig | string | ? | name | Color of the sidebar.
+com.apple.TV | tintColorValue | string? | ? | name | Main color.
+
+# App Store downloads
+com.apple.appstored | EnablePurchaseAccountFallback | bool? | ? | name | Tries another account for a purchase.
+com.apple.appstored | ShouldShowAlertWhenArcadeDeviceIDRollsOver | bool | ? | name | Alert when the Arcade number changes.
+com.apple.appstored | TestFlightFeedbackOverrides | array? | ? | name | TestFlight feedback for some apps.
+com.apple.appstored | ForceAppDRMMode | int? | ? | name | Kind of protection of the downloaded apps.
+
+# Health
+com.apple.healthd | CollectBLETypesFromLocalSource | bool | ? | name | Reads the Bluetooth sensors directly.
+com.apple.healthd | DisableDataCollectionForwarder | bool | ? | name | Does not send the measurements to the phone.
+com.apple.healthd | EnableHeartRate | bool? | ? | name | Heart rate.
+com.apple.healthd | EnableHFEMode | bool | ? | name | Special mode for walks outdoors.
+com.apple.healthd | HealthKitOverrideDeviceSupported | bool | ? | name | Allows Health on an unsupported device.
+com.apple.healthd | MobileCountryCodeOverride | string | ? | name | Imitates the country of the SIM card.
+
+# Maps, tests
+com.apple.Maps | __internal__NearbyTransitDebugForceTransitUser | bool | ? | name | Treats you as someone who takes public transport.
+com.apple.Maps | __internal_MapsDebugForceChromeMapViewInactive | bool | ? | name | Freezes the map behind the panels.
+com.apple.Maps | __personalizedMapsCalendarItemsUseGenericPOI | bool | ? | name | Common icon for the places of your calendar.
+com.apple.Maps | EnableRootInstallationFailureAlert | bool | ? | name | Alert when an internal version is badly installed.
+com.apple.Maps | DTMFeatureDiscoveryAllowForTests | bool | ? | name | Shows the tips during the tests.
+
+# Screen sharing invitations
+com.apple.ssinvitationagent | AllowBTMMOverIDS | bool | ? | name | Finds your other Macs by your Apple account.
+com.apple.ssinvitationagent | CollectLogs | bool | ? | name | Collects the logs of the invitation.
+com.apple.ssinvitationagent | popoverTime | float | ? | name | Time that the invitation stays on screen.
+
+# Photos, people and places
+com.apple.photoanalysisd | enableMomentCLIPFeatureGraphIngest | bool | ? | name | Adds the meaning of the images to the graph of your life.
+com.apple.photoanalysisd | ingestAutonamingFilteredOutInferences | bool | ? | name | Keeps the names that were guessed then refused.
+com.apple.photoanalysisd | ingestRelationshipFilteredOutInferences | bool | ? | name | Keeps the family links that were guessed then refused.
+com.apple.photoanalysisd | ingestRelationshipSignalProperties | bool | ? | name | Keeps the clues behind these links.
+com.apple.photoanalysisd | PGGraphConsistencyNotificationIsEnabled | bool | ? | name | Message when the graph contradicts itself.
+com.apple.photoanalysisd | PGMemoriesLivingOnFeedbackEnabled | bool? | ? | name | Asks your opinion on the memories.
+com.apple.photoanalysisd | PGPeopleMemoryMaximumNumberOfFacesPerAssetForSingleFocusedPersonFacedAssets | int? | ? | name | Most faces on a photo about one person.
+com.apple.photoanalysisd | retrievalThresholdForCLIPTrendsMemories | int | ? | name | Likeness needed for the memories by theme.
+com.apple.photoanalysisd | songEquivalentQueryBatchSize | int | ? | name | Songs looked up at once.
+com.apple.photoanalysisd | useAOIsInExtendedTokens | bool | ? | name | Uses the names of large areas, such as parks.
+com.apple.photoanalysisd | usersChildrenInferenceRecencyThresholdYears | float | ? | name | Years of photos used to guess your children.
+com.apple.photoanalysisd | usersPetsInferenceRecencyThresholdYears | float | ? | name | The same for your pets.
+com.apple.photoanalysisd | PNFlexMusicMockFile | string | ? | name | False music list for the memories.
+
+# TV app, look and tests
+com.apple.TV | sparkleEnabled | bool | ? | name | New look of the TV app (codename Sparkle).
+com.apple.TV | sparkleTitleVisible | bool | ? | name | Shows the titles in this look.
+com.apple.TV | disableSparkleSearch | bool | ? | name | Old search page.
+com.apple.TV | disableSparkleCategoryV3 | bool | ? | name | Old category pages.
+com.apple.TV | disableSparkleTitleV3 | bool | ? | name | Old titles.
+com.apple.TV | disableSparkleTopIndicatorV1 | bool | ? | name | No mark at the top of the lists.
+com.apple.TV | enableSparkleFilter | bool | ? | name | Filters in the lists.
+com.apple.TV | enableSparkleContentTypeV3 | bool | ? | name | New separation between films and shows.
+com.apple.TV | EnableCapellaDebugger | bool | ? | name | Debug window of the player.
+com.apple.TV | EnableMetricsExpandedLogging | bool | ? | name | More detailed statistics logs.
+com.apple.TV | EnableMetricsExpandedClickLogging | bool | ? | name | The same for the clicks.
+com.apple.TV | EnableMetricsPageRenderLogging | bool | ? | name | The same for the display of the pages.
+com.apple.TV | ForceGDPRFirstTimeFlow | bool | ? | name | Shows the privacy page of the first start.
+com.apple.TV | ForceGDPRWhatsNewFlow | bool | ? | name | Shows the "What's new" page.
+com.apple.TV | iTunesExtrasSwiftUIMock | bool | ? | name | False page of film extras.
+com.apple.TV | RequireLSPPToRemoveFromMultiview | bool | ? | name | Long press to remove a match from the multi view.
+com.apple.TV | UseExperienceControllerForAllContent | bool | ? | name | Same new player for everything.
+com.apple.TV | WLKSportsEnabledOverride | bool | ? | name | Forces the sports pages.
+com.apple.TV | WLKSportsFavoritesEnabledOverride | bool | ? | name | Forces the favorite teams.
+com.apple.TV | WLKLocationEnabledOverride | bool | ? | name | Forces the use of the location.
+
+# TV app, look and tests
+com.apple.WatchListKit | APIVersionOverride | int | ? | name | Version of the server used.
+com.apple.WatchListKit | SystemSettingsDebug | bool | ? | name | Debug page in System Settings.
+
+# Music and TV library
+com.apple.AMPLibraryAgent | disablePodcasts | bool? | ? | name | Hides the podcasts.
+com.apple.AMPLibraryAgent | groupCompilationsInBrowse | bool? | ? | name | Groups the compilations in the browser.
+com.apple.AMPLibraryAgent | photo-sharing-enabled | bool? | ? | name | Shares photos with Apple TV.
+com.apple.AMPLibraryAgent | public-sharing-enabled | bool? | ? | name | Shares the library on the local network.
+com.apple.AMPLibraryAgent | public-sharing-is-protected | bool? | ? | name | Asks for a password for this sharing.
+
+# Video reading, tests
+com.apple.coremedia | CombinedAudioFormatReader | bool? | ? | name | One reader for all the sound files.
+com.apple.coremedia | fvd_use_slcontentstream | bool | ? | name | Records the screen with the new system.
+com.apple.coremedia | streamingDrift | float? | ? | name | Delay accepted between a stream and the clock.
+com.apple.coremedia | snippet_duration | float? | ? | name | Length of an extract.
+com.apple.coremedia | wirelessdisplay_encoderusage | int? | ? | name | Kind of encoder for AirPlay.
+com.apple.coremedia | wirelessdisplay_colortag_index | int | ? | name | Color space sent by AirPlay.
+com.apple.coremedia | wirelessdisplay_chromalocation_index | int | ? | name | Position of the color points in this picture.
+com.apple.coremedia | wirelessdisplay_writeback_pixel_format | int? | ? | name | Format of the copied picture.
+com.apple.coremedia | iq_trace_cadence_dir | string? | ? | name | Folder for the rhythm of the pictures.
+com.apple.coremedia | VXD_DebugMetaDataSEI | bool? | ? | name | Shows the messages hidden in a video.
+
+# Start of iPad apps on the Mac
+com.apple.frontboard | FBGuardMallocAlways | bool | ? | name | Strict memory check for every app.
+com.apple.frontboard | FBZombieEnabledAlways | bool | ? | name | Finds the use of destroyed objects.
+com.apple.frontboard | FBDeallocateZombiesAlways | bool | ? | name | Frees the memory of these objects.
+com.apple.frontboard | FBMallocCheckHeapAlways | bool | ? | name | Checks the memory regularly.
+com.apple.frontboard | FBMallocGuardEdgesAlways | bool | ? | name | Protected zones around the large blocks.
+com.apple.frontboard | FBMallocScribbleAlways | bool | ? | name | Fills the freed memory with a visible pattern.
+com.apple.frontboard | FBMallocStackLoggingAlways | bool | ? | name | Notes where each block of memory was asked.
+com.apple.frontboard | FBSQLiteAutoTraceAlways | bool | ? | name | Notes the database requests.
+com.apple.frontboard | FBDYLDRegionPrivateAlways | bool | ? | name | Own copy of the system libraries.
+
+# Start of iPad apps on the Mac
+-g | FBLaunchWatchdogScale | float | ? | name | Multiplies the time given to an app to start.
+-g | FBLaunchWatchdogScaleOverride | float | ? | name | Forces this multiplier.
+-g | FBLaunchWatchdogFirstPartyScale | float | ? | name | The same for Apple's apps.
+-g | FBLaunchWatchdogResumeScale | float | ? | name | The same when an app comes back.
+-g | BKNoWatchdogs | bool | ? | name | Never closes an app that is too slow.
+-g | BKStackshotAppTimeout | bool | ? | name | Takes a snapshot of the system when an app is too slow.
+
+# Health, tests
+com.apple.healthd | HDCloudSyncFullSyncActiveDuration | float | ? | name | Length of a full iCloud sync.
+com.apple.healthd | HDUserCharacteristicsForceFitnessMode | int | ? | name | Forces the kind of activity rings.
+com.apple.healthd | HealthDemoDataEnableNotificationsKey | bool | ? | name | Notifications with the demo data.
+com.apple.healthd | HealthDemoDataGenerateRecentLiquidsKey | bool | ? | name | False recent drinks.
+com.apple.healthd | WorkoutSessionDataRateLimiterDisabled | bool? | ? | name | All the measurements of a workout, without limit.
+
+# Screen Time
+com.apple.ScreenTimeAgent | com.apple.ScreenTimeAgent.PINTimeoutIntervalOverride | int | ? | name | Time before the code is asked again.
+com.apple.ScreenTimeAgent | OnDemandDowntimeDelay | string | ? | name | Pause before a downtime started by hand.
+com.apple.ScreenTimeAgent | STAppInfoCacheSkipSynced | bool | ? | name | Ignores the app names from other devices.
+com.apple.ScreenTimeAgent | STAppInfoCacheSkipLS | bool | ? | name | Does not ask macOS for the app names.
+
+# Location menu
+com.apple.locationmenu | ShowSystemServices | bool? | ? | known | Shows the arrow when macOS itself uses your location.
+
+# Old infrared remote
+com.apple.driver.AppleIRController | DeviceEnabled | bool? | ? | known | Accepts the infrared remote.
+com.apple.driver.AppleIRController | UIDFilter | int? | ? | known | Only accepts one remote.
+
+# Video decoder of Apple chips
+-g | AVD_EnableIdleTimer | bool? | ? | name | Lets the decoder sleep between two videos.
+-g | AVD_EnableHistogramDump | bool? | ? | name | Saves the brightness curve of the pictures.
+-g | AVDUseCompression | bool? | ? | name | Compresses the pictures in memory.
+-g | AVD_LogSliceHeaderLongerThan | int? | ? | name | Logs the long headers of pictures.
+-g | support_mvhevcwithalpha_decoding | bool? | ? | name | 3D video with transparency.
+
+# CoreVideo
+com.apple.corevideo | cv_note | int | ? | name | Detail of the CoreVideo logs.
+com.apple.corevideo | force_opengl_core_profile | bool | ? | name | Uses modern OpenGL.
+com.apple.corevideo | pbuffer_pool_trace | bool | ? | name | Traces the reserves of pictures.
+com.apple.corevideo | pools_trace_level | int | ? | name | Detail of this trace.
+com.apple.corevideo | pool_iosurface_backing | bool | ? | name | Pictures shared between programs.
+com.apple.corevideo | pool_prefetch | bool | ? | name | Prepares the pictures in advance.
+com.apple.corevideo | support_ca_interchange | bool | ? | name | Compressed pictures shared with the display.
+com.apple.corevideo | support_ca_v216 | bool | ? | name | Shows 16-bit 4:2:2 video directly.
+com.apple.corevideo | support_ca_y416 | bool | ? | name | Shows 16-bit 4:4:4 video with transparency directly.
+com.apple.corevideo | universal-buffer-compression-requires-plane-alignment-2048 | bool | ? | name | Stricter alignment of the compressed pictures.
+com.apple.corevideo | universal-lossy-buffer-compression | bool | ? | name | Compression in memory with a small loss.
+com.apple.corevideo | universal-multislice-buffer-compression | bool | ? | name | Compression of pictures with several layers.
+com.apple.corevideo | universal-pARGB10101010-buffer-compression | bool | ? | name | Compression of 10-bit pictures with transparency.
+com.apple.corevideo | use_cg_const_colorspaces | bool | ? | name | Uses the ready-made color spaces.
+com.apple.corevideo | verbose_resolve | bool | ? | name | Logs the choice of the picture format.
+com.apple.corevideo | offscreen_render_mode | bool | ? | name | Draws outside the screen.
+com.apple.corevideo | CVYUVUploadDebug | bool | ? | name | Logs the pictures sent to the graphics card.
+
+# Images, scanner and camera import
+-g | IKDisableGroupSnap | bool | ? | name | The groups do not snap while scrolling.
+-g | IKCacheExpirationDuration | float? | ? | name | Life of the thumbnails in memory.
+-g | IKImageBrowserViewForceLayerBacked | bool | ? | name | Draws the image grids with the graphics card.
+-g | IKImageBrowserViewResponsiveScrollingEnabled | bool | ? | name | Smoother scrolling of image grids.
+-g | IKCameraDeviceViewResponsiveScrollingEnabled | bool | ? | name | The same for the photos of a camera.
+-g | IKDeviceBrowserViewResponsiveScrollingEnabled | bool | ? | name | The same for the list of devices.
+-g | IKImageBrowserIconFlavorEnableBGContrast | bool | ? | name | Adapts the icons to the background.
+-g | IKImageBrowserIconFlavorDarkBGThreshold | float | ? | name | Darkness from which a background counts as dark.
+-g | IKImageFlowSpecularLight | float? | ? | name | Reflection on the covers.
+-g | IK_ScannerDocumentType | int? | ? | name | Kind of document of the scanner.
+-g | ImageKitDisableZoomPrefetch | bool | ? | name | Does not prepare the zoom in advance.
+-g | ImageKitDisableQLQueue | bool | ? | name | Does not make the Quick Look thumbnails in the background.
+-g | ImageKitDisableSyncTasks | bool | ? | name | No blocking tasks.
+-g | ImageKitPDFPageThreadsafe | bool | ? | name | Reads PDF pages from several threads.
+-g | com.apple.imagekit.IKImageView2.useHWAcceleration | bool? | ? | name | Shows images with the graphics card.
+-g | com.apple.imagekit.lastusedTGAcompression | int | ? | name | Last compression chosen for TGA files.
+
+# Music, cloud library tests
+com.apple.Music | ICDefaultsKeySpoofIPad | bool | ? | name | Tells Apple that this is an iPad.
+com.apple.Music | ICDefaultsKeySpoofIPhone | bool | ? | name | Tells Apple that this is an iPhone.
+com.apple.Music | ICDefaultsKeyForceSilentAuthentications | bool | ? | name | Signs in without a window.
+com.apple.Music | ICInternalDefaultsKeyForceBackoffResponseFromCloudLibrary | bool | ? | name | Imitates a server that asks to wait.
+com.apple.Music | ICInternalDefaultsKeyForceResetSyncRequiredResponseFromCloudLibrary | bool | ? | name | Imitates a server that asks for a full sync.
+com.apple.Music | ICInternalDefaultsKeyTreatFavoriteEntityRequestAsFailed | bool | ? | name | Imitates a favorite that fails.
+com.apple.Music | ICInternalDefaultsKeyTreatInitialSagaImportAsFailed | bool | ? | name | Imitates a first import that fails.
+com.apple.Music | ICInternalDefaultsKeyTreatSubscriptionStatusAsExpired | bool | ? | name | Imitates an expired subscription.
+com.apple.Music | ICInternalDefaultsKeyTreatSubscriptionStatusAsIncomplete | bool | ? | name | Imitates an incomplete subscription.
+com.apple.Music | PotluckEnvironment | string | ? | name | Server used for shared listening.
+com.apple.Music | forceExternalQR | bool | ? | name | Shared listening by QR code outside the app.
+
+# Text drawing
+-g | __NSStringDrawingTigerImageBounds | bool | ? | name | Text sizes as in Mac OS X 10.4.
+-g | _NSTextContentStorageIncludesTextListMarkers | bool? | ? | name | Adds the bullets to the text itself.
+-g | _NSReadsEmojiImageTextAttachmentFromDocumentFormats | bool? | ? | name | Opens the Genmoji inside documents.
+-g | _NSResolvesIndentationWritingDirectionWithBaseWritingDirection | bool? | ? | name | Margins follow the direction of the language.
+-g | _UIFoundationAssertThrows | bool? | ? | name | Text errors stop the app.
+-g | NSAlwaysFixAttributesLazily | bool? | ? | name | Corrects the fonts only when they are shown.
+-g | NSAttributedStringTreatsAdaptiveImageGlyphsAsTextAttachment | bool? | ? | name | Treats the Genmoji as images.
+-g | NSOnlyFlipFontsWithIdentityMatrix | bool | ? | name | Only flips simple fonts.
+-g | NSRTFWriteOpenStepCompatibleEncodings | bool? | ? | name | Writes RTF files readable by very old systems.
+
+# Weather, sources
+com.apple.weather | airQualityScale | string | ? | name | Forced air quality scale.
+com.apple.weather | fallbackCountryCode | string | ? | name | Country used when it is not known.
+com.apple.weather | primaryPollutant | string | ? | name | Forced main pollutant.
+com.apple.weather | WDSEnvironment | string | ? | name | Weather server used.
+com.apple.weather | remoteconfiguration_env | string | ? | name | Server of the remote settings.
+com.apple.weather | webForecastHourly | string | ? | name | Address of the hourly forecast page.
+com.apple.weather | webForecastMonthly | string | ? | name | Address of the monthly page.
+com.apple.weather | webRadar | string | ? | name | Address of the radar page.
+com.apple.weather | webAllergy | string | ? | name | Address of the allergy page.
+
+# Books, time windows
+com.apple.iBooksX | AllowsCoverCacheImagesLoggingUserDefaultsKey | string | ? | name | Logs the covers in memory.
+com.apple.iBooksX | BCFinishedWindowOverride | string | ? | name | How long a finished book stays on the first page.
+com.apple.iBooksX | BCTimeThresholdPromotionOverride | string | ? | name | Time before a promotion returns.
+com.apple.iBooksX | BCUpgradeWindowOverride | string | ? | name | Time during which an update is announced.
+com.apple.iBooksX | BCOpenBookOpenBehaviorOverride | string | ? | name | How a book opens.
+com.apple.iBooksX | BCOpenBookClosedSpreadBehaviorOverride | string | ? | name | How it appears when closed.
+com.apple.iBooksX | BKSyncBookmarksPreferenceKey | bool | ? | name | Syncs bookmarks and notes.
+com.apple.iBooksX | BRCEnableMonitoring | bool | ? | name | Watches the remote settings.
+com.apple.iBooksX | BRCEnableConfigExport | bool | ? | name | Saves them to a file.
+com.apple.iBooksX | kIMUbiquitousDataProviderDebug | bool? | ? | name | Logs of the iCloud sync.
+
+# Mac image sent to Vision Pro
+-g | allowInfraWiFiInterface | bool | ? | name | Uses the normal Wi-Fi network.
+-g | com.apple.CompositorServices.render-quality | float? | ? | name | Quality of the 3D picture.
+-g | remote-compositor-generate-frame-statistics | bool | ? | name | Statistics for each picture.
+-g | remote-compositor-tint-foveation-region | bool | ? | name | Colors the zones of lower quality.
+-g | remote-compositor-upsample-capture-drawable | bool | ? | name | Enlarges the captured picture.
+-g | remote-compositor.dynamic-foveation-enabled | bool | ? | name | Quality that follows the eyes.
+-g | remote-compositor.hover-effects-enabled | bool | ? | name | Effect on the item that you look at.
+-g | remote-compositor.connection-retry-grace-period | float | ? | name | Pause before a new try.
+-g | remote-compositor.server.render-stall.timeout-seconds | float | ? | name | Longest blockage of the app.
+-g | com.apple.compositor.foveation.custom | bool | ? | name | Own quality zones around the eyes.
+-g | com.apple.compositor.temporal-anti-aliasing.enabled | bool? | ? | name | Smooths the edges with the previous pictures.
+-g | com.apple.compositor.temporal-anti-aliasing.debug-view | int | ? | name | Shows the smoothing.
+-g | com.apple.compositor.temporal-anti-aliasing.coverage | float | ? | name | Part of the picture that is smoothed.
+-g | com.apple.compositor.temporal-anti-aliasing.enable-variance-clipping | bool | ? | name | Avoids the ghost trails.
+-g | com.apple.compositor.temporal-anti-aliasing.max-accumulation-factor | float | ? | name | Most weight of the old pictures.
+-g | com.apple.compositor.temporal-anti-aliasing.technique | int | ? | name | Method of smoothing.
+-g | com.apple.compositor.post-process.tracking-areas.debug-mode | string | ? | name | Shows the active zones.
+-g | com.apple.compositor.running-start-in-mili-second | float | ? | name | Advance taken by the first picture.
+
+# Messages, tests
+com.apple.MobileSMS | ForceNoAttachmentsWithMessage | bool | ? | name | Sends the attachments apart from the text.
+com.apple.MobileSMS | FunCameraUserConsentAlertControllerAlwaysShowOnboarding | bool | ? | name | Always shows the camera welcome page.
+com.apple.MobileSMS | bypassesPosterGalleryCache | bool | ? | name | Reloads the backgrounds each time.
+com.apple.MobileSMS | PushToTranscriptTailspinLogging | bool? | ? | name | Measures the opening of a conversation.
+com.apple.MobileSMS | StoragePluginUseLegacyCountsKey | bool | ? | name | Old count of the storage.
+com.apple.MobileSMS | ShouldCancelPhotosPickerExportIfPopoverDismissed | bool | ? | name | Cancels the photos when you close the window.
+
+# Dock, tests
+com.apple.dock | firenze-animation-controlp1 | string? | ? | name | First point of the animation curve.
+com.apple.dock | firenze-animation-controlp2 | string? | ? | name | Second point of this curve.
+
+# Freeform, tests
+com.apple.freeform | CRLDeleteBoardCleanupTolerance | float? | ? | name | Time before a deleted board is cleaned.
+com.apple.freeform | CRLImageItemsUseUnsupportedMinVersionUserDefault | bool | ? | name | Images that ask for a newer version.
+com.apple.freeform | QAWatermarkingGracePeriodOverride | float | ? | name | Time before the watermark of paid content appears.
+com.apple.freeform | PremiumAssetRemoteWithdrawalTimeForTesting | float | ? | name | Removal of paid content, to test.
+
+# Bluetooth
+com.apple.Bluetooth | OBEXFileHandling | int? | ? | known | What to do with a file received by Bluetooth.
+com.apple.Bluetooth | OBEXBrowseConnectionHandling | int? | ? | known | What to do when a device wants to see the shared folder.
+com.apple.Bluetooth | PrefKeyServicesEnabled | bool? | ? | known | Bluetooth file sharing.
+com.apple.Bluetooth | DaemonNoRoleSwitchDeviceList | array? | ? | name | Devices that always keep the same role.
+
+# Accessibility
+com.apple.Accessibility | AirPodsHoldDurationPreference | int? | ? | name | Length of a long press on the AirPods.
+com.apple.Accessibility | AirPodsTapSpeedPreference | int? | ? | name | Speed of a double press.
+com.apple.Accessibility | AXSAirPodsNoiseCancellationWithOneUnit | bool? | ? | name | Noise cancellation with one AirPod.
+com.apple.Accessibility | com.apple.accessibility.AirPodsToneVolume | float? | ? | name | Volume of the AirPods sounds.
+com.apple.Accessibility | com.apple.accessibility.AirPodsVolumeSwipeEnabled | bool? | ? | name | Volume by sliding on the stem.
+com.apple.Accessibility | com.apple.accessibility.AirPodsVolumeSwipeDuration | float? | ? | name | Time needed for this gesture.
+com.apple.Accessibility | com.apple.accessibility.HeadsetCaseTones.preference | bool? | ? | name | Sounds of the AirPods case.
+com.apple.Accessibility | HoverTextEnabled | bool? | ? | name | Large text under the pointer.
+com.apple.Accessibility | SpeakCorrectionsEnabled | bool | ? | name | Reads the automatic corrections aloud.
+com.apple.Accessibility | VoiceOverTouchSpeakingRate | float? | ? | name | Speed of VoiceOver.
+
+# Mail
+com.apple.mail | LibraryLoadSender | bool? | ? | name | Loads the senders with the list.
+com.apple.mail | MailVisibleSections | array? | ? | name | Sections shown in the sidebar.
+com.apple.mail | SpotlightUnreadCountInitialNotificationMaxHitsNumber | int | ? | name | Most unread messages counted at once.
+com.apple.mail | ShowIconForSelectedThreadMessage | bool? | ? | name | Photo next to the selected message.
+
+# Safari
+com.apple.Safari | ShowFavoritesBar-v2 | bool | ? | known | Favorites bar.
+com.apple.Safari | WarnAboutFraudulentWebsites | bool | ? | known | Warning before a fraudulent site.
+com.apple.Safari | DebugOverrideOneTimeCodeFillingMechanism | int? | ? | name | Way of filling the codes received by message.
+com.apple.Safari | DebugTimeIntervalForUnsignedExtensionsSetting | float | ? | name | How long the unsigned extensions stay allowed.
+com.apple.Safari | PageLoadTestServerMessagingEnabled | bool | ? | name | Loading tests with a server.
+
+# Spotlight, work rhythm
+-g | com.apple.corespotlight.log-sensitive-data | bool | ? | name | Private data in the logs.
+-g | bulk_delay | float? | ? | name | Pause before a large group is indexed.
+-g | bulk_delay_scaler | float? | ? | name | Multiplies this pause under load.
+-g | bulk_budget_threshold | float? | ? | name | Work allowed for the large groups.
+-g | live_delay | float? | ? | name | Pause before a new item is indexed.
+-g | live_delay_scaler | float? | ? | name | Multiplies this pause under load.
+-g | CSDisableReceiverLimit | bool | ? | name | No limit on the programs that receive the changes.
+-g | SpotlightIndexKeepCorruptFilesEnabled | bool | ? | name | Keeps a damaged index, to study it.
+-g | SpotlightTraceDetailed | bool | ? | name | Detailed trace.
+-g | SPRankingBlockGroupingEnabled | bool? | ? | name | Groups the results of the same kind.
+-g | SPRankingExperimentalScoringEnabled | bool? | ? | name | Experimental ranking.
+-g | SPRankingTopHitMustBeOverrideMinScore | float? | ? | name | Score needed to be the first result.
+-g | SPRankingTopHitMustBeOverrideMinFileScore | float? | ? | name | The same for a file.
+-g | SPRankingTopHitMustBeOverrideMinSpellCorrectedAppScore | float? | ? | name | The same for an app typed with a mistake.
+-g | DateSortingL1Disabled | bool | ? | name | Does not sort by date first.
+-g | SPBullseyeFilterLocalSuggestions | bool? | ? | name | Filters the suggestions found on the Mac.
+
+# Spotlight, work rhythm
+com.apple.searchd | SearchRankingDisableModelUpdate | bool | ? | name | Keeps the current ranking model.
+com.apple.searchd | SearchRankingDisablePolicy | bool | ? | name | Ignores the ranking rules.
+
+# Voice Memos
+com.apple.VoiceMemos | RCCatchTranscriptionDecodingError | bool | ? | name | Continues after a transcription error.
+com.apple.VoiceMemos | RCDebugAssertsDisabled | bool | ? | name | Does not stop on internal errors.
+com.apple.VoiceMemos | RCTestBeginPreviewDelay | float? | ? | name | Pause before playback in the tests.
+com.apple.VoiceMemos | RCTestDebugAutolayout_Show | bool? | ? | name | Shows the layout lines.
+com.apple.VoiceMemos | RCTestSlowMessageExportSeconds | float? | ? | name | Slow export, to test.
+com.apple.VoiceMemos | RCUseDevelopmentContainer | bool | ? | name | Uses Apple's test iCloud.
+
+# Calls, tests
+com.apple.TelephonyUtilities | DefaultNearbyMemberTimeOutOverride | int | ? | name | Time before a nearby person is forgotten.
+com.apple.TelephonyUtilities | superboxDelayBeforeTransitioningToConnecting | float | ? | name | False call: pause before "connecting".
+com.apple.TelephonyUtilities | superboxDelayBeforeTransitioningToConnectedKey | float | ? | name | False call: pause before "connected".
+com.apple.TelephonyUtilities | superboxIncomingCallHandleValue | string | ? | name | False call: number shown.
+com.apple.TelephonyUtilities | shouldTraceSignposts | bool | ? | name | Traces the steps of a call.
+
+# Photos, database engine
+com.apple.photolibraryd | JournalsEnabled | bool | ? | name | Keeps a journal of the changes.
+com.apple.photolibraryd | LiDatabaseReadChannels | int | ? | name | Readings at the same time.
+com.apple.photolibraryd | LiCommitUpdateLimit | int? | ? | name | Changes saved at once.
+com.apple.photolibraryd | LiLogExpensiveFilters | bool | ? | name | Logs the slow searches.
+com.apple.photolibraryd | LiLogExpensiveFiltersThreshold | float | ? | name | Time from which a search is slow.
+com.apple.photolibraryd | LiJournalFileSize | int? | ? | name | Size of the journal.
+com.apple.photolibraryd | LiSqliteEnableRollbackJournal | bool | ? | name | Older kind of database journal.
+com.apple.photolibraryd | LongLivedCoalesceMaxTimeKey | float | ? | name | Longest time to group the changes.
+com.apple.photolibraryd | PhotoAnalysisFacesDisabled | bool | ? | name | No search for faces.
+com.apple.photolibraryd | PhotoAnalysisSceneDisabled | bool | ? | name | No search for scenes and objects.
+com.apple.photolibraryd | photoGroupingVisibilityEnable | bool | ? | name | Hides the duplicates of a burst.
+com.apple.photolibraryd | RDTrashDisposalPolicyDays | int | ? | name | Days before a deleted photo disappears.
+
+# Podcasts
+com.apple.podcasts | podcast-cold-start-should-land-listen-now | bool | ? | name | Opens on "Home" after a long pause.
+com.apple.podcasts | podcasts-music-subs-info-interval-in-seconds | float | ? | name | Time between two checks of the Apple Music subscription.
+
+# Apple ads
+promotedcontentd | attribution.force_duplicate | bool | ? | name | Sends the ad result twice.
+promotedcontentd | SuspendTimer | int | ? | name | Time before the service sleeps.
+promotedcontentd | ap-http-max-connections-per-host-temp-session | int | ? | name | Connections at the same time.
+
+# Apple ads
+com.apple.ap.promotedcontentd | forceLimitAdTracking | bool | ? | name | Forces the limit of ad tracking.
+com.apple.ap.promotedcontentd | isSponsoredAdsEnabled | bool | ? | name | Ads in the App Store and News.
+com.apple.ap.promotedcontentd | ForceU13SegmentResponse | bool | ? | name | Treats you as under 13, so without targeted ads.
+com.apple.ap.promotedcontentd | ForceU18SegmentResponse | bool | ? | name | Treats you as under 18.
+com.apple.ap.promotedcontentd | adForceConsumerStatus | bool | ? | name | Behaves as on a normal Mac.
+
+# Writing Tools
+-g | TCGenerateCandBarEmojis | bool? | ? | name | Suggests emojis above the keyboard.
+-g | TCControlRepeatedAutocorrections | bool? | ? | name | Stops correcting a word that you put back.
+-g | TCDisableMailSRFiltering | bool? | ? | name | Does not filter the suggested replies of Mail.
+-g | TCEnableWritingAssistantPrototypes | bool? | ? | name | Prototypes of writing tools.
+-g | TCExtendedPromptFormat | bool? | ? | name | Longer instructions for the AI.
+-g | TCIncludeUsernameMailPrompt | bool? | ? | name | Gives your name to the AI in Mail.
+-g | TCPhraseAnalysis | bool? | ? | name | Analyzes the text sentence by sentence.
+-g | TCProofreadingReview | bool? | ? | name | Second reading of the corrections.
+-g | TCUseAutocorrection | bool? | ? | name | Automatic correction by this engine.
+-g | TCUsePostEditing | bool? | ? | name | Corrects the text after you type.
+-g | TCUseOpenEndedReflection | bool? | ? | name | The AI reads its answer again on free requests.
+
+# Thread network
+com.apple.threadradiodData | EnableThreadGeo | bool | ? | name | Uses the country rules of the location.
+com.apple.threadradiodData | EnableCoexLoadSimulation | bool | ? | name | Imitates a busy radio shared with Wi-Fi.
+com.apple.threadradiodData | NCP:HostPowerAssert:Timeout | int? | ? | name | How long the radio keeps the Mac awake.
+com.apple.threadradiodData | RegulatoryCertMode | bool | ? | name | Mode for the official radio tests.
+com.apple.threadradiodData | vendor:coex:thread:dutycycle:high | int? | ? | name | Radio time given to Thread.
+
+# App suggestions
+com.apple.duetexpertd | appPredictionABGroupOverride | string? | ? | name | Test group of the suggestions.
+com.apple.duetexpertd | DocumentSuggestionSourceOverride | string? | ? | name | Source of the suggested documents.
+com.apple.duetexpertd | usePredictionsAppForTestingSettingsActions | bool | ? | name | Tests the suggested settings in Apple's test app.
+
+# iCloud Keychain, tests
+com.apple.corecdp | RetryDelay | int | ? | name | Pause before a new try.
+com.apple.corecdp | FakeRepairStateRequired | bool | ? | name | Imitates a keychain to repair.
+com.apple.corecdp | SimulateNonViableEscrowRecord | bool | ? | name | Imitates an unusable backup of the keychain.
+com.apple.corecdp | TreatAllErrorsAsFatal | bool | ? | name | Stops at the first error.
+
+# Text replacements and learned words
+com.apple.keyboardservicesd | KSShouldDisableCaching | bool | ? | name | Always reads the text replacements again.
+com.apple.keyboardservicesd | KSUserWordEnabled | bool? | ? | name | Shares the learned words between devices.
+com.apple.keyboardservicesd | KSUserWordPullTime | float? | ? | name | Time between two receptions.
+com.apple.keyboardservicesd | KSUserWordPushTime | float? | ? | name | Time between two sendings.
+com.apple.keyboardservicesd | KSUserWordDateMultiplier | float? | ? | name | Weight of the recent words.
+com.apple.keyboardservicesd | TRCKSyncCountHalflifeInHours | float | ? | name | Hours before a counter loses half its value.
+
+# iCloud file transfers
+com.apple.mmcs | http.totalTimeout | float? | ? | name | Longest transfer.
+com.apple.mmcs | throughput.bytesPerPeriod | int? | ? | name | Slowest speed accepted.
+com.apple.mmcs | throughput.period | float? | ? | name | Time used to measure this speed.
+com.apple.mmcs | UseEdge | bool? | ? | name | Sends to the nearest server.
+com.apple.mmcs | UsePreallocate | bool? | ? | name | Reserves the disk space before the download.
+com.apple.mmcs | UseProxy | bool? | ? | name | Goes through the proxy.
+
+# Voice Control engine
+com.apple.SpeechRecognitionCore.speechrecognitiond | RXVeryVerbose | bool | ? | name | Very detailed logs.
+com.apple.SpeechRecognitionCore.speechrecognitiond | RXRecognitionResetTimeInSec | int | ? | name | Seconds before the recognition starts again.
+com.apple.SpeechRecognitionCore.speechrecognitiond | RXDebugAutomationSimulateOpenMic | bool | ? | name | Imitates an open microphone.
+com.apple.SpeechRecognitionCore.speechrecognitiond | RXDebugAutomationSaveKeywordsAudio | int | ? | name | Saves the sound of the keywords.
+com.apple.SpeechRecognitionCore.speechrecognitiond | SaveUtteranceToFile | bool? | ? | name | Saves each sentence.
+com.apple.SpeechRecognitionCore.speechrecognitiond | SaveProfileAsJSON | bool? | ? | name | Saves the voice profile as text.
+
+# Voice Control engine
+com.apple.SpeechRecognitionCore | UseSpectralSubtraction | bool? | ? | name | Removes the background noise.
+com.apple.SpeechRecognitionCore | UseAssetSupportForEmojiNameRecogition | bool | ? | name | Recognizes the names of the emojis.
+
+# Home, Matter accessories
+com.apple.homed | hmmtr.software.install.window.begin.hour | int? | ? | name | Hour from which the accessories are updated.
+com.apple.homed | hmmtr.software.install.window.begin.minute | int? | ? | name | Minute of this start.
+com.apple.homed | hmmtr.software.install.window.end.hour | int? | ? | name | Hour at which these updates stop.
+com.apple.homed | hmmtr.software.install.window.end.minute | int? | ? | name | Minute of this end.
+com.apple.homed | hmmtr.thread.wed.idletimer.short | float? | ? | name | Time before a direct link to a Thread accessory closes.
+com.apple.homed | hmmtr.thread.wed.idletimer.shortread | float? | ? | name | The same after a reading.
+com.apple.homed | hmmtr.thread.wed.idletimer.shortwrite | float? | ? | name | The same after a command.
+
+# iCloud Private Relay
+networkserviceproxy | NSPEnableMultipath | bool? | ? | name | Uses Wi-Fi and mobile network together.
+networkserviceproxy | NSPForceFallback | bool? | ? | name | Forces the backup connection.
+networkserviceproxy | NSPOutageIntervalSeconds | int? | ? | name | How long the relay stays off after a failure.
+networkserviceproxy | NSPProxyPathRestoreIntervalSeconds | int? | ? | name | Time before the first path is tried again.
+networkserviceproxy | NSPOverrideIngressProxy | string? | ? | name | Entry server of the relay.
+networkserviceproxy | NSPOverrideFallbackIngressProxy | string? | ? | name | Backup entry server.
+networkserviceproxy | NSPPreferredProxy | string? | ? | name | Preferred server.
+networkserviceproxy | NSPAllowAllDomains | bool? | ? | name | Accepts all the sites in the tests.
+
+# Notes, mail accounts
+com.apple.Notes | DebugIMAPConnectionPool | bool | ? | name | Logs of the IMAP connections.
+com.apple.Notes | DisableCONDSTORE | bool | ? | name | Does not use the quick sync of IMAP.
+com.apple.Notes | IMAPIdleDefaultRefreshDelay | float | ? | name | Time between two renewals of the waiting connection.
+com.apple.Notes | KeepSyncEnginesAlive | bool | ? | name | Keeps the sync running.
+com.apple.Notes | MinFetchChunkSize | int | ? | name | Smallest block downloaded.
+com.apple.Notes | LogNewOfflineAction | bool | ? | name | Logs the changes made without a network.
+com.apple.Notes | allowMathPaperSolving | bool | ? | name | Calculates in handwritten notes.
+com.apple.Notes | allowKeyboardMathSolving | bool | ? | name | Calculates in typed notes.
+com.apple.Notes | MinSecondsBetweenSharedNoteNotifications | float | ? | name | Seconds between two alerts of a shared note.
+com.apple.Notes | TimeIntervalBeforeClearingCachedKeys | float | ? | name | How long the locked notes stay open.
+com.apple.Notes | TrashCleanupInterval | float | ? | name | Time between two cleanings of the deleted notes.
+com.apple.Notes | TrashedNoteLifetime | float | ? | name | Life of a deleted note.
+
+# Photos, printed products and layout
+com.apple.Photos | KHFrameOptionsEnabled | bool | ? | name | Frame options in the products.
+com.apple.Photos | KHFrameViewBoundsVisible | bool | ? | name | Shows the limits of the frames.
+com.apple.Photos | KHBookColorProfile | string | ? | name | Color profile of the photo books.
+com.apple.Photos | KHPlaceHolderContrastPrefKey | string | ? | name | Contrast of the empty places.
+com.apple.Photos | PIELoggingEnabled | bool | ? | name | Logs of the products.
+com.apple.Photos | OverridePocketBias | string | ? | name | Tint of the bars over a photo.
+com.apple.Photos | PXLabelTypesetterTextAutoscalingPrecision | float | ? | name | Precision of the text that shrinks.
+com.apple.Photos | PXTitleSubtitleCALayerPromiseDrawTypographicalGuidelines | bool | ? | name | Shows the lines of the titles.
+com.apple.Photos | PXTitleSubtitleCALayerPromiseSimulateSlowTypesetting | bool | ? | name | Slow titles, to test.
+com.apple.Photos | PXUIScrollViewDownGesturesAngularTolerance | float | ? | name | Angle accepted for a swipe down.
+com.apple.Photos | PXUIScrollViewHorizontalGesturesAngularTolerance | float | ? | name | Angle accepted for a sideways swipe.
+com.apple.Photos | PXUIScrollViewUpGesturesAngularTolerance | float | ? | name | Angle accepted for a swipe up.
+com.apple.Photos | PFAdaptiveLayoutVerticalPriorityThreshold | float? | ? | name | When the wallpaper layout prefers the height.
+com.apple.Photos | PFMediaCapabilitiesPeerSupportOverride | string? | ? | name | Formats that the other device is said to read.
+com.apple.Photos | PFMediaCapabilitiesPeerTranscodeChoiceOverride | int? | ? | name | Forces or avoids the conversion before sending.
+com.apple.Photos | POSTER_ENABLE_SPATIALPHOTO_EXTENDED | bool | ? | name | Wider 3D wallpapers.
+com.apple.Photos | SpatialPhotoCameraBiasSubjectAboveGlass | float | ? | name | 3D photo: subject in front of the glass.
+com.apple.Photos | SpatialPhotoCameraBiasSubjectBelowGlass | float | ? | name | 3D photo: subject behind the glass.
+com.apple.Photos | SpatialPhotoCameraMaxPivotPointDisparity | float | ? | name | Largest depth of the turning point.
+com.apple.Photos | SpatialPhotoCameraMinPivotPointDisparity | float | ? | name | Smallest one.
+com.apple.Photos | SpatialPhotoMinSalientOcclusionPercentage | float | ? | name | Part of the subject that may be hidden.
+com.apple.Photos | SpatialPhotoTopOcclusionExtraTolerance | float | ? | name | Extra margin at the top.
+com.apple.Photos | PI_SEGMENT_INFILL_DILATION_PCT | float | ? | name | Margin around a cut out subject.
+com.apple.Photos | PI_PARALLAX_MINIMUM_MOTION_SCORE | float? | ? | name | Movement needed for a depth effect.
+com.apple.Photos | PI_INPAINT_PIXELLATION_INTERSECTION_AREA_TO_FACE_AREA_THRESHOLD | float? | ? | name | Clean Up: part of a face that starts the pixel blur.
+
+# Photos, printed products and layout
+com.apple.photos.shareddefaults | PLForceLowDiskSpace | bool | ? | name | Imitates a full disk.
+
+# Photos, printed products and layout
+com.apple.Photos | PLSearchIndexDisabled | bool | ? | name | No search index.
+com.apple.Photos | enableSQLStatisticTracking | bool | ? | name | Statistics of the database.
+com.apple.Photos | PLXPCMessageLogger | bool | ? | name | Logs the messages with the service.
+
+# Login window
+com.apple.loginwindow | Hide500Users | bool | ? | known | Hides the accounts with a number below 500.
+com.apple.loginwindow | GuestEnabled | bool? | ? | known | Guest account.
+com.apple.loginwindow | PowerOffDisabled | bool? | ? | known | Hides the shut down button.
+com.apple.loginwindow | RetriesUntilHint | int? | ? | known | Wrong tries before the password hint.
+com.apple.loginwindow | showInputMenu | bool? | ? | known | Keyboard menu on the login window.
+com.apple.loginwindow | SHOWOTHERUSER | bool? | ? | known | Shows "Other..." in the list of accounts.
+com.apple.loginwindow | ForceDefaultDesktop | bool | ? | name | Uses the default wallpaper.
+com.apple.loginwindow | InitialPoseDelay | float? | ? | name | Pause before the animated picture of the account.
+com.apple.loginwindow | SecondsUntilSleep | int? | ? | name | Seconds before the login screen sleeps.
+com.apple.loginwindow | UsesLargeDateTime | bool | ? | name | Large date and time.
+
+# System Settings
+com.apple.systempreferences | AdminDebugLogging | bool | ? | name | Logs of the account pages.
+
+# Handoff and shared clipboard
+com.apple.coreservices.useractivityd | DEBUGEnablePinging | bool | ? | name | Checks that the other devices answer.
+com.apple.coreservices.useractivityd | DEBUGEnablePrefetch | bool | ? | name | Loads the shared clipboard in advance.
+com.apple.coreservices.useractivityd | DEBUGReadvertiseImmediately | bool | ? | name | Announces the activity again at once.
+com.apple.coreservices.useractivityd | DEBUGUserActivityTimeOffset | int | ? | name | Shifts the time of the activities.
+com.apple.coreservices.useractivityd | IgnoreLostDevice | bool | ? | name | Keeps the activity of a device that disappears.
+com.apple.coreservices.useractivityd | PasteboardStreamWatchdogTimeout | float | ? | name | Longest blocked transfer of the clipboard.
+com.apple.coreservices.useractivityd | TimeRemainingDelay | float | ? | name | Pause before the remaining time is shown.
+com.apple.coreservices.useractivityd | TypeRequestTimeout | float | ? | name | Longest wait for the content of the clipboard.
+com.apple.coreservices.useractivityd | UASharedPboardLocalClearedAdvertisementTime | int | ? | name | How long an emptied clipboard is announced.
+
+# Siri and dictation
+com.apple.assistant.support | EnableCrashTrapTTR | bool | ? | name | Offers a report after a Siri crash.
+com.apple.assistant.support | DictationOnDeviceSamplingDisabled | bool? | ? | name | No extracts of dictation sent for study.
+com.apple.assistant.support | HomePodNoTTSPerfTestEnabled | bool | ? | name | Siri without voice, to measure the speed.
+
+# Screen driver
+com.apple.CoreDisplay | dataDumpOptions | int? | ? | name | Kinds of data to save.
+com.apple.CoreDisplay | forcePipeFallback | bool? | ? | name | Forces the backup display path.
+com.apple.CoreDisplay | spinUntilSurfaceIsReady | bool? | ? | name | Waits actively for the picture.
+com.apple.CoreDisplay | useGPUWrangler | bool? | ? | name | Shares the work between the graphics cards.
+com.apple.CoreDisplay | useIOP_gamma_onAPV | bool? | ? | name | Colors corrected by the screen chip.
+com.apple.CoreDisplay | ignoreEOTFAtomicity | bool? | ? | name | Changes to HDR in several steps.
+
+# Image Playground
+com.apple.GenerativePlaygroundApp | always-show-onboarding | bool | ? | name | Always shows the welcome page.
+com.apple.GenerativePlaygroundApp | blob-animation-disablement | bool | ? | name | No animation of the bubble.
+com.apple.GenerativePlaygroundApp | blob-animation-paused | bool | ? | name | Freezes this animation.
+com.apple.GenerativePlaygroundApp | carousel-face-quality-threshold | float | ? | name | Quality needed for a face in the list.
+com.apple.GenerativePlaygroundApp | choose-other-photo-face-quality-threshold | float | ? | name | The same when you choose another photo.
+com.apple.GenerativePlaygroundApp | hide-feedback | bool | ? | name | Hides the thumbs up and down.
+com.apple.GenerativePlaygroundApp | is-generation-seed-fixed | bool | ? | name | Always the same image for the same request.
+com.apple.GenerativePlaygroundApp | demoImagesFolder | string | ? | name | Folder of demonstration images.
+
+# Journal
+com.apple.journal | AppStoreRatingConstants.debugAlwaysShowAppStoreRatingPromptKey | bool | ? | name | Always asks for a rating.
+com.apple.journal | SiriSpeechRecognitionAssetManagerUseCustomLocale | bool | ? | name | Other language for the dictation.
+com.apple.journal | tipsOverridesKey | bool | ? | name | Forces the tips.
+com.apple.journal | tipsOverrideInsightsKey | bool | ? | name | Forces the tip about statistics.
+com.apple.journal | tipsOverrideMultipleJournalsKey | bool | ? | name | Forces the tip about several journals.
+com.apple.journal | tipsOverrideNewSuggestionsKey | bool | ? | name | Forces the tip about new suggestions.
+com.apple.journal | tipsOverrideMindfulMinutesKey | bool | ? | name | Forces the tip about mindful minutes.
+com.apple.journal | tipsOverrideAlwaysAddLocationKey | bool | ? | name | Forces the tip about places.
+
+# Screen Sharing
+com.apple.ScreenSharing | hideMainScreen | bool | ? | name | Hides the screen of the remote Mac.
+com.apple.ScreenSharing | preferKerberos | bool | ? | name | Signs in with the company account first.
+
+# Find My
+com.apple.icloud.searchpartyd | AirPodsUnpairOverrideDelaySeconds | string | ? | name | Pause before AirPods are removed.
+com.apple.icloud.searchpartyd | alwaysBeaconWild | bool | ? | name | This Mac always sends the signal of a lost device.
+com.apple.icloud.searchpartyd | UseCloudKitSandbox | bool | ? | name | Uses Apple's test iCloud.
+com.apple.icloud.searchpartyd | skipCloudSave | bool | ? | name | Does not save in iCloud.
+com.apple.icloud.searchpartyd | accessoryHostNameOverride | string | ? | name | Server used for the accessories.
+com.apple.icloud.searchpartyd | OverrideAccessoryProductId | string | ? | name | False model of accessory.
+
+# Siri and music
+-g | ForcedDisambiguationAlways | bool | ? | name | Always asks which app to use.
+-g | ForceResolveBundleId | string | ? | name | App always used for music.
+-g | SonicResponseOnly | bool | ? | name | Answers with a sound instead of a sentence.
+
+# Pages of Books and the stores
+-g | TUIEnableDebugMenu | bool | ? | name | Debug menu of these pages.
+-g | TUIDebugVisualLayout | bool | ? | name | Shows the layout.
+-g | TUIForceFallbackFont | bool | ? | name | Forces the backup font.
+-g | TUILogEnvironmentChanges | bool | ? | name | Logs the changes of size and theme.
+-g | TUIRecordStats | bool | ? | name | Records the drawing times.
+-g | TUIRecordLiveResizeStats | bool | ? | name | The same while the window is resized.
+-g | TUIReportErrors | bool | ? | name | Shows the errors.
+-g | TUIDisableKeepNonVolatileImagesOnBackground | bool | ? | name | Frees the images in the background.
+
+# FaceTime, reports
+com.apple.VideoConference | enableOSSignpost | bool | ? | name | Marks for Apple's measuring tools.
+com.apple.VideoConference | enableRealtimeTelemetryReporting | bool | ? | name | Statistics sent during the call.
+com.apple.VideoConference | ReportingUpdateInterval | int | ? | name | Time between two reports.
+com.apple.VideoConference | GKSErrorLogLevel | int? | ? | name | Detail of the logs (older name).
+com.apple.VideoConference | VRTraceErrorLogLevel | int? | ? | name | Detail of the logs.
+com.apple.VideoConference | VRTraceSimulateCustomerBuild | bool | ? | name | Logs as on a normal Mac.
+
+# Stage Manager, shortcuts
+com.apple.WindowManager | ToggleStageManagerHotKey | dict? | ? | name | Shortcut that turns Stage Manager on and off.
+com.apple.WindowManager | MissionControlHotKey | dict? | ? | name | Shortcut for Mission Control.
+com.apple.WindowManager | ToggleAutohideHotKey | dict? | ? | name | Shortcut that hides the strip of windows.
+com.apple.WindowManager | TogglePromoteToSingleAppHotKey | dict? | ? | name | Shortcut that keeps a single app on screen.
+com.apple.WindowManager | ToggleAppStickyHotKey | dict? | ? | name | Shortcut that keeps an app visible in all groups.
+com.apple.WindowManager | ToggleSystemStickyHotKey | dict? | ? | name | The same for a system window.
+com.apple.WindowManager | LeftStripReplacementOrder | int? | ? | name | Order in which the groups on the left are replaced.
+com.apple.WindowManager | PerformManagedSpaceAssignment | bool | ? | name | Places the windows in the right desktop.
+
+# ProRes video
+com.apple.coremedia | disableAthenaHWDecoder | bool? | ? | name | Turns off the Afterburner card.
+com.apple.coremedia | enableAthenaLogging | bool? | ? | name | Logs of the Afterburner card.
+com.apple.coremedia | useAthenaSW | bool? | ? | name | Imitates the Afterburner card with the processor.
+com.apple.coremedia | exposure_table:MaxGain | float? | ? | name | Most light amplification of the camera.
+com.apple.coremedia | exposure_table:IntegrationTime | float? | ? | name | Exposure time of the camera.
+
+# ProRes video
+-g | numCoresForProRes | int | ? | name | Processor cores used for ProRes.
+-g | DrawStripeInProResRAW | bool | ? | name | Draws stripes to check the ProRes RAW decoder.
+-g | EnableLoggingInProResRAW | bool | ? | name | Logs of ProRes RAW.
+-g | UseIOSurfaceInProResRAW | bool | ? | name | Shared pictures for ProRes RAW.
+-g | IntermediatePixelFormatInProResRAW | int | ? | name | Working format of the picture.
+
+# Contacts
+com.apple.AddressBook | ABLogTextFileImportTime | bool | ? | name | Measures the import of a text file.
+com.apple.AddressBook | ABUseQLSeamlessDocumentOpener | bool? | ? | name | Opens a photo with a smooth animation.
+com.apple.AddressBook | EnableContentViewLayer | bool | ? | name | Draws the card with the graphics card.
+com.apple.AddressBook | EnableGroupsPaneLayer | bool | ? | name | The same for the list of groups.
+
+# Contacts
+com.apple.AddressBook.CardDAVPlugin | BadModifyETag | bool? | ? | name | Imitates a conflict on the server (CardDAV).
+
+# iCloud Drive and other clouds
+com.apple.fileproviderd | feedbackDynamicErrorThreshold | int | ? | name | Errors before a report is offered.
+com.apple.fileproviderd | forceFeedbackPromptReply | int | ? | name | Imitates your answer to this question.
+com.apple.fileproviderd | provider-filter | string | ? | name | Only starts one cloud service.
+com.apple.fileproviderd | isInTestingMode | bool | ? | name | Test mode.
+
+# Translation
+com.apple.translationd | ASRConfidenceThresholds | dict? | ? | name | Certainty needed to accept what is said.
+com.apple.translationd | FinalThresholdsAcousticLanguageDetectionResultsWaitTimeInMs | int? | ? | name | Wait before the spoken language is decided, in ms.
+com.apple.translationd | HybridEndpointerClientLagThreshold | float? | ? | name | Delay from which the end of a sentence is guessed differently.
+com.apple.translationd | OVADAudioBufferDuration | float? | ? | name | Sound kept to find the voice.
+com.apple.translationd | TextLIDAggregateEvaluation | bool | ? | name | Guesses the language from the whole text.
+
+# Weather, alerts
+com.apple.weather | notification-subscription-severe-predicted-locations | bool | ? | name | Weather alerts also for the places you will go.
+com.apple.weather | weather.locationIntelligence.useSignificantLocationsEnabled | bool | ? | name | Uses the places you often visit.
+
+# Video processing
+com.apple.AppleVPA | enableSyslog | bool? | ? | name | Logs of the video processing.
+com.apple.AppleVPA | enableSyslogNR | bool | ? | name | The same for noise reduction.
+com.apple.AppleVPA | reportGNE | bool? | ? | name | Shows the measured noise.
+com.apple.AppleVPA | VPANRReportCompileTime | bool? | ? | name | Time to prepare the programs of the graphics card.
+
+# Books, library tests
+com.apple.iBooksX | BKUbiquitySimulateNumberOfItemsInCloud | string | ? | name | Imitates a number of books in iCloud.
+com.apple.iBooksX | BKUbiquitySimulateLocalLibrarySize | string | ? | name | Imitates the size of the library.
+com.apple.iBooksX | BKUbiquitySimulateQuotaTimeout | bool | ? | name | Imitates an iCloud that does not answer.
+com.apple.iBooksX | BKUbiquitySimulateStoragePlan | string | ? | name | Imitates an iCloud storage plan.
+com.apple.iBooksX | Books_PriceTracking_Enabled | string | ? | name | Follows the price of the books.
+com.apple.iBooksX | BKLibraryPerformanceDataSource | bool | ? | name | Measures the loading of the library.
+
+# Rosetta warnings
+com.apple.ecosystemd | rosetta.enabled | bool | ? | name | Tells you that an app needs Rosetta.
+com.apple.ecosystemd | rosetta.periodicInterval | int | ? | name | Time between two warnings.
+com.apple.ecosystemd | rosetta.appRateLimitInterval | int | ? | name | The same for one app.
+com.apple.ecosystemd | rosetta.overallRateLimitInterval | int | ? | name | The same for all apps together.
+com.apple.ecosystemd | rosetta.pluginNotificationEnabled | bool | ? | name | Also warns about plug-ins.
+com.apple.ecosystemd | rosetta.customURLsEnabled | bool | ? | name | Links to a page of the developer.
+com.apple.ecosystemd | rosetta.suRecentLaunchWindow | int | ? | name | How recent an app must be to appear before a system update.
+com.apple.ecosystemd | dbSyncInterval | int | ? | name | Time between two savings of the list.
+
+# Metal debugger
+-g | com.apple.gputools.replay.logCommandBufferHandlers | bool | ? | name | Logs the end of each group of commands.
+-g | GPUToolsPerfLogging | bool | ? | name | Logs the speed of the debugger.
+-g | GPUMTLOverrideDeviceFamily | string | ? | name | Imitates another graphics chip.
+
+# Grapher
+com.apple.grapher | DefaultLengthUnit | int? | ? | name | Unit of length.
+com.apple.grapher | GAttributeFill | bool | ? | name | Fills the shapes.
+com.apple.grapher | GAttributeRotationAngle | float | ? | name | Turns an object.
+com.apple.grapher | ZoomFactor | float | ? | name | Zoom of the 3D view.
+com.apple.grapher | LightingTag | int | ? | name | Kind of light in 3D.
+
+# Siri suggestions from the web
+com.apple.parsecd | PARAlwaysOnTophit | bool | ? | name | Always shows a first result.
+com.apple.parsecd | PARDebugParameters | string | ? | name | Extra words added to each request.
+com.apple.parsecd | PARDisableLocalCompletions | bool | ? | name | No completion computed on the Mac.
+com.apple.parsecd | PARNoQueryCache | bool | ? | name | Does not keep the answers in memory.
+com.apple.parsecd | PARSessionIdleTimeOverride | int | ? | name | Time before a search session ends.
+com.apple.parsecd | PGSVerboseDebug | bool | ? | name | Detailed logs.
+
+# Drawing with the Pencil
+-g | effects-pencil-haptic | bool? | ? | name | Vibrations of the Apple Pencil.
+-g | PKRenderAfterTouchRollUpdates | bool | ? | name | Draws again when the Pencil turns.
+-g | internalSettings.drawing.showResetImageWandOnboardingInPalette | bool | ? | name | Button that shows the Image Wand tip again.
+
+# Contacts suggested in the share menu
+com.apple.PeopleSuggester | _PSGetPhotoBasedFeaturesTimeout | float | ? | name | Longest wait for the faces in the photo.
+com.apple.PeopleSuggester | forceSuggesterEmptySuggestionForTesting | bool | ? | name | No suggestion, to test.
+com.apple.PeopleSuggester | forceSuggesterTimeoutForTesting | bool | ? | name | Imitates a slow answer.
+com.apple.PeopleSuggester | maxComputationTime | float | ? | name | Longest computation.
+com.apple.PeopleSuggester | shouldUseLegacyUI | bool | ? | name | Old look.
+
+# SceneKit
+-g | C3DEnableLogging | bool | ? | name | Logs of SceneKit.
+-g | C3DEnableDebugLogging | bool | ? | name | More detailed logs.
+-g | C3DIOEnableLogging | bool | ? | name | Logs of the opening of 3D files.
+-g | SceneKitProgrammablePipeline | bool | ? | name | Newer way of drawing.
+-g | QCLogCLPoolMisses | bool | ? | name | Logs the lacks of prepared memory.
+-g | com.apple.vfx.forceOS2019Behavior | bool | ? | name | Behaves as in 2019 (3D effects).
+-g | com.apple.vfx.forceOS2018Behavior | bool | ? | name | Behaves as in 2018.
+-g | com.apple.vfx.forceOS2017Behavior | bool | ? | name | Behaves as in 2017.
+-g | com.apple.vfx.forceOS2016Behavior | bool | ? | name | Behaves as in 2016.
+
+# Screen recording
+com.apple.replayd | RPEnableLockedRecording | bool? | ? | name | Records when the screen is locked.
+com.apple.replayd | RPEnableShortPrivacyTrigger | bool? | ? | name | Shorter test of the permission reminder.
+com.apple.replayd | SCKCompositeFullDynamicallyComposite | bool? | ? | name | Assembles the captured windows in real time.
+com.apple.replayd | SCKForcePickerBundleId | string? | ? | name | App that always goes through the choice window.
+
+# Safari, tests
+com.apple.Safari | DebugAutoplayWhitelistConfigurationUpdateInterval | float | ? | name | Time between two updates of the autoplay list.
+com.apple.Safari | DebugUserAgentQuirksConfigurationUpdateInterval | float | ? | name | The same for the sites that need another browser name.
+com.apple.Safari | EnablePegasusResponseFuzzing | bool | ? | name | Damages the video answers, to test.
+com.apple.Safari | WBSDebugUseCloudKitContainerSandboxEnvironment | bool | ? | name | Uses Apple's test iCloud.
+com.apple.Safari | WBSTranslationEnabledSettingsKey | bool | ? | name | Translation of pages.
+com.apple.Safari | WBSTabOrderManagerSuppressRelatingNewBlankTabsPreferenceKey | bool | ? | name | A new empty tab goes to the end.
+com.apple.Safari | show_alternate_universal_links_preference | bool | ? | name | Shows the setting about links that open apps.
+
+# VoiceOver
+com.apple.VoiceOver4/default | SCRDontFilerTypeAheadInGuide | bool | ? | name | Keeps all the keys typed in the help.
+com.apple.VoiceOver4/default | VoiceOverTemporarilyRunInHiddenMode | bool | ? | name | Runs VoiceOver without showing it.
+com.apple.VoiceOver4/default | showAppSwitcher | bool | ? | name | Reads the list of open apps.
+
+# Accessibility
+com.apple.universalaccess | slowKeyDelay | int | ? | known | Time to hold a key before it counts.
+com.apple.universalaccess | stickyKey | bool | ? | known | Sticky keys: modifiers pressed one after the other.
+com.apple.universalaccess | slowKey | bool | ? | known | Slow keys.
+com.apple.universalaccess | mouseDriver | bool | ? | known | Moves the pointer with the keyboard.
+
+# Search suggestions
+-g | SGTShowCurrentScope | bool | ? | name | Shows where the search takes place.
+-g | SGTShowAppsFilenameSuggestions | bool | ? | name | Suggests apps by their file name.
+-g | SGTFilterRecents | bool | ? | name | Filters the recent searches.
+-g | SGTUniversalSuggestions | bool | ? | name | Same suggestions in all apps.
+-g | SGTAllowNameTruncation | bool | ? | name | Shortens the long names.
+-g | SGTDumpSpotlightQueryResults | bool | ? | name | Logs the results.
+-g | NLSearchEnableLogging | bool | ? | name | Logs of the search in normal language.
+
+# Calls
+com.apple.TelephonyUtilities | TUShouldUseSuperBoxTelephonyProvider | bool | ? | name | False phone provider, to test.
+com.apple.TelephonyUtilities | receptionistEligible | bool? | ? | name | Call screening available.
+
+# Automatic time
+/Library/Preferences/com.apple.timed | NtpServicePortMaxRetries | int | ? | name | Tries with the time server.
+/Library/Preferences/com.apple.timed | RTCFrequencyTolerance | float | ? | name | Error accepted for the clock of the Mac.
+/Library/Preferences/com.apple.timed | RTCMachSyncInterval | float | ? | name | Time between two settings of this clock.
+/Library/Preferences/com.apple.timed | TimeProvider | string | ? | name | Source of the time.
+
+# Voice processing
+com.apple.coreaudio | vp_add_files | bool? | ? | name | Adds sound files to the test.
+com.apple.coreaudio | vp_inject_files | bool? | ? | name | Replaces the microphone with a file.
+com.apple.coreaudio | vp_downlink_fev_gain | float? | ? | name | Gain of the received voice.
+com.apple.coreaudio | vp_uplink_proto | bool? | ? | name | Prototype settings for the sent voice.
+com.apple.coreaudio | vp_downlink_proto | bool? | ? | name | The same for the received voice.
+
+# Wi-Fi recommendations
+com.apple.wifi.WiFiAgent | com.apple.wifi_health.no_security | bool | ? | name | Warning about networks without a password.
+com.apple.wifi.WiFiAgent | com.apple.wifi_health.wep_security | bool | ? | name | Warning about the old WEP protection.
+com.apple.wifi.WiFiAgent | com.apple.wifi_health.wpa_security | bool | ? | name | Warning about the old WPA protection.
+com.apple.wifi.WiFiAgent | com.apple.wifi_health.tkip_security | bool | ? | name | Warning about the old TKIP protection.
+com.apple.wifi.WiFiAgent | com.apple.wifi_health.hidden_no_security | bool | ? | name | The same for a hidden network without a password.
+com.apple.wifi.WiFiAgent | DextCrashUserNotification | string | ? | name | Message after a crash of the Wi-Fi driver.
+com.apple.wifi.WiFiAgent | TCPKATimeoutMitigationDetectedUserNotification | string | ? | name | Message when a router cuts silent connections.
+
+# TV app, sync
+com.apple.TV | PlaybackManagerUserDefaultsKeyMaximumAgeForReport | int | ? | name | Age of the oldest position sent.
+com.apple.TV | SubscriptionSyncUseStubbedData | bool | ? | name | False subscriptions.
+com.apple.TV | DisableDirectPlaybackReporting | bool | ? | name | Does not report what you watch.
+
+# Scanners and cameras
+com.apple.ImageCapture | disableHotPlug | bool? | ? | known | Does nothing when a camera is plugged in.
+
+# Scanners and cameras
+icdd | debugLoggingICDD | bool? | ? | name | Detailed logs.
+
+# Scanners and cameras
+com.apple.airplay | deviceNameFilter | string? | ? | name | Only shows the devices with this name.
+
+# Scanners and cameras
+icdd | deviceNameFilterEnabled | bool? | ? | name | Turns this filter on.
+icdd | preferAirScan | bool? | ? | name | Prefers the scan without a driver.
+icdd | searchBonjourDescriptions | bool? | ? | name | Looks for scanners on the network.
+icdd | searchWiredDescriptions | bool? | ? | name | Looks for scanners by cable.
+icdd | suppressDeviceModuleLaunch | bool? | ? | name | Does not start the drivers.
+
+# Relay servers of FaceTime
+com.apple.ids | idsQRDisconnectDelay | int | ? | name | Pause before the relay is left.
+com.apple.ids | idsQRfallbackDelay | int | ? | name | Pause before another relay is tried.
+com.apple.ids | idsQRHealthyRetryEnabled | bool | ? | name | Tests the relay regularly.
+com.apple.ids | idsQRHealthyRetryDuration | int | ? | name | Time between these tests.
+com.apple.ids | idsQRQualityMeasurementInterval | int | ? | name | Time between two quality measurements.
+com.apple.ids | idsQRQualityBurstsInterval | int | ? | name | Time between two groups of measurements.
+
+# Opening of files
+-g | LSAlwaysUseDebugOpenWithMenus | bool | ? | name | "Open With" menu with the technical details.
+-g | LSAppLinksEnabledByDefault | bool? | ? | name | Links open the apps by default.
+-g | LSForceCambria | bool? | ? | name | Forces Rosetta (codename Cambria).
+-g | LSLocalizeLikeChina | bool | ? | name | App names as in mainland China.
+-g | LSDefaultAppsReportingInterval | float? | ? | name | Time between two statistics about the default apps.
+
+# Printing, secure connections
+org.cups.PrintingPrefs | ValidateCerts | bool | ? | name | Checks the certificate of the printer server.
+org.cups.PrintingPrefs | UserAgentTokens | string? | ? | name | Details about the Mac given to the server.
+org.cups.PrintingPrefs | DigestOptions | string? | ? | name | Password protection with old servers.
+
+# Graphics of virtual machines
+com.apple.gpusw.ParavirtualizedGraphics | DisableSharedMemoryHeap | bool | ? | name | Does not share the memory with the virtual machine.
+com.apple.gpusw.ParavirtualizedGraphics | EnableArgumentBuffers | bool | ? | name | Groups the settings of the drawings.
+com.apple.gpusw.ParavirtualizedGraphics | ForceUnrestrictedDeviceFeatureLevel | bool | ? | name | Shows all the graphics features.
+com.apple.gpusw.ParavirtualizedGraphics | PGDisplayMaxNits | float? | ? | name | Highest brightness of the virtual screen.
+com.apple.gpusw.ParavirtualizedGraphics | PGDisplayMaxSDRNits | float? | ? | name | The same without HDR.
+com.apple.gpusw.ParavirtualizedGraphics | PGDisplaySupports10bpc | bool | ? | name | Virtual screen with 10 bits per color.
+com.apple.gpusw.ParavirtualizedGraphics | PGDisplaySupportsEDR | bool | ? | name | HDR virtual screen.
+
+# Old sync service
+com.apple.syncserver | RunSyncServerForever | bool | ? | name | The service never stops by itself.
+com.apple.syncserver | SyncServicesUseNSLog | bool | ? | name | Logs in the normal journal.
+com.apple.syncserver | TimeToWait | int? | ? | name | Pause before a sync.
+com.apple.syncserver | DisableAutoregistration | bool | ? | name | Does not register the apps by itself.
+
+# Video for AirPlay and Sidecar
+com.apple.VideoProcessing | BridgeEncode | bool | ? | name | Encodes with the T2 chip.
+com.apple.VideoProcessing | DisableVirtualUSB | bool | ? | name | Does not go through the internal USB link to the T2.
+com.apple.VideoProcessing | EnableLRPEncStatsMonitor | bool? | ? | name | Statistics about the recovery pictures.
+com.apple.VideoProcessing | ForceOneKeyRequest | bool? | ? | name | Asks for a single full picture.
+
+# TV app, TV provider
+com.apple.TV | VSForcedAvailabilityStatus | int | ? | name | Imitates the presence of TV providers in the country.
+com.apple.TV | VSForceSingleProvider | string | ? | name | Only shows one TV provider.
+com.apple.TV | VSIgnoreExtendedValidation | bool | ? | name | Skips the longer check of the provider.
+com.apple.TV | VSSkipSetup | bool | ? | name | Skips the setup of the provider.
+com.apple.TV | vsa-disable-timeouts | bool | ? | name | No time limit for the provider window.
+
+# Photos, Visual Look Up
+com.apple.Photos | OCRDisabled | bool | ? | name | No search for text in the image.
+com.apple.Photos | domainModelsV2Enabled | bool | ? | name | Second version of the recognition models.
+com.apple.Photos | parsecEnabled | bool? | ? | name | Asks Apple's servers for the answer.
+com.apple.Photos | NU_RENDER_EDR_AS_PQ | bool | ? | name | HDR drawn in the PQ format.
+com.apple.Photos | NU_RENDER_METEOR_PLUS_AS_HDR | bool? | ? | name | Draws the photos with a gain map in HDR.
+com.apple.Photos | NU_THRESHOLD_DISPLAY_HEADROOM | float? | ? | name | Brightness margin needed to show HDR.
+com.apple.Photos | NU_INPAINT_SEGMENT_CONNECTED_COMPONENTS | bool? | ? | name | Clean Up: separates the pieces of the erased object.
+com.apple.Photos | PU_UNBLURRED_SETTLING_EFFECT | bool | ? | name | Sharp wallpaper effect while it settles.
+com.apple.Photos | IPXDefaultRunPermissionCheckBeforePLMU | bool | ? | name | Checks the permissions before updating the library.
+com.apple.Photos | imaging-debug-animHideSourceLayer | bool | ? | name | Hides the first picture of an animation.
+com.apple.Photos | imaging-debug-animHideDestinationLayer | bool | ? | name | Hides the last one.
+com.apple.Photos | ShowSlowShutdownServices | bool | ? | name | Shows what slows the closing of Photos.
+com.apple.Photos | com.apple.knowledgegraph.querylogging | int | ? | name | Logs the questions to the graph of people and places.
+com.apple.Photos | com.apple.knowledgegraph.explainmode | int | ? | name | Explains each of these questions.
+com.apple.Photos | MarimbaInteractivityIsEnabled | bool | ? | name | Touch commands in the slideshows.
+com.apple.Photos | MRImageManagerMaxUntouchedAgeForCachedPictures | float? | ? | name | How long the slideshow keeps an unused picture.
+com.apple.Photos | MPUseImageOnlyTitleEffect | bool | ? | name | Simple title effect in the slideshows.
+
+# Apple Account
+com.apple.appleaccount | AASimulate2FAFA | bool | ? | name | Imitates the two-factor check for a child.
+com.apple.appleaccount | AASkipRecoveryInfoRecordStorage | bool | ? | name | Does not save the recovery information.
+
+# Apple Diagnostics
+com.apple.AppleServiceToolkit | AllowCellularData | int | ? | name | Allows the mobile network.
+com.apple.AppleServiceToolkit | DiagnosticMode | bool | ? | name | Diagnostic mode.
+com.apple.AppleServiceToolkit | EnableEstimatedTimeRemaining | bool | ? | name | Shows the remaining time.
+com.apple.AppleServiceToolkit | GZIPEnabled | bool | ? | name | Compresses what is sent.
+com.apple.AppleServiceToolkit | RelaxTimeouts | bool? | ? | name | Longer waits.
+com.apple.AppleServiceToolkit | ServerLogging | bool? | ? | name | Logs the exchanges with Apple.
+com.apple.AppleServiceToolkit | UseChunkedTransferEncoding | bool | ? | name | Sends in several pieces.
+
+# ProRes video
+-g | AllowAsyncCallbackInProRes | bool | ? | name | Answers the app without waiting.
+-g | DrawStripeInProRes | bool | ? | name | Draws stripes to check the decoder.
+-g | MaxConcurrentJobsInProRes | int | ? | name | Pictures treated at the same time.
+-g | IcpLogLevel | int | ? | name | Detail of the logs.
+
+# Content caching (finding the cache Mac)
+com.apple.AssetCacheLocatorService | AffinityQueryTimeout | float? | ? | name | Wait for the preferred cache.
+com.apple.AssetCacheLocatorService | ConcurrentDNSResolutions | int? | ? | name | DNS requests at the same time.
+com.apple.AssetCacheLocatorService | DNSResolutionTimeout | float? | ? | name | Longest DNS request.
+com.apple.AssetCacheLocatorService | LocateTimeout | float? | ? | name | Longest search for a cache.
+com.apple.AssetCacheLocatorService | RedactLogs | bool | ? | name | Hides the addresses in the logs.
+com.apple.AssetCacheLocatorService | RefreshValidityInterval | float? | ? | name | Time before a new search.
+com.apple.AssetCacheLocatorService | SkipLocalhostCheck | bool | ? | name | Does not look first on this Mac.
+
+# Siri, tests
+com.apple.assistantd | disableForceLocationUpdates | bool | ? | name | Does not ask for a fresh position.
+com.apple.assistantd | GestureBridge.isWaitingToneEnabled | bool | ? | name | Waiting sound for the head gestures.
+com.apple.assistantd | GestureBridge.shouldUseSystemSounds | bool | ? | name | System sounds for these gestures.
+
+# Classroom
+-g | CRKPreferEthernet | bool | ? | name | Prefers the cable to the Wi-Fi.
+-g | CRKClassSessionLogLevel | int? | ? | name | Detail of the logs.
+-g | CRKStudentKeepAliveEnabled | bool? | ? | name | Checks that the student is still connected.
+-g | CRKStudentKeepAliveInterval | float? | ? | name | Time between two checks.
+-g | CRKStudentKeepAliveDelay | float? | ? | name | Pause before the first one.
+
+# Color management
+-g | ColorSyncConstrainedHeadroomLogging | bool? | ? | name | Logs the HDR limit.
+-g | ColorSyncDisableInvBT1886inHLG2SDR | bool? | ? | name | HLG to normal video without the TV curve.
+-g | ColorSyncDisplayReferredMappingInSDR2HLG | bool? | ? | name | Normal video to HLG based on the screen.
+-g | ColorSyncUsePoppyProfilesFromFile | bool? | ? | name | Reads the color profiles of recent screens from a file.
+-g | USEBT1886FORCOREVIDEOGAMMA | bool? | ? | name | TV brightness curve for videos.
+-g | CMMITUBT1886INVEOTF_USE_SPEC_GAMMA_FOR_HLG | bool? | ? | name | Exact standard curve for HLG.
+
+# Document scan with the camera
+-g | internalSettings.docCam.rectangle.realTime | bool | ? | name | Finds the page in real time.
+-g | internalSettings.docCam.rectangle.synchronous | bool | ? | name | Looks for the page in each picture.
+-g | internalSettings.docCam.rectangle.visualConfidence | float | ? | name | Certainty needed to accept a page.
+-g | internalSettings.docCam.rectangle.segmentStabilityStdDev | float | ? | name | Stability needed before the photo.
+
+# Messages service
+com.apple.imagent | ForcePriorityMessage | bool | ? | name | Marks all messages as important.
+com.apple.imagent | RampStateOverride | bool | ? | name | Ignores the gradual launch of a feature.
+com.apple.imagent | ck-sync-paused | bool? | ? | name | Pauses Messages in iCloud.
+com.apple.imagent | Log.All | bool | ? | name | Logs everything.
+com.apple.imagent | UserIdleTimeout | float? | ? | name | Time before you count as away.
+com.apple.imagent | ShouldDisableFailFastWhenSatelliteIsAvailable | bool | ? | name | Waits longer when a satellite is available.
+
+# Installer packages
+com.apple.PackageKit | MinimumOSVersionForBinaryPatching | string? | ? | name | Oldest macOS that receives small updates.
+com.apple.PackageKit | PackageKitSaveSandbox | bool | ? | name | Keeps the temporary install folder.
+com.apple.PackageKit | ShoveDebug | bool | ? | name | Logs the move of the files.
+com.apple.PackageKit | VerboseClient | bool | ? | name | Detailed logs of the apps that install.
+com.apple.PackageKit | VerboseDaemonLifetime | bool | ? | name | Logs the start and end of the service.
+com.apple.PackageKit | VerboseOperationQueue | bool | ? | name | Logs the waiting tasks.
+com.apple.PackageKit | VerboseSandboxManager | bool | ? | name | Logs the temporary folders.
+
+# Installer packages
+-g | DebugDontWriteFiles | bool | ? | name | Pretends to install without writing the files.
+-g | IgnoreDefaultHints | bool | ? | name | Ignores the previous choices of the package.
+-g | INSTALLER_DISABLE_LOW_PRIORITY_IO | string | ? | name | Installs at full disk speed.
+-g | NoScript | bool | ? | name | Does not run the scripts of the package.
+-g | SkipCleanup | bool | ? | name | Keeps the temporary files.
+
+# Notification summaries
+-g | bypassSummarization | bool | ? | name | No summaries.
+-g | bypassSmartReplies | bool | ? | name | No suggested replies.
+-g | bypassObservationPeriod | bool | ? | name | Does not wait a few days before the first summaries.
+-g | bypassRecentInteractionHeuristics | bool | ? | name | Summarizes even a conversation you have just read.
+-g | powerBudgetDisableAllPowerBudgetPolicies | bool | ? | name | No energy limit for the summaries.
+-g | logInternalSummaryDiagnostics | bool | ? | name | Logs the making of the summaries.
+
+# SceneKit
+-g | com.apple.sceneKit.disableReverseZ | bool | ? | name | Normal depth order.
+-g | com.apple.sceneKit.isolateCacheMissShader | bool | ? | name | Shows the programs that were not prepared.
+-g | com.apple.sceneKit.useOneCommandQueuePerDevice | bool? | ? | name | One queue of commands per graphics card.
+-g | com.apple.sceneKit.enablePostMorphUnifyNormals | bool | ? | name | Smoother light on shapes that change.
+
+# Screenshot window
+com.apple.screencaptureui | always-show-first-time-ui | bool | ? | name | Always shows the first explanation.
+com.apple.screencaptureui | include-date | bool | ? | known | Adds the date to the file name.
+
+# App Store
+com.apple.commerce | AutoUpdateMaximumRetryInterval | float? | ? | name | Longest pause before a failed update starts again.
+com.apple.commerce | CacheBuster | bool | ? | name | Never uses the pages in memory.
+com.apple.commerce | LogIncomingHeaders | bool | ? | name | Logs the headers received.
+com.apple.commerce | LogOutgoingHeaders | bool | ? | name | Logs the headers sent.
+com.apple.commerce | LogXML | bool | ? | name | Logs the content of the exchanges.
+
+# Tips
+com.apple.tips | TPSForceSignificantChangeSheet | bool | ? | name | Shows the page of the big changes.
+com.apple.tips | TPSShowPagingLabelOnLongPress | bool | ? | name | Shows the page number with a long press.
+com.apple.tips | TPSTargetingIgnoreValidationOverride | bool | ? | name | Shows all the tips, even those not made for this Mac.
+com.apple.tips | TPSResetDataCache | bool | ? | name | Empties the memory of Tips.
+
+# iPad apps on the Mac
+-g | com_apple_uikit_WindowSizeBias | string | ? | name | Preferred window size: wide or tall.
+-g | UIMacCatalystCreateInitialScene | bool? | ? | name | Opens a first window at launch.
+-g | UIMacCatalystDocumentBrowserEnabled | bool? | ? | name | Shows the document browser.
+-g | UIMacCatalystShowBridgedPresentations | bool? | ? | name | Marks the windows adapted from the iPad.
+-g | UIUserInterfaceIdiomMac | bool? | ? | name | Uses the Mac look instead of the iPad look.
+
+# Xsan shared volumes
+com.apple.xsan | allowLocalOnlyDisks | bool? | ? | name | Accepts disks seen by this Mac only.
+com.apple.xsan | denyMount | array? | ? | name | Volumes never mounted.
+com.apple.xsan | onlyMount | array? | ? | name | Only mounts these volumes.
+com.apple.xsan | useDLC | bool? | ? | name | Goes through the network instead of the fiber.
+com.apple.xsan | preferDLC | bool? | ? | name | Prefers the network.
+com.apple.xsan | denyDLC | bool? | ? | name | Never goes through the network.
+com.apple.xsan | enableSpotlightServer | bool? | ? | name | Shared Spotlight index.
+
+# Accessibility
+com.apple.universalaccess | mouseDriverIgnoreTrackpad | bool? | ? | known | Ignores the trackpad when the keyboard moves the pointer.
+com.apple.universalaccess | useMouseKeysShortcutKeys | bool? | ? | known | Pressing Option five times turns on Mouse Keys.
+com.apple.universalaccess | useStickyKeysShortcutKeys | bool? | ? | known | Pressing Shift five times turns on Sticky Keys.
+
+# Music and TV, interface debugging
+-g | AlternateListRowColors | bool | ? | name | Rows of two colors in the lists.
+-g | ViewSpy_ShowPlacard | bool | ? | name | Shows the technical name of what is under the pointer.
+-g | ViewSpy_AlwaysShowHighlight | bool | ? | name | Always outlines it.
+-g | ViewSpy_UseDimHighlights | bool | ? | name | Softer outline.
+-g | ViewSpy_ConstraintsToShow | int? | ? | name | Layout rules to show.
+-g | ViewSpy_ShowWindowDragRegion | bool | ? | name | Shows the zones that move the window.
+-g | ViewSpy_GoTransparentWhenInTheWay | bool | ? | name | The label becomes transparent when it is in the way.
+
+# Spelling
+com.apple.AppleSpell | NSAutomaticTextCompletionCollapsed | bool | ? | name | Hides the suggestions in the Touch Bar.
+com.apple.AppleSpell | NSSpellCheckerUseSingleCompletions | bool | ? | name | One suggestion at a time.
+com.apple.AppleSpell | NSLinguisticDataAssetsRequestInterval | float | ? | name | Time between two searches for new dictionaries.
+
+# Network sound (AVB)
+com.apple.AVB-Audio-Configuration | assistantsShowOtherInterfaces | bool | ? | name | Shows all the network ports.
+com.apple.AVB-Audio-Configuration | collapseInfoByDefault | bool | ? | name | Folds the details.
+com.apple.AVB-Audio-Configuration | controllerRequestsIgnoreAll | bool | ? | name | Ignores all the requests of the devices.
+com.apple.AVB-Audio-Configuration | controllerRequestsIgnoreUnsatisfiable | bool | ? | name | Ignores the impossible requests.
+com.apple.AVB-Audio-Configuration | controllerRequestsRaiseAboveOtherApps | bool | ? | name | Shows these requests above the other apps.
+com.apple.AVB-Audio-Configuration | hideStreamMatrixLegend | bool | ? | name | Hides the legend of the table.
+
+# Sound of Macs with a T2 chip
+com.apple.audio.BridgeAudioSP | disableClamshellMute | bool | ? | name | Keeps the microphone on when the lid is closed.
+com.apple.audio.BridgeAudioSP | disableMacAudio | bool | ? | name | Turns off the sound of the T2.
+com.apple.audio.BridgeAudioSP | showDummyDevice | bool | ? | name | Shows a false sound card.
+com.apple.audio.BridgeAudioSP | showLoopbackDevice | bool | ? | name | Shows the internal loop.
+com.apple.audio.BridgeAudioSP | showSpeakerTapStream | bool | ? | name | Shows the copy of the speaker sound.
+com.apple.audio.BridgeAudioSP | showUnderlyingDevices | bool | ? | name | Shows the real devices.
+com.apple.audio.BridgeAudioSP | timestampConversion | bool | ? | name | Converts the clock of the T2.
+
+# Contacts, tests
+com.apple.AddressBook | ABExplicitStatusXofY | bool | ? | name | Shows "1 of 20" during a sync.
+com.apple.AddressBook | ABUseDraggingImage | bool | ? | name | Image of the card while you drag it.
+com.apple.AddressBook | CNEnablePerformQuickActions | bool | ? | name | Call and message buttons.
+com.apple.AddressBook | CNEnableNameAndPhotoSharingDebugUI | bool | ? | name | Test window for name and photo sharing.
+com.apple.AddressBook | CNQuickActionsSortedWithCoreDuet | bool | ? | name | Sorts these buttons by your habits.
+com.apple.AddressBook | LogTextRoundTripTimes | bool | ? | name | Measures reading and writing of cards.
+com.apple.AddressBook | ABMetadataValidationLogLevel | int | ? | name | Detail of the check for Spotlight.
+
+# Dictionary
+-g | DCSDisableWikipediaCache | bool? | ? | name | Does not keep the Wikipedia pages.
+-g | DCSLogWikipediaReceiveProgress | bool? | ? | name | Logs the loading of these pages.
+
+# Dictionary
+com.apple.DictionaryServices | DCSServiceWindowType | int? | ? | name | Look up in a window or in a bubble.
+
+# Feedback Assistant
+com.apple.appleseed.FeedbackAssistant | allowCellUploads | bool | ? | name | Sends the files on a mobile network.
+com.apple.appleseed.FeedbackAssistant | DisableFormItems | bool | ? | name | Hides some questions.
+com.apple.appleseed.FeedbackAssistant | SpamLogsWithUploadProgress | bool | ? | name | Logs each step of the sending.
+
+# Find My
+com.apple.findmy | showPISDebug | bool | ? | name | Debug window for nearby items.
+com.apple.findmy | legacyFallback | bool | ? | name | Uses the old map system.
+com.apple.findmy | alwaysDisplaySeparatedLocation | bool | ? | name | Always shows the place of each AirPod.
+com.apple.findmy | alwaysDisplayTogetherLocation | bool | ? | name | Always shows one place for the set.
+com.apple.findmy | groupInto2s | bool | ? | name | Groups the items by two.
+com.apple.findmy | useRealtime | bool | ? | name | Updates in real time.
+com.apple.findmy | UseTestInstances | bool | ? | name | False items.
+
+# Font Book
+com.apple.FontBook | showGrekScript | bool | ? | name | Shows the Greek fonts.
+com.apple.FontBook | showThaiScript | bool | ? | name | Shows the Thai fonts.
+com.apple.FontBook | showHebrScript | bool | ? | name | Shows the Hebrew fonts.
+com.apple.FontBook | showHangScript | bool | ? | name | Shows the Korean fonts.
+com.apple.FontBook | showHantScript | bool | ? | name | Shows the traditional Chinese fonts.
+com.apple.FontBook | showDevaScript | bool | ? | name | Shows the Hindi fonts.
+com.apple.FontBook | print_selectedReport | string | ? | name | Kind of page printed.
+
+# Games app
+-g | com.apple.GameStoreKit.show3DChicletsForFriendsArePlaying | bool | ? | name | 3D icons in "Friends are playing".
+-g | com.apple.GameStoreKit.show3DChicletsForSmallBricks | bool | ? | name | 3D icons in the small blocks.
+-g | com.apple.GameStoreKit.useStaticNowPlayingPage | bool | ? | name | Fixed page of current games.
+
+# Home, electricity
+com.apple.Home | ForceDropboxRefresh | bool | ? | name | Reads the consumption data again.
+com.apple.Home | ShowCleanEnergyForecastNone | bool | ? | name | Shows "no forecast".
+com.apple.Home | EKResetEnergyKit | bool | ? | name | Resets the energy data.
+com.apple.Home | OfflineCoreData | bool | ? | name | Works without a network.
+
+# Keynote previews
+com.apple.iWork.Keynote | BadgeMetalRendering | bool? | ? | name | Marks what is drawn by Metal.
+com.apple.iWork.Keynote | EnableAnimationPluginDevelopment | bool? | ? | name | Mode for making animation plug-ins.
+com.apple.iWork.Keynote | EnableLocalRendering | bool? | ? | name | Draws on the Mac.
+com.apple.iWork.Keynote | EnableResponsivenessLogging | bool? | ? | name | Logs the slowdowns.
+com.apple.iWork.Keynote | DisableViewScaling | bool? | ? | name | Does not scale the view.
+
+# Battery and charge
+-g | testPowerSource | int? | ? | name | Imitates a power source.
+-g | testBypassSignals | bool | ? | name | Ignores the habits when charging.
+
+# Apple ads
+com.apple.ap.promotedcontentd | apDebugViewsEnabled | bool | ? | name | Outlines the ads.
+com.apple.ap.promotedcontentd | apEnableIrisPrefetch | bool | ? | name | Loads the video ads in advance.
+com.apple.ap.promotedcontentd | apIrisPrefetchValidTime | float | ? | name | How long they stay valid.
+
+# Crash reports
+ReportCrash | AppSpecificBufferSize | int | ? | name | Size of the app messages in the report.
+ReportCrash | PersistLWCorpse | bool | ? | name | Keeps the dead program for study.
+ReportCrash | SymbolicateCrashes | bool? | ? | name | Adds the function names.
+ReportCrash | ExcDiagToolTimeout | float? | ? | name | Longest extra analysis.
+
+# Safari, passwords
+com.apple.Safari | DebugDisableWebKitTextExtraction | bool | ? | name | Does not extract the text of the pages.
+com.apple.Safari | EnableKeychainCardsInWallet | bool | ? | name | Cards of the keychain in Wallet.
+com.apple.Safari | EnableSaveForLater | bool | ? | name | "Save for later" in Safari.
+com.apple.Safari | hideInternalUI | bool | ? | name | Hides the internal parts.
+
+# Messages, old settings
+-g | AnimateBuddyPictures | bool | ? | name | Animated contact pictures.
+-g | audioMessageBitRate | int | ? | name | Quality of the audio messages.
+-g | CustomFontSize | float | ? | name | Text size of the conversations.
+-g | HideHandlesInTranscript | bool | ? | name | Hides the names in the conversation.
+-g | ShiftReturnInsertsNewline | bool | ? | name | Shift-Return starts a new line.
+-g | ShowDateOnHover | bool | ? | name | Date when the pointer is over a message.
+
+# Software Update
+com.apple.SoftwareUpdate | AllowRestartRequiredInstallLater | bool? | ? | name | Can delay the updates that need a restart.
+com.apple.SoftwareUpdate | SUDebugVeryVerbose | bool | ? | name | Very detailed logs.
+com.apple.SoftwareUpdate | SUDebugInFlightLimit | int? | ? | name | Downloads at the same time.
+com.apple.SoftwareUpdate | SUNoFirstLoginOptimization | bool | ? | name | No faster first login after an update.
+com.apple.SoftwareUpdate | SUStageActivityDelay | float? | ? | name | Pause before an update is prepared.
+
+# Notifications
+usernoted | log_failed_conversions | bool | ? | name | Logs the badly formed notifications.
+
+# App shortcuts
+-g | AsyncSequenceRetrofitPageSize | int | ? | name | Items sent at once between two devices.
+-g | FileExportStrategy | string | ? | name | Way of passing a file.
+-g | IgnoreTargetDeviceCompatibility | bool | ? | name | Offers actions even if the other device does not know them.
+-g | NWBrowserDebounceDuration | int | ? | name | Pause before a new device is shown.
+-g | TailspinThreshold | int | ? | name | Time from which an action is recorded as slow.
+
+# Old video player
+com.apple.QuickTime | avaExtraDecodeBuffers | int | ? | name | Extra pictures in advance.
+com.apple.QuickTime | avaForceSyncDisplay | bool? | ? | name | Waits for the screen at each picture.
+com.apple.QuickTime | avaFramesInFlight | int? | ? | name | Pictures in progress at the same time.
+com.apple.QuickTime | avaForceColorMatrix | int? | ? | name | Forces the color conversion.
+
+# Archive Utility
+com.apple.archiveutility | dearchive-move-intermediate-after | string? | ? | name | What to do with the intermediate archive.
+
+# Background tasks
+com.apple.dasd | lowTemperatureDelta | float | ? | name | Rise in heat counted as small.
+com.apple.dasd | mediumTemperatureDelta | float | ? | name | Rise in heat counted as medium.
+com.apple.dasd | enRelaunchInterval | int | ? | name | Time before an app is started again for exposure alerts.
+com.apple.dasd | debugSWUpdate | bool | ? | name | Tests the tasks after an update.
+
+# Layout engine
+-g | NSConstraintBasedLayoutDeferOptimization | bool | ? | name | Computes the best position later.
+-g | NSConstraintBasedLayoutAnchorEquivalence | bool | ? | name | Treats two equal positions as one.
+-g | NSConstraintBasedLayoutVariableChangeTransactions | bool | ? | name | Groups the changes.
+
+# Location, roads and tunnels
+-g | UseInertialOdometryInTSP | bool | ? | name | Uses the motion sensors for the route.
+-g | PreferPrecachedTilesInTripSegmentProcessor | bool | ? | name | Prefers the maps already loaded.
+-g | UsePreferredSnapCandidatesInRouteBuilder | bool | ? | name | Places the points on the most likely road.
+
+# Fonts service
+-g | UseOFACache | bool? | ? | name | Keeps the prepared fonts.
+-g | ATSAllowDebuggingDefaults | bool? | ? | name | Accepts the debug settings.
+
+# Music, quality and playback
+com.apple.mobileipod | AlwaysUse256kbpsQuality | bool | ? | name | Always 256 kbps.
+com.apple.mobileipod | AlwaysUse64kbpsQuality | bool | ? | name | Always 64 kbps.
+com.apple.mobileipod | DisableOptimizeAccessForLinearMoviePlayback | bool | ? | name | Does not optimize the reading from start to end.
+com.apple.mobileipod | DisableASTCEncoding | bool | ? | name | No compressed covers for the graphics card.
+com.apple.mobileipod | EnableASTCEncoding | bool | ? | name | Compressed covers for the graphics card.
+
+# Music, quality and playback
+-g | MLTimeQueryOperations | bool | ? | name | Measures the database requests.
+-g | SQLITE_AUTO_TRACE_ML | bool | ? | name | Traces these requests.
+-g | DisableOutroItemRetain | bool | ? | name | Frees the song that ends after a crossfade.
+
+# Trackpad
+com.apple.MultitouchSupport | ClickOverrideEnabled | bool | ? | name | Replaces the feeling of the click.
+com.apple.MultitouchSupport | DisabledDevices | array? | ? | name | Trackpads ignored.
+com.apple.MultitouchSupport | DefaultDevice | string? | ? | name | Default trackpad.
+
+# Notes, tests
+com.apple.Notes | allow_analytics_snapshot_every_launch | bool | ? | name | Statistics at each start.
+com.apple.Notes | forbid_analytics_snapshot | bool | ? | name | No statistics.
+com.apple.Notes | EnableLockedNotesV1Neo | bool | ? | name | Older locked notes.
+com.apple.Notes | EnableSelectionStateTracking | bool | ? | name | Remembers the selection.
+com.apple.Notes | reindexingAlertEnabled | bool | ? | name | Message when the search is rebuilt.
+com.apple.Notes | internalSettings.drawing.enableCopyAll | bool | ? | name | "Copy all" in the drawings.
+com.apple.Notes | internalSettings.drawing.enableShowHideContent | bool | ? | name | Can hide a part of the drawing.
+com.apple.Notes | internalSettings.graphBounds.minX | float | ? | name | Left limit of the graphs.
+com.apple.Notes | internalSettings.graphBounds.minY | float | ? | name | Bottom limit of the graphs.
+
+# Quick Look
+-g | QLEnableTestLogs | bool | ? | name | Test logs.
+-g | QLEnableWebKit2 | bool | ? | name | Web pages in a separate process.
+-g | QLMoreExtensions | bool | ? | name | Accepts more plug-ins.
+-g | QLSeamlessOpeningMachTimeout | float? | ? | name | Longest wait for the opening animation.
+
+# Share menu
+-g | SHK_kAnimationDelayInSeconds | float? | ? | name | Pause before the animation of the menu.
+-g | SHKAlwaysAllowInAppActionServices | bool | ? | name | Always shows the actions of the app.
+-g | SHKDebugLayout | bool | ? | name | Shows the layout.
+-g | SHKDebugRunningServices | bool | ? | name | Logs the active services.
+-g | SHKDisableExtensionWatchdog | bool | ? | name | Does not stop a slow extension.
+
+# Screen sharing menu
+com.apple.SSMenuAgent | PopoverTime | float | ? | name | Time that the bubble stays.
+com.apple.SSMenuAgent | ShowIconsColorized | bool | ? | name | Icons in color.
+com.apple.SSMenuAgent | ShowIconsInMenuExtra | bool | ? | name | Icons in the menu.
+
+# System report (sysdiagnose)
+sysdiagnosed | airpods-timeout | int | ? | name | Longest wait for the logs of the AirPods.
+
+# System report (sysdiagnose)
+sysdiagnose | customer-mode | bool | ? | name | Report as on a normal Mac.
+
+# System report (sysdiagnose)
+sysdiagnosed | deletion-max-age-days | int | ? | name | Days before an old report is deleted.
+sysdiagnosed | deletion-min-age-minutes | int | ? | name | Age from which it may be deleted.
+sysdiagnosed | dump-nvm | bool | ? | name | Adds the data of the SSD.
+sysdiagnosed | TailspinKeychordTimeoutSeconds | int | ? | name | Time to repeat the key shortcut.
+
+# Migration Assistant
+-g | SMALBomRockCompression | string | ? | name | Compression of the copy between two Macs.
+-g | SMNNetworkPreferredInterface | int | ? | name | Preferred network port.
+-g | SoftAPChannelOverride | int? | ? | name | Wi-Fi channel between the two Macs.
+-g | XMArchiveDebug | bool | ? | name | Logs of the copy.
+-g | AutoLoaderTimeout | float? | ? | name | Longest wait for the other Mac.
+
+# Keyboard
+com.apple.keyboard | EnableMLTapTyping | bool | ? | name | Model that corrects the wrong touches.
+com.apple.keyboard | kbForceCPMLLan | bool | ? | name | Old model for the Chinese characters.
+com.apple.keyboard | MecabraIMLogLevel | int | ? | name | Detail of the Chinese and Japanese input logs.
+
+# Heat warnings
+com.apple.ThermalTrap | simulationEnabled | bool | ? | name | Turns on the simulation.
+com.apple.ThermalTrap | simulatedThermalWarningLevel | int | ? | name | Imitates a heat level.
+com.apple.ThermalTrap | simulatedPerformanceWarningLevel | int | ? | name | Imitates a slowdown.
+com.apple.ThermalTrap | thermalLoggingEnabled | bool | ? | name | Logs the heat.
+
+# Remote experiments of Apple
+-g | com.apple.triald.population.override | int | ? | name | Test group.
+-g | com.apple.triald.override.subscription-skip-debounce | bool | ? | name | Follows the changes without waiting.
+-g | com.apple.triald.aps.sandbox-environment | bool | ? | name | Uses the test messages.
+
+# Classroom
+studentd | ClassroomAutoAcceptRemoteInvitations | bool | ? | name | Accepts the remote classes without asking.
+studentd | DisconnectedSessionTimeout | float? | ? | name | Time before a lost class is closed.
+
+# Head and body movements
+relatived | OasisKeepAliveDuration | float | ? | name | How long the tracking stays on.
+relatived | TempestFacePoseTrackingFailureFieldOfViewModifier | float | ? | name | Wider view when the face is lost.
+
+# Windows and desktops engine
+-g | SLSEnableWMBridgedOperations | bool? | ? | name | Moves windows through the window manager.
+
+# USB sound
+com.apple.usbaudiod | adc2HPF | bool | ? | name | Removes the very low sounds of the microphone.
+com.apple.usbaudiod | debugFillInBuffers | bool | ? | name | Fills the input with a test signal.
+com.apple.usbaudiod | debugFillOutBuffers | bool | ? | name | Fills the output with a test signal.
+com.apple.usbaudiod | b515cAttenuation_dB | int | ? | name | Lowers the volume of a model of headphones, in dB.
+
+# Notifications, tests
+com.apple.usernoted | allowiPhoneMirroring | bool | ? | name | Notifications of the iPhone on the Mac.
+com.apple.usernoted | overrideDataRetentionAge | float | ? | name | How long the notifications are kept.
+com.apple.usernoted | isTimeoutDebugUIEnabled | bool | ? | name | Shows the time limits.
+
+# WebKit
+com.apple.WebKit | EnableModernDownloadProgress | bool | ? | name | New progress bar for downloads.
+
+# WebKit
+-g | WebKitDebugStreamingIPCSignposts | bool | ? | name | Measures the exchanges between the web processes.
+-g | WebKitOverrideActivityStateUpdateTimeout | float? | ? | name | Longest wait when a page appears or hides.
+-g | WebKitDebugFullPageZoomPreferenceKey | bool | ? | name | Zoom of the whole page.
+
+# Shortcuts, tests
+com.apple.shortcuts | WFCloudKitDevEnvironment | bool | ? | name | Uses Apple's test iCloud.
+com.apple.shortcuts | WFDisableSmartPrompts | bool | ? | name | Fewer permission questions.
+com.apple.shortcuts | WFEnforceSharingValidation | bool | ? | name | Checks a shortcut before it is shared.
+com.apple.shortcuts | WFGalleryEnvironment | string | ? | name | Server of the gallery.
+com.apple.shortcuts | UIKitEditor | bool | ? | name | Old editor made with UIKit.
+com.apple.shortcuts | WFEditorDebugStatisticsEnabled | bool | ? | name | Statistics in the editor.
+com.apple.shortcuts | WFLegatoShowFrames | bool | ? | name | Shows the frames of the blocks.
+com.apple.shortcuts | WFLegatoSlowAnimations | bool | ? | name | Slow animations of the blocks.
+com.apple.shortcuts | WFLegatoSDFEnabled | bool | ? | name | Blocks drawn with exact curves.
+
+# Writing Tools button
+-g | allowWritingTools | bool | ? | name | Writing Tools.
+-g | WTAffordanceUIControllerMinNumberOfLines | int? | ? | name | Lines needed before the button appears.
+-g | WTAffordanceUIControllerSelectionDwellShowDelay | float? | ? | name | Pause before the button appears.
+-g | WTAffordanceUIControllerMustEnterSelectionAreaFirstToShow | bool? | ? | name | The pointer must first touch the selected text.
+-g | WTAffordanceUIControllerMustPauseOnSelectionAreaToShow | bool? | ? | name | The pointer must stop on the text.
+-g | WTAffordanceUIControllerShouldColorize | bool? | ? | name | Button in color.
+
+# Ainu keyboard
+com.apple.inputmethod.Ainu | JIMPrefConvertWithArrowKey | bool | ? | name | Converts with the arrow keys.
+com.apple.inputmethod.Ainu | JIMPrefPunctuationTypeKey | bool | ? | name | Kind of punctuation.
+com.apple.inputmethod.Ainu | JIMPrefTypingMethodKey | int | ? | name | Typing method.
+com.apple.inputmethod.Ainu | JIMPrefRomajiKeyboardLayoutKey | string | ? | name | Layout of the Latin letters.
+com.apple.inputmethod.Ainu | ReturnOnCandidateWindowConfirmsAll | bool | ? | name | Return accepts the whole phrase.
+
+# AirPort base stations
+com.apple.AirPortBaseStationAgent | monitorProblems | bool? | ? | name | Warns about the problems of the base stations.
+com.apple.AirPortBaseStationAgent | monitorUpdates | bool? | ? | name | Warns about the updates.
+com.apple.AirPortBaseStationAgent | monitorUpdatesInterval | float? | ? | name | Time between two searches for updates.
+com.apple.AirPortBaseStationAgent | filterUnconfigured | bool? | ? | name | Hides the base stations that are not set up.
+
+# AirPort base stations
+com.apple.airport.airportutility | dontAddToKeychain | bool | ? | name | Does not save the passwords in the keychain.
+com.apple.airport.airportutility | hiddenInfoOptions | bool | ? | name | Shows hidden information.
+
+# Statistics sent to Apple
+com.apple.analyticsd | activateSamplingOverride | bool | ? | name | Forces the part of users who take part.
+com.apple.analyticsd | samplingPercentage | int | ? | name | This part, in percent.
+com.apple.analyticsd | cache_size | int | ? | name | Events kept in memory.
+
+# Push notifications
+com.apple.aps.internalsettings | DualChannelSupportOverride | int | ? | name | Uses Wi-Fi and mobile network together.
+
+# Push notifications
+-g | DisableFrameworkLogging | bool | ? | name | No logs of the notifications in the apps.
+-g | ForceAnEarlyExpiration | bool | ? | name | Makes the connection expire early.
+
+# Automator
+-g | AMAllowRemoteExecution | bool? | ? | name | Runs a workflow on another Mac.
+-g | AMLoadOnlyActionsFromOtherTeams | bool? | ? | name | Only loads the actions of other developers.
+-g | AMLibraryActionGroups | array? | ? | name | Groups of actions.
+-g | AMLibraryVariableGroups | array? | ? | name | Groups of variables.
+
+# Large installs (unzip while downloading)
+-g | EnableDebugLogging | bool | ? | name | Detailed logs.
+-g | MaxConcurrency | int | ? | name | Files written at the same time.
+-g | MaxAsyncItemSize | int | ? | name | Largest file written in the background.
+-g | MaxAsyncOperationSize | int | ? | name | Most data written in the background.
+-g | PerformAllWritesSynchronously | bool | ? | name | Writes one file after the other.
+
+# Touch Bar
+com.apple.controlstrip | NSFunctionRowLogInvocation | bool | ? | name | Logs what opens the Touch Bar.
+com.apple.controlstrip | TestDisplays | bool? | ? | name | False Touch Bar screens.
+
+# FaceTime, window
+com.apple.FaceTime | UpcomingSectionItemLimit | int | ? | name | Most calls planned in the list.
+com.apple.FaceTime | useAlternativeRenderingForCells | bool | ? | name | Other way of drawing the list.
+com.apple.FaceTime | ForceShowFaceTimeCallerIDPicker | bool | ? | name | Always shows the choice of number or address.
+com.apple.FaceTime | MeCardSharingEnabled | bool | ? | name | Shares your name and photo.
+
+# Databases of the apps (Core Data)
+-g | com.apple.CoreData.ConcurrentFetching | string | ? | name | Several readings at the same time.
+-g | com.apple.CoreData.Logging.oslog | string | ? | name | Logs in the system journal.
+-g | com.apple.CoreData.Logging.stderr | string | ? | name | Logs in the Terminal.
+-g | com.apple.CoreData.SQLiteDebugSynchronous | string | ? | name | How safely the data is written on the disk.
+-g | com.apple.CoreData.SQLiteIntegrityCheck | string | ? | name | Checks the database at opening.
+
+# Calendar and contact servers
+-g | CardDAVDebugForcePutHTTPStatus | int | ? | name | Imitates an error when a card is sent.
+-g | CardDAVDebugForceMultiPutHTTPStatus | int | ? | name | The same for several cards.
+-g | CardDAVDebugForceRetryAfter | string | ? | name | Imitates a server that asks to wait.
+-g | CoreDAVForcedTaskTimeoutInterval | float | ? | name | Longest wait for the server.
+
+# Japanese keyboard
+com.apple.inputmethod.Kotoeri | com.apple.inputmethod.Kotoeri.Japanese.HalfWidthKana | bool | ? | name | Half-width kana.
+
+# Japanese and Chinese keyboards
+-g | DictionaryTrainerInterval | int | ? | name | Time between two learnings of your words.
+-g | SegmentCountForAnalysis | int? | ? | name | Pieces of the sentence analyzed at once.
+-g | shuangpinModeEnabled | bool | ? | name | Shuangpin: each Chinese syllable in two keys.
+
+# Card and code recognition
+-g | ConfidenceThreshold | float? | ? | name | Certainty needed to accept a card number.
+-g | com.apple.CoreRecognition.disable_year_check | bool? | ? | name | Accepts an old expiry year.
+-g | com.apple.CoreRecognition.RedeemerDemoMode | bool | ? | name | Demonstration of the gift cards.
+
+# Spotlight, content of the apps
+-g | CSLogDetailedActivity | bool | ? | name | Detailed logs.
+-g | CSDisableBackgroundHarvesting | bool | ? | name | Does not collect the content in the background.
+-g | CSFastUserActivities | bool | ? | name | Indexes the recent activities at once.
+-g | EmbeddingQuerySafetyCheck | bool | ? | name | Filters the sensitive searches by meaning.
+
+# Debug symbols (lldb, crash reports)
+com.apple.DebugSymbols | DBGFileMappedPaths | array? | ? | known | Folders that replace others.
+
+# Finder and copies
+com.apple.desktopservices | DISABLE_75276146_WORKAROUND | bool? | ? | name | Turns off the fix with Apple's bug number 75276146.
+com.apple.desktopservices | DSUseFileCoordinationForBackupd | bool? | ? | name | Coordinates the files with Time Machine.
+com.apple.desktopservices | ENABLE_FILE_PROVIDER | bool? | ? | name | Cloud folders in the Finder.
+com.apple.desktopservices | kForceLegacyAirDrop | bool? | ? | name | AirDrop in its old mode.
+com.apple.desktopservices | SkipLSProperties | bool? | ? | name | Does not ask for the app details of each file.
+
+# Dictation
+com.apple.speech.recognition.AppleSpeechRecognition.prefs | DictationIMDefaultRecognizerMode | int | ? | name | Kind of dictation.
+com.apple.speech.recognition.AppleSpeechRecognition.prefs | EnableSpellingModeDuringDevelopment | bool | ? | name | Mode that spells the letters.
+com.apple.speech.recognition.AppleSpeechRecognition.prefs | LogAndFlagTextFieldIMKDictationFail | bool | ? | name | Logs the fields where dictation fails.
+
+# Dictation
+com.apple.inputmethod.ironwood | DelaySecondsUntilQuiescing | float | ? | name | Seconds before the dictation sleeps.
+
+# Document browser of iPad apps
+-g | DOCDebugMenuEnabled | bool | ? | name | Debug menu.
+-g | DOCForceUIPDocumentLandingAlways | bool | ? | name | Always opens on the new first page.
+-g | DOCUserDefaultsKeyForceRemovableFPSupport | bool | ? | name | New system for USB drives.
+-g | UseFloatingTabBar | bool? | ? | name | Floating tab bar.
+
+# Satisfaction surveys
+-g | BatchUI-AlwaysShowOnboarding | bool | ? | name | Always shows the welcome page.
+-g | BatchUI-showDebugUI | bool | ? | name | Debug window.
+-g | RaCFormOverride | string | ? | name | Forced form.
+
+# Input methods
+-g | imklaunchagent_logging | int | ? | name | Detail of the logs.
+-g | IMKLaunchAgentGeneralDebugging | bool | ? | name | General logs.
+-g | IMKLaunchAgentExtensionTracing | bool | ? | name | Traces the extensions.
+-g | IMKLaunchAgentXPCTracing | bool | ? | name | Traces the exchanges.
+-g | IMKLaunchAgentSupportsExtensions | bool | ? | name | Input methods as extensions.
+-g | IMKServerClientCacheShouldDisable | bool | ? | name | Does not keep the apps in memory.
+-g | IMKUICandidateTouchBarCandidateListItemControllerIsUsingDebugColoring | bool? | ? | name | Colors the suggestions of the Touch Bar.
+-g | IMKUIPositioningCorrectionDisabled | bool? | ? | name | Does not correct the place of the choice window.
+
+# Screen of Apple chips
+com.apple.iokit.IOMobileGraphicsFamily | override_display_width | int | ? | name | Forced screen width.
+com.apple.iokit.IOMobileGraphicsFamily | override_display_height | int | ? | name | Forced screen height.
+com.apple.iokit.IOMobileGraphicsFamily | override_panel_width | int | ? | name | Forced panel width.
+com.apple.iokit.IOMobileGraphicsFamily | override_panel_height | int | ? | name | Forced panel height.
+com.apple.iokit.IOMobileGraphicsFamily | enable_ktrace | bool | ? | name | Traces the screen.
+
+# Mail, message display
+com.apple.mail | CNAutocompleteLogEnabled | bool | ? | name | Logs the suggested addresses.
+com.apple.mail | WK2CompositingBordersVisible | bool | ? | name | Shows the layers of a message.
+com.apple.mail | WK2CompositingRepaintCountersVisible | bool | ? | name | Counts how often each layer is drawn.
+com.apple.mail | WK2TiledScrollingIndicatorVisible | bool | ? | name | Shows the tiles of the message.
+com.apple.mail | LoadRemoteContent-v2 | int | ? | name | When the remote images are loaded.
+com.apple.mail | BlockedSenderEnabled | bool | ? | name | Blocking of senders.
+
+# Annotations in PDFs and images
+-g | MUReadAppearanceStreams | bool | ? | name | Shows the annotations as the other app drew them.
+-g | MUWriteAppearanceStreams | bool | ? | name | Saves how the annotations look.
+-g | MUReadEmbeddedAKAnnotation | bool | ? | name | Reads Apple's own annotations.
+-g | MUWriteEmbeddedAKAnnotation | bool | ? | name | Saves them so that they stay editable.
+-g | MUWriteOutputToTemp | bool | ? | name | Writes the result in the temporary folder.
+-g | AKAnnotationEventTouchModifiersEnabled | bool | ? | name | Keys that change the drawing.
+-g | AKHeadroomLimitForHDR | float | ? | name | HDR limit for the annotations.
+-g | com.apple.AnnotationKit.strokeWidth | float | ? | name | Width of the line.
+
+# Playback controls
+-g | sessionItemStabilityInterval | float | ? | name | Time before the current song changes on screen.
+-g | sessionRecentActivityInterval | float | ? | name | How long an app counts as recent.
+-g | enableFlaggedSuggestedItem | bool | ? | name | Shows the suggested item.
+
+# News, tests
+com.apple.news | simulate_quick_subscription_refresh | bool | ? | name | Renews a subscription quickly.
+com.apple.news | change_without_restarting | bool | ? | name | Applies the changes without a restart.
+com.apple.news | newsarticles.livecoverage.auto_reload_on_new_posts | bool | ? | name | Reloads a live page by itself.
+com.apple.news | newsarticles.livecoverage.polling_interval_override | int | ? | name | Time between two checks of a live page.
+com.apple.news | newsarticles.anf.content_blockers_enabled | bool? | ? | name | Content blockers in articles.
+
+# Notes, editor
+com.apple.Notes | ShowEditorDebugTooltips | bool | ? | name | Technical details under the pointer.
+com.apple.Notes | tintColorRed | float? | ? | name | Red part of the main color.
+com.apple.Notes | tintColorGreen | float? | ? | name | Green part.
+com.apple.Notes | tintColorBlue | float? | ? | name | Blue part.
+
+# Software Update, tests
+com.apple.SoftwareUpdate | FakeBatteryPercentage | int | ? | name | Imitates a battery level.
+com.apple.SoftwareUpdate | FakeConnectedToAC | bool | ? | name | Imitates a plugged power adapter.
+
+# Photos
+com.apple.photos.shareddefaults | EnableAlchemizeButton | bool | ? | name | Button that makes a creation from a photo.
+
+# Photos, people and stickers
+com.apple.Photos | compatibilityConversionsDisabled | bool | ? | name | Does not convert the photos for older devices.
+com.apple.Photos | PhotosPeopleSuggestedMeIndex | int | ? | name | Which person is suggested as you.
+com.apple.Photos | MOFloatingHeaderBlurBackgroundEnabled | bool? | ? | name | Blur behind the floating titles.
+com.apple.Photos | MOMediaCloudPrioritizationDisabled | bool | ? | name | No priority for the photos on screen.
+com.apple.Photos | MOTracingEnabled | bool | ? | name | Trace of the photo grid.
+com.apple.Photos | MOTracingFullEnabled | bool | ? | name | Complete trace.
+com.apple.Photos | PHACurareShadowEvaluationSimulateExternalDevice | bool | ? | name | Imitates a customer's device in the AI tests.
+com.apple.Photos | PHAWallpaperSuggestionShuffleMinimumSuggestionRequired | int | ? | name | Photos needed for a changing wallpaper.
+com.apple.Photos | UseWallpaperSuggestionBasedAnimalsSuggestionForStickersSuggestionGroup | bool | ? | name | Animal stickers from the wallpaper ideas.
+com.apple.Photos | UseSearchBasedPeopleSuggestionForStickersSuggestionGroup | bool | ? | name | People stickers found by search.
+com.apple.Photos | CVML_debug_enable_cluster_log | bool | ? | name | Logs the groups of faces.
+com.apple.Photos | VN_DEBUG_DUMP_FACE_DETECT_INTERMEDIATES | bool | ? | name | Saves the steps of the face search.
+com.apple.Photos | VN_DEBUG_DUMP_JUNK_INTERMEDIATES | bool | ? | name | The same for the useless photos.
+com.apple.Photos | VN_DEBUG_DUMP_SMARTCAM_INTERMEDIATES | bool | ? | name | The same for the scenes.
+com.apple.Photos | __edgeSharpenDoNotScaleFalloff | bool | ? | name | Same sharpness border at all sizes.
+
+# Podcasts, downloads
+com.apple.podcasts | MTCellularDownload | bool | ? | name | Downloads on the mobile network.
+com.apple.podcasts | debug.ForceTimeBombedProvider | bool | ? | name | Imitates an expired version.
+
+# Battery
+com.apple.powerd.batterygauging | testQualQmaxDODValue | int? | ? | name | Discharge asked to measure the real capacity.
+
+# Reports of FaceTime and AirPlay
+rtcreportingd | disablePOST | bool | ? | name | Does not send the reports.
+rtcreportingd | forceEventLogging | bool | ? | name | Logs all the events.
+rtcreportingd | ignoreCacheSizeLimit | bool | ? | name | No limit for the waiting reports.
+
+# Safari, web apps
+com.apple.Safari | DebugSafariViewControllerAdoptsPlatformConventions | bool | ? | name | Safari pages inside apps look like Mac windows.
+com.apple.Safari | SkipLoadingEnabledContentBlockersAtLaunch | bool | ? | name | Starts without waiting for the content blockers.
+
+# Screen Time, weekly report
+com.apple.ScreenTimeAgent | TestWeeklyReportDay | int? | ? | name | Day of the weekly report.
+com.apple.ScreenTimeAgent | TestWeeklyReportHour | int? | ? | name | Hour of the weekly report.
+com.apple.ScreenTimeAgent | TestForceRescheduleWeeklyReport | bool? | ? | name | Plans this report again.
+
+# Sidecar and Continuity Camera
+-g | ContinuityCameraImageQuality | float? | ? | name | Quality of the photo taken with the iPhone.
+-g | ContinuityCameraImageSize | string | ? | name | Size of this photo.
+-g | ContinuityCameraImageType | string | ? | name | Format of this photo.
+-g | SidecarDisableDevices | array? | ? | name | iPads ignored.
+-g | com.apple.sidecar.internal | bool | ? | name | Internal options.
+
+# Sidecar connection
+SidecarRelay | acceptTimeout | float? | ? | name | Longest wait for the iPad to accept.
+SidecarRelay | connectTimeout | float? | ? | name | Longest connection.
+SidecarRelay | allowInfra | bool? | ? | name | Goes through the normal Wi-Fi network.
+
+# Siri, names and music titles
+com.apple.siri.vocabulary | use_contact_phonetic_search | bool | ? | name | Finds a contact by the sound of the name.
+com.apple.siri.vocabulary | use_contact_alias_span_matches | bool | ? | name | Accepts nicknames.
+com.apple.siri.vocabulary | use_media_threshold_filtering | bool | ? | name | Filters the unlikely titles.
+com.apple.siri.vocabulary | phonetic_ngram_order | int | ? | name | Number of sounds compared together.
+
+# Siri, answers from the web and videos
+-g | disableResponseCacheStore | bool | ? | name | Does not keep the answers.
+-g | pommesThreshold | float | ? | name | Certainty needed to show an answer.
+-g | videoAppOverride | string | ? | name | App always used for videos.
+-g | forceAppSelectionDisambiguation | bool | ? | name | Always asks which video app to use.
+
+# Pages, Numbers and Keynote engine
+-g | TSDCommentsTextSize | int | ? | name | Text size of the comments.
+-g | TSDMovieCompatibilityOptimizeForiOSOnInsert | bool | ? | name | Converts the videos for iPhone when added.
+-g | TSDPlayableOnAllDevicesPresetUserDefault | int | ? | name | Quality of this conversion.
+-g | TSDSuppressScalingRetinaScreenshots | bool | ? | name | Keeps Retina screenshots at full size.
+-g | ShowInvisibles | bool | ? | name | Shows the spaces and line ends.
+-g | MotionBlurStrength | float? | ? | name | Strength of the motion blur.
+-g | TSDGLMotionBlurEffectFramebufferScale | float? | ? | name | Precision of this blur.
+-g | TSMLQATestCardLayouts | bool | ? | name | Test cards in the media window.
+-g | TSCKOperationStoragePruningThresholdInMB | int? | ? | name | Size of the shared history before a cleaning.
+-g | TSCKActivityStreamPruningThresholdInMB | int? | ? | name | Size of the activity list before a cleaning.
+-g | SFTDefaultsShowCompleteCurrencyList | bool | ? | name | Shows all the currencies of the world.
+-g | TSUFlushImmediately | bool | ? | name | Frees the memory at once.
+-g | TSUSimulateMemoryWarningsEvery | int | ? | name | Imitates a lack of memory at regular times.
+-g | TSUColorMaximumLinearExposure | float | ? | name | Highest HDR exposure of a color.
+
+# AirPlay suggestions
+-g | MicroLocationSimilarityThreshold | float | ? | name | How close two places must be to count as the same.
+-g | MinimumRoutingEventDuration | float | ? | name | Shortest use that counts.
+-g | RoutingSessionTimeout | float | ? | name | Time before a session ends.
+
+# Network scanners
+com.apple.AirScanScanner | CommunicationProtocol | string | ? | name | Forces HTTP or HTTPS.
+com.apple.AirScanScanner | SaveBandData | bool | ? | name | Saves the raw data of the scanner.
+com.apple.AirScanScanner | SaveIntermediateFiles | bool | ? | name | Saves the steps of the picture.
+com.apple.AirScanScanner | DeleteScanRegions | bool | ? | name | Forgets the chosen areas.
+
+# iPhone and iPad in the Finder
+-g | ignore-devices | bool | ? | name | Ignores the devices plugged in.
+-g | reveal-devices | bool | ? | name | Shows a device when it is plugged in.
+-g | allow-vm-restore | bool | ? | name | Can restore a virtual machine.
+
+# AppleScript
+com.apple.applescript | DumpAppTerms | bool? | ? | name | Lists the words of an app.
+com.apple.applescript | DumpLibTerms | bool? | ? | name | Lists the words of a library.
+com.apple.applescript | DumpSysTerms | bool? | ? | name | Lists the words of the system.
+com.apple.applescript | DisableSplashScreen | bool | ? | name | No start window for the script apps.
+
+# Fonts service
+com.apple.ATS | LogAutoActivation | bool? | ? | name | Logs the automatic activation of fonts.
+
+# Player, Touch Bar and camera
+com.apple.coremedia | AVTouchBarScrubberHostsOwnLayoutEngine | bool | ? | name | Playback bar of the Touch Bar with its own layout.
+com.apple.coremedia | AVWaveformEnableGraphicsSettingsDefaultsKey | bool | ? | name | Drawing options of the sound wave.
+com.apple.coremedia | ConnectionTimeout | float? | ? | name | iPhone as a webcam: longest connection.
+com.apple.coremedia | TeardownWait | float? | ? | name | iPhone as a webcam: pause before the end.
+com.apple.coremedia | refineStageMatte | bool? | ? | name | Finer cut-out in the Stage Light effect.
+com.apple.coremedia | semdev_debug_overlay | bool? | ? | name | Shows the zones found in a portrait.
+
+# Player, Touch Bar and camera
+com.apple.avfoundation | enable_highres_stillimage | bool | ? | name | High resolution photos.
+com.apple.avfoundation | continuityCapture.disabledApps | array? | ? | name | Apps that do not see the iPhone camera.
+
+# Low energy Bluetooth
+BTLEServer | NormalPeripheralLatency | int | ? | name | Reaction delay of an accessory in use.
+BTLEServer | SleepPeripheralLatency | int | ? | name | The same during sleep.
+BTLEServer | EnableSignposts | bool? | ? | name | Marks for Apple's measuring tools.
+
+# Chess
+com.apple.Chess | MBCHumanFirst | string | ? | name | First name of the player.
+com.apple.Chess | MBCHumanLast | string | ? | name | Last name of the player.
+com.apple.Chess | MBCHumanName2 | string | ? | name | Name of the second player.
+com.apple.Chess | MBCGameCountry | string | ? | name | Country written in the saved game.
+
+# ColorSync Utility
+com.apple.ColorSyncUtility | CSUImageDocPrintingAutoRotate | bool | ? | name | Turns the picture to fit the paper.
+com.apple.ColorSyncUtility | CSUImageDocPrintingScaleMode | int | ? | name | Printed size.
+com.apple.ColorSyncUtility | CSUImageDocPrintingScaleToFitMode | int | ? | name | Fits the whole picture or fills the page.
+
+# Reminders in System Settings
+com.apple.followup | HideAll | bool | ? | name | Hides all these reminders, such as "Finish setting up".
+com.apple.followup | StressMode | bool | ? | name | Many reminders, to test.
+
+# PDF
+com.apple.CoreGraphics | CGEnablePortableTTFonts | bool? | ? | name | TrueType fonts readable everywhere in PDFs.
+com.apple.CoreGraphics | CGAlwaysGeneratePortableTTFonts | bool? | ? | name | Always does it.
+
+# PDF
+-g | CGPDFOptimizeImagesCompressionQuality | float? | ? | name | Quality of the images in a lightened PDF.
+
+# Sounds and vibrations
+com.apple.springboard | ring-vibrate | bool? | ? | name | Vibrates when it rings.
+com.apple.springboard | silent-vibrate | bool? | ? | name | Vibrates in silent mode.
+
+# Dates and events found in the messages
+-g | IPFeatureManagersSkipConfidenceFiltering | bool | ? | name | Keeps even the unlikely events.
+-g | IPTextMessageConversationMaxNumberOfMessagesToKeep | int | ? | name | Messages read again to understand.
+-g | IPTextMessageConversationMaxTimeIntervalInHoursForMessagesToKeep | int | ? | name | Age of these messages, in hours.
+-g | IPFeatureManagerLog | bool | ? | name | Logs of this search.
+
+# DVD Player
+com.apple.dvdplayback | dvdDebugDisplaySplitVideo | bool? | ? | name | Shows the picture in two halves.
+com.apple.dvdplayback | dvdDebugForceDecoderMode | int? | ? | name | Forces a decoder.
+com.apple.dvdplayback | dvdDebugSetColorMatching | bool? | ? | name | Color correction.
+com.apple.dvdplayback | dvdDebugSetColorCubeSize | int | ? | name | Precision of this correction.
+
+# Feedback Assistant
+com.apple.appleseed.FeedbackAssistant | AlwaysWelcome | bool | ? | name | Always shows the welcome page.
+com.apple.appleseed.FeedbackAssistant | ReverseChronologicalOrdering | bool | ? | name | Most recent first.
+com.apple.appleseed.FeedbackAssistant | ShowShortQuestionTitlesKey | bool | ? | name | Short titles for the questions.
+
+# Metal frame rate
+-g | FramePacingAggregationWindowInSeconds | float? | ? | name | Seconds used to compute the average.
+-g | FramePacingPerDrawableSignpostsEnabled | bool? | ? | name | Marks each picture for the measuring tools.
+-g | MetalPerformancePerFrameSignpostsEnabled | bool? | ? | name | The same with the time of the graphics card.
+
+# HDR processing
+com.apple.hdrprocessing | hdr10ApplyStatsLegalizationMode | int | ? | name | Corrects the impossible brightness values.
+com.apple.hdrprocessing | hdr10DefaultHistBasedTmMode | int | ? | name | Adapts HDR10 by the brightness of each picture.
+com.apple.hdrprocessing | htmUsePercentilesForStats | int | ? | name | Ignores the few brightest points.
+com.apple.hdrprocessing | overrideEdrAdaptationMode | int | ? | name | How the HDR follows the screen.
+
+# Head gestures with AirPods
+-g | HGAggregationGateOpenThreshold | float | ? | name | Movement needed to start.
+-g | HGAggregationPoolSize | int | ? | name | Measurements kept.
+-g | HGConsistentConfirmationMinDelay | float | ? | name | Shortest time before an answer is accepted.
+
+# Help
+-g | HLPHelpBookBaseURLOverride | string | ? | name | Other address for the help.
+-g | HLPHelpBookPreferredLanguageOverride | string? | ? | name | Language of the help.
+-g | HLPHelpBookResetToShowLandingPage | bool | ? | name | Always opens on the first page.
+
+# Messages, conversion of attachments
+-g | ForceHDREncoding | bool? | ? | name | Forces HDR.
+-g | ForceHEIFEncoding | bool? | ? | name | Forces the HEIF format.
+-g | ForceTargetType | string? | ? | name | Forces the output format.
+
+# Progress bar of an update
+com.apple.Installer-Progress | UseDebugBackgroundColor | bool | ? | name | Visible background color.
+com.apple.Installer-Progress | UseDebugWindowLevel | bool | ? | name | Normal window instead of the full screen.
+com.apple.Installer-Progress | FrontmostOverride | bool | ? | name | Stays in front.
+
+# Music, listening history
+com.apple.PlayActivityFeed | ShouldDebugLogFlushedEvents | bool | ? | name | Logs what is sent to Apple.
+com.apple.PlayActivityFeed | ShouldDebugLogRecordedEvents | bool | ? | name | Logs what is kept.
+
+# Music, pages
+com.apple.Music | disablePlaybackIndicator | bool | ? | name | No moving bars on the current song.
+com.apple.Music | EnableScratchpad | bool | ? | name | Test page.
+com.apple.Music | SmartTransitionsBackfillOverride | bool | ? | name | Prepares AutoMix also for the older songs.
+com.apple.Music | DownloadedLyricsTimeToLiveOverride | string | ? | name | How long the downloaded lyrics are kept.
+com.apple.Music | OverrideSupportsSmartTransitions | bool | ? | name | Forces the support of AutoMix.
+com.apple.Music | OverrideMissingEditListTransitionComplexity | bool | ? | name | Forces a rich transition when data is missing.
+com.apple.Music | TransitionSchedulingPolicyStepDuration | float | ? | name | Time step used to plan the transitions.
+
+# Water in the USB-C port
+liquiddetectiond | LDCMForceNotificationKey | bool | ? | name | Shows the alert.
+liquiddetectiond | LDCMDiscoveryDisabled | bool | ? | name | Does not look for water.
+liquiddetectiond | LDCMV4DisableMitigations | bool | ? | name | Does not turn off the port when it is wet.
+
+# Live Captions and Live Speech
+com.apple.universalaccess | systemTranscriptionTranscriptionViewBackgroundColor | data? | ? | name | Background of the live captions.
+com.apple.universalaccess | systemTranscriptionTranscriptionViewFont | string? | ? | name | Font of the live captions.
+com.apple.universalaccess | systemTranscriptionTranscriptionViewFontColor | data? | ? | name | Color of the text.
+com.apple.universalaccess | systemTranscriptionTranscriptionViewFontSize | float? | ? | name | Size of the text.
+com.apple.universalaccess | liveSpeechEnabled | bool? | ? | name | Live Speech: the Mac says what you type.
+com.apple.universalaccess | liveSpeechFontSize | float? | ? | name | Size of its text.
+com.apple.universalaccess | liveSpeechPreferredLanguage | string? | ? | name | Its language.
+com.apple.universalaccess | UAZoomEnabledOverride | bool? | ? | name | Forces the zoom.
+
+# Look Up
+-g | LULookupDisabled | bool | ? | name | No look up with a three-finger tap.
+-g | LUDiagnosticLogCalls | bool | ? | name | Logs each look up.
+-g | LUDiagnosticLogTextExtraction | bool | ? | name | Logs the text found under the pointer.
+
+# Shared albums
+com.apple.mediastream | MSPerfLogLevel | int | ? | name | Detail of the speed logs.
+
+# Text analysis
+-g | NLDebug | int | ? | name | Detail of the logs.
+-g | NLSearchDisableDefault | bool | ? | name | No search in normal language.
+
+# OpenGL
+com.apple.opengl | ColorBufferSizeEnableKey | bool | ? | name | Takes the color precision you force.
+com.apple.opengl | DepthBufferSizeEnableKey | bool | ? | name | Takes the depth precision you force.
+
+# Lock screen clock and text on photos
+-g | plk_forceClassicLegibility | bool | ? | name | Old shadow behind the text.
+-g | plk_disableUILabelLRUCache | bool | ? | name | Does not keep the texts already drawn.
+-g | PRReticleVibrancyStrength | float? | ? | name | Strength of the frame during editing.
+-g | PRReticleMaxBorderColor | string? | ? | name | Brightest color of this frame.
+-g | PRUIS_DebugRenderingMode | bool | ? | name | Shows how the wallpaper is drawn.
+
+# Charging sound
+com.apple.chimeAttach | com.apple.chimeAttach.numIterations | int | ? | name | Number of times that the sound plays.
+com.apple.chimeAttach | com.apple.chimeAttach.iterationDelay | float? | ? | name | Pause between two sounds.
+com.apple.chimeAttach | com.apple.chimeAttach.lightDisplay | bool | ? | name | Turns on the screen when you plug the charger.
+
+# Sound settings
+com.apple.soundpref | VolumeLimit | float? | ? | name | Highest volume.
+
+# Magic Mouse
+com.apple.AppleMultitouchMouse | MouseMomentumScroll | int | ? | known | Scrolling that continues by itself.
+
+# Crash window
+com.apple.ProblemReporter | ShowComments | bool | ? | name | Shows the field for comments.
+com.apple.ProblemReporter | ExpandedWidth | float | ? | name | Width of the open window.
+com.apple.ProblemReporter | ExpandedHeight | float | ? | name | Height of the open window.
+
+# Crash window
+com.apple.CrashReporter | UseRegularActivationPolicy | bool | ? | name | Shows it in the Dock like an app.
+
+# Diagnostic recordings
+com.apple.SignalCompression | scEnabled | bool? | ? | name | Compresses the recordings.
+
+# Spotlight, animations
+-g | SUIDisableInvocationAnimation | bool | ? | name | Spotlight opens without animation.
+-g | SUIDisableExpansionAnimation | bool | ? | name | The results appear without animation.
+-g | SUIDisableBrowseButtonAnimation | bool | ? | name | The buttons on the side appear without animation.
+
+# SwiftUI
+-g | com.apple.SwiftUI.IgnoreSolariumHardwareCheck | bool | ? | name | Liquid Glass without checking the graphics card.
+-g | com.apple.SwiftUI.FailSolariumHardwareCheck | bool | ? | name | Behaves as if the graphics card were too weak for Liquid Glass.
+-g | com.apple.SwiftUI.EnableListMiscLogging | bool | ? | name | Logs of the lists.
+-g | com.apple.SwiftUI.LazyLayoutReuseLoggingAlways | bool | ? | name | Logs the rows that are used again.
+
+# Terminal
+com.apple.Terminal | NSScrollWheelMultiplier | float | ? | name | Speed of the mouse wheel.
+
+# TextEdit
+com.apple.TextEdit | HTMLEncoding | int? | ? | known | Text encoding of saved web pages.
+com.apple.TextEdit | IncludesTextListMarkersInsideDocuments | bool? | ? | name | Saves the bullets inside the text.
+
+# TV app, playback
+com.apple.TV | DisableResume | bool | ? | name | Always starts from the beginning.
+com.apple.TV | DisableSpeculativeLoading | bool | ? | name | Does not load the next episode in advance.
+
+# Wallpapers
+com.apple.wallpaper.agent | ShowFiveSecondAerialShuffleOption | bool | ? | name | Adds a change every 5 seconds to the aerials, to test.
+com.apple.wallpaper.agent | AerialManifestURLOverride | string | ? | name | Other list of aerial videos.
+
+# Books, reader
+com.apple.iBooksX | BKMangaVerticalScrollModeDisabled-v2 | bool | ? | name | No vertical scrolling for manga.
+com.apple.iBooksX | BKAlwaysShowGDPRWelcomeScreen | bool | ? | name | Always shows the privacy page.
+com.apple.iBooksX | BKRunFromOfflineCache | bool | ? | name | Opens the store from the memory of the Mac.
+
 # Scrolling, inner workings
 -g | NSScrollViewRubberbandingThreshold | float | 0.05 | read | Smallest speed that keeps the bounce going.
 -g | NSScrollViewScrollVelocityZeroingTimeout | float | 0.1 | read | Pause after which the scroll speed goes back to zero, in seconds.
@@ -7735,6 +9800,307 @@ boot-args | zc_mag_size | number | name | Size of the memory reserves of each co
 boot-args | zc_autotrim_size | number | name | Size at which these reserves are reduced.
 boot-args | aot_linger_time_ms | milliseconds | name | Time before the "always on" state goes back to sleep.
 boot-args | no32exec | 0 or 1 | known | Refuses 32-bit programs.
+boot-args | -amd_no_dgpu_accel | alone | name | Turns off the 3D acceleration of the AMD card.
+boot-args | -amd_no_gpu_mgr | alone | name | Does not start the manager of the AMD card.
+boot-args | -amd_no_pwr_mgr | alone | name | No power management for the AMD card.
+boot-args | amd_gpu_debug_policy | number | name | What the AMD driver does after an error.
+boot-args | -10bpc | alone | name | Asks for 10 bits per color on Intel graphics.
+boot-args | -DisableIOFB | alone | name | Turns off the Intel screen driver.
+boot-args | -Disable5KSST | alone | name | No 5K on a single cable stream.
+boot-args | -disableIE | alone | name | Turns off the image enhancement of the Intel chip.
+boot-args | -disablegfxfirmware | alone | name | Does not load the firmware of the Intel graphics.
+boot-args | -disablegfxpreemption | alone | name | The graphics chip finishes a task before another one starts.
+boot-args | -forcepsr | alone | name | Forces the screen's own refresh, which saves energy.
+boot-args | -nopsr | alone | name | Turns this refresh off. May help a flickering screen.
+boot-args | -nopsrexit | alone | name | Stays in this refresh mode.
+boot-args | -nodpb | alone | name | No automatic backlight reduction.
+boot-args | -novrr | alone | name | No variable refresh rate.
+boot-args | -nossc | alone | name | No variation of the clock of the screen link.
+boot-args | -linp0 | alone | name | Simplest memory layout for the picture.
+boot-args | -yTileDisable | alone | name | No tiled layout of the picture in memory.
+boot-args | -nodisplaysleepDC6 | alone | name | No deep sleep of the graphics chip when the screen is off.
+boot-args | dc6config | number | name | Deep sleep of the graphics chip.
+boot-args | HDMI_2_0_Disable | 0 or 1 | name | Turns off HDMI 2.0, so no 4K at 60 Hz.
+boot-args | -HDMI_2_1 | alone | name | HDMI 2.1 on recent Intel chips.
+boot-args | -vrrHDMI | alone | name | Variable refresh rate by HDMI.
+boot-args | -forceDSC | alone | name | Forces the compression of the screen link.
+boot-args | -disableDynamicCDClk | alone | name | Fixed clock for the display part of the chip.
+boot-args | -disabledutycycle | alone | name | The Intel graphics does not pause to save energy.
+boot-args | -disable3d | alone | name | No 3D on recent Intel graphics.
+boot-args | -allow3d | alone | name | Allows 3D on recent Intel graphics.
+boot-args | -noig | alone | name | Ignores the Intel graphics.
+boot-args | dither | number | name | Mixes pixels to imitate more colors.
+boot-args | DynamicRangeSupport | 0 or 1 | name | HDR on Intel graphics.
+boot-args | hwAssistedHDR | 0 or 1 | name | HDR computed by the chip.
+boot-args | enablefp16 | 0 or 1 | name | Finer 16-bit colors on Intel graphics.
+boot-args | GPU420Support | 0 or 1 | name | Lighter 4:2:0 colors made by the graphics chip.
+boot-args | forceRenderStandby | 0 or 1 | name | Forces the energy saving of the Intel graphics.
+boot-args | VRRConfig | number | name | Variable refresh rate on Intel graphics.
+boot-args | auxDelay | number | name | Pause between two messages to the screen.
+boot-args | agdcinit | 0 or 1 | name | Start of the graphics control.
+boot-args | agdp | bit mask | name | Logs of the rules that link screens and graphics cards.
+boot-args | agpm | 0 or 1 | name | Power management of the graphics card.
+boot-args | agpmloglevel | number | name | Detail of its logs.
+boot-args | agc | bit mask | name | Logs of the switch between two graphics chips.
+boot-args | gpuw | 0 or 1 | name | Starts the service that shares the external graphics cards.
+boot-args | ngpuw | 0 or 1 | name | Does not start it.
+boot-args | qsc | 0 or 1 | name | Quick Sync, the video chip of Intel, in power management.
+boot-args | gpu_no_zero_fill | 0 or 1 | name | Does not erase the graphics memory before use.
+boot-args | ioaccel_debug | bit mask | name | Logs of the 3D drivers.
+boot-args | iogpu_debug | bit mask | name | Logs of the Apple graphics driver.
+boot-args | panic_on_display_hang | 0 or 1 | name | Kernel crash when the screen freezes, to get a report.
+boot-args | panic_on_gpu_hang | 0 or 1 | name | The same when the graphics chip freezes.
+boot-args | prepare_throttling | 0 or 1 | name | Slows the programs that ask for too much graphics memory.
+boot-args | spin_wait_for_gpu | 0 or 1 | name | The processor waits actively for the graphics chip.
+boot-args | iogpu_boost_cpu_priority | 0 or 1 | name | Higher priority for the graphics driver.
+boot-args | iogpu_wired_lwm_mb | number | name | Graphics memory always kept, in MB.
+boot-args | iogpu_pagingoff_timeout | number | name | Wait before the unused graphics memory is released.
+boot-args | wq_timeout_sec | number | name | Longest graphics task, in seconds.
+boot-args | wq_stall_panic_seconds | number | name | Time without progress before a crash report.
+boot-args | iosurface_debug | bit mask | name | Logs of the images shared between programs.
+boot-args | iog | bit mask | name | Logs of the screens.
+boot-args | blc_disable_fault | 0 or 1 | name | Ignores the errors of the backlight.
+boot-args | PGCursorValidation | 0 or 1 | name | Checks the pointer in a virtual machine.
+boot-args | usbaudio_startupdelay | number | name | Pause before a USB sound card starts.
+boot-args | usbaudio_outputsafetyoffset | number | name | Safety margin of the USB sound. More avoids crackling, less gives less delay.
+boot-args | usbaudio_allowusbidling | 0 or 1 | name | Lets the USB sound card sleep.
+boot-args | usbaudio_useKEXT | 0 or 1 | name | Uses the old driver in the kernel.
+boot-args | usbaudio_ignoreAlignment | 0 or 1 | name | Ignores a badly aligned USB stream.
+boot-args | usbaudio_ignoreZLPInput | 0 or 1 | name | Ignores the empty packets of the microphone.
+boot-args | usbaudio_deviceModeWatchdog | 0 or 1 | name | Watches the sound when the Mac acts as an accessory.
+boot-args | hdax | bit mask | name | Logs of the internal sound.
+boot-args | hda_log_time | 0 or 1 | name | Adds the time to these logs.
+boot-args | legacy_hda_tools_support | 0 or 1 | name | Accepts the old sound diagnostic tools.
+boot-args | unmask-codec-srates | 0 or 1 | name | Shows all the sample rates of the sound chip.
+boot-args | audio-codec-info | 0 or 1 | name | Logs the description of the sound chip.
+boot-args | audio-m-value | number | name | First part of the HDMI sound clock.
+boot-args | audio-n-value | number | name | Second part of the HDMI sound clock.
+boot-args | avb_localadmin | 0 or 1 | name | Local addresses for the network sound (AVB).
+boot-args | avb_trace | 0 or 1 | name | Traces the network sound.
+boot-args | mt-bytes | 0 or 1 | name | Logs the raw data of the trackpad.
+boot-args | mt-strings | 0 or 1 | name | Logs the trackpad in text.
+boot-args | tpad_output_reports | 0 or 1 | name | Logs what is sent to the trackpad, such as the click.
+boot-args | aid-cache-logs | 0 or 1 | name | Keeps the logs of the trackpad and keyboard.
+boot-args | aid-cache-logs-size | number | name | Size of these logs.
+boot-args | hidq_size | number | name | Size of the queue of keys and movements.
+boot-args | hidq_no_full_msg | 0 or 1 | name | No message when this queue is full.
+boot-args | hid-legacy-shim | 0 or 1 | name | Old drivers for keyboards and mice.
+boot-args | hid_dtrace_debug | 0 or 1 | name | Traces keyboards and mice.
+boot-args | hid-ipd-clear-wake-reason | 0 or 1 | name | Forgets why the keyboard woke up the Mac.
+boot-args | usb-prevent-sleep | 0 or 1 | name | USB keeps the Mac awake.
+boot-args | usb-no-rtpc | 0 or 1 | name | USB ports always powered.
+boot-args | usb-no-rtd3 | 0 or 1 | name | The USB chip never sleeps completely.
+boot-args | allow-amd-usb | 0 or 1 | name | Accepts the USB chips of AMD.
+boot-args | force-usb-host | 0 or 1 | name | The port always acts as a computer.
+boot-args | force-usb-device | 0 or 1 | name | The port always acts as an accessory.
+boot-args | usbehci-interrupt-threshold | number | name | How often a USB 2 chip calls the processor.
+boot-args | IOUSBHostFamily-debug-level | number | name | Detail of the USB logs.
+boot-args | IOUSBHostFamily-debug-error | 0 or 1 | name | Stops in the debugger on a USB error.
+boot-args | AppleUSBCommon-debug | bit mask | name | Logs of the USB drivers.
+boot-args | usb_bundling_timeout | number | name | Longest wait to group USB data.
+boot-args | usbmsdriver | bit mask | name | Logs of USB drives.
+boot-args | usbmsDisconnectInterval | number | name | Pause before a USB drive is declared unplugged.
+boot-args | uasMaxBusStall | number | name | Longest blockage of a fast USB drive.
+boot-args | usb-ethernet-debug | bit mask | name | Logs of USB network adapters.
+boot-args | ecm-data-debug | 0 or 1 | name | Logs the data of these adapters (ECM).
+boot-args | ecm-ctrl-debug | 0 or 1 | name | Logs their commands (ECM).
+boot-args | ncm-data-debug | 0 or 1 | name | Logs the data of the faster kind (NCM).
+boot-args | ncm-ctrl-debug | 0 or 1 | name | Logs its commands (NCM).
+boot-args | ncm-data-maxntb | number | name | Largest block of data of this kind.
+boot-args | USBCardReader | bit mask | name | Logs of the USB card reader.
+boot-args | USBCardReader-25 | 0 or 1 | name | Limits the SD card to 25 MB/s.
+boot-args | USBCardReader-50 | 0 or 1 | name | Limits the SD card to 50 MB/s.
+boot-args | USBCardReader-104 | 0 or 1 | name | Allows 104 MB/s.
+boot-args | disable_external_storage | 0 or 1 | name | Refuses all the external drives.
+boot-args | nvme | bit mask | name | Logs of the internal SSD.
+boot-args | nand-io-timeoutms | number | name | Longest wait for the SSD, in ms.
+boot-args | enable-IO-log | 0 or 1 | name | Logs each access to the SSD.
+boot-args | ahci | bit mask | name | Logs of SATA drives.
+boot-args | ahcipm | number | name | Energy saving of the SATA link.
+boot-args | ahcitimeout | number | name | Longest wait for a SATA drive.
+boot-args | ahcidisk | bit mask | name | Logs of the SATA disks themselves.
+boot-args | force-smart | 0 or 1 | name | Reads the health of external drives too.
+boot-args | scsi-smart | 0 or 1 | name | Health of SCSI drives.
+boot-args | bc_cache_ssds | 0 or 1 | name | Start cache also for an SSD.
+boot-args | bc_cache_nonroot_disks | 0 or 1 | name | Start cache for the other disks.
+boot-args | bc_cache_apple_silicon_macs | 0 or 1 | name | Start cache on Apple silicon Macs.
+boot-args | BootCacheOverride | 0 or 1 | name | Uses the start cache even when macOS would skip it.
+boot-args | apfs_specread_threads | number | name | Threads that read in advance in APFS.
+boot-args | apfs_obj_cache_size | number | name | Size of the APFS cache.
+boot-args | -apfs_no_bc_defrag | alone | name | Does not regroup the start files on the disk.
+boot-args | sdxc | bit mask | name | Logs of the SD card reader.
+boot-args | sdxc-max_retries | number | name | Tries before a card is refused.
+boot-args | sdxc-insert-debounce | number | name | Pause after you insert a card.
+boot-args | sdxc-eject-debounce | number | name | Pause after you remove it.
+boot-args | sdxc-force-uhs1 | 0 or 1 | name | Reads fast cards at the UHS-I speed.
+boot-args | sdxc-sduc | 0 or 1 | name | Accepts cards of more than 2 TB.
+boot-args | sdxc-wp | 0 or 1 | name | Follows the lock tab of the card.
+boot-args | mpthealth | 0 or 1 | name | Health of old SCSI cards.
+boot-args | ioppf | bit mask | name | Logs of the speed and heat management.
+boot-args | IOPFmodel | text | name | Uses the speed and heat rules of another Mac model.
+boot-args | pstep | number | name | Step between two processor speeds.
+boot-args | slfmlimit | number | name | Lowest speed of old Intel processors.
+boot-args | -sac_disable | alone | name | Turns off the clock change that avoids radio interference.
+boot-args | sac_debug | 0 or 1 | name | Logs of this clock change.
+boot-args | batman | bit mask | name | Logs of the battery.
+boot-args | smc | bit mask | name | Logs of the SMC, the chip for fans and power.
+boot-args | smcdebug | bit mask | name | More SMC logs.
+boot-args | smc_panic_on_keynotfound | 0 or 1 | name | Crash report when the SMC does not know a value.
+boot-args | smc-panic-on-key-timeout | 0 or 1 | name | Crash report when the SMC does not answer.
+boot-args | sms | 0 or 1 | name | Motion sensor that protected the old hard drives.
+boot-args | maxmem | number | known | Memory used by macOS, in MB.
+boot-args | rtc | bit mask | name | Logs of the clock of the Mac.
+boot-args | mce | 0 or 1 | name | Hardware errors of the processor.
+boot-args | pmc | bit mask | name | Logs of the energy part of the Intel chipset.
+boot-args | acpi | bit mask | name | Logs and options of ACPI, the description of the hardware.
+boot-args | acpi_layer | bit mask | name | Parts of ACPI that write logs.
+boot-args | acpi_level | bit mask | name | Detail of the ACPI logs.
+boot-args | hpmlog | bit mask | name | Logs of the USB-C power chip.
+boot-args | AppleBusPowerController-debug | bit mask | name | Logs of the power given by the ports.
+boot-args | -wdt-no-iokit | alone | name | The watchdog starts without waiting for the drivers.
+boot-args | -wdt-no-shutdown | alone | name | No watchdog during the shutdown.
+boot-args | watchdog | number | name | Older name of the same delay.
+boot-args | es_swevents | 0 or 1 | name | Software events for security apps.
+boot-args | pthread_mutex_default_policy | number | name | How threads share a lock by default: fair or fast.
+boot-args | pci | bit mask | name | Logs and options of PCI cards.
+boot-args | npci | bit mask | known | PCI options for old or unusual motherboards. 0x2000 and 0x3000 are used on Hackintoshes.
+boot-args | pci64 | number | name | 64-bit addresses for PCI cards.
+boot-args | pci_log | bit mask | name | Newer PCI logs.
+boot-args | pci-aspm-default | number | name | Energy saving of the PCI links.
+boot-args | pci-dev-aspm-default | text | name | The same for one device.
+boot-args | pci-l1ss-override | number | name | Deeper energy saving of these links.
+boot-args | forceintcpu | number | name | Sends all the interrupts to one processor core.
+boot-args | intcpumax | number | name | Number of cores that receive interrupts.
+boot-args | tb | bit mask | name | Options of Thunderbolt.
+boot-args | tblog | bit mask | name | Logs of Thunderbolt.
+boot-args | tbdebug | bit mask | name | More Thunderbolt logs.
+boot-args | tbdp | bit mask | name | Logs of the screens on Thunderbolt.
+boot-args | tbip | bit mask | name | Logs of the network by Thunderbolt cable.
+boot-args | tb_pci_retries | number | name | Tries to find a Thunderbolt card.
+boot-args | tb_clx_enable | 0 or 1 | name | Energy saving of the Thunderbolt cable.
+boot-args | tb_timeout_scale | number | name | Multiplies the waits of Thunderbolt.
+boot-args | tb-link-training-timeout-ms | number | name | Longest wait when a cable connects.
+boot-args | tb-port-debounce-period-ms | number | name | Pause after you plug a cable.
+boot-args | tb-port-disable-usb4-allocation | 0 or 1 | name | No bandwidth kept for USB4.
+boot-args | tb_asymmetric_bw_threshold_100_mbps | number | name | Speed from which Thunderbolt 5 gives more to one direction.
+boot-args | tb_packet_history | 0 or 1 | name | Keeps the last Thunderbolt messages.
+boot-args | tbdisk | bit mask | name | Logs of the target disk mode by Thunderbolt.
+boot-args | TargetDiskMode | bit mask | name | Logs of the target disk mode by USB.
+boot-args | firewire | bit mask | name | Options of FireWire.
+boot-args | bcm-ethernet-bjp | 0 or 1 | name | Large packets on Broadcom network cards.
+boot-args | aebc.clock.shift | number | name | Clock of the Broadcom network card.
+boot-args | aqc113-drv | bit mask | name | Logs of the 10 gigabit card.
+boot-args | aqc113-lom-v6offload | 0 or 1 | name | The sleeping 10 gigabit card answers in IPv6.
+boot-args | aeaa-fw | 0 or 1 | name | Firmware of the 10 gigabit card.
+boot-args | -eee_enabled | alone | name | Energy saving of the network cable (EEE).
+boot-args | rl | bit mask | name | Logs of the Realtek network card.
+boot-args | rl.log_level | number | name | Detail of these logs.
+boot-args | rl.aspmhack | 0 or 1 | name | Other energy saving for the Realtek card.
+boot-args | rl.avb | text | name | Network sound (AVB) on the Realtek card.
+boot-args | rl.pmode | 0 or 1 | name | Energy mode of the Realtek card.
+boot-args | apple-axge-debug | bit mask | name | Logs of the 10 gigabit driver.
+boot-args | mlx5_debug | bit mask | name | Logs of Mellanox cards.
+boot-args | apple-vmxnet3-debug | bit mask | name | Logs of the network card of VMware.
+boot-args | ionetwork_debug | bit mask | name | Logs of all network cards.
+boot-args | kdp_match_name | text | known | Network card used by the kernel debugger.
+boot-args | kdp_match_mac | text | name | The same, chosen by its address.
+boot-args | timesync_log | 0 or 1 | name | Logs of the shared clock.
+boot-args | timesync_priority1 | number | name | Chance to become the reference clock (PTP).
+boot-args | timesync_priority2 | number | name | Second value for the same choice.
+boot-args | timesync_sync_interval | number | name | Time between two clock messages.
+boot-args | timesync_announce_interval | number | name | Time between two announcements of the clock.
+boot-args | timesync_max_jitter | number | name | Largest variation accepted.
+boot-args | btdebug-console | 0 or 1 | name | Bluetooth messages on the console.
+boot-args | btdebug-allow-logging | 0 or 1 | name | Allows the Bluetooth logs.
+boot-args | btdebug-allow-crashinfo | 0 or 1 | name | Keeps the data of a Bluetooth crash.
+boot-args | abtm-auto-on | 0 or 1 | name | Turns on the Bluetooth chip at start.
+boot-args | abtm-no-pci | 0 or 1 | name | Does not look for Bluetooth on PCI.
+boot-args | abtm-debug | bit mask | name | Logs of the Bluetooth chip.
+boot-args | abtm-console | 0 or 1 | name | The same on the console.
+boot-args | wlan.debug.enable | 0 or 1 | name | Turns on the Wi-Fi debug options.
+boot-args | wlan.log.level | number | name | Detail of the Wi-Fi logs.
+boot-args | wlan.log.flags | bit mask | name | Parts of the Wi-Fi that write logs.
+boot-args | wlan.log.cclevel | number | name | Detail of the kept Wi-Fi traces.
+boot-args | wlan.channelFilter | bit mask | name | Channels that the Wi-Fi may use.
+boot-args | wlan.autoCountry | 0 or 1 | name | Finds the country by itself.
+boot-args | wlan.11d.ignore | 0 or 1 | name | Ignores the country given by the access points.
+boot-args | wlan.6GHzRoaming.enabled | 0 or 1 | name | Changes access point in the 6 GHz band.
+boot-args | wcl.disable6GonTdFF | 0 or 1 | name | No 6 GHz during an AirDrop type link.
+boot-args | wlan.isDisable6gFollouwpInLowRssi | 0 or 1 | name | Does not look further in 6 GHz when the signal is weak.
+boot-args | wlan.debug.band-locked | number | name | Stays on one band.
+boot-args | wlan.adaptiveroaming.enabled | 0 or 1 | name | Adapts when to change access point.
+boot-args | wlan.hostInBandLazyRoamEnabled | 0 or 1 | name | Looks slowly for a better access point.
+boot-args | wlan.roam_td_th | number | name | Difference of signal before changing access point.
+boot-args | enable_forced_roam | 0 or 1 | name | Allows a forced change of access point.
+boot-args | force_nonsdb_to_5g_avail | 0 or 1 | name | Prefers 5 GHz on chips with a single radio.
+boot-args | wlan.scanalg | number | name | Way of looking for networks.
+boot-args | wlan.scanmac.randommask | text | name | Part of the address that changes at each scan.
+boot-args | wlan.debug.enablescaneventlogs | 0 or 1 | name | Logs each scan.
+boot-args | wlan.lowlatency.enable | 0 or 1 | name | Low delay mode, for AirPlay and games.
+boot-args | wlan.lowlatency.fw | 0 or 1 | name | The same in the firmware of the chip.
+boot-args | wlan.trafficengineering.enabled | 0 or 1 | name | Shares the air time between the kinds of traffic.
+boot-args | wlan.keepalive.retrycnt | number | name | Tries before the connection is declared lost.
+boot-args | wlan.tcpka | 0 or 1 | name | The chip keeps connections alive during sleep.
+boot-args | wlan.enable.wol-ports | 0 or 1 | name | Wakes up the Mac only for some network ports.
+boot-args | wlan.check-wake-type | 0 or 1 | name | Checks why the Wi-Fi woke up the Mac.
+boot-args | wlan.aoac-allowed | 0 or 1 | name | Keeps the Wi-Fi connected during sleep.
+boot-args | wlan.lpas-allowed | 0 or 1 | name | Low energy listening during sleep.
+boot-args | wlan.lpscancore.disable | 0 or 1 | name | Turns off the small core that scans.
+boot-args | wlan.feature.ps | 0 or 1 | name | Energy saving of the Wi-Fi.
+boot-args | wlan.rx.ring.size | number | name | Size of the reception queue.
+boot-args | wlan.tx.ring.size | number | name | Size of the sending queue.
+boot-args | wlan.ap.channel | number | name | Channel used when the Mac shares its connection.
+boot-args | wlan.ap.maxmpdu | number | name | Largest packets in this case.
+boot-args | wlan.hotspot.support.sae | 0 or 1 | name | WPA3 when the Mac shares its connection.
+boot-args | wlan.allowDisableUlOfdma | 0 or 1 | name | Allows Wi-Fi 6 without grouped sending.
+boot-args | wlan.txsdb.mode | number | name | Use of two bands at once.
+boot-args | wlan.rts_prot_en | 0 or 1 | name | Asks for the air time before sending (RTS).
+boot-args | wlan.txprofile.disable | 0 or 1 | name | Ignores the power profiles.
+boot-args | wlan.startdelay | number | name | Pause before the Wi-Fi starts.
+boot-args | wlan.panic.queuestall | 0 or 1 | name | Kernel crash when a queue is blocked, to get a report.
+boot-args | wlan.socramdump.disable | 0 or 1 | name | Does not save the memory of the chip after an error.
+boot-args | wlan.lqm.logging | 0 or 1 | name | Logs the quality of the link.
+boot-args | wlan.lqm.fg | number | name | Time between two measurements in use.
+boot-args | wlan.lqm.bg | number | name | The same in the background.
+boot-args | wlan.lqm.recovery | 0 or 1 | name | Tries to repair a bad link.
+boot-args | wlan.rangingv2 | 0 or 1 | name | Newer distance measurement by Wi-Fi.
+boot-args | wlan.ranging.retry-limit | number | name | Tries for this measurement.
+boot-args | wlan.disableIOCTL | 0 or 1 | name | Turns off the old commands of the driver.
+boot-args | wlan.nan.multicasttx | 0 or 1 | name | Group messages between nearby devices.
+boot-args | wlan.pcie.disablebootmsi | 0 or 1 | name | Older kind of interrupts during the start.
+boot-args | wlan.pcie.enableDeepSleepSupport | 0 or 1 | name | Deep sleep of the Wi-Fi chip.
+boot-args | wlan.pcie.reset_ms | number | name | Length of a restart of the chip.
+boot-args | wlan.pcie.delaystart_ms | number | name | Pause before the start of the chip.
+boot-args | wlan.pcie.iokitmatch_ms | number | name | Longest wait for the chip at start.
+boot-args | wifioff.wd | 0 or 1 | name | Watches a Wi-Fi that does not turn off.
+boot-args | wifibt.pcie.disableASPMWorkaround | 0 or 1 | name | Turns off a workaround about the energy of the link.
+boot-args | bcom.feature.wow | 0 or 1 | name | Wake up by Wi-Fi.
+boot-args | bcom.feature.toe | 0 or 1 | name | Part of TCP computed by the chip.
+boot-args | bcom.feature.mfp | number | name | Protection of the management messages.
+boot-args | awdl_enable | 0 or 1 | name | AWDL, the direct link used by AirDrop.
+boot-args | awdl_allow_40 | 0 or 1 | name | Wider 40 MHz channels for AirDrop.
+boot-args | awdl_max_bw | number | name | Widest channel for AirDrop.
+boot-args | awdl_max_peers | number | name | Most devices in the AirDrop network.
+boot-args | awdl_sidecar | 0 or 1 | name | Special mode of this link for Sidecar.
+boot-args | awdl_block_mdns | 0 or 1 | name | No Bonjour on this link.
+boot-args | awdl_bonjour_offload | 0 or 1 | name | The chip answers Bonjour by itself.
+boot-args | awdl_log_flags | bit mask | name | Logs of this link.
+boot-args | awdl_low_latency_tx_requeue | 0 or 1 | name | Sends lost packets again in the low delay mode.
+boot-args | enable_awdl_nan_concurrency | 0 or 1 | name | AirDrop and its successor at the same time.
+boot-args | enable_nan | 0 or 1 | name | Wi-Fi Aware, the open successor of AWDL.
+boot-args | enable_nan_data_if | 0 or 1 | name | Data by Wi-Fi Aware.
+boot-args | enable_nan_ps | 0 or 1 | name | Energy saving of Wi-Fi Aware.
+boot-args | disable_nan_keep_alive_timeout | 0 or 1 | name | Never closes a silent Wi-Fi Aware link.
+boot-args | peer_channel_steer_timeout | number | name | Longest wait when two devices change channel.
+boot-args | if80211_packet_pool_size | number | name | Memory for the Wi-Fi packets.
+boot-args | dynamic_buffer | 0 or 1 | name | Queues that grow when needed.
+boot-args | io80211.debug.enable | 0 or 1 | name | Logs of the shared part of the Wi-Fi.
+boot-args | io80211.dps.enabled | 0 or 1 | name | Finds the blockages of the traffic.
+boot-args | cc.debug.enable | 0 or 1 | name | Wireless captures of the diagnostics.
+boot-args | cc.debuglog.level | number | name | Detail of these captures.
+boot-args | cc.debug.logAfterWD | 0 or 1 | name | Captures after the watchdog of the chip.
+boot-args | iosk_tx_sub_timeout | number | name | Longest wait before packets are sent.
+boot-args | iosk_poll_interval | number | name | Time between two checks of the network queues.
 
 == MUSIC ==
 # key | type | default | evidence | effect

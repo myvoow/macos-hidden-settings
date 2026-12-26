@@ -11,9 +11,9 @@ Everything an AI assistant needs to help someone with the hidden settings of mac
 
 | File | Content |
 |---|---|
-| `list.txt` | The explained settings, one per line, in English. About 930 KB, so search it with `grep` before reading it whole. |
-| `keys.txt` | 8,332 other settings, only with their program, type and default. About 620 KB: always use `grep`. |
-| `names.txt` | 2,467 other names: environment variables, kernel values, JavaScript options and start options. |
+| `list.txt` | The explained settings, one per line, in English. About 1110 KB, so search it with `grep` before reading it whole. |
+| `keys.txt` | 6,855 other settings, only with their program, type and default. About 510 KB: always use `grep`. |
+| `names.txt` | 3,151 other names: environment variables, kernel values, JavaScript options and start options. |
 | `data.json` | The same settings with all translations, categories and the programs that read them. |
 | `tools/flags.py` | Prints the feature flags of the current Mac and their state. |
 | `tools/music.py` | Finds the hidden settings in any Intel copy of Music, without fixed addresses. |
@@ -61,10 +61,10 @@ Everything except Music and the feature flags (the numbers count the lines of `l
 | Word | Meaning |
 |---|---|
 | `tested` | Tried in a small test program on macOS 26.7.5, effect seen (79). |
-| `known` | Used and documented publicly for years, and this version still reads it. Not tried again here (433). |
+| `known` | Used and documented publicly for years, and this version still reads it. Not tried again here (462). |
 | `apple` | Apple's own title, help text, manual page or kernel description, inside macOS, says what it is. Not tried here (885). |
-| `read` | The default was read in the code. The effect is guessed from the name (1,127). |
-| `name` | Only the name was found. The effect is guessed from it (4,231). |
+| `read` | The default was read in the code. The effect is guessed from the name (1,204). |
+| `name` | Only the name was found. The effect is guessed from it (5,935). |
 
 Music settings:
 
@@ -197,7 +197,7 @@ The first column of this section says where the option goes:
 - `sudo nvram NAME=VALUE` writes in the firmware and `sudo nvram -d NAME` deletes.
 - `boot-args` are given to the kernel at startup, all in one text: `sudo nvram boot-args="keepsyms=1"`. System Integrity Protection refuses most of them. Do not advise turning it off for that. A wrong option can stop the Mac from starting, so note the old text and have a way to reset the firmware values. Names that start with `-` are written alone. On a Hackintosh or a Mac with OpenCore, the text is in `config.plist`, and it must stay complete: removing an existing option can break the start.
 
-The first five kinds are described in Apple's manuals (`man pmset`, `man 5 nsmb.conf`, `man 5 nfs.conf`, `man 5 autofs.conf`, `man 5 resolver`). The names of the start options come from a table in the kernel, and most of their effects are guessed.
+The first five kinds are described in Apple's manuals (`man pmset`, `man 5 nsmb.conf`, `man 5 nfs.conf`, `man 5 autofs.conf`, `man 5 resolver`). The names of the start options come from a table in the kernel and from the drivers in `/System/Library/Extensions`, and most of their effects are guessed. An option of a driver does nothing if the Mac does not use that driver.
 
 ## Music settings
 
@@ -309,7 +309,7 @@ Sing and AutoMix are not simple settings: they load a library with `open -a Musi
    - Liquid Glass: the names start with `Solarium` in `DesignLibrary.framework`, and are read in the `com.apple.DesignLibrary` domain.
 4. To know which programs read a flag, search the `__cstring` sections of the dyld shared cache (`/System/Volumes/Preboot/Cryptexes/OS/System/Library/dyld/`) and of the programs on disk. The `readers` field in `data.json` comes from there: the names appear in those programs, which is a strong hint but not proof.
 5. To read a private method, load its framework with `dlopen` in a small program of your own and use `disassemble -n` in lldb. Attaching to Apple apps is usually refused, and your own process has the same frameworks.
-6. `getenv` calls give the names of the environment variables. `sysctl -aW` lists the kernel values that can be changed and `sysctl -ad` prints Apple's descriptions. The start options are in the `__const` section of the `__KLDDATA` segment of `/System/Library/Kernels/kernel`: name, address, size, and 1 when it is a yes or no option.
+6. `getenv` calls give the names of the environment variables. `sysctl -aW` lists the kernel values that can be changed and `sysctl -ad` prints Apple's descriptions. The start options are in the `__const` section of the `__KLDDATA` segment of `/System/Library/Kernels/kernel`: name, address, size, and 1 when it is a yes or no option. Drivers read their own start options with `PE_parse_boot_argn`: look for calls to it in the files of `/System/Library/Extensions`.
 7. `log stream --info` tells a lot. Music writes why it refuses Sing for a song, for example `Not attaching tap [hls playback]`.
 
 ## data.json
