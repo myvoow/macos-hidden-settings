@@ -11,9 +11,9 @@ Everything an AI assistant needs to help someone with the hidden settings of mac
 
 | File | Content |
 |---|---|
-| `list.txt` | The explained settings, one per line, in English. About 650 KB, so search it with `grep` before reading it whole. |
-| `keys.txt` | 10,268 other settings, only with their program, type and default. About 750 KB: always use `grep`. |
-| `names.txt` | 2,897 other names: environment variables, kernel values, JavaScript options and start options. |
+| `list.txt` | The explained settings, one per line, in English. About 860 KB, so search it with `grep` before reading it whole. |
+| `keys.txt` | 8,640 other settings, only with their program, type and default. About 640 KB: always use `grep`. |
+| `names.txt` | 2,467 other names: environment variables, kernel values, JavaScript options and start options. |
 | `data.json` | The same settings with all translations, categories and the programs that read them. |
 | `tools/flags.py` | Prints the feature flags of the current Mac and their state. |
 | `tools/music.py` | Finds the hidden settings in any Intel copy of Music, without fixed addresses. |
@@ -61,10 +61,10 @@ Everything except Music and the feature flags (the numbers count the lines of `l
 | Word | Meaning |
 |---|---|
 | `tested` | Tried in a small test program on macOS 26.7.5, effect seen (79). |
-| `known` | Used and documented publicly for years, and this version still reads it. Not tried again here (315). |
-| `apple` | Apple's own title, help text, manual page or kernel description, inside macOS, says what it is. Not tried here (798). |
-| `read` | The default was read in the code. The effect is guessed from the name (916). |
-| `name` | Only the name was found. The effect is guessed from it (2,262). |
+| `known` | Used and documented publicly for years, and this version still reads it. Not tried again here (425). |
+| `apple` | Apple's own title, help text, manual page or kernel description, inside macOS, says what it is. Not tried here (885). |
+| `read` | The default was read in the code. The effect is guessed from the name (1,083). |
+| `name` | Only the name was found. The effect is guessed from it (3,975). |
 
 Music settings:
 
