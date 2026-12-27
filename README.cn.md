@@ -21,6 +21,8 @@ macOS 26、系统自带 App 和 Apple Music 的隐藏设置：一份纯文本清
 请阅读 https://raw.githubusercontent.com/myvoow/macos-hidden-settings/main/AGENTS.md ，然后帮我找一个隐藏设置，用来：
 ```
 
+如果 Mac 变慢或空间不足，可以试试 [macos-ai-debloat](https://github.com/myvoow/macos-ai-debloat)：让 AI 找出占用过多的 App 和文件，再清理你选中的部分。
+
 ## 不用 AI
 
 ```bash

@@ -21,6 +21,8 @@
 Прочитай https://raw.githubusercontent.com/myvoow/macos-hidden-settings/main/AGENTS.md и помоги найти скрытую настройку, чтобы:
 ```
 
+Если Mac тормозит или на нём кончается место, [macos-ai-debloat](https://github.com/myvoow/macos-ai-debloat) поможет твоему ИИ найти, что расходует слишком много, и убрать то, что ты выберешь.
+
 ## Без ИИ
 
 ```bash

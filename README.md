@@ -21,6 +21,8 @@ Colle ça dans Claude, ChatGPT ou une autre IA qui peut ouvrir des liens :
 Lis https://raw.githubusercontent.com/myvoow/macos-hidden-settings/main/AGENTS.md et aide-moi à trouver un réglage caché pour :
 ```
 
+Si ton Mac rame ou se remplit, [macos-ai-debloat](https://github.com/myvoow/macos-ai-debloat) aide ton IA à trouver ce qui consomme trop, puis à nettoyer ce que tu choisis.
+
 ## Sans IA
 
 ```bash
