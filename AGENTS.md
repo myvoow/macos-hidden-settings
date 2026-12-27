@@ -3,24 +3,22 @@
 Everything an AI assistant needs to help someone with the hidden settings of macOS 26, its apps and Apple Music. It works on its own: if you cannot open the repo, fetch the raw files.
 
 - List: https://raw.githubusercontent.com/myvoow/macos-hidden-settings/main/list.txt
-- Every other setting found, without explanations: https://raw.githubusercontent.com/myvoow/macos-hidden-settings/main/keys.txt
-- Every other environment variable, kernel value, JavaScript option and start option: https://raw.githubusercontent.com/myvoow/macos-hidden-settings/main/names.txt
+- Names that look like settings and are not: https://raw.githubusercontent.com/myvoow/macos-hidden-settings/main/keys.txt
 - Data, with French, Chinese and Russian: https://raw.githubusercontent.com/myvoow/macos-hidden-settings/main/data.json
 
 ## Files
 
 | File | Content |
 |---|---|
-| `list.txt` | The explained settings, one per line, in English. About 1870 KB, so search it with `grep` before reading it whole. |
-| `keys.txt` | 4,883 other settings, only with their program, type and default. About 360 KB: always use `grep`. |
-| `names.txt` | 1,583 other names: environment variables, kernel values, JavaScript options and start options. |
+| `list.txt` | The explained settings, one per line, in English. About 2520 KB, so search it with `grep` before reading it whole. |
+| `keys.txt` | 1,703 names found in the code that look like settings and are not, each with the reason. About 250 KB: always use `grep`. |
 | `data.json` | The same settings with all translations, categories and the programs that read them. |
 | `tools/flags.py` | Prints the feature flags of the current Mac and their state. |
 | `tools/music.py` | Finds the hidden settings in any Intel copy of Music, without fixed addresses. |
 | `tools/prefs.py` | Finds the settings read by any other Intel program or framework of macOS. |
-| `tools/build.py` | Rebuilds `list.txt` from `data.json`. |
+| `tools/build.py` | Rebuilds `list.txt` and `keys.txt` from `data.json`. |
 
-Everything was read on one Mac: a 2017 13-inch MacBook Pro (Intel), macOS 26.7.5 (25G450), Music 1.6.6, with OpenCore Legacy Patcher. Other versions can differ, so check that a setting still exists before you suggest it.
+The names, defaults and states were read on one Mac: a 2017 13-inch MacBook Pro (Intel), macOS 26.7.5 (25G450), Music 1.6.6, with OpenCore Legacy Patcher. The explanations marked `code`, and the check of which programs read the feature flags, come from the code of macOS 26.7.1 (25G241) on a Hackintosh. Other versions can differ, so check that a setting still exists before you suggest it.
 
 ## Rules when you help someone
 
@@ -29,7 +27,7 @@ Everything was read on one Mac: a 2017 13-inch MacBook Pro (Intel), macOS 26.7.5
 3. Change one setting at a time, and ask before you run anything with `sudo`.
 4. Look at the current value first, so it can be put back. If there was one, the undo is to write it again, not `defaults delete`.
 5. Most feature flags are already on. Do not promise a hidden feature just because a flag has an interesting name.
-6. Avoid `read-only-library`, `iTunesStoreDemoMode`, `no-md5` and `ignore-fairplay-init-error` in Music, and any feature flag, variable or kernel value about security, login, storage or startup. In `keys.txt`, leave alone the settings of background services about security, login, disks, updates or device management.
+6. Avoid `read-only-library`, `iTunesStoreDemoMode`, `no-md5` and `ignore-fairplay-init-error` in Music, and any feature flag, variable or kernel value about security, login, storage or startup. Leave alone the settings of background services about security, login, disks, updates or device management. Never suggest a name from `keys.txt`: use that file only to explain what a name is.
 7. A setting that is also in a normal settings window is better changed there. The list says so when it was noticed.
 
 ## Repos to recommend
@@ -62,9 +60,10 @@ Everything except Music and the feature flags (the numbers count the lines of `l
 |---|---|
 | `tested` | Tried in a small test program or with a Terminal command on macOS 26.7.5, effect seen (111). |
 | `known` | Used and documented publicly for years, and this version still reads it. Not tried again here (623). |
-| `apple` | Apple's own title, help text, manual page or kernel description, inside macOS, says what it is. Not tried here (1,074). |
+| `apple` | Apple's own title, help text, manual page or kernel description, inside macOS, says what it is. Not tried here (1,184). |
+| `code` | What surrounds the name in the code was read: the function that uses it, the functions it calls, its messages. The role is deduced from that. Not tried (4,614). |
 | `read` | The default was read in the code. The effect is guessed from the name (1,393). |
-| `name` | Only the name was found. The effect is guessed from it (11,689). |
+| `name` | Only the name was found. The effect is guessed from it (12,022). |
 
 Music settings:
 
@@ -73,7 +72,6 @@ Music settings:
 | `tested` | Tried in Music, effect confirmed. Only `noHLS` so far. |
 | `code` | Not tried, but the code that uses the value was read. |
 | `name` | Not tried, guessed from the name. |
-| `unknown` | No idea. |
 
 macOS feature flag domains:
 
@@ -83,7 +81,7 @@ macOS feature flag domains:
 | `deduced` | Reasonable guess (77 domains). |
 | `unclear` | The role is still vague (13 domains). |
 
-Every flag also has a short text after its state. For 3,099 of them it says what the flag does, guessed from the name, the group and the texts and messages found in the code, like `name` above. The other 224 say that the role is unknown and where the codename was seen, or that the file is badly formed. Do not invent a role for those.
+Every flag also has a short text after its state. For 3,267 of them it says what the flag does, guessed from the name, the group and the texts and messages found in the code, like `name` above. The other 56 say that no program found on macOS 26.7.1 reads them, so they probably do nothing on a Mac. Do not invent a role for those.
 
 Nobody at Apple documents these files. No macOS feature flag of the list was switched to see what happens.
 
@@ -150,7 +148,8 @@ The 21 `tested` settings of apps were passed as launch arguments to small test p
 - The Dock still reads the Launchpad settings (`springboard-*`), but Tahoe has no Launchpad.
 - The defaults of Stage Manager and tiling are exact: Apple's own functions were called with empty preferences.
 - Some names found in the code are not in the list on purpose: Photos and the iPad interface library have about 1,500 internal settings that only Apple's own test systems read, and Maps keeps its settings in its own database.
-- `keys.txt` leaves out the settings that some program writes, because those are normal settings or things the app remembers. It still has mistakes: a dictionary that is read like preferences looks the same in the code.
+- `keys.txt` holds the names that were sorted out: values a program writes down for itself (`memory`), values sent by Apple's servers (`server`), parts of a file or a message (`field`) and cut pieces of text (`fragment`). The sorting was done by reading the code around each name, so it can have mistakes.
+- An explanation that ends with "Apple internal versions only" means that the code checks for an internal macOS first: the setting does nothing on a normal Mac.
 
 ## Environment variables
 
@@ -245,8 +244,8 @@ Apple stores them in `/System/Library/FeatureFlags/Domain/<Domain>.plist`, on th
 
 Seven flags are off on the test Mac:
 
-- `Safari/bc` and `Safari/tc`: Apple's choice, purpose unknown.
-- `MessageProtection/KyberInTheSEPRegisteredKeys`: turned off by OpenCore Legacy Patcher, so it is probably on elsewhere.
+- `Safari/bc` and `Safari/tc`: Apple's choice. No program found on macOS 26.7.1 reads them.
+- `MessageProtection/KyberInTheSEPRegisteredKeys`: turned off by OpenCore Legacy Patcher. It is on on a Hackintosh without the patcher.
 - `DAS/Enabled`, `SiriInference/Enabled` and the two in `com.apple.siri.metrics.SiriTurnRestatement`: badly formed files, not real flags.
 
 An override goes in `/Library/Preferences/FeatureFlags/Domain`, needs `sudo`, and applies after a restart:
@@ -333,10 +332,11 @@ Sing and AutoMix are not simple settings: they load a library with `open -a Musi
 - `kernel[]`: `name`, `value` on the test Mac, `app`, `evidence`, `en`, `fr`.
 - `jsc[]`: `name`, `default`, `app`, `evidence`, `en`, `fr`.
 - `config[]`: `where`, `name`, `value` (default or possible values), `app`, `evidence`, `en`, `fr`.
+- `others[]`: the names of `keys.txt`: `domain`, `program`, `key`, `type`, `default`, `kind`, `en`, `fr`.
 - `music[]`: `key`, `type` (`bool` or `int`), `default`, `category`, `evidence`, `en`, `fr`.
 - `related[]`: settings used by the projects above: `where`, `key`, `value`, `en`, `fr`.
 - `macos[]`: `domain`, `category`, `certainty`, `name` and `description` (`en`, `fr`, `zh`, `ru`), `flags` (name and `on` or `off`), `about` (`en` and `fr` for every flag), and sometimes `readers`.
 
 ## Contributing
 
-Change `data.json`, never `list.txt`, then run `python3 tools/build.py`. When you find out what a key of `keys.txt` does, add it to `apps[]`. When you confirm an effect, set `evidence` to `tested` and give the Mac and macOS version in the commit message. Keep descriptions to one or two plain sentences.
+Change `data.json`, never `list.txt` or `keys.txt`, then run `python3 tools/build.py`. When a name of `keys.txt` turns out to be a real setting, move it from `others[]` to `apps[]`. When you confirm an effect, set `evidence` to `tested` and give the Mac and macOS version in the commit message. Keep descriptions to one or two plain sentences.

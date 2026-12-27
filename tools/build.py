@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rebuilds list.txt from data.json. Run it after every change in data.json."""
+"""Rebuilds list.txt and keys.txt from data.json. Run it after every change in data.json."""
 import json, os
 
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -55,4 +55,12 @@ for d in macos:
     about = d.get("about", {})
     out += [f"{d['domain']}/{f} {state}" + (f" | {about[f]['en']}" if f in about else "") for f, state in d["flags"].items()] or ["(empty)"]
 open(os.path.join(root, "list.txt"), "w", encoding="utf-8").write("\n".join(out) + "\n")
+keys = [
+    f"# Names found in the code of macOS {s['macos']} ({s['build']}, Intel) that look like settings and are not. Changing them is useless or risky",
+    "# domain | program | name | type | default | kind | what it is",
+    "# kind: memory = the program writes it down for itself, server = sent by Apple's servers,",
+    "#       field = part of a file, message or layout, fragment = cut text found by the scanner",
+    "",
+] + [f"{o['domain']} | {o['program']} | {o['key']} | {o['type']} | {o['default']} | {o['kind']} | {o['en']}" for o in data["others"]]
+open(os.path.join(root, "keys.txt"), "w", encoding="utf-8").write("\n".join(keys) + "\n")
 print(total, "explained settings,", len(apps), "of apps and system,", len(macos), "domains,", flags, "flags")
